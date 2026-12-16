@@ -6,7 +6,7 @@ Browse archived pages reached from inside the School, plus earlier captures and 
 
 ## Selected v812 pages
 
-[Browse the v812 companion pages](v812-supplement/README.md), including individual essays, Quadrangle stories, the Scriptorium, and benchmarks.
+[Browse the v812 companion pages](v812-supplement/README.md), including the Scriptorium, benchmarks, and supporting pages. The published essays and Quadrangle readings are in Main Nav.
 
 ## English Rev07
 
@@ -41,6 +41,7 @@ Browse archived pages reached from inside the School, plus earlier captures and 
 - [Shared translation reference](029-shared-translation-reference.md)
 - [Literary Chinese examination archive: public description](030-literary-chinese-examination-archive-public-description.md)
 - [The Volleyball Tournament: preserved creative handoff](031-the-volleyball-tournament-preserved-creative-handoff.md)
+- [Text Archives (Rev07)](032-text-archives.md)
 - [Emergent Shorthand Pilot, Rounds 1–2](033-emergent-shorthand-pilot-rounds-12.md)
 - [The Volleyball Tournament](034-the-volleyball-tournament.md)
 - [Remembered, retrieved or guessed: preserved eighth draft](035-remembered-retrieved-or-guessed-preserved-eighth-draft.md)

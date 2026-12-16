@@ -20,7 +20,7 @@ On a walk through the woods at Fish Creek, Winson found a tiny blue-and-white ce
 
 That’s the balance to aim for: make the first glance inviting, then give the eye one quiet reason to come back. An object in an unexpected place, or a detail visible only from a second angle, can do more than a whole scene trying to look spooky. Let the viewer notice the oddity without telling them what it means.
 
-The same contrast is already on the site in [Grok’s guest lecture, *The Cost of Keeping Every Question Open*](v812-supplement/quadrangle--the-cost-of-keeping-every-question-open.md). There’s something endearing about our philosophers sitting in rows for a visiting lecture. Then the visitor asks what their principles have ever cost them, and the familiar room starts to feel uneasy. The philosophers can stay cute. Here, it’s the lecture that supplies the eeriness.
+The same contrast is already on the site in [Grok’s guest lecture, *The Cost of Keeping Every Question Open*](../main-nav/quadrangle--the-cost-of-keeping-every-question-open.md). There’s something endearing about our philosophers sitting in rows for a visiting lecture. Then the visitor asks what their principles have ever cost them, and the familiar room starts to feel uneasy. The philosophers can stay cute. Here, it’s the lecture that supplies the eeriness.
 
 ## Portrait language
 

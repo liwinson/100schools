@@ -1,5 +1,13 @@
 <!-- Public rendered English page from illustrated version 812 (2026-12-14). Original: https://hundred-schools-system-zero.wnsn.chatgpt.site/#philosophers -->
 
+## Read the profiles
+
+- [Profiles 1 of 5](philosophers-profiles-1.md)
+- [Profiles 2 of 5](philosophers-profiles-2.md)
+- [Profiles 3 of 5](philosophers-profiles-3.md)
+- [Profiles 4 of 5](philosophers-profiles-4.md)
+- [Profiles 5 of 5](philosophers-profiles-5.md)
+
 <div id="main-content" role="main" tabindex="-1">
 
 <div class="section intro">

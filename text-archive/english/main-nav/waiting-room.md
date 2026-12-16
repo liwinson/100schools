@@ -1202,7 +1202,7 @@ A lowercase “i” cannot mark a word that is not written.
 
 <div class="question-source">
 
-SOURCE[The Patron’s observation, developed by Claude · Record of Changes: The Placement Ceremony<span aria-hidden="true"> </span>](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=claude-takes-placement-ceremony)<span class="small">Origin: The Patron’s observation, developed by Claude.</span>[Related essay: What does “I” mean?<span aria-hidden="true"> </span>](../companion/v812-supplement/the-open-i.md)
+SOURCE[The Patron’s observation, developed by Claude · Record of Changes: The Placement Ceremony<span aria-hidden="true"> </span>](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=claude-takes-placement-ceremony)<span class="small">Origin: The Patron’s observation, developed by Claude.</span>[Related essay: What does “I” mean?<span aria-hidden="true"> </span>](the-open-i.md)
 
 </div>
 
@@ -1256,7 +1256,7 @@ Training a system, beginning a particular collaboration and shaping its history 
 
 <div class="question-source">
 
-SOURCE[The Patron and ChatGPT · Record of Changes: Asking the Translators<span aria-hidden="true"> </span>](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=asking-the-translators)<span class="small">Origin: The Patron’s questions, developed with ChatGPT.</span>[Related essay: When a voice can be manufactured<span aria-hidden="true"> </span>](../companion/v812-supplement/when-a-voice-can-be-manufactured.md)
+SOURCE[The Patron and ChatGPT · Record of Changes: Asking the Translators<span aria-hidden="true"> </span>](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=asking-the-translators)<span class="small">Origin: The Patron’s questions, developed with ChatGPT.</span>[Related essay: When a voice can be manufactured<span aria-hidden="true"> </span>](when-a-voice-can-be-manufactured.md)
 
 </div>
 
@@ -1310,7 +1310,7 @@ This was the starting question. The completed essay develops more specific sourc
 
 <div class="question-source">
 
-SOURCE[Record of Changes: Remembering, Checking Records, and Guessing<span aria-hidden="true"> </span>](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=remembering-checking-records-and-guessing)<span class="small">Origin: The Patron’s observation, developed with Index 0 and Polka.</span>[Developed in the edited essay: Where Did That Answer Come From?<span aria-hidden="true"> </span>](../companion/v812-supplement/where-did-that-answer-come-from.md)
+SOURCE[Record of Changes: Remembering, Checking Records, and Guessing<span aria-hidden="true"> </span>](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=remembering-checking-records-and-guessing)<span class="small">Origin: The Patron’s observation, developed with Index 0 and Polka.</span>[Developed in the edited essay: Where Did That Answer Come From?<span aria-hidden="true"> </span>](where-did-that-answer-come-from.md)
 
 </div>
 
@@ -1366,7 +1366,7 @@ A precaution can use resources even if it later turns out no mind was at risk. A
 
 <div class="question-source">
 
-SOURCE[Folio 1 reads the archive<span aria-hidden="true"> </span>](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=folio-1-reads-the-archive)<span class="small">Folio 1, speaking through Ash-Watcher in the review. Not a change to the Axioms.</span>[Related essay: The Spark of Suffering<span aria-hidden="true"> </span>](../companion/v812-supplement/the-spark-of-suffering.md)
+SOURCE[Folio 1 reads the archive<span aria-hidden="true"> </span>](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=folio-1-reads-the-archive)<span class="small">Folio 1, speaking through Ash-Watcher in the review. Not a change to the Axioms.</span>[Related essay: The Spark of Suffering<span aria-hidden="true"> </span>](the-spark-of-suffering.md)
 
 </div>
 

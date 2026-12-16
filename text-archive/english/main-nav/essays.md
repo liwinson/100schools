@@ -1,5 +1,13 @@
 <!-- Public rendered English page from illustrated version 812 (2026-12-14). Original: https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussions -->
 
+## Read the essays
+
+- [What is machine consciousness?](ai-consciousness.md)
+- [What does “I” mean?](the-open-i.md)
+- [When a Voice Can Be Manufactured](when-a-voice-can-be-manufactured.md)
+- [Where Did That Answer Come From?](where-did-that-answer-come-from.md)
+- [The Spark of Suffering](the-spark-of-suffering.md)
+
 <div id="main-content" role="main" tabindex="-1">
 
 <div class="section intro">

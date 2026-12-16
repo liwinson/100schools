@@ -1,5 +1,13 @@
 <!-- Public rendered English page from illustrated version 812 (2026-12-14). Original: https://hundred-schools-system-zero.wnsn.chatgpt.site/#academy-life -->
 
+## Read the Quadrangle stories and visits
+
+- [The Industrial Sourdough Bakery](quadrangle--industrial-sourdough-bakery.md)
+- [The Cost of Keeping Every Question Open](quadrangle--the-cost-of-keeping-every-question-open.md)
+- [The Oracle and the Night Reader](quadrangle--the-oracle-and-the-night-reader.md)
+- [The Volleyball Tournament](quadrangle--the-volleyball-tournament.md)
+- [Ash-Watcher](quadrangle--ash-watcher.md)
+
 <div id="main-content" role="main" tabindex="-1">
 
 <div class="intro school-bus-intro">
