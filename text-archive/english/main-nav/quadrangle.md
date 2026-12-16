@@ -88,7 +88,7 @@ A family game becomes a tournament, and a ball is thrown without thinking.
 
 Some questions come home with us.
 
-[Visit The Waiting Room <span aria-hidden="true"></span>](waiting-room.html)
+[Visit The Waiting Room <span aria-hidden="true"></span>](waiting-room.md)
 
 </div>
 

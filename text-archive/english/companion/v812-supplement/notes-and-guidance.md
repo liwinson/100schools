@@ -294,7 +294,7 @@ The Patron, staff, recurring jokes and conventions of the fictional school, with
 
 <div class="eyebrow">
 
-Character notebook[Open notebook](philosopher-temperaments.html)
+Character notebook[Open notebook](philosopher-temperaments.md)
 
 </div>
 

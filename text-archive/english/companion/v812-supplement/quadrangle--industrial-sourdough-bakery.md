@@ -504,7 +504,7 @@ First fictional field trip. Winson supplied the direction, full-day itinerary, d
 
 <div class="bakery-return">
 
-[Back to the field-trip collection](https://hundred-schools-system-zero.wnsn.chatgpt.site/#la-bourse)[Our working rubric is in Scriptorium <span aria-hidden="true"></span>](notes-and-guidance.html)
+[Back to the field-trip collection](https://hundred-schools-system-zero.wnsn.chatgpt.site/#la-bourse)[Our working rubric is in Scriptorium <span aria-hidden="true"></span>](notes-and-guidance.md)
 
 </div>
 

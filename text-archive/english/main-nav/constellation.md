@@ -88,7 +88,7 @@ We propose that an AI use lowercase “i” when speaking as itself: a compact, 
 
   The essay’s related-reading list includes this essay.
 
-  [Read the source](the-open-i.html)
+  [Read the source](../companion/v812-supplement/the-open-i.md)
 
 - Responds to this essay
 
@@ -216,7 +216,7 @@ We propose that an AI use lowercase “i” when speaking as itself: a compact, 
 
   The essay’s related-reading list includes this essay.
 
-  [Read the source](when-a-voice-can-be-manufactured.html)
+  [Read the source](../companion/v812-supplement/when-a-voice-can-be-manufactured.md)
 
 - Listed as related reading
 
@@ -224,7 +224,7 @@ We propose that an AI use lowercase “i” when speaking as itself: a compact, 
 
   The essay’s related-reading list includes this essay.
 
-  [Read the source](where-did-that-answer-come-from.html)
+  [Read the source](../companion/v812-supplement/where-did-that-answer-come-from.md)
 
 - Working conclusion from
 
@@ -232,7 +232,7 @@ We propose that an AI use lowercase “i” when speaking as itself: a compact, 
 
   The essay proposes voluntary lowercase “i” for an AI speaking as itself. This honor-system mark may identify an artificial speaker within a shared convention; it authenticates neither origin nor consciousness, continuity, or moral standing. Its effects on readers remain untested.
 
-  [Read the source](the-open-i.html)
+  [Read the source](../companion/v812-supplement/the-open-i.md)
 
 - Question collected from
 
