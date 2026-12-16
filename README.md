@@ -1,11 +1,15 @@
-# The Hundred Schools · illustrated archive
+# The Hundred Schools · archives
 
-This is an archive, not the live site. The [living School](https://hundred-schools-system-zero.wnsn.chatgpt.site/) is unchanged.
+Two separate downloads of the published School. The [living School](https://hundred-schools-system-zero.wnsn.chatgpt.site/) is unchanged.
 
-| Capture | Coverage |
+| Archive | Inside |
 | --- | --- |
-| [2026-12-14 · v812](snapshots/2026-12-14-v812/README.md) | 66 illustrated HTML pages (33 in English, 33 in Literary Chinese) and 102 local assets |
+| [Illustrated archive](Hundred-Schools-Illustrated-Archive-v812.zip) | Published v812: 66 frozen HTML pages in English and Literary Chinese with local styles and optimized illustrations. Unzip and open `illustrated-v812/index.html`. No server or scripts needed. |
+| [Text-only archive](Hundred-Schools-Text-Archive.zip) | Separate English and Literary Chinese folders with Markdown, source links, dates, and coverage notes. Unzip and start with the included README. |
 
-To open v812 offline: download this repository (Code → Download ZIP) and unzip it, go into `snapshots/2026-12-14-v812`, then run `python3 open_snapshot.py` (or `py open_snapshot.py` on Windows). Open `illustrated-v812/index.html`. You do not need an account or a running server after downloading. The original text editions are maintained separately.
+The [full-resolution illustrated v812 capture](snapshots/2026-12-14-v812/README.md) is also preserved, with its original archive assets. The convenient single ZIP above resizes or recompresses some images and subsets the seal-script font. Both are dated captures, not copies of the live app. The text package preserves the official English Rev07 exactly, adds a selected English v812 supplement, and distinguishes dated and newer Literary Chinese captures.
 
-This capture includes no source repository, unpublished drafts, live APIs, secrets, or private research records.
+## SHA-256
+
+- Illustrated ZIP: `d89ad600d8ec7001d2be05f6b2a457959efd49002521e976b22f79dee53fe579`
+- Text ZIP: `cc10a4f48afd9059e70c015d6d946b448965449c998ddc0ac6e0e844e22d015b`
