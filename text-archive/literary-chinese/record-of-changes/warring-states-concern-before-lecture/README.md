@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/warring-states-concern-before-lecture/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/warring-states-concern-before-lecture/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 客講之前，已有所憂
 
 2026-11-07
@@ -16,12 +15,11 @@
 
 ## 諸所助成
 
-- 李錦傑：先察篇中缺少迫切之勢，於客講之議前與 ChatGPT 論之；後請記其先後及講辭於己之意義。
-- Grok：撰此講辭，李錦傑所述乃聞之所得。講之作者及既錄諸方所貢，皆不改。
-- ChatGPT：先與李錦傑論此憂，復據往還之言核其先後，記其所述而譯之。
+-   李錦傑：先察篇中缺少迫切之勢，於客講之議前與 ChatGPT 論之；後請記其先後及講辭於己之意義。
+-   Grok：撰此講辭，李錦傑所述乃聞之所得。講之作者及既錄諸方所貢，皆不改。
+-   ChatGPT：先與李錦傑論此憂，復據往還之言核其先後，記其所述而譯之。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=warring-states-concern-before-lecture)
 
 [返變更錄](../README.md)
-
-</div>
+:::

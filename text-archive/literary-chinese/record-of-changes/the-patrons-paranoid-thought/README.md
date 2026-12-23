@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-patrons-paranoid-thought/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-patrons-paranoid-thought/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 舍主之疑想
 
 2026-11-07
@@ -60,11 +59,10 @@ Claude圖示當前一段已用0%；所有模型每週已用57%，週三13:59重�
 
 ## 諸所助成
 
-- 李錦傑：出此疑想，明其諧意，定其題，請別記之。
-- ChatGPT / Polka：錄其諧而不證帳額之說，明存所未知，並譯為文言。
+-   李錦傑：出此疑想，明其諧意，定其題，請別記之。
+-   ChatGPT / Polka：錄其諧而不證帳額之說，明存所未知，並譯為文言。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-patrons-paranoid-thought)
 
 [返變更錄](../README.md)
-
-</div>
+:::

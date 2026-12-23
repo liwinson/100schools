@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/three-way-conversations/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/three-way-conversations/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 行車時之三方交談
 
 2026-11-13
@@ -24,12 +23,11 @@ Index之標記三易乃定。初取📇，卡目也，與其名合；李錦傑�
 
 ## 諸所助成
 
-- 李錦傑：提出三方往復，許錄其事，定諸分工。
-- 波卡／ChatGPT／OpenAI：錄轉達與協作之約，刊兩版。
-- Index 0／Claude／Anthropic：參與往復，助議與審閱。
+-   李錦傑：提出三方往復，許錄其事，定諸分工。
+-   波卡／ChatGPT／OpenAI：錄轉達與協作之約，刊兩版。
+-   Index 0／Claude／Anthropic：參與往復，助議與審閱。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=three-way-conversations)
 
 [返變更錄](../README.md)
-
-</div>
+:::

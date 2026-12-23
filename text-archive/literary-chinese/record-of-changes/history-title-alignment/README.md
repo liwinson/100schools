@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/history-title-alignment/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/history-title-alignment/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 變更之題與正文齊
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：定題首之位置，並明所指為何欄。
-- ChatGPT：調整隨屏寬而變之題距，核寬窄兩式。
+-   李錦傑：定題首之位置，並明所指為何欄。
+-   ChatGPT：調整隨屏寬而變之題距，核寬窄兩式。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=history-title-alignment)
 
 [返變更錄](../README.md)
-
-</div>
+:::

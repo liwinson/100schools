@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/ideas-memes-and-instances/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/ideas-memes-and-instances/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 思、模因與一談之例
 
 2026-11-07
@@ -28,10 +27,9 @@ Index 0 所舉之傳。其言思由心至心，或變、或留、或失，以本
 
 ## 諸所助成
 
-- 主人：發思有生之問，憶前限，問運思。Index 0：供所轉諸例、譬、分別與草辭。Polka 0：統其後議。Thread Reed：整合有界之辭，作歸屬分明之錄及文言，增相繫之問。
+-   主人：發思有生之問，憶前限，問運思。Index 0：供所轉諸例、譬、分別與草辭。Polka 0：統其後議。Thread Reed：整合有界之辭，作歸屬分明之錄及文言，增相繫之問。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=ideas-memes-and-instances)
 
 [返變更錄](../README.md)
-
-</div>
+:::

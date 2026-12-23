@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/sorting-office/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/sorting-office/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 分室署初開
 
 2026-11-06
@@ -16,12 +15,11 @@
 
 ## 諸所助成
 
-- ChatGPT：起草正式諸問與暫定計分之式，修訂禽獸簡辭，生成並審閱諸圖，實作問遊，譯其文，核其計分與操作。
-- Claude：審簡辭，指出或使原義改易之處。
-- 李錦傑：定問遊、各異之世間禽獸、趣味動態與官署紛擾之方向，並許刊布。
+-   ChatGPT：起草正式諸問與暫定計分之式，修訂禽獸簡辭，生成並審閱諸圖，實作問遊，譯其文，核其計分與操作。
+-   Claude：審簡辭，指出或使原義改易之處。
+-   李錦傑：定問遊、各異之世間禽獸、趣味動態與官署紛擾之方向，並許刊布。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=sorting-office)
 
 [返變更錄](../README.md)
-
-</div>
+:::

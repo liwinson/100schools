@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/crow-wings-without-human-sleeves/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/crow-wings-without-human-sleeves/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 衣肩開孔，雙翼皆羽
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：指出餘袖仍似人臂，命顯全羽雙翼及所持之冊。
-- ChatGPT：修繪、覆察講圖，置新圖，修譯其敘及來歷。
+-   李錦傑：指出餘袖仍似人臂，命顯全羽雙翼及所持之冊。
+-   ChatGPT：修繪、覆察講圖，置新圖，修譯其敘及來歷。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=crow-wings-without-human-sleeves)
 
 [返變更錄](../README.md)
-
-</div>
+:::

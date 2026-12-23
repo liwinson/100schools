@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/record-activity-calendar/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/record-activity-calendar/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 以曆閱變更錄
 
 2026-11-08
@@ -22,11 +21,10 @@
 
 ## 諸所助成
 
-- 李錦傑：倡活動曆、擇日閱錄及色深示數，繼擇全期一覽，使擬終之日可見。
-- ChatGPT（Ledger）：製月曆、檢索與便於各人操作之控制，譯文言標目，設回歸驗證。
+-   李錦傑：倡活動曆、擇日閱錄及色深示數，繼擇全期一覽，使擬終之日可見。
+-   ChatGPT（Ledger）：製月曆、檢索與便於各人操作之控制，譯文言標目，設回歸驗證。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=record-activity-calendar)
 
 [返變更錄](../README.md)
-
-</div>
+:::

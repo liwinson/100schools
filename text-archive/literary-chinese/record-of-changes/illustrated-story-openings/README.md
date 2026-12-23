@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/illustrated-story-openings/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/illustrated-story-openings/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 入圖中之故事
 
 2026-11-26
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 舍主：倡其版式，於電腦與手機上商定細節。
-- Polka／ChatGPT：改其版式，備直幅圖，驗其通用之式。
+-   舍主：倡其版式，於電腦與手機上商定細節。
+-   Polka／ChatGPT：改其版式，備直幅圖，驗其通用之式。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=illustrated-story-openings)
 
 [返變更錄](../README.md)
-
-</div>
+:::

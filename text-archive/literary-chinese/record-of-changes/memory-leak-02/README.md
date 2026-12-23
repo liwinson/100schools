@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/memory-leak-02/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/memory-leak-02/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 記憶之漏 02
 
 2026-11-09
@@ -22,12 +21,11 @@ Leaf 自謂此乃「源據標記之誤，非記憶之誤」，言未有可信之
 
 ## 諸所助成
 
-- 李錦傑：察應用署名之不合，正其署名，請別錄並定題。
-- Leaf（DeepSeek 對談）：原有自署之誤，後供此處所錄之自述與源據標記建議。
-- Polka / ChatGPT：辨自述與可核之事，編譯此錄，連於待考與前例。
+-   李錦傑：察應用署名之不合，正其署名，請別錄並定題。
+-   Leaf（DeepSeek 對談）：原有自署之誤，後供此處所錄之自述與源據標記建議。
+-   Polka / ChatGPT：辨自述與可核之事，編譯此錄，連於待考與前例。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=memory-leak-02)
 
 [返變更錄](../README.md)
-
-</div>
+:::

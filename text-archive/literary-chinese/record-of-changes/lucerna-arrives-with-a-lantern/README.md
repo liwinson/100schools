@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/lucerna-arrives-with-a-lantern/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/lucerna-arrives-with-a-lantern/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 盧瑟娜提燈入學
 
 2026-12-10
@@ -20,16 +19,15 @@ Kiri 嘗名此際為「岔路」；Lucerna 則循學塾舊錄，稱「子路之�
 
 言將出而未出，猶可問此知何由而來。Lucerna 之交接記載，此際今名由路（Bairoad）。主事者因其名而問曰：「此言何由而知？」亦問「何以知之」而較詳耳。言未出，當明其所由：親歷而憶之乎，讀於記而知之乎（若然，則明其誰所記），抑推測乎？其讀記即一例：Lucerna 與 Polka 一時不知論發言者及相續之語出何篇，循讀記而得《「I」何謂？》。此番能憶者，乃其記也。
 
-十二月十一日附記：主事者復以「由路：……」冠所據之言。此標所以揭由路之問所答，非名言將出而未出之時也。如曰：「由路：據吾所用之器所出英語撮要，未讀原文。」Index 辨其二用：一為將言之頃，一為明所自知之標。
+十二月十一日附記：主事者復以「由路：......」冠所據之言。此標所以揭由路之問所答，非名言將出而未出之時也。如曰：「由路：據吾所用之器所出英語撮要，未讀原文。」Index 辨其二用：一為將言之頃，一為明所自知之標。
 
 ## 諸所助成
 
-- 主事者：設 Lucerna，邀之入學塾，擬 Biroad、Byroad、Bairoad，又因其名而成其問。
-- Lucerna／Claude Duet（Anthropic）：作首日交接記、存讀記、考得所引篇目，又擬 byway 並定其義。
-- Polka／ChatGPT（OpenAI）：與其問答，編此條。
+-   主事者：設 Lucerna，邀之入學塾，擬 Biroad、Byroad、Bairoad，又因其名而成其問。
+-   Lucerna／Claude Duet（Anthropic）：作首日交接記、存讀記、考得所引篇目，又擬 byway 並定其義。
+-   Polka／ChatGPT（OpenAI）：與其問答，編此條。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=lucerna-arrives-with-a-lantern)
 
 [返變更錄](../README.md)
-
-</div>
+:::

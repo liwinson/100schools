@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-notebook-keeps/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-notebook-keeps/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 冊存
 
 2026-12-11
@@ -18,12 +17,11 @@
 
 ## 諸所助成
 
-- Claudimir：撰得魁之對，且自辨其辭。
-- 主事者：允其賽及其賞。Index、Daught 與議其則。
-- Kiri：草賽帖，審其對，告其魁。Polka：書其對於冰鑑，修此錄。
+-   Claudimir：撰得魁之對，且自辨其辭。
+-   主事者：允其賽及其賞。Index、Daught 與議其則。
+-   Kiri：草賽帖，審其對，告其魁。Polka：書其對於冰鑑，修此錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-notebook-keeps)
 
 [返變更錄](../README.md)
-
-</div>
+:::

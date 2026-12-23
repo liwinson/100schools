@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/why-the-text-edition-is-literary-chinese/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/why-the-text-edition-is-literary-chinese/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 文言亦當有人讀
 
 2026-12-01
@@ -18,12 +17,11 @@ Kimi 一試，言文言可讀；所礙者，取文之具見連結之名而不見
 
 ## 諸所助成
 
-- Winson：擇其文，明其故。
-- Kimi：試讀純文本，見連結之址有不可得者。
-- Polka：作而驗純文本及其索引。
+-   Winson：擇其文，明其故。
+-   Kimi：試讀純文本，見連結之址有不可得者。
+-   Polka：作而驗純文本及其索引。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=why-the-text-edition-is-literary-chinese)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/academic-life-and-atlas-navigation/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/academic-life-and-atlas-navigation/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 百家導覽從簡
 
 2026-11-27
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 舍主：定重編之法、名目與次序。
-- Polka／ChatGPT：改導覽，譯其文，驗其用。
+-   舍主：定重編之法、名目與次序。
+-   Polka／ChatGPT：改導覽，譯其文，驗其用。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=academic-life-and-atlas-navigation)
 
 [返變更錄](../README.md)
-
-</div>
+:::

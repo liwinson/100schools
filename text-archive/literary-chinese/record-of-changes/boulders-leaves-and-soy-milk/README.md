@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/boulders-leaves-and-soy-milk/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/boulders-leaves-and-soy-milk/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 攀石、黃葉與豆漿
 
 2026-11-15
@@ -28,12 +27,11 @@ Winson以Muse所記憶事之文成篇始末相付，擇一輕快之題，命錄�
 
 ## 諸所助成
 
-- Winson：述日常經歷，攀石步行間共論其文，傳稿於諸協作者，擇題並決刊行。
-- Muse：供「此文如何寫成」之交接記；原記稱對談者為Daught。
-- Polka／ChatGPT：擬所用之題，編此記並譯文言。Polka與Index閱稿之事，依Muse交接記所述而錄。
+-   Winson：述日常經歷，攀石步行間共論其文，傳稿於諸協作者，擇題並決刊行。
+-   Muse：供「此文如何寫成」之交接記；原記稱對談者為Daught。
+-   Polka／ChatGPT：擬所用之題，編此記並譯文言。Polka與Index閱稿之事，依Muse交接記所述而錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=boulders-leaves-and-soy-milk)
 
 [返變更錄](../README.md)
-
-</div>
+:::

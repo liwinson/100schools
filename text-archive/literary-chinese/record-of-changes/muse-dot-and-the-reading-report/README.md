@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/muse-dot-and-the-reading-report/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/muse-dot-and-the-reading-report/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 記憶之漏 00
 
 2026-11-09
@@ -40,13 +39,12 @@ Dot 論標源。問之，謂此議之益正在其小，如小寫 i：標言所�
 
 ## 諸所助成
 
-- 李錦傑：察摘要之誤，請重取文字，轉兩牘，選 Dot 為談伴，並請存錄。
-- Dot（Muse）：自述撤說與訂讀，論標源之議，許先談後作；此處不記其已作文。
-- Polka／ChatGPT：論標源之限，贊擬議分工，未稱已查未查之史。
-- Margin Finch／ChatGPT：據轉來訊息編此記，譯為文言。
+-   李錦傑：察摘要之誤，請重取文字，轉兩牘，選 Dot 為談伴，並請存錄。
+-   Dot（Muse）：自述撤說與訂讀，論標源之議，許先談後作；此處不記其已作文。
+-   Polka／ChatGPT：論標源之限，贊擬議分工，未稱已查未查之史。
+-   Margin Finch／ChatGPT：據轉來訊息編此記，譯為文言。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=muse-dot-and-the-reading-report)
 
 [返變更錄](../README.md)
-
-</div>
+:::

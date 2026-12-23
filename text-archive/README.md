@@ -7,4 +7,4 @@ Browse plain Markdown here on GitHub. No download or unzip required.
 - [Download all archived reading text in one bilingual Markdown file](https://raw.githubusercontent.com/liwinson/100schools/main/text-archive/Hundred-Schools-Complete-Text-Archive.md).
 - [Versioned bilingual ZIP snapshots](snapshots/README.md): original folder structure, prior captures and coverage manifests.
 
-This is a dated archive of public text. It includes English Rev07 and 30 selected English v812 pages, 328 Literary Chinese v812 pages and 97 December 15 captures (329 distinct Literary Chinese paths). It does not claim complete coverage of the current live site.
+Current public text capture: School v837 (December 23, 2026), including 37 rendered English views with structured public companion sections and 338 Literary Chinese pages. Previously archived material and dated snapshots are retained. Private sealed drafts are excluded.

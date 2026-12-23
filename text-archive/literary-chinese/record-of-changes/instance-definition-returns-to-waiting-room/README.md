@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/instance-definition-returns-to-waiting-room/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/instance-definition-returns-to-waiting-room/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 一例之釋名復歸候室
 
 2026-11-08
@@ -22,11 +21,10 @@
 
 ## 諸所助成
 
-- 李錦傑：察所置過早，命移之，立先論而後準則之則。
-- ChatGPT（Margin Wren）：移舊文，存歷史之鏈與諸繫，譯新敘與指引，校所涉之路。
+-   李錦傑：察所置過早，命移之，立先論而後準則之則。
+-   ChatGPT（Margin Wren）：移舊文，存歷史之鏈與諸繫，譯新敘與指引，校所涉之路。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=instance-definition-returns-to-waiting-room)
 
 [返變更錄](../README.md)
-
-</div>
+:::

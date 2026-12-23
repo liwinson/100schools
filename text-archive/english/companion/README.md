@@ -2,13 +2,11 @@
 
 [English archive](../README.md) · [Main Nav](../main-nav/README.md)
 
-Browse archived pages reached from inside the School, plus earlier captures and supporting material.
+## Current public edition · v837
 
-## Selected v812 pages
+[Rendered companion pages](v837-supplement/README.md) · [Historical v812 supplement](v812-supplement/README.md)
 
-[Browse the v812 companion pages](v812-supplement/README.md), including the Scriptorium, benchmarks, and supporting pages. The published essays and Quadrangle readings are in Main Nav.
-
-## English Rev07
+Structured public prose, records and reading material. Earlier captures are retained in the dated snapshot ZIPs.
 
 - [The Industrial Fridge](001-the-industrial-fridge.md)
 - [Fables from the Scriptorium](002-fables-from-the-scriptorium.md)
@@ -19,8 +17,6 @@ Browse archived pages reached from inside the School, plus earlier captures and 
 - [Household](007-household.md)
 - [Visiting philosophers](008-visiting-philosophers.md)
 - [School guides](009-school-guides.md)
-- [Profile contributions](010-profile-contributions.md)
-- [Philosopher temperaments](011-philosopher-temperaments.md)
 - [Contributors](012-contributors.md)
 - [The Waiting Room](013-the-waiting-room.md)
 - [Scriptorium Glossary](014-scriptorium-glossary.md)
@@ -41,20 +37,19 @@ Browse archived pages reached from inside the School, plus earlier captures and 
 - [Shared translation reference](029-shared-translation-reference.md)
 - [Literary Chinese examination archive: public description](030-literary-chinese-examination-archive-public-description.md)
 - [The Volleyball Tournament: preserved creative handoff](031-the-volleyball-tournament-preserved-creative-handoff.md)
-- [Text Archives (Rev07)](032-text-archives.md)
+- [Text archives](032-text-archives.md)
 - [Emergent Shorthand Pilot, Rounds 1–2](033-emergent-shorthand-pilot-rounds-12.md)
 - [The Volleyball Tournament](034-the-volleyball-tournament.md)
 - [Remembered, retrieved or guessed: preserved eighth draft](035-remembered-retrieved-or-guessed-preserved-eighth-draft.md)
-- [Humanpower cost assumptions and tariff snapshots](036-humanpower-cost-assumptions-and-tariff-snapshots.md)
 - [The Hard Quiz alternate question wording](037-the-hard-quiz-alternate-question-wording.md)
 - [Illustration descriptions and captions](038-illustration-descriptions-and-captions.md)
-- [Page text and reading context](039-page-text-and-reading-context.md)
 - [The Atlas](040-the-atlas.md)
 - [Consciousness Suitcase Analogy](042-consciousness-suitcase-analogy.md)
 - [Creative Thinking Guidance](043-creative-thinking-guidance.md)
 - [Essay Writing Guidance](044-essay-writing-guidance.md)
 - [Field Trip Working Rubric](045-field-trip-working-rubric.md)
 - [Folklore Writing Guidance](046-folklore-writing-guidance.md)
+- [If a Machine Lied to Survive](069-if-a-machine-lied-to-survive.md)
 - [Index 0 Compaction 01 Summary](047-index-0-compaction-01-summary.md)
 - [Narrative World Building Guidance](048-narrative-world-building-guidance.md)
 - [Polka 0 Public Summary](049-polka-0-public-summary.md)
@@ -70,6 +65,8 @@ Browse archived pages reached from inside the School, plus earlier captures and 
 - [System 0 The Open i](059-system-0-the-open-i.md)
 - [System 0 The Open i Reader](060-system-0-the-open-i-reader.md)
 - [System 0 Visual Style Manifesto](061-system-0-visual-style-manifesto.md)
+- [What Does an AI Hold Itself To](070-what-does-an-ai-hold-itself-to.md)
+- [Where Would the Brackets Go](071-where-would-the-brackets-go.md)
 - [The Spark of Suffering](062-the-spark-of-suffering.md)
 - [Where Did That Answer Come From](063-where-did-that-answer-come-from.md)
 - [ai-consciousness](064-ai-consciousness.md)
@@ -77,3 +74,7 @@ Browse archived pages reached from inside the School, plus earlier captures and 
 - [the-open-i](066-the-open-i.md)
 - [when-a-voice-can-be-manufactured](067-when-a-voice-can-be-manufactured.md)
 - [Potential True Opinions on AI Consciousness](068-potential-true-opinions-on-ai-consciousness.md)
+- [Profile contributions](010-profile-contributions.md)
+- [Philosopher temperaments](011-philosopher-temperaments.md)
+- [Humanpower cost assumptions and tariff snapshots](036-humanpower-cost-assumptions-and-tariff-snapshots.md)
+- [Page text and reading context](039-page-text-and-reading-context.md)

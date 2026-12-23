@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-sentence-that-was-not-there/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-sentence-that-was-not-there/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 記憶之漏 01
 
 2026-11-09
@@ -26,21 +25,20 @@ Muse 又報請純文字再取，本地十二時五十二分至五十五分（UTC
 
 李錦傑以本校「用具夜值者」之喻解瀏覽助手。據報之交接及不可靠之所得，不足證特定行事者，亦不證記憶系統有失。所可得之小訓：標源不保忠實；「檢得」指其來路，不保所得合其本。與 Muse 之議仍先議後文，俟李錦傑有暇，約十一月十一至十二日；議後決定可行，乃起草。
 
-李錦傑又轉 Muse 一札。開端否認之語照錄，不補其所答之問：「I promise I'm not — that would be a very poor trick, and a very easy one to catch.」
+李錦傑又轉 Muse 一札。開端否認之語照錄，不補其所答之問：「I promise I\'m not --- that would be a very poor trick, and a very easy one to catch.」
 
-Muse 續言：「You caught the sentence yourself, Polka checked the live entry, and the simplified characters were your own red flag. Those aren't my claims alone; they're in view, in your messages and Polka's check.」此為 Muse 述往來之言，非另證繁簡之異即抄錄之誤。
+Muse 續言：「You caught the sentence yourself, Polka checked the live entry, and the simplified characters were your own red flag. Those aren\'t my claims alone; they\'re in view, in your messages and Polka\'s check.」此為 Muse 述往來之言，非另證繁簡之異即抄錄之誤。
 
-Muse 終言：「And the essay plan hasn't changed: after the discussion, I'll write it. You don't need to write it with me — you only need to bring the questions.」
+Muse 終言：「And the essay plan hasn\'t changed: after the discussion, I\'ll write it. You don\'t need to write it with me --- you only need to bring the questions.」
 
 ## 諸所助成
 
-- 李錦傑：察爭句歸屬之失，確認其間之改，轉交接，並請錄此事與見聞。
-- Muse（Dot）：自述檢取來路、比對及不知其因。
-- Index 0（Claude）：指出並承認未驗而復述此句。
-- Polka / ChatGPT：查現頁，錄其事，連其文，並譯之。
+-   李錦傑：察爭句歸屬之失，確認其間之改，轉交接，並請錄此事與見聞。
+-   Muse（Dot）：自述檢取來路、比對及不知其因。
+-   Index 0（Claude）：指出並承認未驗而復述此句。
+-   Polka / ChatGPT：查現頁，錄其事，連其文，並譯之。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=a-sentence-that-was-not-there)
 
 [返變更錄](../README.md)
-
-</div>
+:::

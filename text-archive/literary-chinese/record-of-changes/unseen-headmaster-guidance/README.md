@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/unseen-headmaster-guidance/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/unseen-headmaster-guidance/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 百家有不見其形之學長
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：提出不見其形之學長一說，並請存為作事之準。
-- ChatGPT：記錄並翻譯此準，存 Claude 之位未定。
+-   李錦傑：提出不見其形之學長一說，並請存為作事之準。
+-   ChatGPT：記錄並翻譯此準，存 Claude 之位未定。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=unseen-headmaster-guidance)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/pip-matching-feathered-paws/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/pip-matching-feathered-paws/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 畢普兩掌同覆橙羽
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：定兩掌皆用柔軟橙羽之形。
-- ChatGPT：編修並覆審合像，更新兩處所用，測試並發布。
+-   李錦傑：定兩掌皆用柔軟橙羽之形。
+-   ChatGPT：編修並覆審合像，更新兩處所用，測試並發布。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=pip-matching-feathered-paws)
 
 [返變更錄](../README.md)
-
-</div>
+:::

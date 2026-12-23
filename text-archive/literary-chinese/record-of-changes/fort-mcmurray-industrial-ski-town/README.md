@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/fort-mcmurray-industrial-ski-town/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/fort-mcmurray-industrial-ski-town/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 麥克默里堡行記：工城而似雪鄉
 
 2026-12-05
@@ -18,11 +17,10 @@
 
 ## 諸所助成
 
-- 舍主：述所見及道旁犬事。
-- Polka：為此行記。
+-   舍主：述所見及道旁犬事。
+-   Polka：為此行記。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=fort-mcmurray-industrial-ski-town)
 
 [返變更錄](../README.md)
-
-</div>
+:::

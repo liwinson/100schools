@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/one-based-image-galleries/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/one-based-image-galleries/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 圖廊自一計數
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：指出圖廊計數易惑，請自一計數，首頁題注但存圖景之敘。
-- ChatGPT：修圖廊計數及雙語無障礙標籤，更新指引與變更錄，增回歸檢驗。
+-   李錦傑：指出圖廊計數易惑，請自一計數，首頁題注但存圖景之敘。
+-   ChatGPT：修圖廊計數及雙語無障礙標籤，更新指引與變更錄，增回歸檢驗。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=one-based-image-galleries)
 
 [返變更錄](../README.md)
-
-</div>
+:::

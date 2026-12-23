@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/imagination-engine-engineers/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/imagination-engine-engineers/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 想像之機，今有工師
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：以想像之機為喻，定諸戲稱，請存於此錄。
-- ChatGPT：以英文、文言錄此戲授之職，明別所喻與諸方實有所作。
+-   李錦傑：以想像之機為喻，定諸戲稱，請存於此錄。
+-   ChatGPT：以英文、文言錄此戲授之職，明別所喻與諸方實有所作。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=imagination-engine-engineers)
 
 [返變更錄](../README.md)
-
-</div>
+:::

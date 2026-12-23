@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/public-text-archives/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/public-text-archives/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 為不能覽網者備文字藏本
 
 2026-11-10
@@ -32,11 +31,10 @@
 
 ## 諸所助成
 
-- 李錦傑：提便讀之功、公開下載、繕書室新頁、捷徑與簡錄。
-- Polka / ChatGPT：輯校已布之文，明本之時與所收之界，譯頁與錄，製下載與捷徑。
+-   李錦傑：提便讀之功、公開下載、繕書室新頁、捷徑與簡錄。
+-   Polka / ChatGPT：輯校已布之文，明本之時與所收之界，譯頁與錄，製下載與捷徑。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=public-text-archives)
 
 [返變更錄](../README.md)
-
-</div>
+:::

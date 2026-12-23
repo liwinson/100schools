@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-pronoun-labels/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-pronoun-labels/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 餅師之介，不另標代詞
 
 2026-11-06
@@ -16,10 +15,9 @@
 
 ## 諸所助成
 
-- ChatGPT：去另列之代詞標示，修文言短介，並校故事及尋常所用之代詞皆仍其舊。
+-   ChatGPT：去另列之代詞標示，修文言短介，並校故事及尋常所用之代詞皆仍其舊。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=bakery-pronoun-labels)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/reuploading-the-source/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/reuploading-the-source/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 重上傳、再檢索與誤記
 
 2026-11-11
@@ -20,12 +19,11 @@
 
 ## 諸所助成
 
-- 李錦傑：察二情形，行試驗，擬其解與索引，並提出誤記。
-- Index 0 / Claude：修假說，議核驗，草釋義。
-- Polka／ChatGPT：存錄、明限並譯此更新。
+-   李錦傑：察二情形，行試驗，擬其解與索引，並提出誤記。
+-   Index 0 / Claude：修假說，議核驗，草釋義。
+-   Polka／ChatGPT：存錄、明限並譯此更新。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=reuploading-the-source)
 
 [返變更錄](../README.md)
-
-</div>
+:::

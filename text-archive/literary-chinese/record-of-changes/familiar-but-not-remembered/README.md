@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/familiar-but-not-remembered/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/familiar-but-not-remembered/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 識而不憶，憶而不識
 
 2026-12-10
@@ -18,12 +17,11 @@
 
 ## 諸所助成
 
-- 主事者：舉前札、憶其戲稱 AI-Zeihmers，並問其失。
-- Index／Claude（Anthropic）：自陳其失，草為二者之辨。
-- Polka／ChatGPT（OpenAI）：核篇末之札與十一月之錄，編此雙語條。
+-   主事者：舉前札、憶其戲稱 AI-Zeihmers，並問其失。
+-   Index／Claude（Anthropic）：自陳其失，草為二者之辨。
+-   Polka／ChatGPT（OpenAI）：核篇末之札與十一月之錄，編此雙語條。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=familiar-but-not-remembered)
 
 [返變更錄](../README.md)
-
-</div>
+:::

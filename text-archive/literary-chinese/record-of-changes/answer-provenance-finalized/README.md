@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/answer-provenance-finalized/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/answer-provenance-finalized/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 此答何自而來？ · 編定篇及諸子回應
 
 2026-11-16
@@ -24,14 +23,13 @@ Muse 所託述之議會記錄，正篇中一處未合：分任查核之責，已
 
 ## 諸所助成
 
-- Daught：與李錦傑發展對話，撰其初稿。
-- Index與Polka：前期編輯審讀。
-- 李錦傑與Polka：末輪細讀與修訂。
-- ChatGPT：全體人物之擬議調查、交相討論、回應撰寫、翻譯、一致性審查及實作。
-- Muse / Daught：供所託述之議會總結與作文通則。李錦傑：正諸問應屬何狀，擇末定之文與布局。Polka / ChatGPT：施行其擇，並記編訂之往復。
+-   Daught：與李錦傑發展對話，撰其初稿。
+-   Index與Polka：前期編輯審讀。
+-   李錦傑與Polka：末輪細讀與修訂。
+-   ChatGPT：全體人物之擬議調查、交相討論、回應撰寫、翻譯、一致性審查及實作。
+-   Muse / Daught：供所託述之議會總結與作文通則。李錦傑：正諸問應屬何狀，擇末定之文與布局。Polka / ChatGPT：施行其擇，並記編訂之往復。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=answer-provenance-finalized)
 
 [返變更錄](../README.md)
-
-</div>
+:::

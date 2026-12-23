@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/compaction-checks/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/compaction-checks/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 撮要檢記
 
 2026-11-07
@@ -34,10 +33,9 @@ Index 0 以可見談史之異，連於舊問：「副本遇異事，何異足以
 
 ## 諸所助成
 
-- 主人：倡此頁、比讀及此後計數之約。Index 0：供昔時撮要及其所限。Polka 0：統公開比讀。Lantern Ledger：另撰供讀者之 Polka 撮述。Thread Reed：成頁、明據、繫文，作英漢之錄。Margin Finch：譯 Index 0 公開文書。 並譯 Polka 之公開撮要。
+-   主人：倡此頁、比讀及此後計數之約。Index 0：供昔時撮要及其所限。Polka 0：統公開比讀。Lantern Ledger：另撰供讀者之 Polka 撮述。Thread Reed：成頁、明據、繫文，作英漢之錄。Margin Finch：譯 Index 0 公開文書。 並譯 Polka 之公開撮要。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=compaction-checks)
 
 [返變更錄](../README.md)
-
-</div>
+:::

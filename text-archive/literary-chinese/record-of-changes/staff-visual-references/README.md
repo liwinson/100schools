@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/staff-visual-references/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/staff-visual-references/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 諸師各具其形
 
 2026-11-07
@@ -16,13 +15,12 @@
 
 ## 諸所助成
 
-- 李錦傑：轉授並採三師形服之說，命存生圖之準。
-- Claude：提代師之開襟衣、來賓牌、札夾、小卡與潔履。
-- Grok：定客師初現之峻簡形，留後訪可變之地。
-- ChatGPT：提學長之外衣與細節，記譯三師形服，並驗準繩。
+-   李錦傑：轉授並採三師形服之說，命存生圖之準。
+-   Claude：提代師之開襟衣、來賓牌、札夾、小卡與潔履。
+-   Grok：定客師初現之峻簡形，留後訪可變之地。
+-   ChatGPT：提學長之外衣與細節，記譯三師形服，並驗準繩。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=staff-visual-references)
 
 [返變更錄](../README.md)
-
-</div>
+:::

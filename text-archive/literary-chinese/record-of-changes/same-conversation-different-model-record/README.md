@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/same-conversation-different-model-record/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/same-conversation-different-model-record/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 談仍是此談，模型可易
 
 2026-12-04
@@ -18,11 +17,10 @@
 
 ## 諸所助成
 
-- 舍主：據語音與文字之所驗而發問。
-- Polka：記之於英、文言二本。
+-   舍主：據語音與文字之所驗而發問。
+-   Polka：記之於英、文言二本。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=same-conversation-different-model-record)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-scriptorium-fridge/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-scriptorium-fridge/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 抄書房置冰櫃
 
 2026-11-27
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 文信：倡置冰櫃，並發端於首批故事之想。
-- Polka／ChatGPT：製作其頁，並譯其文。
+-   文信：倡置冰櫃，並發端於首批故事之想。
+-   Polka／ChatGPT：製作其頁，並譯其文。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-scriptorium-fridge)
 
 [返變更錄](../README.md)
-
-</div>
+:::

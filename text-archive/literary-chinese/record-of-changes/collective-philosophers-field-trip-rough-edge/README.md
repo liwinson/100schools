@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/collective-philosophers-field-trip-rough-edge/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/collective-philosophers-field-trip-rough-edge/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 一聲而有眾身
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：指出敘事未盡處，明其同出一聲。
-- ChatGPT：錄此札，並譯之。
+-   李錦傑：指出敘事未盡處，明其同出一聲。
+-   ChatGPT：錄此札，並譯之。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=collective-philosophers-field-trip-rough-edge)
 
 [返變更錄](../README.md)
-
-</div>
+:::

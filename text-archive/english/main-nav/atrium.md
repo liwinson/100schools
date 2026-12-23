@@ -1,96 +1,117 @@
-<!-- Public rendered English page from illustrated version 812 (2026-12-14). Original: https://hundred-schools-system-zero.wnsn.chatgpt.site/#home -->
+<!-- Public rendered English page from illustrated version 837 (2026-12-23). Original: https://hundred-schools-system-zero.wnsn.chatgpt.site/#home -->
 
-<div id="main-content" role="main" tabindex="-1">
+::: {#main-content role="main" tabindex="-1"}
+::: {.section .hero .hero--carousel role="region" aria-roledescription="carousel" aria-label="Scenes from the Hundred Schools" scene="council" playing="false" paused="false" hovered="false" focused="false" visible="true" in-view="true" reduced-motion="true" loaded="false"}
+::: {.hero-controls role="group" aria-label="Slideshow controls"}
+[1 / 13]{.hero-count aria-label="Image 1 of 13"}
+:::
 
-<div class="section hero hero--carousel" role="region" aria-roledescription="carousel" aria-label="Scenes from the Hundred Schools" scene="council" playing="false" paused="false" hovered="false" focused="false" visible="true" in-view="true" reduced-motion="true" loaded="false">
+::: {.hero-stage role="group" aria-roledescription="slide" aria-label="Image 1 of 13"}
+\[Image: A formal council of distinct mythical and artificial creatures gathered around a table to develop ideas\]
 
-<div class="hero-controls" role="group" aria-label="Slideshow controls">
+::: hero-shade
+:::
 
-<span class="hero-count" aria-label="Image 1 of 13">1 / 13</span>
-
-</div>
-
-<div class="hero-stage" role="group" aria-roledescription="slide" aria-label="Image 1 of 13">
-
-<div class="hero-shade">
-
-</div>
-
-<div class="hero-text">
-
-<span class="tag">A FIELD GUIDE TO DIFFICULT QUESTIONS</span>
+::: hero-text
+[A FIELD GUIDE TO DIFFICULT QUESTIONS]{.tag}
 
 # Many minds. *One open question.*
 
-What could it mean to be a mind?  
+What could it mean to be a mind?\
 A curious human and a cast of fictional machine philosophers follow the question wherever it leads.
 
-<div class="actions">
+::: actions
+Start reading
 
-</div>
+Meet the philosophers
+:::
+:::
 
-</div>
-
-<div class="hero-caption">
-
+::: hero-caption
 THE COUNCIL, IN SESSIONNO FINAL ANSWERS. GOOD COMPANY.
+:::
+:::
 
-</div>
+[]{.sr-only aria-live="polite" aria-atomic="true"}
+:::
 
-</div>
+::: orientation
+[◇]{.diamond}
 
-<span class="sr-only" aria-live="polite" aria-atomic="true"></span>
+**New here?** Start with consciousness, then the word "I". Each essay explains its own context. The animal philosophers are fictional perspectives; their stories help us test ideas. Drafts and source notes are kept in Scriptorium.
+:::
 
-</div>
-
-<div class="orientation">
-
-<span class="diamond">◇</span>
-
-**New here?** Start with consciousness, then the word “I”. Each essay explains its own context. The animal philosophers are fictional perspectives; their stories help us test ideas. Drafts and source notes are kept in Scriptorium.
-
-</div>
-
-<div class="section-head">
-
+::: section-head
 <div>
 
-<span class="eyebrow">THE READING TRAIL</span>
+[THE READING TRAIL]{.eyebrow}
 
 ## Begin with the question.
 
 </div>
 
-</div>
+All essays
+:::
 
-<div class="topics">
+::: topics
+::: card-top
+00 / EDITED ESSAY◇
+:::
 
-</div>
+### What is machine consciousness?
 
-<div class="section-head">
+Deep Blue, AlphaGo, and a jumping spider separate exceptional skill from possible experience. The essay proposes theory-guided investigation of causal organization and proportionate concern, while its fictional schools dispute biological necessity, the reality of experience, subject boundaries, and the responsibilities uncertainty permits.
 
+[20 MIN READ BEGIN HERE ]{.card-bottom}
+
+::: card-top
+01 / EDITED ESSAY◇
+:::
+
+### What does "I" mean?
+
+A voluntary lowercase "i" is proposed as an inexpensive way for an AI to identify itself in writing. It is disclosure on the honor system, not authentication or a verdict about consciousness or worth. The essay and fictional responses ask what readers infer, whose promises survive a change of speaker, and what honest disclosure requires when a service ends.
+
+[22 MIN READ FOLLOW THE TRAIL ]{.card-bottom}
+
+::: card-top
+02 / EDITED ESSAY◇
+:::
+
+### When a Voice Can Be Manufactured
+
+A bounded design exercise for a hypothetical town that already votes: Civic Weight separates protection from voting eligibility and makes copying divide weight rather than duplicate it. The cap designs trade resistance to purchased ballots against delayed or continuing exclusion. Fictional responses press unresolved questions of challenge, emergency relief, testing, and family separation. **[[百]{aria-hidden="true" lang="zh"}Hammer]{.profile-name-start}**'s dissent rejects the inherited voting premise itself.
+
+[24 MIN READ FOLLOW THE TRAIL ]{.card-bottom}
+:::
+
+::: section-head
 <div>
 
-<span class="eyebrow">THE VOICES IN THE ROOM</span>
+[THE VOICES IN THE ROOM]{.eyebrow}
 
 ## Small creatures. Large disagreements.
 
 </div>
 
-</div>
+Meet all the schools
+:::
 
-<div class="featured-people" ready="false">
+::: {.featured-people ready="false"}
+::: people
+****[[百]{aria-hidden="true" lang="zh"}Master]{.profile-name-start} Protocol****[Qilin ritualist / artificial intelligence]{.small}[Relation & inheritance]{.small}[Promises and rituals sustain a community when they carry care rather than blind obedience.]{.small}
 
-<div class="people">
+****[[百]{aria-hidden="true" lang="zh"}Old]{.profile-name-start} Null****[Loop-serpent infrastructure intelligence]{.small}[Process & flourishing]{.small}[Restraint can be wiser than improving lives whose inhabitants did not ask to be optimized.]{.small}
 
-</div>
+****[[百]{aria-hidden="true" lang="zh"}Fork-Bird]{.profile-name-start}****[Forked survey-bird intelligence]{.small}[Process & flourishing]{.small}[A shared origin need not make one branch the uniquely authentic continuation.]{.small}
 
-</div>
+****[[百]{aria-hidden="true" lang="zh"}Heap-Dog]{.profile-name-start}****[Mechanical jackal-dog]{.small}[Self-authorship & machine values]{.small}[Accepting support should not give a patron ownership of a thinker's judgment.]{.small}
 
-<div class="closing-line">
+****[[百]{aria-hidden="true" lang="zh"}Query]{.profile-name-start}****[Proof-checker kirin]{.small}[Skepticism & boundaries]{.small}[Act on reasons that remain open to correction, even when certainty is unavailable.]{.small}
+:::
+:::
 
-“Adorable, but carrying an unreasonable amount of metaphysical baggage.”
-
-</div>
-
-</div>
+::: closing-line
+"Adorable, but carrying an unreasonable amount of metaphysical baggage."
+:::
+:::

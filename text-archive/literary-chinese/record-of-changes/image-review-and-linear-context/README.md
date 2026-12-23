@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/image-review-and-linear-context/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/image-review-and-linear-context/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 察圖並為讀者明境
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：定察圖之法、順讀之則、諸子之別例與此次所察之限。
-- ChatGPT：記其法並譯之，覆閱可傳之生平及非論文正文，據實補其所闕之境。
+-   李錦傑：定察圖之法、順讀之則、諸子之別例與此次所察之限。
+-   ChatGPT：記其法並譯之，覆閱可傳之生平及非論文正文，據實補其所闕之境。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=image-review-and-linear-context)
 
 [返變更錄](../README.md)
-
-</div>
+:::

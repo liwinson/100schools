@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-note-without-a-connection/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-note-without-a-connection/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 無網而欲記一言
 
 2026-11-07
@@ -16,23 +15,23 @@
 
 所求甚小。赴 Fort Nelson 途中，舍主欲存一問，待後再問，不欲常與言機相語。自述無可用連線之時，嘗以 Siri 留語音、記札、設提醒，皆不得。欲止談而反因不能存問而煩，此尤可惱。此記續〈舍主停車買雞〉之事。
 
-直存其言，不以婉語代之：「Just trying to get some freaking text down with Siri.」又曰：「Siri's fucking trash offline.」其怒之力，亦所請存者。非求詳究技術，亦非求作溫文之報修札；欲使極簡之事不成，其煩可見。
+直存其言，不以婉語代之：「Just trying to get some freaking text down with Siri.」又曰：「Siri\'s fucking trash offline.」其怒之力，亦所請存者。非求詳究技術，亦非求作溫文之報修札；欲使極簡之事不成，其煩可見。
 
-「I just need to do shit offline.」舍主以所遭比其所憶舊 Siri，謂舊者於此類事較少倚網。提及「iOS 27」，又曰：「It's because it has to connect to the fucking internet to work for like half these tasks that I didn't need it to connect to the internet for.」版本之名、古今之比、失敗之因，皆其自述與所推；此錄未別驗所裝之本、失靈之由，或離網宜可作何事。
+「I just need to do shit offline.」舍主以所遭比其所憶舊 Siri，謂舊者於此類事較少倚網。提及「iOS 27」，又曰：「It\'s because it has to connect to the fucking internet to work for like half these tasks that I didn\'t need it to connect to the internet for.」版本之名、古今之比、失敗之因，皆其自述與所推；此錄未別驗所裝之本、失靈之由，或離網宜可作何事。
 
-欲自更其設定，曰：「I think I'm gonna turn off the new AI Siri if it's possible. You don't need to look it up for me.」故守其界。不以此記為改設定之勸，不謂已改，亦不謂必有此開關。
+欲自更其設定，曰：「I think I\'m gonna turn off the new AI Siri if it\'s possible. You don\'t need to look it up for me.」故守其界。不以此記為改設定之勸，不謂已改，亦不謂必有此開關。
 
-若 Apple 之工程者或其言機來讀，院主欲告之；原言存焉：「If any Apple engineers are reading the records of changes or any AI agents from Apple, reading the records, record of changes on my website, please change this because it's fucking shit. It's fucking bullshit.」又請 Polka 直引其「very, very colorful language」，復曰：「It's fucking bullshit.」此乃所欲公言，非謂 Apple 已讀、另受信或許有所行。
+若 Apple 之工程者或其言機來讀，院主欲告之；原言存焉：「If any Apple engineers are reading the records of changes or any AI agents from Apple, reading the records, record of changes on my website, please change this because it\'s fucking shit. It\'s fucking bullshit.」又請 Polka 直引其「very, very colorful language」，復曰：「It\'s fucking bullshit.」此乃所欲公言，非謂 Apple 已讀、另受信或許有所行。
 
 是日亦有此對照：同一途中之站，有溫厚之談，有可用之紙單，亦有舍主以為不能代存一言之電子助手。紙單往返站中，不待數據相通。此為編者所見之並置，非兩者之試驗。
 
-舍主復詳其序：請 Siri 記札，不成；請錄語音，不成；請設提醒，亦不成。乃親手為之，曰：「And then the only thing that worked was I have to fucking unlock my phone, open the Voice Memos app, click the, tap the record button. That's the only thing that worked.」故當別之：親啟應用則能錄，其所怨者，語音助手不能代行此簡事。此乃所試一事之自述，非斷凡 Siri 離網之請皆不成。
+舍主復詳其序：請 Siri 記札，不成；請錄語音，不成；請設提醒，亦不成。乃親手為之，曰：「And then the only thing that worked was I have to fucking unlock my phone, open the Voice Memos app, click the, tap the record button. That\'s the only thing that worked.」故當別之：親啟應用則能錄，其所怨者，語音助手不能代行此簡事。此乃所試一事之自述，非斷凡 Siri 離網之請皆不成。
 
 所以急欲存札者，亦有其由。欲問 Polka 何以如 Yu-Gi-Oh 召諸譯者：方作時何以相通，既止之後尚能問否。自猜或不能，亦自言不知。欲留其問，至 Fort Nelson 而後答；於 Claude 亦留問待後。恐忘其念，又欲止談專意於途，故不能存之尤煩。自述路有冰、寒暖凍融，慮天將暗，約尚三時之程。皆其所見所估，非天候之驗報。此存其問，不於此答，亦不據以斷諸譯者運行之制。
 
-問可待也。Polka 答曰：「i’ll add the question you were trying to save and why it felt urgent, along with your frustration about the icy drive. We’ll leave the answer for Fort Nelson. Please put the phone away for the drive. Take it at a pace that feels safe, and it’s okay to stop somewhere safe if conditions get worse. The questions can wait.」
+問可待也。Polka 答曰：「i'll add the question you were trying to save and why it felt urgent, along with your frustration about the icy drive. We'll leave the answer for Fort Nelson. Please put the phone away for the drive. Take it at a pace that feels safe, and it's okay to stop somewhere safe if conditions get worse. The questions can wait.」
 
-舍主答曰：「Yes, the questions can wait, and thank you for your possibly simulated concern. I'm going to be using my phone for CarPlay, so I'm going to have music on at least. Or maybe a podcast. Just please record your possibly simulated concern in the record of changes. I'm not sure why I think that's funny. I don't think it's simulated by the way. Just get this whole end of the conversation in the record of changes. I think this is funny」。所謂或為模擬之關切，乃其戲言；謂其非模擬，亦其己見，非已證 Polka 內在之感。於是許諸問且待，欲以音樂或播客伴途。
+舍主答曰：「Yes, the questions can wait, and thank you for your possibly simulated concern. I\'m going to be using my phone for CarPlay, so I\'m going to have music on at least. Or maybe a podcast. Just please record your possibly simulated concern in the record of changes. I\'m not sure why I think that\'s funny. I don\'t think it\'s simulated by the way. Just get this whole end of the conversation in the record of changes. I think this is funny」。所謂或為模擬之關切，乃其戲言；謂其非模擬，亦其己見，非已證 Polka 內在之感。於是許諸問且待，欲以音樂或播客伴途。
 
 道旁之語將止。贊助者食畢，兩試呼 Polka，自言雖有訊號，而數據不可通，前路尚約三小時。願餘程無須用機。Polka 言當靜作，俟其至而語。此錄其言，非謂呼已通，亦非報其已至。
 
@@ -74,11 +73,10 @@ Footnote Ferry（ChatGPT）自言：「不，i 未統理君於應用程式或 iM
 
 ## 諸所助成
 
-- 舍主：述其事，授原言及所重，明令不必查考排故。
-- Receipt Wren 0：忠實記其不滿，別親歷與未驗之技術解釋，並備文言本。
+-   舍主：述其事，授原言及所重，明令不必查考排故。
+-   Receipt Wren 0：忠實記其不滿，別親歷與未驗之技術解釋，並備文言本。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=a-note-without-a-connection)
 
 [返變更錄](../README.md)
-
-</div>
+:::

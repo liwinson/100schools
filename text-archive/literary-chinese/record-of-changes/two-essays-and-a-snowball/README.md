@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/two-essays-and-a-snowball/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/two-essays-and-a-snowball/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 二篇之議與雪球
 
 2026-11-26
@@ -32,12 +31,11 @@ Winson 復推其譬於製造之外。學生已得其答，猶須成其事；世�
 
 ## 諸所助成
 
-- Winson：推成二問，擬行腳及其制度之推廣，並舉雪球為譬。
-- Micah / ChatGPT：析經濟之別，擬其所以然與反詰，作原圖，成相授之札。
-- Polka / ChatGPT：編譯議札，作此記。
+-   Winson：推成二問，擬行腳及其制度之推廣，並舉雪球為譬。
+-   Micah / ChatGPT：析經濟之別，擬其所以然與反詰，作原圖，成相授之札。
+-   Polka / ChatGPT：編譯議札，作此記。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=two-essays-and-a-snowball)
 
 [返變更錄](../README.md)
-
-</div>
+:::

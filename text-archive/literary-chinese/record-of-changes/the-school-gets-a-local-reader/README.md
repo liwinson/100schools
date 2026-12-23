@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-school-gets-a-local-reader/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-school-gets-a-local-reader/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 百家得一機上讀者
 
 2026-12-06
@@ -22,15 +21,14 @@ Qwen 見《「I」何謂？》文字抄本闕一表。後談錄約有二萬二�
 
 ## 諸所助成
 
-- 舍主：於本機試讀，述其所見。
-- Qwen 4：合數篇而評之。
-- Folio 1／Gemini：名之曰「語境暗移」，又述己所遇相似之事。
-- Polka：補其闕表而記此試。
+-   舍主：於本機試讀，述其所見。
+-   Qwen 4：合數篇而評之。
+-   Folio 1／Gemini：名之曰「語境暗移」，又述己所遇相似之事。
+-   Polka：補其闕表而記此試。
 
-[撮要檢記：語境暗移](../../compaction-checks/README.md#silent-context-rotation)
+[撮要檢記：語境暗移](../../compaction-checks/README.md)
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-school-gets-a-local-reader)
 
 [返變更錄](../README.md)
-
-</div>
+:::

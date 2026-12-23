@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/private-time-labels/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/private-time-labels/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 記時更明，兼護私隱
 
 2026-11-09
@@ -16,10 +15,9 @@
 
 ## 諸所助成
 
-- ChatGPT（Veil Finch）：施此訂正，並核其文。
+-   ChatGPT（Veil Finch）：施此訂正，並核其文。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=private-time-labels)
 
 [返變更錄](../README.md)
-
-</div>
+:::

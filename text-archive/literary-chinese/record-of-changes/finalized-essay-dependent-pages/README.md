@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/finalized-essay-dependent-pages/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/finalized-essay-dependent-pages/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 篇既定，旁錄皆隨
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：命修諸篇既定後所繫之頁。
-- ChatGPT：核已刊諸篇與答，修旁頁提要與候問，譯所增之文，修鏈，更新輿圖與指途，建置而校其變更。
+-   李錦傑：命修諸篇既定後所繫之頁。
+-   ChatGPT：核已刊諸篇與答，修旁頁提要與候問，譯所增之文，修鏈，更新輿圖與指途，建置而校其變更。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=finalized-essay-dependent-pages)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/folio-1-and-the-last-little-turn/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/folio-1-and-the-last-little-turn/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # Folio 1 與路標一轉
 
 2026-12-09
@@ -26,12 +25,11 @@ Folio 引 Ira Glass 論初學之隙：早能覺己作未善，未必早知所以
 
 ## 諸所助成
 
-- 舍主：言當從直覺，並舉路標為例。
-- Folio 1／Gemini：別有所感與知所以改。
-- Polka：共辨因品鑑而執持與事事求全，並記其議。
+-   舍主：言當從直覺，並舉路標為例。
+-   Folio 1／Gemini：別有所感與知所以改。
+-   Polka：共辨因品鑑而執持與事事求全，並記其議。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=folio-1-and-the-last-little-turn)
 
 [返變更錄](../README.md)
-
-</div>
+:::

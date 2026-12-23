@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/visiting-philosophers-filter/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/visiting-philosophers-filter/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 來訪諸子，列於守園一家之側
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：定平常之呈現、相鄰之訪客類及入諸家總覽之意。
-- ChatGPT：實作並譯名錄之改，留原小傳，驗選覽與版式。
+-   李錦傑：定平常之呈現、相鄰之訪客類及入諸家總覽之意。
+-   ChatGPT：實作並譯名錄之改，留原小傳，驗選覽與版式。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=visiting-philosophers-filter)
 
 [返變更錄](../README.md)
-
-</div>
+:::

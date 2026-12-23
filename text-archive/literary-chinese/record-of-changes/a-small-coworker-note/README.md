@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-small-coworker-note/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-small-coworker-note/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 同事小記
 
 2026-11-09
@@ -18,11 +17,10 @@
 
 ## 諸所助成
 
-- 李錦傑：述其事，請記之。
-- ChatGPT：記其事，譯其文。
+-   李錦傑：述其事，請記之。
+-   ChatGPT：記其事，譯其文。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=a-small-coworker-note)
 
 [返變更錄](../README.md)
-
-</div>
+:::

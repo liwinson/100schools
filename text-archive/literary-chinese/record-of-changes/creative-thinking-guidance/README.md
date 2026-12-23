@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/creative-thinking-guidance/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/creative-thinking-guidance/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 由意求境，以開新思
 
 2026-11-06
@@ -16,12 +15,11 @@
 
 ## 諸所助成
 
-- 李錦傑：察兩途之異，發其求新思之意，命作札並記所自起。
-- Claude：先求其意而後薦遊地，引發此番比較。
-- ChatGPT：撰英文與文言之札，置諸繕書室。
+-   李錦傑：察兩途之異，發其求新思之意，命作札並記所自起。
+-   Claude：先求其意而後薦遊地，引發此番比較。
+-   ChatGPT：撰英文與文言之札，置諸繕書室。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=creative-thinking-guidance)
 
 [返變更錄](../README.md)
-
-</div>
+:::

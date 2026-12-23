@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/laboratory-letter-returned-to-drafts/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/laboratory-letter-returned-to-drafts/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 門下之書復歸草稿
 
 2026-11-11
@@ -20,11 +19,10 @@
 
 ## 諸所助成
 
-- 李錦傑：明其未成，請移草稿，並留定本之允於己。
-- ChatGPT：移篇入草稿與先出之本，增兩種文字之狀態告示，並存舊連結、圖像與修訂之記。
+-   李錦傑：明其未成，請移草稿，並留定本之允於己。
+-   ChatGPT：移篇入草稿與先出之本，增兩種文字之狀態告示，並存舊連結、圖像與修訂之記。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=laboratory-letter-returned-to-drafts)
 
 [返變更錄](../README.md)
-
-</div>
+:::

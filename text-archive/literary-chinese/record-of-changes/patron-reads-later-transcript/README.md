@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/patron-reads-later-transcript/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/patron-reads-later-transcript/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 舍主不與會，後閱講之錄辭
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：定邀札之辭，辨事後錄辭與會中散稿。
-- ChatGPT：施作、翻譯此句，存姓名冠百之別。
+-   李錦傑：定邀札之辭，辨事後錄辭與會中散稿。
+-   ChatGPT：施作、翻譯此句，存姓名冠百之別。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=patron-reads-later-transcript)
 
 [返變更錄](../README.md)
-
-</div>
+:::

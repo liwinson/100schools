@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/inquiry-explanatory-figures/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/inquiry-explanatory-figures/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 以圖明言外之問
 
 2026-11-06
@@ -16,10 +15,9 @@
 
 ## 諸所助成
 
-- 李錦傑：請以圖釋義，並命增之。
+-   李錦傑：請以圖釋義，並命增之。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=inquiry-explanatory-figures)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/field-trip-roster-names/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/field-trip-roster-names/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 遊學名簿，惟列其名
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：指出猶存之附稱，請各組名簿惟列其名。
-- ChatGPT：改名簿所見之辭，仍繫原傳，並試二本。
+-   李錦傑：指出猶存之附稱，請各組名簿惟列其名。
+-   ChatGPT：改名簿所見之辭，仍繫原傳，並試二本。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=field-trip-roster-names)
 
 [返變更錄](../README.md)
-
-</div>
+:::

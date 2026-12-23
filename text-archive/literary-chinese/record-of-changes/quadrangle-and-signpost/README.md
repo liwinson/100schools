@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/quadrangle-and-signpost/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/quadrangle-and-signpost/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 方庭與路標
 
 2026-11-29
@@ -18,11 +17,10 @@
 
 ## 諸所助成
 
-- 李錦傑：擇其名，立其準，定路標圖樣與選單之修訂。
-- Polka／ChatGPT（OpenAI）：施行諸改，增訂設計準則。
+-   李錦傑：擇其名，立其準，定路標圖樣與選單之修訂。
+-   Polka／ChatGPT（OpenAI）：施行諸改，增訂設計準則。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=quadrangle-and-signpost)
 
 [返變更錄](../README.md)
-
-</div>
+:::

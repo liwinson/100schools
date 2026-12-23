@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-scene-revisions/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-scene-revisions/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 麵包坊三景，再為更定
 
 2026-11-06
@@ -16,10 +15,9 @@
 
 ## 諸所助成
 
-- ChatGPT：重作二景，正錘之前欄，校所繪之行事與相接之處，修譯圖說，並驗而刊此更定。
+-   ChatGPT：重作二景，正錘之前欄，校所繪之行事與相接之處，修譯圖說，並驗而刊此更定。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=bakery-scene-revisions)
 
 [返變更錄](../README.md)
-
-</div>
+:::

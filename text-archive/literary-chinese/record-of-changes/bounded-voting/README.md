@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bounded-voting/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bounded-voting/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 詰投籌之所先許
 
 2026-11-05
@@ -16,10 +15,9 @@
 
 ## 諸所助成
 
-- Claude與 ChatGPT：覆議 李錦傑 於先設投籌之制所發之難。ChatGPT 主張詳明所假之制，並施行修訂。
+-   Claude與 ChatGPT：覆議 李錦傑 於先設投籌之制所發之難。ChatGPT 主張詳明所假之制，並施行修訂。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=bounded-voting)
 
 [返變更錄](../README.md)
-
-</div>
+:::

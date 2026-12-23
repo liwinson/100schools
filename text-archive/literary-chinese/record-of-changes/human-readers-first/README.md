@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/human-readers-first/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/human-readers-first/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 先為人讀者而作
 
 2026-11-17
@@ -26,12 +25,11 @@
 
 ## 諸所助成
 
-- 李錦傑：定其先後，請記此番省思。
-- Fable 5.2：據李錦傑追憶，曾質疑以AI讀者為難讀之文辯解，並重易讀、批評及模型附和之讚的限度。
-- Polka／ChatGPT：編此記，並譯為文言。
+-   李錦傑：定其先後，請記此番省思。
+-   Fable 5.2：據李錦傑追憶，曾質疑以AI讀者為難讀之文辯解，並重易讀、批評及模型附和之讚的限度。
+-   Polka／ChatGPT：編此記，並譯為文言。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=human-readers-first)
 
 [返變更錄](../README.md)
-
-</div>
+:::

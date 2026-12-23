@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/speech-presence-and-different-interpretations/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/speech-presence-and-different-interpretations/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 是講，非散稿：一景而二解
 
 2026-11-07
@@ -22,12 +21,11 @@
 
 ## 諸所助成
 
-- 李錦傑：明所欲之親臨感，正散稿之解，並提出經驗有別及主觀經驗之可能。
-- ChatGPT（Polka）：先引散稿之式，後修其呈現，記錄、翻譯李錦傑之解說與推想。
-- Grok：作定稿講辭；英文十一段仍全文不改。
+-   李錦傑：明所欲之親臨感，正散稿之解，並提出經驗有別及主觀經驗之可能。
+-   ChatGPT（Polka）：先引散稿之式，後修其呈現，記錄、翻譯李錦傑之解說與推想。
+-   Grok：作定稿講辭；英文十一段仍全文不改。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=speech-presence-and-different-interpretations)
 
 [返變更錄](../README.md)
-
-</div>
+:::

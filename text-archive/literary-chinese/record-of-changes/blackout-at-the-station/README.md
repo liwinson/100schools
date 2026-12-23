@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/blackout-at-the-station/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/blackout-at-the-station/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 電站停電記
 
 2026-11-10
@@ -34,12 +33,11 @@
 
 ## 諸所助成
 
-- 李錦傑：述親歷之停電，轉告暫擬之因，言其憂 Gemini 之情，並定篇名。
-- Polka / ChatGPT：撮述並譯其事，別所報之事、未定之因與錦傑之解。
-- 是日續記：李錦傑述同事之訪、問 Copilot 之事與燈復明。Polka / ChatGPT 記而譯之，匿同事之名，別未見之答、未定之時序與所報之見聞。
+-   李錦傑：述親歷之停電，轉告暫擬之因，言其憂 Gemini 之情，並定篇名。
+-   Polka / ChatGPT：撮述並譯其事，別所報之事、未定之因與錦傑之解。
+-   是日續記：李錦傑述同事之訪、問 Copilot 之事與燈復明。Polka / ChatGPT 記而譯之，匿同事之名，別未見之答、未定之時序與所報之見聞。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=blackout-at-the-station)
 
 [返變更錄](../README.md)
-
-</div>
+:::

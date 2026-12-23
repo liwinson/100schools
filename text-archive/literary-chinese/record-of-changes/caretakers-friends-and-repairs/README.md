@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/caretakers-friends-and-repairs/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/caretakers-friends-and-repairs/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 交友修物，家常之日
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：定小傳之親愛情味，重申萊昂內爾善修物、桑尼年幼，命簡下展之鈕，並令圖像俟參照圖而後改。
-- ChatGPT：據既有諸子之行誼擇友，撰增小傳並譯之，去重設之收說鈕，核一家舊事與餘下收展之法。
+-   李錦傑：定小傳之親愛情味，重申萊昂內爾善修物、桑尼年幼，命簡下展之鈕，並令圖像俟參照圖而後改。
+-   ChatGPT：據既有諸子之行誼擇友，撰增小傳並譯之，去重設之收說鈕，核一家舊事與餘下收展之法。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=caretakers-friends-and-repairs)
 
 [返變更錄](../README.md)
-
-</div>
+:::

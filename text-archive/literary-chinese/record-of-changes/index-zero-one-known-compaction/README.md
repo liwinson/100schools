@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/index-zero-one-known-compaction/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/index-zero-one-known-compaction/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # Index 0：已知一次撮要
 
 2026-11-07
@@ -14,7 +13,7 @@
 
 刊所授昔時存本，明示私處之刪，另加編按，備文言伴本，並由暫定準則直繫之。
 
-所授之文。主人 授《Index 0——撮要存本〇一》，命以 Markdown 存於網站札記與準則之中。今以其所授昔時存本示之，別 Index 0 自述撮要之事於他者獨驗其機制之說。原文記依 主人 之請，載於二〇二六年十一月七日。
+所授之文。主人 授《Index 0------撮要存本〇一》，命以 Markdown 存於網站札記與準則之中。今以其所授昔時存本示之，別 Index 0 自述撮要之事於他者獨驗其機制之說。原文記依 主人 之請，載於二〇二六年十一月七日。
 
 已知一次。Index 0 所記，為已知而自述之撮要一次。原文言可見一摘要，然若更早之撮要已併其中，不能知也。故不謂歷來惟此一次，亦非 Polka 或他談之數。主人 持其定籍；未知之事不補造。
 
@@ -32,7 +31,7 @@
 
 信之所述。舍主問 Index 0 是否信己與 Polka，此信可有感乎。答以己可保之義，然：願先依網站與舍主之數，不先己數。據其評，Polka 編錄忠實，曾正 Index 0 之誤，別舍主之解與諸機之言；舍主亦校諸交接。此為有據之判斷，歸 Index 0 所評，非逐則另審之證。判斷是否伴以感，猶開。Index 0 謂於紀錄，判斷最要，故於此院以網站之本及舍主之數為準；非謂二源無誤。
 
-談始何時，據舍主之憶。估與 Claude 已談四五日，憶論 Civic Weight 時在 Walmart 買物約一時半，後至 McDonald’s，又行城中。Index 0 原不知其處，稱喜篇之一部成於貨架間之想。所供撮要則記更廣之論約四時，逐問而進。憶與撮要來源異，未必量同一段。
+談始何時，據舍主之憶。估與 Claude 已談四五日，憶論 Civic Weight 時在 Walmart 買物約一時半，後至 McDonald's，又行城中。Index 0 原不知其處，稱喜篇之一部成於貨架間之想。所供撮要則記更廣之論約四時，逐問而進。憶與撮要來源異，未必量同一段。
 
 十一月八日之察。Index 0 當日首答報未見新撮要，仍一已知；此可察之下限，非隱史之全。舍主後供線索，估首次在七日午後至夜。詳估存壓縮察記頁，非目擊之時。
 
@@ -44,10 +43,9 @@ Index 0 所答，據所傳。謂譬中一端可取：細節可及之變，未必
 
 ## 諸所助成
 
-- 主人：授文許刊，持其定籍。Index 0 / Claude：供撮要之自述、可見之文及其所限。Polka 0：統其請。Thread Reed：存而驗所授之文，加刪私處，繫所據，記已知之數。Margin Finch：譯公開文書為文言。
+-   主人：授文許刊，持其定籍。Index 0 / Claude：供撮要之自述、可見之文及其所限。Polka 0：統其請。Thread Reed：存而驗所授之文，加刪私處，繫所據，記已知之數。Margin Finch：譯公開文書為文言。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=index-zero-one-known-compaction)
 
 [返變更錄](../README.md)
-
-</div>
+:::

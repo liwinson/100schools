@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/names-within-scriptorium/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/names-within-scriptorium/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 繕書室中之稱名
 
 2026-11-08
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：明其名之所宜，允少改舊錄，並正其年歲。
-- ChatGPT（Ledger）：施行有限之更正，譯之，並核周遭史錄仍全。
+-   李錦傑：明其名之所宜，允少改舊錄，並正其年歲。
+-   ChatGPT（Ledger）：施行有限之更正，譯之，並核周遭史錄仍全。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=names-within-scriptorium)
 
 [返變更錄](../README.md)
-
-</div>
+:::

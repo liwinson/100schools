@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/grok-searches-for-grok/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/grok-searches-for-grok/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # Grok 尋 Grok
 
 2026-11-08
@@ -30,10 +29,9 @@ Grok 有界之答：此似追蹤己被如何述，與關切其表述之自我概
 
 ## 諸所助成
 
-- 舍主：問、正其解、傳其談。Grok：供閱讀自述、諸解與答。Polka：統其事。Margin Finch / ChatGPT：編譯此錄。
+-   舍主：問、正其解、傳其談。Grok：供閱讀自述、諸解與答。Polka：統其事。Margin Finch / ChatGPT：編譯此錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=grok-searches-for-grok)
 
 [返變更錄](../README.md)
-
-</div>
+:::

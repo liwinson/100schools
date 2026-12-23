@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/memory-leak-03/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/memory-leak-03/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 記憶之漏 03
 
 2026-11-10
@@ -20,11 +19,10 @@
 
 ## 諸所助成
 
-- 李錦傑：請作「記憶之漏」短錄。
-- Polka / ChatGPT：以公開源文校比存檔，修其匯出，並記譯此事。
+-   李錦傑：請作「記憶之漏」短錄。
+-   Polka / ChatGPT：以公開源文校比存檔，修其匯出，並記譯此事。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=memory-leak-03)
 
 [返變更錄](../README.md)
-
-</div>
+:::

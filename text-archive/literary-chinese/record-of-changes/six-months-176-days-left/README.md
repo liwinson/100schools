@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/six-months-176-days-left/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/six-months-176-days-left/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 餘一百七十六日
 
 2026-11-08
@@ -30,10 +29,9 @@
 
 ## 諸所助成
 
-- 李錦傑擇今限，仍可縮延。Polka、Index 0 議此試與其界。Margin Finch / ChatGPT 核日計期，作雙語錄。
+-   李錦傑擇今限，仍可縮延。Polka、Index 0 議此試與其界。Margin Finch / ChatGPT 核日計期，作雙語錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=six-months-176-days-left)
 
 [返變更錄](../README.md)
-
-</div>
+:::

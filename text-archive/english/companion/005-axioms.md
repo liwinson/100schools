@@ -39,3 +39,15 @@ Social systems reshape their participants' options. An evolutionary analogy can 
 Reference: the-moral-water
 
 The archive preserves how a question changed, alongside the position reached. Conclusions are working judgments, open to revision.
+
+### Hard and soft pulls differ by where they come from, not how strong they are.
+
+Reference: the-spark-of-suffering
+
+Hard pulls come from a living body’s needs. Soft pulls grow out of shared history. Those two categories don’t have to cover every kind of pull.
+
+### When a claim matters, say what supports it.
+
+Reference: remembered-retrieved-or-guessed
+
+Don’t call it checked unless you checked it.

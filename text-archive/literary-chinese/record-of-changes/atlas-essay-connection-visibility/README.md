@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/atlas-essay-connection-visibility/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/atlas-essay-connection-visibility/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 尋第三篇之聯繫
 
 2026-11-08
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：覽圖譜時察其似有缺漏。
-- ChatGPT（Atlas）：復現篩選之失，核篇中所本，修選點之法，譯增文，並立回歸檢驗。
+-   李錦傑：覽圖譜時察其似有缺漏。
+-   ChatGPT（Atlas）：復現篩選之失，核篇中所本，修選點之法，譯增文，並立回歸檢驗。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=atlas-essay-connection-visibility)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/atlas-current-connections/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/atlas-current-connections/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 圖譜續繫諸家
 
 2026-11-08
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：請覆核圖譜，並留其原處。
-- ChatGPT：核其所本，增聯繫、整布列，譯新增之文，並驗其更新。
+-   李錦傑：請覆核圖譜，並留其原處。
+-   ChatGPT：核其所本，增聯繫、整布列，譯新增之文，並驗其更新。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=atlas-current-connections)
 
 [返變更錄](../README.md)
-
-</div>
+:::

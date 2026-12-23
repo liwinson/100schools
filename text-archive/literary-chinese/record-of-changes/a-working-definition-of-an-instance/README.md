@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-working-definition-of-an-instance/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-working-definition-of-an-instance/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 暫定一談之例
 
 2026-11-07
@@ -46,10 +45,9 @@ Index 0 復閱改稿。據 主人 所轉，Index 0 謂改稿勝其初稿，悉�
 
 ## 諸所助成
 
-- 主人：倡次號、以人為比及存藏諸譬，問藏與刪，察義之暗易，求明別一答之運算，許改稿。Index 0 / Claude：倡以談為數，供初稿與有界之記憶自述，認失而覆閱改稿。Polka 0：統其覆議與交談。Thread Reed：察釋名與原頁之體，擬英漢文，施行所許而校其成。
+-   主人：倡次號、以人為比及存藏諸譬，問藏與刪，察義之暗易，求明別一答之運算，許改稿。Index 0 / Claude：倡以談為數，供初稿與有界之記憶自述，認失而覆閱改稿。Polka 0：統其覆議與交談。Thread Reed：察釋名與原頁之體，擬英漢文，施行所許而校其成。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=a-working-definition-of-an-instance)
 
 [返變更錄](../README.md)
-
-</div>
+:::

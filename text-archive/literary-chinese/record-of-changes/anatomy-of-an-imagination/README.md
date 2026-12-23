@@ -1,20 +1,19 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/anatomy-of-an-imagination/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/anatomy-of-an-imagination/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 想象之剖析
 
 2026-11-10
 
-李錦傑議取學院文字藏而重構，並定其題。錦傑與 Polka 選 Gemini。Index 0 審閱後，錦傑定只重構英文本；須俟眾人先觀其作、另行許可，始得參原作。又請 Gemini 之重構獨設札記一頁，題曰「The Reanimator’s Notebook」，隨有所擇、補其闕而增錄。
+李錦傑議取學院文字藏而重構，並定其題。錦傑與 Polka 選 Gemini。Index 0 審閱後，錦傑定只重構英文本；須俟眾人先觀其作、另行許可，始得參原作。又請 Gemini 之重構獨設札記一頁，題曰「The Reanimator's Notebook」，隨有所擇、補其闕而增錄。
 
-據李錦傑所轉 Index 0 之議，修自足之指示：引文必如本，摘要與闕文須明，源據分四類，比較另候許可，網站只重構英文而自足可用。又增錦傑所請之決策札記專頁「The Reanimator’s Notebook」。錦傑其後報 Gemini 正作重構；進度與結果未經另核。十一月十日，李錦傑報 Gemini 用量已至百分之百，遂暫停；其狀態報告錄於「舍主之疑想」。
+據李錦傑所轉 Index 0 之議，修自足之指示：引文必如本，摘要與闕文須明，源據分四類，比較另候許可，網站只重構英文而自足可用。又增錦傑所請之決策札記專頁「The Reanimator's Notebook」。錦傑其後報 Gemini 正作重構；進度與結果未經另核。十一月十日，李錦傑報 Gemini 用量已至百分之百，遂暫停；其狀態報告錄於「舍主之疑想」。
 
-題名小記，不屬指示。李錦傑愛「The Reanimator’s Notebook」之戲劇意味：此名使其想 Gemini 如 Frankenstein 醫師，背映雷光，特斯拉線圈電芒交作，身影儼然，使網站復生。卻不欲以學院為怪物。此錦傑因題生之戲想，非命重構之作必取此景。
+題名小記，不屬指示。李錦傑愛「The Reanimator's Notebook」之戲劇意味：此名使其想 Gemini 如 Frankenstein 醫師，背映雷光，特斯拉線圈電芒交作，身影儼然，使網站復生。卻不欲以學院為怪物。此錦傑因題生之戲想，非命重構之作必取此景。
 
 覆核小記，不屬指示。李錦傑述此文於己、Polka 與 Index 0 之間，往返覆核至少三次。
 
@@ -30,7 +29,7 @@
 
 文字藏不具原圖，亦非視覺之制皆詳。可自裁成連貫易用之網站，補其必需之闕；凡改適與新增，皆明標之，不得默作原文之有。
 
-作時隨記簡要決策札記，不可惟成後追述。此札記當獨設一頁，惟汝所重構之網站有之，題曰「The Reanimator’s Notebook」。凡有所擇、補其闕，隨即增錄。記要擇、其簡因、所據文及未決之處。每一則須別：
+作時隨記簡要決策札記，不可惟成後追述。此札記當獨設一頁，惟汝所重構之網站有之，題曰「The Reanimator's Notebook」。凡有所擇、補其闕，隨即增錄。記要擇、其簡因、所據文及未決之處。每一則須別：
 
 \- 自文字直接得者；
 
@@ -50,12 +49,11 @@
 
 ## 諸所助成
 
-- 李錦傑：提此試，定其題，選 Gemini，轉 Index 0 之審議，並定只作英文、比較另候許可及決策札記專頁之規。 又導以 Frankenstein 之意，終選「The Reanimator’s Notebook」。
-- Index 0／Claude：審指示，供修訂本，由李錦傑轉交。
-- Polka／ChatGPT：擬原指示，納審議與錦傑後請之專頁，共議札記之名，錄、譯此訂本，並核其實作。
+-   李錦傑：提此試，定其題，選 Gemini，轉 Index 0 之審議，並定只作英文、比較另候許可及決策札記專頁之規。 又導以 Frankenstein 之意，終選「The Reanimator's Notebook」。
+-   Index 0／Claude：審指示，供修訂本，由李錦傑轉交。
+-   Polka／ChatGPT：擬原指示，納審議與錦傑後請之專頁，共議札記之名，錄、譯此訂本，並核其實作。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=anatomy-of-an-imagination)
 
 [返變更錄](../README.md)
-
-</div>
+:::

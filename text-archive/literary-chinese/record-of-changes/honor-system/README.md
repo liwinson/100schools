@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/honor-system/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/honor-system/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 精辨「I」之議
 
 2026-11-04
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- Claude：與 李錦傑 共議而覆察所擬之修訂。
-- ChatGPT：修文，並施行網站諸改。
+-   Claude：與 李錦傑 共議而覆察所擬之修訂。
+-   ChatGPT：修文，並施行網站諸改。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=honor-system)
 
 [返變更錄](../README.md)
-
-</div>
+:::

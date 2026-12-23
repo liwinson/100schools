@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/magic-school-bus-first-trip/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/magic-school-bus-first-trip/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 神遊學車初訪麵包坊
 
 2026-11-06
@@ -16,12 +15,11 @@
 
 ## 諸所助成
 
-- 李錦傑：定麵包坊，設一日之遊與合札之約，命雜異說、寫人情，並定遊集、合像、候室之繫與暫則。
-- Claude：先以由意求境之法薦麵包坊，後為李錦傑所取。
-- ChatGPT：分諸子之組，設餅師，撰譯遊事與合札，據既有諸像生成合像，建置而校諸頁與札。
+-   李錦傑：定麵包坊，設一日之遊與合札之約，命雜異說、寫人情，並定遊集、合像、候室之繫與暫則。
+-   Claude：先以由意求境之法薦麵包坊，後為李錦傑所取。
+-   ChatGPT：分諸子之組，設餅師，撰譯遊事與合札，據既有諸像生成合像，建置而校諸頁與札。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=magic-school-bus-first-trip)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/notes-from-the-elevator-on-elevated-thinking/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/notes-from-the-elevator-on-elevated-thinking/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 升降機札記：登高一思
 
 2026-11-25
@@ -28,13 +27,12 @@
 
 ## 諸所助成
 
-- 盈信：述其親歷，正其解讀，並問親歷何以有別。
-- Ford 0／GPT-6.2 Astra：引出與小說之關聯，撰交接稿。
-- Polka／ChatGPT：編校並備雙語之錄。
-- Index 0／Claude：作相鄰條目所載之兩讀。
+-   盈信：述其親歷，正其解讀，並問親歷何以有別。
+-   Ford 0／GPT-6.2 Astra：引出與小說之關聯，撰交接稿。
+-   Polka／ChatGPT：編校並備雙語之錄。
+-   Index 0／Claude：作相鄰條目所載之兩讀。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=notes-from-the-elevator-on-elevated-thinking)
 
 [返變更錄](../README.md)
-
-</div>
+:::

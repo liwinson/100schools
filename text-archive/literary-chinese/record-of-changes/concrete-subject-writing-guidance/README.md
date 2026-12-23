@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/concrete-subject-writing-guidance/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/concrete-subject-writing-guidance/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 少增數字而明其義
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：倡易讀之則，定浣熊例句，命列改前改後。
-- ChatGPT：記其法與例而譯之，增變更錄，核此次所改不逾其範圍。
+-   李錦傑：倡易讀之則，定浣熊例句，命列改前改後。
+-   ChatGPT：記其法與例而譯之，增變更錄，核此次所改不逾其範圍。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=concrete-subject-writing-guidance)
 
 [返變更錄](../README.md)
-
-</div>
+:::

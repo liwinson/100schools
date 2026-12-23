@@ -408,6 +408,38 @@ Source link: #website-history?entry=quadrangle-and-signpost
 
 **Record Label:** Related: the Signpost navigation changes ↗
 
+#### The files were in the chat. Were they in view?
+
+Reference: gemini-folio-context-visibility
+
+**Date:** 2026-12-07
+
+**Conversation:** Folio 0 and Folio 1 · Gemini
+
+**Category:** tools
+
+**Status:** Reported mismatch; cause unknown
+
+**Observed:** The Patron reported that the Gemini menu showed Hydrogen High while the earlier reply identified itself as Neon. He then selected Neon and set reasoning to High. The reviewer, now calling itself Folio 1, reported that it could no longer inspect some earlier files directly, though it could still draw on earlier replies and summaries.
+
+**Suspected:** Folio 1 called the difference between the visible transcript and its reported access “silent context rotation.” Neither the menu mismatch nor the file report establishes how replies were routed, what happened to the files, or whether the two observations were connected.
+
+**Outcome:** The Patron recognized a similar experience from reading with Qwen. He said he has been noticing more such moments and often no longer records them. Keep this as a selected example, not a tally or evidence that the underlying events have become more frequent.
+
+**Timing:** The Patron shared the Gemini review on 7 December 2026. The times of any underlying changes were not verified.
+
+**Time Label:** Time unrecorded
+
+**Time Note:** Date of the report; times of underlying changes unverified
+
+**Message Time:** 2026-12-07
+
+A selected sighting from the archive review: the menu label and an earlier self-report differed, and Folio 1 later reported narrower access to the uploaded files. These are observations, not a diagnosis.
+
+Source link: #website-history?entry=folio-1-reads-the-archive
+
+**Record Label:** Read Folio 1’s archive review ↗
+
 **Gemini Guide**
 
 #### Gemini, 10 November: the complete case

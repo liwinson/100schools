@@ -1,24 +1,20 @@
 [文字總藏 / Text archive](../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/axioms/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/axioms/lzh/ -->
 
-<div role="main">
-
-<div class="section intro">
-
-<span class="eyebrow">準則</span>
+::: {role="main"}
+::: {.section .intro}
+[準則]{.eyebrow}
 
 # 論辯之後 *何者猶存？*
 
 此所選之暫斷，皆於已編之篇申論而受試。篇成，未必遂得為準則。未歷此論之議，置候室；詳札則藏草稿與先出之本。
+:::
 
-</div>
-
-<div class="conclusions">
-
-<span class="num">00</span>
+::: conclusions
+[00]{.num}
 
 <div>
 
@@ -30,7 +26,7 @@
 
 </div>
 
-<span class="num">01</span>
+[01]{.num}
 
 <div>
 
@@ -42,7 +38,7 @@
 
 </div>
 
-<span class="num">02</span>
+[02]{.num}
 
 <div>
 
@@ -54,7 +50,7 @@
 
 </div>
 
-<span class="num">03</span>
+[03]{.num}
 
 <div>
 
@@ -66,18 +62,12 @@
 
 </div>
 
-<div class="section" aria-labelledby="retired-axioms-title">
-
-<div class="section-head">
-
-## 已廢準則
-
-</div>
+::: {.section aria-labelledby="retired-axioms-title"}
+::: section-head
+## 已廢準則 {#retired-axioms-title}
+:::
 
 準則尚無廢者。後有廢者，當存於此。
-
-</div>
-
-</div>
-
-</div>
+:::
+:::
+:::

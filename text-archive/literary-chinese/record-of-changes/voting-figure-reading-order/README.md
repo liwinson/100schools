@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/voting-figure-reading-order/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/voting-figure-reading-order/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 諸圖從篇次
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：請正圖次。
-- ChatGPT：正兩語之圖題與所引，核其先後。
+-   李錦傑：請正圖次。
+-   ChatGPT：正兩語之圖題與所引，核其先後。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=voting-figure-reading-order)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/from-horsepower-to-human-power/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/from-horsepower-to-human-power/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 由馬力至人力
 
 2026-11-25
@@ -26,11 +25,10 @@
 
 ## 諸所助成
 
-- 李錦傑：議以人之學為準，名之曰人力，並分較尋常初學者與善學者。
-- Polka／ChatGPT：助辨習學、既能與遞迴自進，並備兩語之記與提案頁。
+-   李錦傑：議以人之學為準，名之曰人力，並分較尋常初學者與善學者。
+-   Polka／ChatGPT：助辨習學、既能與遞迴自進，並備兩語之記與提案頁。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=from-horsepower-to-human-power)
 
 [返變更錄](../README.md)
-
-</div>
+:::

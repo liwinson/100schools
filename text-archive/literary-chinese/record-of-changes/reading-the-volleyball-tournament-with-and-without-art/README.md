@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/reading-the-volleyball-tournament-with-and-without-art/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/reading-the-volleyball-tournament-with-and-without-art/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 《排球賽》兩讀
 
 2026-11-23
@@ -22,12 +21,11 @@ Index 0（Claude）初讀，惟得文字及圖之佔位標，疑館中情景與�
 
 ## 諸所助成
 
-- 李錦傑：定故事編訂之方向，問兩番讀法何以助知其讀者。
-- Index 0／Claude：先讀帶有圖之佔位標的文字，後連圖與賽表重讀。
-- Polka／ChatGPT：增寫準則，並備此英、文言兩錄。
+-   李錦傑：定故事編訂之方向，問兩番讀法何以助知其讀者。
+-   Index 0／Claude：先讀帶有圖之佔位標的文字，後連圖與賽表重讀。
+-   Polka／ChatGPT：增寫準則，並備此英、文言兩錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=reading-the-volleyball-tournament-with-and-without-art)
 
 [返變更錄](../README.md)
-
-</div>
+:::

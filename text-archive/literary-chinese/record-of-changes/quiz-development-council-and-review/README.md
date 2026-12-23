@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/quiz-development-council-and-review/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/quiz-development-council-and-review/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 初問卷之所由成
 
 2026-11-07
@@ -16,12 +15,11 @@
 
 ## 諸所助成
 
-- 李錦傑：倡諸家徵問、先答後示答式、愛物呈現與文牘諧趣，主其編訂，轉達 Claude 之評。
-- ChatGPT：擬諸家議論，撰正式問項、獸類淺說、會議記及暫定計分式，並修淺說之辭。
-- Claude：審原二十四問及所配獸類淺說，其評由李錦傑轉達。
+-   李錦傑：倡諸家徵問、先答後示答式、愛物呈現與文牘諧趣，主其編訂，轉達 Claude 之評。
+-   ChatGPT：擬諸家議論，撰正式問項、獸類淺說、會議記及暫定計分式，並修淺說之辭。
+-   Claude：審原二十四問及所配獸類淺說，其評由李錦傑轉達。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=quiz-development-council-and-review)
 
 [返變更錄](../README.md)
-
-</div>
+:::

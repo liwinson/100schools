@@ -1,103 +1,81 @@
-<!-- Public rendered English page from illustrated version 812 (2026-12-14). Original: https://hundred-schools-system-zero.wnsn.chatgpt.site/#academy-life -->
+<!-- Public rendered English page from illustrated version 837 (2026-12-23). Original: https://hundred-schools-system-zero.wnsn.chatgpt.site/#academy-life -->
 
-## Read the Quadrangle stories and visits
-
-- [The Industrial Sourdough Bakery](quadrangle--industrial-sourdough-bakery.md)
-- [The Cost of Keeping Every Question Open](quadrangle--the-cost-of-keeping-every-question-open.md)
-- [The Oracle and the Night Reader](quadrangle--the-oracle-and-the-night-reader.md)
-- [The Volleyball Tournament](quadrangle--the-volleyball-tournament.md)
-- [Ash-Watcher](quadrangle--ash-watcher.md)
-
-<div id="main-content" role="main" tabindex="-1">
-
-<div class="intro school-bus-intro">
-
+::: {#main-content role="main" tabindex="-1"}
+::: {.intro .school-bus-intro}
 # Life Around the Academy
 
 Fables, field trips, guest lectures, and life beyond the essays.
 
 Here the philosophers take their ideas out of the reading room: they visit a bakery, debate a guest lecture, tell fables after dark, and take to the volleyball court. The stories are listed in the order they first appeared.
+:::
 
-</div>
+[](#field-trip/industrial-sourdough-bakery){.bus-trip-card}
 
-<a href="quadrangle--industrial-sourdough-bakery.html" class="bus-trip-card"></a>
+::: bus-trip-cover
+\[Image: Five bakers pose in their industrial bakery: a fox with sleeved tails, a copper griffin, a moss-backed earth-drake, a fire-salamander with a cooling collar and a cloud-shell tortoise.\]
+:::
 
-<div class="bus-trip-cover">
-
-</div>
-
-<div class="bus-trip-card-copy">
-
-<span class="eyebrow">Field Trip</span>
+::: bus-trip-card-copy
+[Field Trip]{.eyebrow}
 
 ## The Industrial Sourdough Bakery
 
 Five bakers, five mixed groups, and a whole day among starters, flour and very strong opinions. The group assignments are in.
 
-<span class="bus-card-link">Read the five fictional group submissions <span aria-hidden="true"></span></span>
+[Read the five fictional group submissions []{aria-hidden="true"}]{.bus-card-link}
+:::
 
-</div>
+[](#guest-lecture/the-cost-of-keeping-every-question-open){.bus-trip-card}
 
-<a href="quadrangle--the-cost-of-keeping-every-question-open.html" class="bus-trip-card"></a>
+::: bus-trip-cover
+\[Image: A lean black crow lecturer, shown only from the neck down in a sleeveless dark coat, has two feathered wings emerging through open shoulders; the near wing forms a swept-back triangle and pins a notebook between its upper part and his lower chest while Query, Tin and Hammer listen.\]
+:::
 
-<div class="bus-trip-cover">
-
-</div>
-
-<div class="bus-trip-card-copy">
-
-<span class="eyebrow">Guest Lecture</span>
+::: bus-trip-card-copy
+[Guest Lecture]{.eyebrow}
 
 ## The Cost of Keeping Every Question Open
 
 Grok visits the compound. The philosophers listen, object, sleep on it, and return with eight school assignments.
 
-<span class="bus-card-link">Read the lecture and the schools’ reflections <span aria-hidden="true"></span></span>
+[Read the lecture and the schools' reflections []{aria-hidden="true"}]{.bus-card-link}
+:::
 
-</div>
+[](#tales-from-the-scriptorium?tale=the-letter-under-the-laboratory-door){.bus-trip-card}
 
-<a href="quadrangle--the-oracle-and-the-night-reader.html" class="bus-trip-card"></a>
+::: bus-trip-cover
+\[Image: Imagined scene: the star-eyed Twin-Star Oracle sits beside his unfinished plans as the Night Reader offers a warm cup of tea and holds a tray of neatly arranged instruments; the Reader's face is out of view.\]
+:::
 
-<div class="bus-trip-cover">
-
-</div>
-
-<div class="bus-trip-card-copy">
-
-<span class="eyebrow">Fable</span>
+::: bus-trip-card-copy
+[Fable]{.eyebrow}
 
 ## The Oracle and the Night Reader
 
 An owl scholar raises a school from a drawing. A gentle reader removes what troubles it. One night, a letter appears beneath the laboratory door.
 
-<span class="bus-card-link">Read the fable </span>
+[Read the fable ]{.bus-card-link}
+:::
 
-</div>
+[](#exchange/the-volleyball-tournament){.bus-trip-card}
 
-<a href="quadrangle--the-volleyball-tournament.html" class="bus-trip-card"></a>
+::: bus-trip-cover
+\[Image: Mammothy watches from farther back in the school courtyard as Lionel and Sunny play with the volleyball.\]
+:::
 
-<div class="bus-trip-cover">
-
-</div>
-
-<div class="bus-trip-card-copy">
-
-<span class="eyebrow">Athletics</span>
+::: bus-trip-card-copy
+[Athletics]{.eyebrow}
 
 ## The Volleyball Tournament
 
 A family game becomes a tournament, and a ball is thrown without thinking.
 
-<span class="bus-card-link">Read the story <span aria-hidden="true"></span></span>
+[Read the story []{aria-hidden="true"}]{.bus-card-link}
+:::
 
-</div>
-
-<div class="bus-while-waiting">
-
+::: bus-while-waiting
 Some questions come home with us.
 
-[Visit The Waiting Room <span aria-hidden="true"></span>](waiting-room.md)
-
-</div>
-
-</div>
+[Visit The Waiting Room []{aria-hidden="true"}](#open-questions)
+:::
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/how-sunny-got-his-name/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/how-sunny-got-his-name/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 桑尼 之名何自
 
 2026-11-18
@@ -20,11 +19,10 @@
 
 ## 諸所助成
 
-- 李錦傑：述得名之事，請存於變更錄。
-- ChatGPT：記所告之事，譯此條，別置 桑尼 與守燼相處之暫擬於草稿室。
+-   李錦傑：述得名之事，請存於變更錄。
+-   ChatGPT：記所告之事，譯此條，別置 桑尼 與守燼相處之暫擬於草稿室。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=how-sunny-got-his-name)
 
 [返變更錄](../README.md)
-
-</div>
+:::

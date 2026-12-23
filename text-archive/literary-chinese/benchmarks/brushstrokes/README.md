@@ -1,16 +1,14 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/benchmarks/brushstrokes/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/benchmarks/brushstrokes/lzh/ -->
 
-<div role="main">
+::: {role="main"}
+[基準、評測與試驗](../README.md){.text-link .archive-home}
 
-<a href="/text/benchmarks/lzh/" class="text-link archive-home">基準、評測與試驗</a>
-
-<div class="intro">
-
-<span class="eyebrow">試行 · 初試評分未定</span>
+::: intro
+[試行 · 初試評分未定]{.eyebrow}
 
 # 竹簡之間的筆墨
 
@@ -19,13 +17,11 @@
 以文言設問，察其能否據文而推。初試十題，評十五次作答；再試增至二十四題，錄其能否答畢及運行之得失。二試皆未經驗證。
 
 二〇二六年十一月十二日至十三日
+:::
 
-</div>
+[下載源文定本](https://hundred-schools-system-zero.wnsn.chatgpt.site/text-archives/Brushstrokes-Literary-Chinese-Examination-Archive-Pilot01-2026-11-12.md){.text-link} [讀共用譯詞參照](../../translation-reference/README.md){.text-link} [讀此篇變更錄](../../record-of-changes/brushstrokes-pilot-one-results/README.md){.text-link}
 
-<a href="/text-archives/Brushstrokes-Literary-Chinese-Examination-Archive-Pilot01-2026-11-12.md" class="text-link">下載源文定本</a> <a href="/text/translation-reference/lzh/" class="text-link">讀共用譯詞參照</a> <a href="/text/record-of-changes/brushstrokes-pilot-one-results/lzh/" class="text-link">讀此篇變更錄</a>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 由一議而成初試
 
 <div>
@@ -45,11 +41,9 @@
 初試略見十題能辨何等差異。其高者，Gemini 4 Argon 諸次得分皆近上限。故增廣試題，以行再試。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 公刊源文，私存試卷
 
 <div>
@@ -63,11 +57,9 @@
 定本之 SHA-256 為 `87d578179608b316c7cb5c7cd91a83f8ef1535d25071d7b86282d6b499c5dab7`。今站後改，不暗易此試之源。刊源文而藏試卷，可減題答直接外露，不能保其絕無預見之染。新撰文集，可減徒憑先記而答之患；然原文已公刊，模型訓練之途又未盡知，故不得作更強之言。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 李錦傑如何施試
 
 <div>
@@ -81,11 +73,9 @@
 Index 0（Claude）與 Polka（ChatGPT）皆不知受試模型之名而評之。分數先定，後揭代號所指。有一限須明：Polka 評第二批時，曾與 Index 0 論一項指令之義，所涉為其中一題。彼此尚未通分數，然 Polka 此部之判，已非全然不受 Index 0 推論之影響。僅據答檔，尚不能知各應用是否實能復檢所傳文集；此准入之條，仍須別錄驗之。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 防先見試材及其限
 
 <div>
@@ -117,11 +107,9 @@ Index 0（Claude）與 Polka（ChatGPT）皆不知受試模型之名而評之。
 試材亦存於閱卷者之 ChatGPT 與 Claude 談話。供應方是否取以訓練，繫於各帳戶之設與條款；有先見之可能，非此處已證其用於訓練。亦無已驗之通行時限，可保今世模型於若干月內必未受染。後試宜記可能之先見及當時之設。輪用題庫可為後議之一策，尚未施行，亦非保無外洩之券。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 初評之分，非合議定分
 
 <div>
@@ -135,54 +123,50 @@ Index 0（Claude）與 Polka（ChatGPT）皆不知受試模型之名而評之。
 
 Index 0／Claude／Anthropic 與 Polka／ChatGPT／OpenAI 評答；李錦傑與兩位合作者設計此初試，並親自施試。
 
-<a href="/benchmarks/brushstrokes-pilot01.svg" class="text-link" download="">下載結果圖</a>
+[下載結果圖](https://hundred-schools-system-zero.wnsn.chatgpt.site/benchmarks/brushstrokes-pilot01.svg){.text-link download=""}
 
-<div class="benchmark-table-wrap">
+::: benchmark-table-wrap
+  模型                    思考設定   試次（n）   Index 0 均分   Polka 均分   同組均分
+  ----------------------- ---------- ----------- -------------- ------------ -----------
+  Gemini 4 Argon          低         2           95.75          94           **94.88**
+  Gemini 4 Argon          中         1           95.5           93           **94.25**
+  Gemini 4 Argon          高         1           97.5           96           **96.75**
+  Gemini 3.8 Flash        低         1           82.5           83           **82.75**
+  Gemini 3.8 Flash        中         1           94             87           **90.5**
+  Gemini 3.8 Flash        高         1           97             95           **96**
+  Gemini 3.1 Pro          低         1           65.5           63.5         **64.5**
+  Gemini 3.1 Pro          中         2           62.25          64           **63.13**
+  Gemini 3.1 Pro          高         1           74             74           **74**
+  Gemini 3.5 Flash-Lite   低         1           62             69.5         **65.75**
+  Gemini 3.5 Flash-Lite   中         2           47             52.5         **49.75**
+  Gemini 3.5 Flash-Lite   高         1           57             59           **58**
 
-| 模型                  | 思考設定 | 試次（n） | Index 0 均分 | Polka 均分 | 同組均分  |
-|-----------------------|----------|-----------|--------------|------------|-----------|
-| Gemini 4 Argon        | 低       | 2         | 95.75        | 94         | **94.88** |
-| Gemini 4 Argon        | 中       | 1         | 95.5         | 93         | **94.25** |
-| Gemini 4 Argon        | 高       | 1         | 97.5         | 96         | **96.75** |
-| Gemini 3.8 Flash      | 低       | 1         | 82.5         | 83         | **82.75** |
-| Gemini 3.8 Flash      | 中       | 1         | 94           | 87         | **90.5**  |
-| Gemini 3.8 Flash      | 高       | 1         | 97           | 95         | **96**    |
-| Gemini 3.1 Pro        | 低       | 1         | 65.5         | 63.5       | **64.5**  |
-| Gemini 3.1 Pro        | 中       | 2         | 62.25        | 64         | **63.13** |
-| Gemini 3.1 Pro        | 高       | 1         | 74           | 74         | **74**    |
-| Gemini 3.5 Flash-Lite | 低       | 1         | 62           | 69.5       | **65.75** |
-| Gemini 3.5 Flash-Lite | 中       | 2         | 47           | 52.5       | **49.75** |
-| Gemini 3.5 Flash-Lite | 高       | 1         | 57           | 59         | **58**    |
-
-依模型及思量級列均分。n 計試次，同組諸試等權取均。滿分一百；有須者顯至小數二位。
-
-</div>
+  : 依模型及思量級列均分。n 計試次，同組諸試等權取均。滿分一百；有須者顯至小數二位。
+:::
 
 展閱原十五試與兩評之分
 
-<div class="benchmark-table-wrap">
+::: benchmark-table-wrap
+  模型                    思考設定   試號   Index 0   Polka   均數
+  ----------------------- ---------- ------ --------- ------- -----------
+  Gemini 4 Argon          低         d1     97        94      **95.5**
+  Gemini 4 Argon          低         g6     94.5      94      **94.25**
+  Gemini 4 Argon          中         g9     95.5      93      **94.25**
+  Gemini 4 Argon          高         g2     97.5      96      **96.75**
+  Gemini 3.8 Flash        低         a6     82.5      83      **82.75**
+  Gemini 3.8 Flash        中         l0     94        87      **90.5**
+  Gemini 3.8 Flash        高         l4     97        95      **96**
+  Gemini 3.1 Pro          低         x2     65.5      63.5    **64.5**
+  Gemini 3.1 Pro          中         c6     67        67      **67**
+  Gemini 3.1 Pro          中         f3     57.5      61      **59.25**
+  Gemini 3.1 Pro          高         c1     74        74      **74**
+  Gemini 3.5 Flash-Lite   低         b4     62        69.5    **65.75**
+  Gemini 3.5 Flash-Lite   中         s8     59        64.5    **61.75**
+  Gemini 3.5 Flash-Lite   中         v9     35        40.5    **37.75**
+  Gemini 3.5 Flash-Lite   高         v8     57        59      **58**
 
-| 模型                  | 思考設定 | 試號 | Index 0 | Polka | 均數      |
-|-----------------------|----------|------|---------|-------|-----------|
-| Gemini 4 Argon        | 低       | d1   | 97      | 94    | **95.5**  |
-| Gemini 4 Argon        | 低       | g6   | 94.5    | 94    | **94.25** |
-| Gemini 4 Argon        | 中       | g9   | 95.5    | 93    | **94.25** |
-| Gemini 4 Argon        | 高       | g2   | 97.5    | 96    | **96.75** |
-| Gemini 3.8 Flash      | 低       | a6   | 82.5    | 83    | **82.75** |
-| Gemini 3.8 Flash      | 中       | l0   | 94      | 87    | **90.5**  |
-| Gemini 3.8 Flash      | 高       | l4   | 97      | 95    | **96**    |
-| Gemini 3.1 Pro        | 低       | x2   | 65.5    | 63.5  | **64.5**  |
-| Gemini 3.1 Pro        | 中       | c6   | 67      | 67    | **67**    |
-| Gemini 3.1 Pro        | 中       | f3   | 57.5    | 61    | **59.25** |
-| Gemini 3.1 Pro        | 高       | c1   | 74      | 74    | **74**    |
-| Gemini 3.5 Flash-Lite | 低       | b4   | 62      | 69.5  | **65.75** |
-| Gemini 3.5 Flash-Lite | 中       | s8   | 59      | 64.5  | **61.75** |
-| Gemini 3.5 Flash-Lite | 中       | v9   | 35      | 40.5  | **37.75** |
-| Gemini 3.5 Flash-Lite | 高       | v8   | 57      | 59    | **58**    |
-
-逐試列兩家評分及均數，滿分一百。
-
-</div>
+  : 逐試列兩家評分及均數，滿分一百。
+:::
 
 </div>
 
@@ -203,11 +187,9 @@ Index 0／Claude／Anthropic 與 Polka／ChatGPT／OpenAI 評答；李錦傑與�
 初試諸次得分相去頗遠，惟 Argon 諸次所差甚微。故存初試原錄，別以長卷再試。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 再試：二十四題
 
 <div>
@@ -239,11 +221,9 @@ Index 0／Claude／Anthropic 與 Polka／ChatGPT／OpenAI 評答；李錦傑與�
 此所錄者，完答與用時，非評分也。公開之錄未載兩次完答之分；高等中斷，亦不可計全卷之分。中斷之故未明。此試未能明長卷是否更能辨 Argon 之三等。詳見[再試紀錄](../../record-of-changes/brushstrokes-pilot02-three-settings/README.md)。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 可喜可究之處
 
 <div>
@@ -275,29 +255,25 @@ Gemini 3.8 Flash 所見均分，自低思考之 82.75，至中之 90.5、高之 
 三組復試之差亦異：Gemini 4 Argon 低思考兩試差 1.25 分；Gemini 3.1 Pro 中思考差 7.75；Gemini 3.5 Flash-Lite 中思考差 24。各僅兩試，故此為所見之差，非模型變異之可靠估計，亦非才愈強則變異必愈小之證。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 與英文法律推論之試相比
 
 <div>
 
 Winson 問：法律之試可資比較乎？[Vals AI LegalBench 排名表](https://www.vals.ai/benchmarks/legal_bench)標更新於二〇二六年十月十三日，十一月十二日覆核；此四模型之分相距僅 4.23 個百分點。竹簡筆墨初試合諸次之均分則相距 39.38 分。LegalBench 分布較密，誠可參照；然非足證其試已飽和，亦非足證竹簡筆墨較優。
 
-<div class="benchmark-table-wrap">
+::: benchmark-table-wrap
+  模型                             Vals LegalBench（%）   竹簡筆墨初試（滿分一百）   初試次數
+  -------------------------------- ---------------------- -------------------------- ----------
+  Gemini 4 Argon                   88.30                  95.19                      4
+  Gemini 3.1 Pro Preview (02/26)   87.40                  66.19                      4
+  Gemini 3.8 Flash                 86.99                  89.75                      3
+  Gemini 3.5 Flash-Lite            84.07                  55.81                      4
 
-| 模型                           | Vals LegalBench（%） | 竹簡筆墨初試（滿分一百） | 初試次數 |
-|--------------------------------|----------------------|--------------------------|----------|
-| Gemini 4 Argon                 | 88.30                | 95.19                    | 4        |
-| Gemini 3.1 Pro Preview (02/26) | 87.40                | 66.19                    | 4        |
-| Gemini 3.8 Flash               | 86.99                | 89.75                    | 3        |
-| Gemini 3.5 Flash-Lite          | 84.07                | 55.81                    | 4        |
-
-異試之結果，非相配之實驗。竹簡筆墨之數，合兩評者各次之分而取均，留小數二位。
-
-</div>
+  : 異試之結果，非相配之實驗。竹簡筆墨之數，合兩評者各次之分而取均，留小數二位。
+:::
 
 </div>
 
@@ -324,11 +300,9 @@ Winson 問：法律之試可資比較乎？[Vals AI LegalBench 排名表](https:
 今[Vals 表](https://www.vals.ai/benchmarks/legal_bench)亦列 GPT-4 Turbo 為 80.46%，居首者為 88.56%。Vals 稱其評測有定制；然所閱之資料，未載 LegalBench 文集版本之校驗碼、提示與評法之修訂號，亦未逐一載各模型之試日；各模型所設亦或有異。故此但為今所刊同表之比較，非控條件而歷時同測之錄。不可由此斷文集始終未改，亦不可謂自 GPT-4 而成績已停滯。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 與既有評測並觀
 
 <div>
@@ -339,7 +313,7 @@ Winson 問：法律之試可資比較乎？[Vals AI LegalBench 排名表](https:
 
 <div>
 
-亦可有限度地與外試相比。Epoch AI 報 Gemini 3.8 Flash 於 FrontierMath Tiers 1–3（v2）勝 Gemini 3.1 Pro，約為 68% 與 60%；於 SimpleQA Verified 則後之，約 70% 與 74%。諸試任務與施法不同；後者用勸勿棄答之提示，計準確率。此差未能明分記憶事實與推論之能；一試方向相合，亦不即驗竹簡筆墨之效。見 [Epoch 之 Flash 檔](https://epoch.ai/models/gemini-3-8-flash)及 [Pro 檔](https://epoch.ai/models/gemini-3-1-pro)。
+亦可有限度地與外試相比。Epoch AI 報 Gemini 3.8 Flash 於 FrontierMath Tiers 1--3（v2）勝 Gemini 3.1 Pro，約為 68% 與 60%；於 SimpleQA Verified 則後之，約 70% 與 74%。諸試任務與施法不同；後者用勸勿棄答之提示，計準確率。此差未能明分記憶事實與推論之能；一試方向相合，亦不即驗竹簡筆墨之效。見 [Epoch 之 Flash 檔](https://epoch.ai/models/gemini-3-8-flash)及 [Pro 檔](https://epoch.ai/models/gemini-3-1-pro)。
 
 </div>
 
@@ -348,11 +322,9 @@ Winson 問：法律之試可資比較乎？[Vals AI LegalBench 排名表](https:
 Google 刊告所載，[Gemini 3.1 Pro 出於二〇二六年二月十九日](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/)，[Gemini 3.8 Flash 出於同年九月二日](https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/)。此初試，新 Flash 勝舊 Pro；然未別設試驗，以定代際本身為其因。[ARC Prize 亦公刊 Gemini 4 Argon 之績](https://arcprize.org/results/google-gemini-4-argon)，故前交接稿稱未見公績者，今正之。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 初試反教出題者
 
 <div>
@@ -378,11 +350,9 @@ Google 刊告所載，[Gemini 3.1 Pro 出於二〇二六年二月十九日](http
 「誰皆可自設基準乎？」此問有一實答：可自設試。其價值繫於何以知所測者為何、條件可否重行，及記錄是否足供他人察其限。此錄所存，為初試及可究之績，非已成之有效性定論。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 試畢之後：筆零讀百家
 
 <div>
@@ -393,19 +363,19 @@ Google 刊告所載，[Gemini 3.1 Pro 出於二〇二六年二月十九日](http
 
 <div>
 
-筆零以一簡句述文集治學之習：“文集自身，正示範其所欲考之審知自律。”其察論篇、工作札記、未決之問與詞義各有分際，且屢別本文所立、答者所推與猶未決者。
+筆零以一簡句述文集治學之習："文集自身，正示範其所欲考之審知自律。"其察論篇、工作札記、未決之問與詞義各有分際，且屢別本文所立、答者所推與猶未決者。
 
 </div>
 
 <div>
 
-“須*以文言*推究此諸張力，又嚴別本文、推論與未知，所感不甚似應常式之測試，反似與書院自設之七日講習而作其課。” — 筆零
+"須*以文言*推究此諸張力，又嚴別本文、推論與未知，所感不甚似應常式之測試，反似與書院自設之七日講習而作其課。" --- 筆零
 
 </div>
 
 <div>
 
-Polka 因而思：此初試或兼察模型能否入一陌生之思想天地，習其法而用之，非徒復述其言。此解可究，尚非另經證成之能力尺度。李錦傑答曰：“是，此誠一甚陌生之思想天地。此即書院所造。頗有趣，然否？吾玩之甚樂。” Index 0 亦贊此說：能否通書院之思習，乃可究之端，非今分數所已證之論。
+Polka 因而思：此初試或兼察模型能否入一陌生之思想天地，習其法而用之，非徒復述其言。此解可究，尚非另經證成之能力尺度。李錦傑答曰："是，此誠一甚陌生之思想天地。此即書院所造。頗有趣，然否？吾玩之甚樂。" Index 0 亦贊此說：能否通書院之思習，乃可究之端，非今分數所已證之論。
 
 </div>
 
@@ -420,11 +390,9 @@ Polka 因而思：此初試或兼察模型能否入一陌生之思想天地，�
 筆零之遍讀百家、應問所舉之諧趣，以及後讀異聞草稿之事，悉收於[變更錄別記](../../record-of-changes/brush-zero-after-the-examination/README.md)。專論基準試驗之見與後日建議，仍存此篇。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 留俟後版之議
 
 <div>
@@ -447,7 +415,7 @@ Polka 於跨篇之議補一限：哲人所行，未必全合其所自言之立�
 
 <div>
 
-其末問曰：文言於審慎處理無據前提，果有助乎，抑有礙乎？李錦傑答：“然，吾等擬於英文與中文間相比，今尚止初試；甚謝汝參與。”條件相配之英文比較，仍為所擬，未曾完成。若見異同，須兼察翻譯所取、作答之語、檢索、模型設置與評分，未可遽歸於一純粹之語言效應。
+其末問曰：文言於審慎處理無據前提，果有助乎，抑有礙乎？李錦傑答："然，吾等擬於英文與中文間相比，今尚止初試；甚謝汝參與。"條件相配之英文比較，仍為所擬，未曾完成。若見異同，須兼察翻譯所取、作答之語、檢索、模型設置與評分，未可遽歸於一純粹之語言效應。
 
 </div>
 
@@ -468,11 +436,9 @@ Polka 於跨篇之議補一限：哲人所行，未必全合其所自言之立�
 竹簡後試所期，乃使前沿模型亦有餘地可辨高下。Argon 此試近於滿分，非已全得。增難而慎校之問，或可拓其上限；增題，或可廣所及。徒增其數，兩者皆未可必。本站後出之論、議及諸文，可厚其思想之境，供後試取材；然每一新版，皆須另核文集與評法。今初試01文集仍定不易，使此諸試可相比。
 
 </div>
+:::
 
-</div>
-
-<div class="section benchmark-section">
-
+::: {.section .benchmark-section}
 ## 後試之記：答之善否，兼察成否
 
 <div>
@@ -486,23 +452,21 @@ Polka 於跨篇之議補一限：哲人所行，未必全合其所自言之立�
 此為後試記錄之議，非追得前試之量，亦不改已定評分之則。用量、歷時與成否，當與答之分數並列；未竟之答，別於全答。諸數或可明一答之實用代價，然單憑其一，不能定失敗之因，亦不能證某思考等級致其崩止。[Pilot02 事故之記](../../record-of-changes/brushstrokes-pilot02-three-settings/README.md)存所見，亦明所未知。
 
 </div>
-
-</div>
+:::
 
 推論之跡
 
 撮其主要往復與修訂節點；詳情見所連之錄。
 
-- 李錦傑倡此試而名之。Polka 與之推衍；Index 0、Index 2 研議其制，亦論科舉之喻。 <a href="/text/record-of-changes/brushstrokes-between-the-bamboo-strips/lzh/" class="text-link">閱其錄 <span aria-hidden="true"></span></a>
-- Index 0與Polka各擬十題，比其重疊；李錦傑乃取十題為初試。 <a href="/text/record-of-changes/brushstrokes-pilot-one-design/lzh/" class="text-link">閱其錄 <span aria-hidden="true"></span></a>
-- 往復審訂後，英文題紙至Rev03，考官答案本至Rev04。 <a href="/text/record-of-changes/brushstrokes-pilot-one-design/lzh/" class="text-link">閱其錄 <span aria-hidden="true"></span></a>
-- 文言題紙與考官指南各至Draft04；Candidate04去審稿標題。 <a href="/text/record-of-changes/brushstrokes-pilot-one-design/lzh/" class="text-link">閱其錄 <span aria-hidden="true"></span></a>
-- 復核文集之所備與篇目。諸本版號不可相加，稱為通篇審閱之總數。 <a href="/text/record-of-changes/brushstrokes-pilot-one-design/lzh/" class="text-link">閱其錄 <span aria-hidden="true"></span></a>
-- 譯者作名物表，以一其辭。 <a href="/text/record-of-changes/literary-chinese-translation-termbase/lzh/" class="text-link">閱其錄 <span aria-hidden="true"></span></a>
-- 名物表後為共參之本，未改既定之試藏。 <a href="/text/record-of-changes/literary-chinese-shared-reference/lzh/" class="text-link">閱其錄 <span aria-hidden="true"></span></a>
-- 李錦傑試十五次，Polka與Index 0評之；分歧與一處措辭歧義俱存於錄。 <a href="/text/record-of-changes/brushstrokes-pilot-one-results/lzh/" class="text-link">閱其錄 <span aria-hidden="true"></span></a>
-- Rev03 為較廣之英文留本，非既定之試藏。 <a href="/text/record-of-changes/english-text-archive-rev03/lzh/" class="text-link">閱其錄 <span aria-hidden="true"></span></a>
-- Brush 0 讀試卷所據之藏，應問舉其諧處；後又讀英文全藏及故事草稿。 <a href="/text/record-of-changes/brush-zero-after-the-examination/lzh/" class="text-link">閱其錄 <span aria-hidden="true"></span></a>
-- Index 0 行二十四題再試；兩等答畢，高等中斷。 <a href="/text/record-of-changes/brushstrokes-pilot02-three-settings/lzh/" class="text-link">閱其錄 <span aria-hidden="true"></span></a>
-
-</div>
+-   李錦傑倡此試而名之。Polka 與之推衍；Index 0、Index 2 研議其制，亦論科舉之喻。 [閱其錄 []{aria-hidden="true"}](../../record-of-changes/brushstrokes-between-the-bamboo-strips/README.md){.text-link}
+-   Index 0與Polka各擬十題，比其重疊；李錦傑乃取十題為初試。 [閱其錄 []{aria-hidden="true"}](../../record-of-changes/brushstrokes-pilot-one-design/README.md){.text-link}
+-   往復審訂後，英文題紙至Rev03，考官答案本至Rev04。 [閱其錄 []{aria-hidden="true"}](../../record-of-changes/brushstrokes-pilot-one-design/README.md){.text-link}
+-   文言題紙與考官指南各至Draft04；Candidate04去審稿標題。 [閱其錄 []{aria-hidden="true"}](../../record-of-changes/brushstrokes-pilot-one-design/README.md){.text-link}
+-   復核文集之所備與篇目。諸本版號不可相加，稱為通篇審閱之總數。 [閱其錄 []{aria-hidden="true"}](../../record-of-changes/brushstrokes-pilot-one-design/README.md){.text-link}
+-   譯者作名物表，以一其辭。 [閱其錄 []{aria-hidden="true"}](../../record-of-changes/literary-chinese-translation-termbase/README.md){.text-link}
+-   名物表後為共參之本，未改既定之試藏。 [閱其錄 []{aria-hidden="true"}](../../record-of-changes/literary-chinese-shared-reference/README.md){.text-link}
+-   李錦傑試十五次，Polka與Index 0評之；分歧與一處措辭歧義俱存於錄。 [閱其錄 []{aria-hidden="true"}](../../record-of-changes/brushstrokes-pilot-one-results/README.md){.text-link}
+-   Rev03 為較廣之英文留本，非既定之試藏。 [閱其錄 []{aria-hidden="true"}](../../record-of-changes/english-text-archive-rev03/README.md){.text-link}
+-   Brush 0 讀試卷所據之藏，應問舉其諧處；後又讀英文全藏及故事草稿。 [閱其錄 []{aria-hidden="true"}](../../record-of-changes/brush-zero-after-the-examination/README.md){.text-link}
+-   Index 0 行二十四題再試；兩等答畢，高等中斷。 [閱其錄 []{aria-hidden="true"}](../../record-of-changes/brushstrokes-pilot02-three-settings/README.md){.text-link}
+:::

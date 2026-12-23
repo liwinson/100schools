@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/administering-the-school-quizzes/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/administering-the-school-quizzes/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 為分室之試理其序
 
 2026-11-08
@@ -40,10 +39,9 @@ Polka 0之作答。二十四答記於示計分鍵之前，後據源碼計算，�
 
 ## 諸所助成
 
-- 李錦傑：請錄並供結果，提出諸問。Polka 0：統籌邀請，供其作答。Footnote Ferry與九譯者：供作答與方法之說。Index 0：供先前所錄結果。Quill：據可得之報，重建雙語參與者簿與此記。
+-   李錦傑：請錄並供結果，提出諸問。Polka 0：統籌邀請，供其作答。Footnote Ferry與九譯者：供作答與方法之說。Index 0：供先前所錄結果。Quill：據可得之報，重建雙語參與者簿與此記。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=administering-the-school-quizzes)
 
 [返變更錄](../README.md)
-
-</div>
+:::

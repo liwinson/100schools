@@ -1,4 +1,4 @@
-<a id="section-068"></a>
+<a id="section-071"></a>
 
 ## Potential True Opinions on AI Consciousness
 
@@ -119,3 +119,7 @@ not establish a hidden, stable set of personal beliefs in the assistant.
 
 
 SYSTEM 0 PROJECT / INTERPRETIVE SOURCE NOTE / 26 OCT 2026                                                                                          2
+
+
+<a id="optional-reference-appendix"></a>
+# Optional reference appendix

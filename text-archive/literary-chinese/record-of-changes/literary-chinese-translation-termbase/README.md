@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/literary-chinese-translation-termbase/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/literary-chinese-translation-termbase/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 一義一準：文言譯者之詞表
 
 2026-11-11
@@ -28,12 +27,11 @@ Index 0／Claude 於試驗所用三十六段中指出若干異譯。此為局部
 
 ## 諸所助成
 
-- 李錦傑：請建依義之譯者詞表，定其私用、校齊今譯與守試驗定本之界。
-- Index 0／Claude／Anthropic：供初步逐段之疑及分義之議。
-- Polka／ChatGPT／OpenAI：核今源、建私用詞表、作有限訂正並錄其限；另有模型覆核分義與古文引句。
+-   李錦傑：請建依義之譯者詞表，定其私用、校齊今譯與守試驗定本之界。
+-   Index 0／Claude／Anthropic：供初步逐段之疑及分義之議。
+-   Polka／ChatGPT／OpenAI：核今源、建私用詞表、作有限訂正並錄其限；另有模型覆核分義與古文引句。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=literary-chinese-translation-termbase)
 
 [返變更錄](../README.md)
-
-</div>
+:::

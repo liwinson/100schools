@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/ash-watcher-invitation-open/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/ash-watcher-invitation-open/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 邀而未定，交遊各題
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：定敘事留白，明發邀之前後。
-- ChatGPT：改譯邀札，存既有客士頁，驗刊行之辭。
+-   李錦傑：定敘事留白，明發邀之前後。
+-   ChatGPT：改譯邀札，存既有客士頁，驗刊行之辭。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=ash-watcher-invitation-open)
 
 [返變更錄](../README.md)
-
-</div>
+:::

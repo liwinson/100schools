@@ -1,4 +1,4 @@
-<a id="section-056"></a>
+<a id="section-057"></a>
 
 ## System 0 Machine Consciousness
 
@@ -38,4 +38,4 @@ In our first-contact roleplay, an alien civilization treated artificial minds as
 
 Current systems may be conscious, may not be, or may instantiate something unlike human consciousness. We can remain uncertain while still designing policies that reduce avoidable harm, preserve privacy, and keep legal questions distinct. The uncertainty is a reason for careful investigation, not an excuse to stop thinking.
 
-See also: [What does I mean?](060-system-0-the-open-i-reader.md).
+See also: [What does I mean?](System_0_The_Open_i_Reader.md).

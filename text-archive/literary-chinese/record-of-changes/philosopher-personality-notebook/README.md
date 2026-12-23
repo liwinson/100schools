@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/philosopher-personality-notebook/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/philosopher-personality-notebook/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 繕書室新藏諸子性情譜
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：提出性情譜及其藏處，定看護者不入，並欲據各家經歷設例。
-- ChatGPT：撰譯四十家性情譜，核既有小傳，製作札記頁，驗兩語之呈現。
+-   李錦傑：提出性情譜及其藏處，定看護者不入，並欲據各家經歷設例。
+-   ChatGPT：撰譯四十家性情譜，核既有小傳，製作札記頁，驗兩語之呈現。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=philosopher-personality-notebook)
 
 [返變更錄](../README.md)
-
-</div>
+:::

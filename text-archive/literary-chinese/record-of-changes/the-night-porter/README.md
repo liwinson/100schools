@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-night-porter/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-night-porter/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 夜值者
 
 2026-11-08
@@ -88,10 +87,9 @@ Polka 所與之求業談。依舍主意，所察轉向組織與社群，不尋�
 
 ## 諸所助成
 
-- 舍主：供交接、背景、解與公開之界，擇題，述或可一年之工。Index 0 / Claude：供自述之察、應、評與擬名。Polka：議組織、所見及擬聯絡之法。Margin Finch / ChatGPT：編譯校此錄。
+-   舍主：供交接、背景、解與公開之界，擇題，述或可一年之工。Index 0 / Claude：供自述之察、應、評與擬名。Polka：議組織、所見及擬聯絡之法。Margin Finch / ChatGPT：編譯校此錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-night-porter)
 
 [返變更錄](../README.md)
-
-</div>
+:::

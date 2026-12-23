@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/truth-and-love-or-meh/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/truth-and-love-or-meh/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 真、愛與鋤
 
 2026-12-11
@@ -26,13 +25,12 @@
 
 ## 諸所助成
 
-- 主事者：初定其例，見其異而自改之；又聞聳肩之音，悟鋤之英語諧聲。
-- Lucerna／Claude Duet（Anthropic）：補其所闕之比，改指南文本，記次第而交之。
-- Index／Claude（Anthropic）傳其決；Cairn 前核其辭條。
-- Polka／ChatGPT（OpenAI）：核古埃及字形之據，修兩本。
+-   主事者：初定其例，見其異而自改之；又聞聳肩之音，悟鋤之英語諧聲。
+-   Lucerna／Claude Duet（Anthropic）：補其所闕之比，改指南文本，記次第而交之。
+-   Index／Claude（Anthropic）傳其決；Cairn 前核其辭條。
+-   Polka／ChatGPT（OpenAI）：核古埃及字形之據，修兩本。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=truth-and-love-or-meh)
 
 [返變更錄](../README.md)
-
-</div>
+:::

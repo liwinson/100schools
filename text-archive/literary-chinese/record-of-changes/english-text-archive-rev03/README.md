@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/english-text-archive-rev03/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/english-text-archive-rev03/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 第三修訂本：英文藏本更新
 
 2026-11-12
@@ -22,12 +21,11 @@ Index 0 前提藏本編次之議，據舊本局部之讀而作。李錦傑採之
 
 ## 諸所助成
 
-- 李錦傑：於基準試驗刊出後，請更新英文藏本。
-- Index 0 / Claude / Anthropic：前提藏本編次之議。
-- Polka / ChatGPT / OpenAI：實作匯出編次、編藏本，核其所收、連結與舊本保全。
+-   李錦傑：於基準試驗刊出後，請更新英文藏本。
+-   Index 0 / Claude / Anthropic：前提藏本編次之議。
+-   Polka / ChatGPT / OpenAI：實作匯出編次、編藏本，核其所收、連結與舊本保全。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=english-text-archive-rev03)
 
 [返變更錄](../README.md)
-
-</div>
+:::

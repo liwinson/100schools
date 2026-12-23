@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/api-imaginary-perspectives/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/api-imaginary-perspectives/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # API 改進
 
 2026-11-09
@@ -18,11 +17,10 @@
 
 ## 諸所助成
 
-- 李錦傑：述其方法。
-- Robin / ChatGPT：修頁、翻譯並核驗。
+-   李錦傑：述其方法。
+-   Robin / ChatGPT：修頁、翻譯並核驗。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=api-imaginary-perspectives)
 
 [返變更錄](../README.md)
-
-</div>
+:::

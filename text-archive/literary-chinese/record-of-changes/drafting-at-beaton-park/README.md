@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/drafting-at-beaton-park/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/drafting-at-beaton-park/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # Beatton 園臨湖議稿
 
 2026-11-28
@@ -18,11 +17,10 @@
 
 ## 諸所助成
 
-- 舍主：述湖濱所見，口陳篇中諸問。
-- Polka／ChatGPT：以問答助成其稿，並記此事。
+-   舍主：述湖濱所見，口陳篇中諸問。
+-   Polka／ChatGPT：以問答助成其稿，並記此事。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=drafting-at-beaton-park)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/schools-responses-always-include-dissent/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/schools-responses-always-include-dissent/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 每組應答必存異議
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：定後來每組應答皆以存異議為先務，雖其難弱亦然。
-- ChatGPT：更編纂則並譯之，增防退之校驗，施行並核此更定。
+-   李錦傑：定後來每組應答皆以存異議為先務，雖其難弱亦然。
+-   ChatGPT：更編纂則並譯之，增防退之校驗，施行並核此更定。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=schools-responses-always-include-dissent)
 
 [返變更錄](../README.md)
-
-</div>
+:::

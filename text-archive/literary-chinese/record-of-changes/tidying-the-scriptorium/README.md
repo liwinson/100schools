@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/tidying-the-scriptorium/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/tidying-the-scriptorium/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 再整書房
 
 2026-11-27
@@ -26,11 +25,10 @@ Winson 欲去書房之冗：各類各有所，欲讀則入其頁，毋使篇篇�
 
 ## 諸所助成
 
-- Winson：定其所整，逐次閱之，決末式及巡校之目。
-- Polka／ChatGPT：重編諸頁，作而驗其版式，並以二語記其事。
+-   Winson：定其所整，逐次閱之，決末式及巡校之目。
+-   Polka／ChatGPT：重編諸頁，作而驗其版式，並以二語記其事。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=tidying-the-scriptorium)
 
 [返變更錄](../README.md)
-
-</div>
+:::

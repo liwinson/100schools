@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/dissent/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/dissent/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 容異議之地
 
 2026-11-05
@@ -16,13 +15,12 @@
 
 ## 諸所助成
 
-- 編者：李錦傑。
-- 異議：錘。Claude草之；ChatGPT修之。
-- 室無人、穀成：初稿由 Claude撰；ChatGPT修之。
-- ChatGPT：將傳記、肖像及異議置於網站。
+-   編者：李錦傑。
+-   異議：錘。Claude草之；ChatGPT修之。
+-   室無人、穀成：初稿由 Claude撰；ChatGPT修之。
+-   ChatGPT：將傳記、肖像及異議置於網站。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=dissent)
 
 [返變更錄](../README.md)
-
-</div>
+:::

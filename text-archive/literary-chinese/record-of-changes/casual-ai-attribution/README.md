@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/casual-ai-attribution/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/casual-ai-attribution/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 名從眾稱，功各具記
 
 2026-11-06
@@ -16,10 +15,9 @@
 
 ## 諸所助成
 
-- ChatGPT：簡署功之名，更其通則，譯此新記，並核各所貢之實與原文未改。
+-   ChatGPT：簡署功之名，更其通則，譯此新記，並核各所貢之實與原文未改。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=casual-ai-attribution)
 
 [返變更錄](../README.md)
-
-</div>
+:::

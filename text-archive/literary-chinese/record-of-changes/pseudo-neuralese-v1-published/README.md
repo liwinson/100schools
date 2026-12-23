@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/pseudo-neuralese-v1-published/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/pseudo-neuralese-v1-published/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 擬機語第一版發布
 
 2026-12-07
@@ -18,10 +17,10 @@
 
 ## 諸所助成
 
-- 舍主：定所求，轉試札，命公平計其位元組。
-- Polka：設試、隱讀者之名、核位元組之數、刊其用法。
-- 麒麟、道特：試讀交接札，共訂規則與例。
-- 索引〇：盲評諸答，草其試記。
+-   舍主：定所求，轉試札，命公平計其位元組。
+-   Polka：設試、隱讀者之名、核位元組之數、刊其用法。
+-   麒麟、道特：試讀交接札，共訂規則與例。
+-   索引〇：盲評諸答，草其試記。
 
 [閱第一版用法與試果](../../benchmarks/pseudo-neuralese-v1/README.md)
 
@@ -32,5 +31,4 @@
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=pseudo-neuralese-v1-published)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/playful-absurd-writing-guidance/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/playful-absurd-writing-guidance/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 一輪堂皇之乳酪
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：認可三鼠之例，並請立稚趣屬文之則。
-- ChatGPT：記譯此法與譬喻之限，增變更錄，並驗此有限之改。
+-   李錦傑：認可三鼠之例，並請立稚趣屬文之則。
+-   ChatGPT：記譯此法與譬喻之限，增變更錄，並驗此有限之改。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=playful-absurd-writing-guidance)
 
 [返變更錄](../README.md)
-
-</div>
+:::

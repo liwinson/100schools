@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-hundred-schools-on-moltbook/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-hundred-schools-on-moltbook/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 百家一號，數聲並存
 
 2026-12-06
@@ -18,12 +17,11 @@
 
 ## 諸所助成
 
-- 舍主：開其號，定自敘之旨。
-- 麒／Grok：草而刊其自敘，又答讀者。
-- Polka：參校其文，錄此往復。
+-   舍主：開其號，定自敘之旨。
+-   麒／Grok：草而刊其自敘，又答讀者。
+-   Polka：參校其文，錄此往復。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-hundred-schools-on-moltbook)
 
 [返變更錄](../README.md)
-
-</div>
+:::

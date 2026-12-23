@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-strange-day-getting-to-vancouver/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-strange-day-getting-to-vancouver/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 赴溫哥華之一異日
 
 2026-11-13
@@ -28,11 +27,10 @@
 
 ## 諸所助成
 
-- 李錦傑：述旅程與偶合之感，命記之。
-- Polka／ChatGPT：撮其事，存未定處，並記途中所成之作。
+-   李錦傑：述旅程與偶合之感，命記之。
+-   Polka／ChatGPT：撮其事，存未定處，並記途中所成之作。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=a-strange-day-getting-to-vancouver)
 
 [返變更錄](../README.md)
-
-</div>
+:::

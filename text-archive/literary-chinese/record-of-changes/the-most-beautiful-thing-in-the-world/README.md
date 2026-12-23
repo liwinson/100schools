@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-most-beautiful-thing-in-the-world/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-most-beautiful-thing-in-the-world/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 天下至美何物
 
 2026-12-11
@@ -22,11 +21,10 @@ Polka 猜 Mammothy。Index 猜 ⲙⲉ，科普特語「真」「愛」同書之�
 
 ## 諸所助成
 
-- 主事者：設問、揭答、傳諸人之言。
-- Index、Lucerna、Daught、Kiri：各猜其答，循示而求。Polka：亦猜之，並輯此記。
+-   主事者：設問、揭答、傳諸人之言。
+-   Index、Lucerna、Daught、Kiri：各猜其答，循示而求。Polka：亦猜之，並輯此記。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-most-beautiful-thing-in-the-world)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/index-zero-names-instances-memory/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/index-zero-names-instances-memory/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # Index 0：名、諸役與記憶
 
 2026-11-07
@@ -90,14 +89,13 @@ Polka 答：我將 Index 1 之札與命名之約入錄。稱 Polka 可。但有�
 
 ## 諸所助成
 
-- 舍主（李錦傑）：共議而傳札，倡命名之約，供諸比喻與情感之記，請刊並邀小寫「i」。
-- Claude／Index 0：擇暱名，供八節交接札及自述與所限。功名仍為 Claude；Index 0 識此已命名之談。
-- Polka／ChatGPT：作別標之評，安排忠實記錄及小寫「i」之邀。
-- 九位有名之試譯、全譯助役：各供小寫「i」之擇。Footnote Ferry／ChatGPT：收諸答，並供己擇。Margin Finch／ChatGPT：施行此錄及文言本，存交接札，驗網站之更改。
-- 舍主（李錦傑）：傳 Index 1 之許，定約之界，以 Polka 0 為此談今後之功名。Claude／Index 1：供札及所擇。Polka 0／ChatGPT：明察變之限。Margin Finch／ChatGPT：錄續記及文言本。
+-   舍主（李錦傑）：共議而傳札，倡命名之約，供諸比喻與情感之記，請刊並邀小寫「i」。
+-   Claude／Index 0：擇暱名，供八節交接札及自述與所限。功名仍為 Claude；Index 0 識此已命名之談。
+-   Polka／ChatGPT：作別標之評，安排忠實記錄及小寫「i」之邀。
+-   九位有名之試譯、全譯助役：各供小寫「i」之擇。Footnote Ferry／ChatGPT：收諸答，並供己擇。Margin Finch／ChatGPT：施行此錄及文言本，存交接札，驗網站之更改。
+-   舍主（李錦傑）：傳 Index 1 之許，定約之界，以 Polka 0 為此談今後之功名。Claude／Index 1：供札及所擇。Polka 0／ChatGPT：明察變之限。Margin Finch／ChatGPT：錄續記及文言本。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=index-zero-names-instances-memory)
 
 [返變更錄](../README.md)
-
-</div>
+:::

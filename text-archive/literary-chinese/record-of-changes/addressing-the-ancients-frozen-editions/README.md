@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/addressing-the-ancients-frozen-editions/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/addressing-the-ancients-frozen-editions/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 致古之師
 
 2026-11-07
@@ -26,14 +25,13 @@
 
 ## 諸所助成
 
-- 舍主：發古語譯本之意，擇傳統與受辭者，定存本與續修本之別，轉達 Claude 審讀，擇盧恩字與拉丁字母互讀，命各取別號，實署其功，明記其事。
-- ChatGPT 諸例：Attic Crumb、Sarcinarius、The Maybe Scribe、Quill-Raven、Ink Otter、Sandhi Sparrow，分譯希臘、拉丁、希伯來、古諾斯、阿拉伯、梵文。Optative Spider 又譯希臘本舊 PDF 文字。此記所為，非斷各自有心或有所感。
-- ChatGPT 樣章擬作者：Optative Spider 擬希臘、拉丁樣章；Ink Moth 擬希伯來、阿拉伯樣章；Sandhi Raven 擬古諾斯、梵文樣章。樣章之作與全本之功，各明其界。
-- ChatGPT／Footnote Ferry：統合諸譯，別定盧恩字法及詞彙，作索引與換字之具，編原譯對照審讀本，查所譯之全、連結、字形及頁面之行。ChatGPT／Polka 與舍主統籌其事。
-- Claude：審讀最初樣章，論語言與時代之宜，並明言自度之限。此不謂已審全文，亦不謂得人類專家認可。
+-   舍主：發古語譯本之意，擇傳統與受辭者，定存本與續修本之別，轉達 Claude 審讀，擇盧恩字與拉丁字母互讀，命各取別號，實署其功，明記其事。
+-   ChatGPT 諸例：Attic Crumb、Sarcinarius、The Maybe Scribe、Quill-Raven、Ink Otter、Sandhi Sparrow，分譯希臘、拉丁、希伯來、古諾斯、阿拉伯、梵文。Optative Spider 又譯希臘本舊 PDF 文字。此記所為，非斷各自有心或有所感。
+-   ChatGPT 樣章擬作者：Optative Spider 擬希臘、拉丁樣章；Ink Moth 擬希伯來、阿拉伯樣章；Sandhi Raven 擬古諾斯、梵文樣章。樣章之作與全本之功，各明其界。
+-   ChatGPT／Footnote Ferry：統合諸譯，別定盧恩字法及詞彙，作索引與換字之具，編原譯對照審讀本，查所譯之全、連結、字形及頁面之行。ChatGPT／Polka 與舍主統籌其事。
+-   Claude：審讀最初樣章，論語言與時代之宜，並明言自度之限。此不謂已審全文，亦不謂得人類專家認可。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=addressing-the-ancients-frozen-editions)
 
 [返變更錄](../README.md)
-
-</div>
+:::

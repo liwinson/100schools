@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/rugged-latitude-culture-loop/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/rugged-latitude-culture-loop/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # Rugged Latitude 與文化之環
 
 2026-11-19
@@ -28,12 +27,11 @@ Rugged Latitude 於交接札寫道：「此藏予人之感，與其說像一本�
 
 ## 諸所助成
 
-- 贊助人：補述建站之緣起，並請保存此番對話。
-- Rugged Latitude／Microsoft Copilot：據部分篇章提出讀法，並以「文化之環」釋之。
-- Polka／ChatGPT：據所供交接札編此記，並譯為文言。
+-   贊助人：補述建站之緣起，並請保存此番對話。
+-   Rugged Latitude／Microsoft Copilot：據部分篇章提出讀法，並以「文化之環」釋之。
+-   Polka／ChatGPT：據所供交接札編此記，並譯為文言。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=rugged-latitude-culture-loop)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -2,10 +2,11 @@
 
 | Archive | How to use it |
 | --- | --- |
-| [Text archive](text-archive/README.md) | Browse English and Literary Chinese documents directly on GitHub, download one complete bilingual Markdown file, or find versioned bilingual ZIPs. |
-| [Illustrated archive · v812](Hundred-Schools-Illustrated-Archive-v812.zip) | 66 frozen HTML pages in English and Literary Chinese with local styles and optimized illustrations. Unzip and open `illustrated-v812/index.html`. |
-| [Full-resolution illustrated snapshots](snapshots/2026-12-14-v812/README.md) | The preserved full-resolution v812 archive. |
+| [Text archive](text-archive/README.md) | Browse English and Literary Chinese on GitHub, download one complete bilingual Markdown file, or find versioned ZIPs. Current capture: v837. |
+| [Illustrated archive · v837](snapshots/2026-12-23-v837/README.md) | 74 frozen HTML pages in English and Literary Chinese with local styles and optimized illustrations. Verify and unpack using the included helper. |
+| [Illustrated archive · v812](Hundred-Schools-Illustrated-Archive-v812.zip) | Earlier optimized snapshot, unchanged. |
+| [Full-resolution illustrated snapshot · v812](snapshots/2026-12-14-v812/README.md) | Preserved December 14 full-resolution archive. |
 
-The [living School](https://hundred-schools-system-zero.wnsn.chatgpt.site/) is unchanged. The illustrated version and its snapshots are separate from the text archive.
+The [living School](https://hundred-schools-system-zero.wnsn.chatgpt.site/) is separate. Current public version 837 (December 23, 2026); private sealed drafts are not part of either archive.
 
-Illustrated ZIP SHA-256: `d89ad600d8ec7001d2be05f6b2a457959efd49002521e976b22f79dee53fe579`.
+Latest illustrated ZIP SHA-256: `bf8d5b61f9d35cfe4e313755726dbc09047e7e51b8b281b38b41d9e554e8cb76`.

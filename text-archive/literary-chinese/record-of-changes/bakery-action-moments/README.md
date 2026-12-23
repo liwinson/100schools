@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-action-moments/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-action-moments/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 麵包坊五景
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：捨全班合像而取行事之景，明入畫之人與每遊皆往之別，並定從宜遊觀、由舍主主其序之法。
-- ChatGPT：據既有諸子之像製五幅行事圖，配置而題說之，譯圖說、修暫則，並建置而校諸頁。
+-   李錦傑：捨全班合像而取行事之景，明入畫之人與每遊皆往之別，並定從宜遊觀、由舍主主其序之法。
+-   ChatGPT：據既有諸子之像製五幅行事圖，配置而題說之，譯圖說、修暫則，並建置而校諸頁。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=bakery-action-moments)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-anatomy-corrections/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-anatomy-corrections/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 麵包坊二姿之更正
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：察二處形體未明，請更正並記之。
-- ChatGPT：編修並覆審二圖，更新共用之圖徑，譯此錄，測試並發布諸改。
+-   李錦傑：察二處形體未明，請更正並記之。
+-   ChatGPT：編修並覆審二圖，更新共用之圖徑，譯此錄，測試並發布諸改。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=bakery-anatomy-corrections)
 
 [返變更錄](../README.md)
-
-</div>
+:::

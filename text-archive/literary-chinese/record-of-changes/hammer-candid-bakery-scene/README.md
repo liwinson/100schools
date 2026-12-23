@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/hammer-candid-bakery-scene/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/hammer-candid-bakery-scene/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 錘偶入畫之一刻
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：指出姿勢不可行、諸面一律歡笑之失，請別作新圖，並定全作情態與布景之法。
-- ChatGPT：生成並覆審錘與穀成之新景，置圖並譯圖辭與說明，記通用之法而譯之，測試並發布此次更定。
+-   李錦傑：指出姿勢不可行、諸面一律歡笑之失，請別作新圖，並定全作情態與布景之法。
+-   ChatGPT：生成並覆審錘與穀成之新景，置圖並譯圖辭與說明，記通用之法而譯之，測試並發布此次更定。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=hammer-candid-bakery-scene)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/caretakers-family/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/caretakers-family/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 學舍中一家之居
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：創人物與家事，定語氣、圖集之制及類名。
-- ChatGPT：撰譯小傳及短介，生成並審視九圖，實作別類與圖集，核其不入諸子名錄。
+-   李錦傑：創人物與家事，定語氣、圖集之制及類名。
+-   ChatGPT：撰譯小傳及短介，生成並審視九圖，實作別類與圖集，核其不入諸子名錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=caretakers-family)
 
 [返變更錄](../README.md)
-
-</div>
+:::

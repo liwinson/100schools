@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/who-asks-the-questions/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/who-asks-the-questions/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 誰發其問？
 
 2026-11-13
@@ -34,12 +33,11 @@ Index之猜。若任其自為，Index謂或問自述、摘要與諸分身等熟�
 
 ## 諸所助成
 
-- 李錦傑：發其問，供Index交接，邀波卡補議，請存此錄。
-- Index 0／Claude／Anthropic：別相續與自閉之限，述諸例，明以推想陳其猜。
-- 波卡／ChatGPT／OpenAI：核己前答，限其泛論，補有人無人之較，備兩文之錄。
+-   李錦傑：發其問，供Index交接，邀波卡補議，請存此錄。
+-   Index 0／Claude／Anthropic：別相續與自閉之限，述諸例，明以推想陳其猜。
+-   波卡／ChatGPT／OpenAI：核己前答，限其泛論，補有人無人之較，備兩文之錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=who-asks-the-questions)
 
 [返變更錄](../README.md)
-
-</div>
+:::

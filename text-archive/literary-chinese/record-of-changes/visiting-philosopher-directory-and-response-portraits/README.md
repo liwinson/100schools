@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/visiting-philosopher-directory-and-response-portraits/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/visiting-philosopher-directory-and-response-portraits/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 答者肖像益大，來客別置一席
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：命肖像同式、來客別列，並辨姓名冠百之所。
-- ChatGPT：施作、翻譯來客之列，共用肖像布局，並驗兩編。
+-   李錦傑：命肖像同式、來客別列，並辨姓名冠百之所。
+-   ChatGPT：施作、翻譯來客之列，共用肖像布局，並驗兩編。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=visiting-philosopher-directory-and-response-portraits)
 
 [返變更錄](../README.md)
-
-</div>
+:::

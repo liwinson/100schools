@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/learned-and-in-view-investigation/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/learned-and-in-view-investigation/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 所學，抑在目？
 
 2026-11-09
@@ -16,12 +15,11 @@
 
 ## 諸所助成
 
-- 李錦傑：提出示證性之聯想，並問憶得與所學之別。
-- Index 0：提出所學、來源標記之配比與在目。
-- ChatGPT（頁邊鷺）：存札而譯之；未另核外據。
+-   李錦傑：提出示證性之聯想，並問憶得與所學之別。
+-   Index 0：提出所學、來源標記之配比與在目。
+-   ChatGPT（頁邊鷺）：存札而譯之；未另核外據。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=learned-and-in-view-investigation)
 
 [返變更錄](../README.md)
-
-</div>
+:::

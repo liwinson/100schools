@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-question-that-gets-people-talking/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-question-that-gets-people-talking/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 一問而人語開
 
 2026-11-08
@@ -46,10 +45,9 @@
 
 ## 諸所助成
 
-- 舍主述諸事，明其所見之相通，請存於錄。Margin Finch／ChatGPT 編次、隱名、譯文並校驗。
+-   舍主述諸事，明其所見之相通，請存於錄。Margin Finch／ChatGPT 編次、隱名、譯文並校驗。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=a-question-that-gets-people-talking)
 
 [返變更錄](../README.md)
-
-</div>
+:::

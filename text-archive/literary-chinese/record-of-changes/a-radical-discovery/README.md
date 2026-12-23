@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-radical-discovery/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-radical-discovery/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 名中之人
 
 2026-11-06
@@ -16,12 +15,11 @@
 
 ## 諸所助成
 
-- 李錦傑：察己手書之名兼用二體，傳Claude之答，請存往復之語。
-- Claude：作人旁之謔，兼以莊子與魚為喻。
-- ChatGPT：共議字形，添錘之諧語，錄其往復而譯之。
+-   李錦傑：察己手書之名兼用二體，傳Claude之答，請存往復之語。
+-   Claude：作人旁之謔，兼以莊子與魚為喻。
+-   ChatGPT：共議字形，添錘之諧語，錄其往復而譯之。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=a-radical-discovery)
 
 [返變更錄](../README.md)
-
-</div>
+:::

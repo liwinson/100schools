@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/remembering-checking-records-and-guessing/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/remembering-checking-records-and-guessing/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 記憶、檢錄與推測
 
 2026-11-08
@@ -34,10 +33,9 @@
 
 ## 諸所助成
 
-- 舍主：察其習、倡通約、擇次篇之題。Polka 與 Index 0：共成指引。Margin Finch / ChatGPT：編譯施行紀錄及諸頁。
+-   舍主：察其習、倡通約、擇次篇之題。Polka 與 Index 0：共成指引。Margin Finch / ChatGPT：編譯施行紀錄及諸頁。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=remembering-checking-records-and-guessing)
 
 [返變更錄](../README.md)
-
-</div>
+:::

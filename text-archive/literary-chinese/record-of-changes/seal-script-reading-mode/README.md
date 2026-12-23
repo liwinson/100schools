@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/seal-script-reading-mode/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/seal-script-reading-mode/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 一鈕三讀
 
 2026-12-03
@@ -18,11 +17,10 @@
 
 ## 諸所助成
 
-- 舍主：擇厚畫之篆，復簡易之譯鈕。
-- Polka：作試頁，成轉換之用，驗其三式。
+-   舍主：擇厚畫之篆，復簡易之譯鈕。
+-   Polka：作試頁，成轉換之用，驗其三式。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=seal-script-reading-mode)
 
 [返變更錄](../README.md)
-
-</div>
+:::

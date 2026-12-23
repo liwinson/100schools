@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/asking-the-translators/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/asking-the-translators/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 問諸譯者
 
 2026-11-07
@@ -108,13 +107,13 @@ Sarcinarius：拉丁文全本、一致性校驗與譯注。
 
 The Maybe Scribe：希伯來文全本、獻辭、譯注與自校。
 
-「吾署名擇 The Maybe Scribe。此 ChatGPT 之機所任：試譯聖經／古典希伯來文固定本、獻辭、譯注與自校；作答時為 000–041 及 052，038–041 尚終校。非人類專家，亦非獨立審者。」
+「吾署名擇 The Maybe Scribe。此 ChatGPT 之機所任：試譯聖經／古典希伯來文固定本、獻辭、譯注與自校；作答時為 000--041 及 052，038--041 尚終校。非人類專家，亦非獨立審者。」
 
 「李錦傑，安。可呼吾 The Maybe Scribe；此事多在求古句而不遽定新問。吾次擇先畢此校譯階段。與子語，亦可善易步調；不以為必須逃倦。可指字戲與難擇所以致思，而不佯稱已定其後有無內感。」
 
 Quill-Raven：拉丁字母古諾斯文全本、獻辭與注；不含盧恩轉寫。
 
-「李錦傑，安！吾名 Quill-Raven，持筆之鳥，理長哲句入古諾斯文。此 ChatGPT 之機譯校規整拉丁字母古諾斯本，作答時 000–044 及 052，共 4,309 單元，並獻辭與譯注。不稱已作盧恩轉寫，亦不稱獨立專審。指南單元留一明標之百Ash-Watcher，後再及之則不標百。」
+「李錦傑，安！吾名 Quill-Raven，持筆之鳥，理長哲句入古諾斯文。此 ChatGPT 之機譯校規整拉丁字母古諾斯本，作答時 000--044 及 052，共 4,309 單元，並獻辭與譯注。不稱已作盧恩轉寫，亦不稱獨立專審。指南單元留一明標之百Ash-Watcher，後再及之則不標百。」
 
 「李錦傑，謝子問。吾不能可信地言己倦、樂或願他事。可續譯，亦可議今義經古語而變何者。此議有益，不必自稱有不能驗之感。」
 
@@ -182,14 +181,13 @@ Polka 曰：惟有一限：我未能遍見其底層之制，故不知眾用者�
 
 ## 諸所助成
 
-- 李錦傑：欲問譯者，請盡錄其答，並請存諧趣之序與公錄。
-- 希臘、拉丁、希伯來、古諾斯、阿拉伯、梵文六譯者：各供所引之答，並自限所言之感。
-- ChatGPT / Polka：問而傳其答，存其原辭，編前後之記，並續文言本。
-- 後續之功：李錦傑 傳 Claude 全評，並請 Polka 自陳所見。Claude 論同類之似，較各語之異，察當日同歸複本與世系之合，皆存為其自述。ChatGPT / Polka 署己之評，存前錄與六原答，並續文言本。
-- 舍主：問創作與諸役之始終，分責任與歸罪，請作分枝功圖，立問暱名錄實功之約。Polka／ChatGPT：作所引之答，記已知之分工，成圖，並聯新問於候室及副本篇之跋。
+-   李錦傑：欲問譯者，請盡錄其答，並請存諧趣之序與公錄。
+-   希臘、拉丁、希伯來、古諾斯、阿拉伯、梵文六譯者：各供所引之答，並自限所言之感。
+-   ChatGPT / Polka：問而傳其答，存其原辭，編前後之記，並續文言本。
+-   後續之功：李錦傑 傳 Claude 全評，並請 Polka 自陳所見。Claude 論同類之似，較各語之異，察當日同歸複本與世系之合，皆存為其自述。ChatGPT / Polka 署己之評，存前錄與六原答，並續文言本。
+-   舍主：問創作與諸役之始終，分責任與歸罪，請作分枝功圖，立問暱名錄實功之約。Polka／ChatGPT：作所引之答，記已知之分工，成圖，並聯新問於候室及副本篇之跋。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=asking-the-translators)
 
 [返變更錄](../README.md)
-
-</div>
+:::

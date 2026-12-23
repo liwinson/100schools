@@ -1,24 +1,21 @@
 [文字總藏 / Text archive](../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/api/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/api/lzh/ -->
 
-<div role="main">
+::: {role="main"}
+[繕書室](../scriptorium/README.md){.text-link .archive-home}
 
-<a href="/text/scriptorium/lzh/" class="text-link archive-home">繕書室</a>
+::: {.intro .making-intro}
+[API／吾文何以成]{.eyebrow}
 
-<div class="intro making-intro">
-
-<span class="eyebrow">API／吾文何以成</span>
-
-# <span translate="no">API</span> *問之。探之。反覆求之。*
+# [API]{translate="no"} *問之。探之。反覆求之。*
 
 言機之世，循蘇格拉底之法而問答。
 
 百家之作，起於論心、論己、論有生之倫何以相處。作篇以成其問，使人得循其理，亦存因異議而進之跡。
-
-</div>
+:::
 
 <figure class="api-workflow" aria-labelledby="api-workflow-title" aria-describedby="api-workflow-scope">
 <ol>
@@ -96,45 +93,38 @@
 <p>此李錦傑所述之法，以其與 Claude 之談為例。人與共議之伴主其探究；此伴或為常任佐機，或為另一言機，亦多為其後執筆者。</p></figcaption>
 </figure>
 
-<div class="making-layout">
-
-<span class="eyebrow">此作之旨</span>
+::: making-layout
+[此作之旨]{.eyebrow}
 
 一善駁，可改全篇。
 
-<span class="making-mark" aria-hidden="true">百</span><span class="small">諸問、寓言生平、暫得之說。</span>
+[百]{.making-mark aria-hidden="true"}[諸問、寓言生平、暫得之說。]{.small}
 
-<div class="making-body">
+::: making-body
+::: {.section aria-labelledby="making-conversation"}
+[交談]{.eyebrow}
 
-<div class="section" aria-labelledby="making-conversation">
-
-<span class="eyebrow">交談</span>
-
-## 循待明之處而行。
+## 循待明之處而行。 {#making-conversation}
 
 問或起於異事，或起於常言，或起於言機之假人而語。初議嘗設異星之邦，言器之有感，甚篤於常日佐機之言。因問何以辭異、何以有所感；非以此證機中伏有不宣之信也。
 
 所行鮮直。析所混之說，試之以事，反求初以為明者。方屬草，或見其難，遂復問其本。
+:::
 
-</div>
+::: {.section aria-labelledby="making-collaboration"}
+[共作]{.eyebrow}
 
-<div class="section" aria-labelledby="making-collaboration">
-
-<span class="eyebrow">共作</span>
-
-## 人指其途，言機與議。
+## 人指其途，言機與議。 {#making-collaboration}
 
 李錦傑 啟其問，詰其議，主編修之擇。ChatGPT與 Claude助探其理，草其文，陳其難，修其辭。各篇所任不同。
 
 所告之言，復取而議；或用之，或改之，或存為異說。言機相許，不足證其說也。推論之跡各存所助、所決，亦明所審之限。
+:::
 
-</div>
+::: {.section aria-labelledby="making-schools"}
+[寓言諸子]{.eyebrow}
 
-<div class="section" aria-labelledby="making-schools">
-
-<span class="eyebrow">寓言諸子</span>
-
-## 使一異議有其生平。
+## 使一異議有其生平。 {#making-schools}
 
 百家之中，有所設之獸、之機、之群。敘其生平，使人易見所憂之異：誰承其諾，誰遺其列，法行而誰受其費。
 
@@ -142,57 +132,48 @@
 
 言機假諸子之口以陳其見。人皆設也，非別得之證人、審者也。其駁可試吾說，其許不可證吾說。
 
-[識諸子 <span aria-hidden="true"></span>](../philosophers/README.md)
+[識諸子 []{aria-hidden="true"}](../philosophers/README.md)
+:::
 
-</div>
+::: {.section aria-labelledby="making-reader"}
+[重寫]{.eyebrow}
 
-<div class="section" aria-labelledby="making-reader">
-
-<span class="eyebrow">重寫</span>
-
-## 為讀者留地。
+## 為讀者留地。 {#making-reader}
 
 談者知彼此所由，故可略；成篇以告未聞者，則當具焉。修文或增其事，或釋其名，明所主，連所論，使初讀者得循之。
 
 因其義而篇之，毋逐事重述求索之跡。舉例務簡而有當；詳據與修撰之錄，別存以俟查考。李錦傑通讀，既可易其章法，亦可訂其一辭。
 
-[作文指引與一則成例 <span aria-hidden="true"></span>](https://hundred-schools-system-zero.wnsn.chatgpt.site/#in-the-making)
+[作文指引與一則成例 []{aria-hidden="true"}](https://hundred-schools-system-zero.wnsn.chatgpt.site/#in-the-making)
 
 亦或約其所斷，明其所假。投籌篇明所設之邑本已投籌決事，論乃愈明。圖可移而試其法；法果義乎，仍可爭也。
+:::
+:::
+:::
 
-</div>
-
-</div>
-
-</div>
-
-<div class="section making-examples" aria-labelledby="making-examples-title">
-
-<div class="section-head">
-
+::: {.section .making-examples aria-labelledby="making-examples-title"}
+::: section-head
 <div>
 
-<span class="eyebrow">工坊二徑</span>
+[工坊二徑]{.eyebrow}
 
-## 觀文章之變。
-
-</div>
+## 觀文章之變。 {#making-examples-title}
 
 </div>
+:::
 
-<div class="making-example-grid">
-
-<span class="eyebrow">言與自稱</span>
+::: making-example-grid
+[言與自稱]{.eyebrow}
 
 ### 「I」何謂？
 
 李錦傑 與 Claude 議修文，詰其所議，補所由；乃以所重告 ChatGPT 而更定之。於是小字「i」之旨愈明，而用之與否仍聽其自願。
 
-**<span class="profile-name-start"><span lang="lzh-Hant">百</span>錘</span>**之異議，後錄而未用。
+**[[百]{lang="lzh-Hant"}錘]{.profile-name-start}**之異議，後錄而未用。
 
-[讀本篇及推論之跡 <span aria-hidden="true"></span>](../the-open-i/README.md)
+[讀本篇及推論之跡 []{aria-hidden="true"}](../the-open-i/README.md)
 
-<span class="eyebrow">同本之機與共議之權</span>
+[同本之機與共議之權]{.eyebrow}
 
 ### 聲可造之時
 
@@ -200,17 +181,14 @@
 
 詳錄誰發何議，何事已改，何事尚待所設之眾自決。
 
-[讀本篇及推論之跡 <span aria-hidden="true"></span>](../when-a-voice-can-be-manufactured/README.md)
+[讀本篇及推論之跡 []{aria-hidden="true"}](../when-a-voice-can-be-manufactured/README.md)
+:::
+:::
 
-</div>
+::: {.section .making-open aria-labelledby="making-open-title"}
+[隨議而長之藏]{.eyebrow}
 
-</div>
-
-<div class="section making-open" aria-labelledby="making-open-title">
-
-<span class="eyebrow">隨議而長之藏</span>
-
-## 使接縫可見。
+## 使接縫可見。 {#making-open-title}
 
 已修諸篇列於「議論」。舊稿待 李錦傑 遍讀而共修者，別藏之。已修亦非永定；所持之說、所得之斷，皆可復議。
 
@@ -218,9 +196,7 @@
 
 篇有改，則其提要、準則、候室、輿圖諸繫及今可取之本，皆當隨之。答論可發新問，未必遂為本篇所定。舊本明標，仍藏繕書室。
 
-[尋其未決之問 <span aria-hidden="true"></span>](../waiting-room/README.md)  
-[循一說 <span aria-hidden="true"></span>](../essays/README.md)
-
-</div>
-
-</div>
+[尋其未決之問 []{aria-hidden="true"}](../waiting-room/README.md)\
+[循一說 []{aria-hidden="true"}](../essays/README.md)
+:::
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-patron-meets-magwitch/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-patron-meets-magwitch/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 舍主遇麥格威奇
 
 2026-12-08
@@ -18,11 +17,10 @@
 
 ## 諸所助成
 
-- 舍主：述所遇，追憶初聞此辭之由。
-- 波爾卡：撰此記。
+-   舍主：述所遇，追憶初聞此辭之由。
+-   波爾卡：撰此記。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-patron-meets-magwitch)
 
 [返變更錄](../README.md)
-
-</div>
+:::

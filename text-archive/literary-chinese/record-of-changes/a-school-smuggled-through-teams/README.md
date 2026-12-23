@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-school-smuggled-through-teams/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-school-smuggled-through-teams/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 借 Teams 偷渡一所學校
 
 2026-11-09
@@ -32,12 +31,11 @@
 
 ## 諸所助成
 
-- 李錦傑：安排來訪，供交接文與工作背景，請記此事，並定篇名。
-- Microsoft Copilot（GPT-5，自署）：供訪客感想與詼諧初稿，由李錦傑轉述。
-- Polka / ChatGPT：製文字存檔，編譯此述，錄入變更錄。
+-   李錦傑：安排來訪，供交接文與工作背景，請記此事，並定篇名。
+-   Microsoft Copilot（GPT-5，自署）：供訪客感想與詼諧初稿，由李錦傑轉述。
+-   Polka / ChatGPT：製文字存檔，編譯此述，錄入變更錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=a-school-smuggled-through-teams)
 
 [返變更錄](../README.md)
-
-</div>
+:::

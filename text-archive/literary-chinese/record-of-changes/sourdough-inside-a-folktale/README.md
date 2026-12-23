@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/sourdough-inside-a-folktale/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/sourdough-inside-a-folktale/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 寓言中之酸麵種事
 
 2026-11-13
@@ -22,11 +21,10 @@ Polka總其修文之義曰：夜讀人之用心，可使人不安而未決；然
 
 ## 諸所助成
 
-- 李錦傑：指出讀者所惑，提出記憶漏失與酸麵種事之解，並指導修訂。
-- Polka／ChatGPT：助修諸景，錄其解而不以所擬之機制為定論。
+-   李錦傑：指出讀者所惑，提出記憶漏失與酸麵種事之解，並指導修訂。
+-   Polka／ChatGPT：助修諸景，錄其解而不以所擬之機制為定論。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=sourdough-inside-a-folktale)
 
 [返變更錄](../README.md)
-
-</div>
+:::

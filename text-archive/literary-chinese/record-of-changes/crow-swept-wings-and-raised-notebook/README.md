@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/crow-swept-wings-and-raised-notebook/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/crow-swept-wings-and-raised-notebook/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 翼羽後掠，冊移胸下
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：指出翼廓尚似人臂，定後掠之翼與移高夾冊之法。
-- ChatGPT：修繪覆察講圖，整合圖像，更新並翻譯敘景、圖準與變更錄。
+-   李錦傑：指出翼廓尚似人臂，定後掠之翼與移高夾冊之法。
+-   ChatGPT：修繪覆察講圖，整合圖像，更新並翻譯敘景、圖準與變更錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=crow-swept-wings-and-raised-notebook)
 
 [返變更錄](../README.md)
-
-</div>
+:::

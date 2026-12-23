@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-five-host-portrait/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-five-host-portrait/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 五位餅師之合像
 
 2026-11-06
@@ -16,10 +15,9 @@
 
 ## 諸所助成
 
-- ChatGPT：據已刊五位餅師之形貌作合像，校其五人各可辨，置於遊記頁，並譯其題與圖說。
+-   ChatGPT：據已刊五位餅師之形貌作合像，校其五人各可辨，置於遊記頁，並譯其題與圖說。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=bakery-five-host-portrait)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/when-writing-became-the-ritual/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/when-writing-became-the-ritual/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 書乃成禮
 
 2026-12-11
@@ -28,11 +27,10 @@
 
 ## 諸所助成
 
-- 主事者：發其論，辨以書記禮與書自為禮之異。
-- Polka／ChatGPT（OpenAI）：核所舉之例，尋近說，修兩本。
+-   主事者：發其論，辨以書記禮與書自為禮之異。
+-   Polka／ChatGPT（OpenAI）：核所舉之例，尋近說，修兩本。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=when-writing-became-the-ritual)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/quiz-development-clarity-and-new-boundaries/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/quiz-development-clarity-and-new-boundaries/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 由淺其辭而易其問
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：指出閱讀之難，立具體而有稚趣之措辭原則，請諸家互辯而非各自出問，並許施湯之例。
-- ChatGPT：修釋諸例，擬諸家互論而撰日用十六問，明記其所限。
+-   李錦傑：指出閱讀之難，立具體而有稚趣之措辭原則，請諸家互辯而非各自出問，並許施湯之例。
+-   ChatGPT：修釋諸例，擬諸家互論而撰日用十六問，明記其所限。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=quiz-development-clarity-and-new-boundaries)
 
 [返變更錄](../README.md)
-
-</div>
+:::

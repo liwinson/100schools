@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/explicit-contributor-credits/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/explicit-contributor-credits/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 記各所為
 
 2026-11-06
@@ -16,12 +15,11 @@
 
 ## 諸所助成
 
-- 李錦傑：倡分記所為之法，主此更定。
-- Claude：助成此議之表述。
-- ChatGPT：核參與之歷，修其錄，譯所增之文，並施行更定。
+-   李錦傑：倡分記所為之法，主此更定。
+-   Claude：助成此議之表述。
+-   ChatGPT：核參與之歷，修其錄，譯所增之文，並施行更定。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=explicit-contributor-credits)
 
 [返變更錄](../README.md)
-
-</div>
+:::

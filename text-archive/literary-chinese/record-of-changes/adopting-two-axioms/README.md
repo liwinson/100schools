@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/adopting-two-axioms/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/adopting-two-axioms/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 二準則之立
 
 2026-12-11
@@ -18,10 +17,9 @@
 
 ## 諸所助成
 
-- 會中諸人共訂二議，舍主定之，Polka 載於兩本，並記其決。
+-   會中諸人共訂二議，舍主定之，Polka 載於兩本，並記其決。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=adopting-two-axioms)
 
 [返變更錄](../README.md)
-
-</div>
+:::

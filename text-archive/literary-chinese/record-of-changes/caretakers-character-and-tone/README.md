@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/caretakers-character-and-tone/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/caretakers-character-and-tone/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 守園一家，各有其日用
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：正人物形貌與桑尼帽帶，明瑪莫西之心情與活動，定較少直抒親愛之文風。
-- ChatGPT：重繪並審視九圖，重撰翻譯小傳與類介，整合諸改，核圖集與譯文之周備。
+-   李錦傑：正人物形貌與桑尼帽帶，明瑪莫西之心情與活動，定較少直抒親愛之文風。
+-   ChatGPT：重繪並審視九圖，重撰翻譯小傳與類介，整合諸改，核圖集與譯文之周備。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=caretakers-character-and-tone)
 
 [返變更錄](../README.md)
-
-</div>
+:::

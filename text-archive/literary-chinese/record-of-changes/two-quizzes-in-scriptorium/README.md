@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/two-quizzes-in-scriptorium/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/two-quizzes-in-scriptorium/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 兩卷存於繕書室
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：定兩卷存繕書室、舊頁不改之意，指定新卷答項與配圖之制，並改命存首頁邀試之辭而連新卷。
-- ChatGPT：製新日用問卷及歸藏連結，改首頁邀試之連結，生成新圖，譯新增之文，並錄形成之事。
+-   李錦傑：定兩卷存繕書室、舊頁不改之意，指定新卷答項與配圖之制，並改命存首頁邀試之辭而連新卷。
+-   ChatGPT：製新日用問卷及歸藏連結，改首頁邀試之連結，生成新圖，譯新增之文，並錄形成之事。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=two-quizzes-in-scriptorium)
 
 [返變更錄](../README.md)
-
-</div>
+:::

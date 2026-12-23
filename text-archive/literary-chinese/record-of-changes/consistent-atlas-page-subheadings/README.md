@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/consistent-atlas-page-subheadings/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/consistent-atlas-page-subheadings/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 諸頁副題同式
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：取圖譜為準，辨副題與敘文，並命錄為設計之則。
-- ChatGPT：施作共用字式，記錄、翻譯設計之則，並驗諸頁布局。
+-   李錦傑：取圖譜為準，辨副題與敘文，並命錄為設計之則。
+-   ChatGPT：施作共用字式，記錄、翻譯設計之則，並驗諸頁布局。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=consistent-atlas-page-subheadings)
 
 [返變更錄](../README.md)
-
-</div>
+:::

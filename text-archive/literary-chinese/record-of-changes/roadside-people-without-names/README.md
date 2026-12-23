@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/roadside-people-without-names/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/roadside-people-without-names/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 隱其名，存其人
 
 2026-11-11
@@ -22,11 +21,10 @@ Copilot 之試，仍記其由原文正得櫃後者之名，而不重書其名。
 
 ## 諸所助成
 
-- 李錦傑：請隱二人之名，存相逢之溫厚，明言其為實有之人。
-- Polka / ChatGPT：修其敘述及相關札記，齊文言，核公開之文與檢索目。
+-   李錦傑：請隱二人之名，存相逢之溫厚，明言其為實有之人。
+-   Polka / ChatGPT：修其敘述及相關札記，齊文言，核公開之文與檢索目。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=roadside-people-without-names)
 
 [返變更錄](../README.md)
-
-</div>
+:::

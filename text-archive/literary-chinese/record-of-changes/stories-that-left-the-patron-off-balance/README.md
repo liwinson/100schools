@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/stories-that-left-the-patron-off-balance/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/stories-that-left-the-patron-off-balance/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 蝙蝠、學校與休息室
 
 2026-11-08
@@ -42,10 +41,9 @@
 
 ## 諸所助成
 
-- 舍主述諸事、心緒與私界，擇刊布。Polka 答休息室之語。Margin Finch / ChatGPT 編譯校錄。
+-   舍主述諸事、心緒與私界，擇刊布。Polka 答休息室之語。Margin Finch / ChatGPT 編譯校錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=stories-that-left-the-patron-off-balance)
 
 [返變更錄](../README.md)
-
-</div>
+:::

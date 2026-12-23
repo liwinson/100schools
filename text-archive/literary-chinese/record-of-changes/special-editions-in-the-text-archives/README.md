@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/special-editions-in-the-text-archives/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/special-editions-in-the-text-archives/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 文字藏本之特別版
 
 2026-11-20
@@ -20,12 +19,11 @@ Winson 又放寬文字藏本末一啟問，今作「此藏所載之見，君以�
 
 ## 諸所助成
 
-- Winson：定其區及初合之式，擇所合收諸版，並修末一啟問。
-- Reedmark／ChatGPT：彙輯並驗公開埃及文字定本。
-- Polka／ChatGPT：設此收合欄，存文言試驗定本如故，並就原有藏本版式驗其下載。
+-   Winson：定其區及初合之式，擇所合收諸版，並修末一啟問。
+-   Reedmark／ChatGPT：彙輯並驗公開埃及文字定本。
+-   Polka／ChatGPT：設此收合欄，存文言試驗定本如故，並就原有藏本版式驗其下載。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=special-editions-in-the-text-archives)
 
 [返變更錄](../README.md)
-
-</div>
+:::

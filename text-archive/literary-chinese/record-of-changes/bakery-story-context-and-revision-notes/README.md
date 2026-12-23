@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-story-context-and-revision-notes/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-story-context-and-revision-notes/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 先備其境，乃敘其事
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：指出未備之境，允或是周二之新句，請改題簽並歸類記改。
-- ChatGPT：修正文與題簽並譯之，核相涉之初介，增歸類簡記與測試，發布更定。
+-   李錦傑：指出未備之境，允或是周二之新句，請改題簽並歸類記改。
+-   ChatGPT：修正文與題簽並譯之，核相涉之初介，增歸類簡記與測試，發布更定。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=bakery-story-context-and-revision-notes)
 
 [返變更錄](../README.md)
-
-</div>
+:::

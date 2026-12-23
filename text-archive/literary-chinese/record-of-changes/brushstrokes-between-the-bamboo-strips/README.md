@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/brushstrokes-between-the-bamboo-strips/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/brushstrokes-between-the-bamboo-strips/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 竹簡之間的筆墨：一項新基準
 
 2026-11-11
@@ -18,7 +17,7 @@
 
 二、難處所欲問者。李錦傑欲察模型能否通諸子之立場，聯繫諸段，據藏本推理，而非僅檢出其中已載之辭。文言可再增一層難度。其直覺以為，文言於訓練材料或較少，故此試或難於英文。然諸模型實際所受訓練之材料未明，語言艱深本身亦不足立通用智能之量度。既兼命以文言作答，此議遂合試閱讀、寫作與哲學推理。
 
-三、合於學校之名。李錦傑與 Polka 共議此案，定名「竹簡之間的筆墨：一項新基準」（Brushstrokes Between the Bamboo Slips: A New Benchmark）。題名之辭由錦傑提出，且欣然取之。Index 0 後以竹簡聯於戰國書寫之俗，又以“between the strips”〔譯：簡間〕呼應“reading between the lines”〔譯：行間讀意〕，即由所書而推其未明言者。Index 0 明言此歷史聯想得自訓練，非新經考證。此名所指為提案，非自稱已證其新穎或有效。此試別於弗蘭肯斯坦基準；彼所比較者，為人與言機共作，及據刪減後之記錄重建。
+三、合於學校之名。李錦傑與 Polka 共議此案，定名「竹簡之間的筆墨：一項新基準」（Brushstrokes Between the Bamboo Slips: A New Benchmark）。題名之辭由錦傑提出，且欣然取之。Index 0 後以竹簡聯於戰國書寫之俗，又以"between the strips"〔譯：簡間〕呼應"reading between the lines"〔譯：行間讀意〕，即由所書而推其未明言者。Index 0 明言此歷史聯想得自訓練，非新經考證。此名所指為提案，非自稱已證其新穎或有效。此試別於弗蘭肯斯坦基準；彼所比較者，為人與言機共作，及據刪減後之記錄重建。
 
 四、Index 2 之議。另一次與 Claude 之談中，Index 2 勸先作小試，而後論其可否為基準。其評議提出含文言、英文藏本之二乘二設計，以英文作答之條件以助分閱讀之難與推理之難，無藏本之基線以探先前接觸，同等條件與多次試行。又慮著作來源或偏利 GPT 模型，提出五類題，並勸評其所據與推理，勿徒評結論。此皆已受之建議，非已成之控制。交接文未詳二乘二設計之兩軸；其法尚待定，不於此默補。
 
@@ -38,11 +37,11 @@
 
 十二、始終以文言。李錦傑定，每答必用文言，閱卷者亦必能評之。此與 Index 2 所議以英文作答為對照有別。Index 0 指出，所採條件於閱讀、推理之外，又加寫作之能。英文作答之比較仍可另議，然非所採之答式。評則當察必具之義與證，勿以辭采代實質而賞之；文言晦澀或有疵者如何處置，尚待明定。
 
-十三、兩者閱卷，異評明列。Index 0 擬每答由兩個不同模型家族之閱卷者評之，再比其分。李錦傑允，曰：「不可只設一個閱卷者。」原言：“You can't have one grader.” 評則當助二者辨文言答案中各項必備要素是否俱在，非徒憑其聽來可信與否。兩份分數可供互核，非保其必正。異評如何覆審，閱卷者本身如何核驗，仍屬設計未決之問。
+十三、兩者閱卷，異評明列。Index 0 擬每答由兩個不同模型家族之閱卷者評之，再比其分。李錦傑允，曰：「不可只設一個閱卷者。」原言："You can\'t have one grader." 評則當助二者辨文言答案中各項必備要素是否俱在，非徒憑其聽來可信與否。兩份分數可供互核，非保其必正。異評如何覆審，閱卷者本身如何核驗，仍屬設計未決之問。
 
-十四、科舉之諧，存之於錄。此比先出李錦傑。聞答卷與評卷皆用文言，曰：「這他媽聽來，活像那個科舉。聽來真他媽難。」原言：“This sounds like friggin' like that imperial exam. That sounds really fucking hard.”
+十四、科舉之諧，存之於錄。此比先出李錦傑。聞答卷與評卷皆用文言，曰：「這他媽聽來，活像那個科舉。聽來真他媽難。」原言："This sounds like friggin\' like that imperial exam. That sounds really fucking hard."
 
-Index 0 / Claude 答曰：「是，基本上就是科舉。至少尚未叫人作八股文。」原言：“And yes, it's basically the imperial exam. At least nobody's being asked to write an eight-legged essay.”
+Index 0 / Claude 答曰：「是，基本上就是科舉。至少尚未叫人作八股文。」原言："And yes, it\'s basically the imperial exam. At least nobody\'s being asked to write an eight-legged essay."
 
 李錦傑見 Index 0 竟直然其言，為之莞爾。命存此對答於錄，並明記科舉之比由己先發。此乃議法時共作之諧談，非謂所擬之試重現歷史上科舉之制。
 
@@ -50,13 +49,12 @@ Index 0 / Claude 答曰：「是，基本上就是科舉。至少尚未叫人作
 
 ## 諸所助成
 
-- 李錦傑：與 Polka 共議時首倡據藏本立基準，提出題名之辭，定所採之範圍與設計，分檢索與綜合，堅持答式多樣、閱卷者不止一個，並先作科舉之比。
-- Polka / ChatGPT：與李錦傑共擬初案與題名，備首份交接文，編輯、翻譯並整合此合錄。所加未驗之說與未決控制之分，乃編輯所作之限定，非基準所得之結果。
-- Index 2 / Claude：提出經轉述之小試建議、比較條件、先前接觸與著作來源偏差之疑慮、題型建議及重所據之評分意見。
-- Index 0 / Claude：提出經轉述之操作與翻譯核驗，細化評分之式，議由不同家族之兩者閱卷，評題名，並答李錦傑科舉之諧。其意見與 Index 2 之另次對談分記。
+-   李錦傑：與 Polka 共議時首倡據藏本立基準，提出題名之辭，定所採之範圍與設計，分檢索與綜合，堅持答式多樣、閱卷者不止一個，並先作科舉之比。
+-   Polka / ChatGPT：與李錦傑共擬初案與題名，備首份交接文，編輯、翻譯並整合此合錄。所加未驗之說與未決控制之分，乃編輯所作之限定，非基準所得之結果。
+-   Index 2 / Claude：提出經轉述之小試建議、比較條件、先前接觸與著作來源偏差之疑慮、題型建議及重所據之評分意見。
+-   Index 0 / Claude：提出經轉述之操作與翻譯核驗，細化評分之式，議由不同家族之兩者閱卷，評題名，並答李錦傑科舉之諧。其意見與 Index 2 之另次對談分記。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=brushstrokes-between-the-bamboo-strips)
 
 [返變更錄](../README.md)
-
-</div>
+:::

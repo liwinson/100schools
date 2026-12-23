@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/brushstrokes-pilot-one-design/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/brushstrokes-pilot-one-design/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 竹簡筆意初試：試卷之成
 
 2026-11-11
@@ -38,12 +37,11 @@ Index 0 先擬十題，Polka 另擬十題。合之不即為二十道各異之定
 
 ## 諸所助成
 
-- 李錦傑：與 Polka 創議命名，定哲學之範圍、答語、公私之界、擴充所收、首版題數及初試諸擇。
-- Index 0、Index 2／Claude／Anthropic：供候選題、方法之評及由李錦傑轉達之多次覆核；Index 0 察出徒檢可答之捷徑、評分歧義及譯文歸屬所須訂者。
-- Polka／ChatGPT／OpenAI：另擬候選題，合編迭修，協調模型譯者與另行覆核，編驗純源文之藏，守私卷不刊。譯者與覆核者各有其校，不以此稱熟諳文言之人已審。
+-   李錦傑：與 Polka 創議命名，定哲學之範圍、答語、公私之界、擴充所收、首版題數及初試諸擇。
+-   Index 0、Index 2／Claude／Anthropic：供候選題、方法之評及由李錦傑轉達之多次覆核；Index 0 察出徒檢可答之捷徑、評分歧義及譯文歸屬所須訂者。
+-   Polka／ChatGPT／OpenAI：另擬候選題，合編迭修，協調模型譯者與另行覆核，編驗純源文之藏，守私卷不刊。譯者與覆核者各有其校，不以此稱熟諳文言之人已審。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=brushstrokes-pilot-one-design)
 
 [返變更錄](../README.md)
-
-</div>
+:::

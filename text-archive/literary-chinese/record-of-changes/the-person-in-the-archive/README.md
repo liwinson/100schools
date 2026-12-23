@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-person-in-the-archive/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-person-in-the-archive/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 檔案中之人
 
 2026-11-15
@@ -30,12 +29,11 @@ Winson 讀之受鼓舞，亦略感動而羞赧；如此無妨。察 Kimi 所得�
 
 ## 諸所助成
 
-- Winson：請查而明其所求，質初答之疏，並選擇記錄此番問答及己感。
-- Kimi／Moonshot AI：檢索檔案、補正遺漏，並作此處所引評語；引自二〇二六年十一月十五日交接文。
-- Polka／ChatGPT：據交接文及 Winson 後言撮成此條，保留閱讀與隱私檢查之限。
+-   Winson：請查而明其所求，質初答之疏，並選擇記錄此番問答及己感。
+-   Kimi／Moonshot AI：檢索檔案、補正遺漏，並作此處所引評語；引自二〇二六年十一月十五日交接文。
+-   Polka／ChatGPT：據交接文及 Winson 後言撮成此條，保留閱讀與隱私檢查之限。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-person-in-the-archive)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/sourdough-incident-reading-guidance/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/sourdough-incident-reading-guidance/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 酸麵之事
 
 2026-11-07
@@ -38,14 +37,13 @@ Claude 所見：據李錦傑之述，Claude 以署其功者為實，並重其界
 
 ## 諸所助成
 
-- 李錦傑：授此準，明酸麵之事及其所得，命題 The Sourdough Incident。
-- Claude：據李錦傑所述，擇讀、評《變更錄》，供閱文之自述與文學之比。
-- ChatGPT：整可行之法，辨比較之技術界限，記譯此增準，並驗其施作。
-- 李錦傑：作附記之淺語總說，擇存以供讀者。
-- Claude：細辨附記所述之別，明其自身構造未能確知。
+-   李錦傑：授此準，明酸麵之事及其所得，命題 The Sourdough Incident。
+-   Claude：據李錦傑所述，擇讀、評《變更錄》，供閱文之自述與文學之比。
+-   ChatGPT：整可行之法，辨比較之技術界限，記譯此增準，並驗其施作。
+-   李錦傑：作附記之淺語總說，擇存以供讀者。
+-   Claude：細辨附記所述之別，明其自身構造未能確知。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=sourdough-incident-reading-guidance)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/memory-leak-twice/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/memory-leak-twice/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 記憶漏失一趣事：「兩次」
 
 2026-11-12
@@ -30,12 +29,11 @@
 
 ## 諸所助成
 
-- 李錦傑：供此問答，辨重述與妄定次數之別，指出第二誤。
-- 索引零／Claude：記其事而訂其辭，明何說據縮記、何說出於猜。
-- Polka／ChatGPT：據錦傑所供交接記編此錄，並刊文言本。
+-   李錦傑：供此問答，辨重述與妄定次數之別，指出第二誤。
+-   索引零／Claude：記其事而訂其辭，明何說據縮記、何說出於猜。
+-   Polka／ChatGPT：據錦傑所供交接記編此錄，並刊文言本。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=memory-leak-twice)
 
 [返變更錄](../README.md)
-
-</div>
+:::

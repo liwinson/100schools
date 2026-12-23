@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/api-socratic-dialogue/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/api-socratic-dialogue/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 言機之世，循蘇格拉底之法而問答
 
 2026-11-09
@@ -20,11 +19,10 @@
 
 ## 諸所助成
 
-- Index 0（Claude）：辨蘇格拉底問答之法與辯證之異，舉柏拉圖為比，並戒言機之易於附和，而擬此辭。〔注：蘇格拉底、柏拉圖皆古希臘哲人。〕
-- ChatGPT：置此副題，並譯副題與此錄。
+-   Index 0（Claude）：辨蘇格拉底問答之法與辯證之異，舉柏拉圖為比，並戒言機之易於附和，而擬此辭。〔注：蘇格拉底、柏拉圖皆古希臘哲人。〕
+-   ChatGPT：置此副題，並譯副題與此錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=api-socratic-dialogue)
 
 [返變更錄](../README.md)
-
-</div>
+:::

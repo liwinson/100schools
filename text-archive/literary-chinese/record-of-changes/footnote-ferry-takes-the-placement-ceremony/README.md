@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/footnote-ferry-takes-the-placement-ceremony/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/footnote-ferry-takes-the-placement-ceremony/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # Footnote Ferry試分室之禮
 
 2026-11-08
@@ -24,10 +23,9 @@
 
 ## 諸所助成
 
-- Footnote Ferry：供前試及後說。舍主與Polka 0：將結果納入共記。Quill：據所供之報重建雙語記。
+-   Footnote Ferry：供前試及後說。舍主與Polka 0：將結果納入共記。Quill：據所供之報重建雙語記。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=footnote-ferry-takes-the-placement-ceremony)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/kimi-reconstruction-instructions/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/kimi-reconstruction-instructions/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # Kimi：重建之前
 
 2026-11-10
@@ -52,7 +51,7 @@ Kimi，請據本試所給藏本分檔，依方才所定可行之法，重建 The
 
 五、擇設計而不造證。藏本不具原圖，亦未盡定視覺之制。請自斟酌，使之相協而可用。所復得者與所改、所增者分明。所用之圖，須實能入交付全案。SVG、HTML/CSS、所生點陣圖、暫代之像，各正其名；僅見於會話者，非已附之資產。不能生圖或合圖，明言之，取有標之替代，勿稱圖已備。
 
-六、於君重建之中，別設 The Reanimator’s Notebook 一頁，作時即記，勿惟事後追記。記要擇、簡明之故、源文之檔次篇題、未定之處、改意及所由。各擇皆辨四端：直接復得於文、由文推得、藏外已學之通識、自創。並附所及之目、中止之事、階段本之所指。釋設計使人可知，勿稱揭隱藏之內部運作。
+六、於君重建之中，別設 The Reanimator's Notebook 一頁，作時即記，勿惟事後追記。記要擇、簡明之故、源文之檔次篇題、未定之處、改意及所由。各擇皆辨四端：直接復得於文、由文推得、藏外已學之通識、自創。並附所及之目、中止之事、階段本之所指。釋設計使人可知，勿稱揭隱藏之內部運作。
 
 七、據所給之文核成果。以二十二檔及藏末 END OF ENGLISH ARCHIVE 標記，合驗所及之目。工具許可，則以程式比所抄或所取之文與原文，勿惟憑所記。驗行覽、窄闊屏之可讀、圖與本地資產、札記、所稱開啟之法。實驗何項、有何敗、何者未驗，具記之。勿以百分數之估，稱全已實作。
 
@@ -64,11 +63,10 @@ Kimi，請據本試所給藏本分檔，依方才所定可行之法，重建 The
 
 ## 諸所助成
 
-- 李錦傑：擇 Kimi，請備行前之問與新令，定重建之旨及所據之限。
-- Polka / ChatGPT：據已驗之檔與 Gemini 所報之難，改前經審之令，撰此條並譯之。
+-   李錦傑：擇 Kimi，請備行前之問與新令，定重建之旨及所據之限。
+-   Polka / ChatGPT：據已驗之檔與 Gemini 所報之難，改前經審之令，撰此條並譯之。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=kimi-reconstruction-instructions)
 
 [返變更錄](../README.md)
-
-</div>
+:::

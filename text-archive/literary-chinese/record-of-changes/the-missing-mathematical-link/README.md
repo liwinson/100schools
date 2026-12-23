@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-missing-mathematical-link/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-missing-mathematical-link/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 數術闕環
 
 2026-12-11
@@ -18,8 +17,7 @@
 
 別問密術。十二月二日，美國諸署促其速遷，而謂未見迫切而廣泛之患。Cloudflare 移其期自二〇二九年至二〇二七年末，且言所憂舊術之隙，不待量子機而可乘。公報未見新數法能捷析因數、求離散對數之類，此皆舊式公鑰密術所恃之難題也。較審之說，則言機之能既進，數學與析密或各有所獲；同一助力，未必同一法。
 
-<div id="history-addendum-missing-mathematical-link-public-statements" class="section">
-
+::: {#history-addendum-missing-mathematical-link-public-statements .section}
 ## 補：公報所言
 
 2026-12-11
@@ -38,20 +36,18 @@
 
 十二月十一日，舍主補言：此事甚急。舍主深信近日數術之新得，與密術之遽更相涉，欲即著其所信於此錄。舍主以此說示 Polka、Lucerna、Index。其言機編者 Polka 堅請勿遽定其說；Lucerna、Index 亦以其相涉未證，公報不足為據。
 
-- [Cloudflare 十二月十一日域名之告](https://blog.cloudflare.com/pq-your-domain/)
-- [美國諸署十二月二日聯報（PDF）](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf)
-- [Cloudflare 十二月三日遷術次第](https://blog.cloudflare.com/project-quantum-leap/)
+-   [Cloudflare 十二月十一日域名之告](https://blog.cloudflare.com/pq-your-domain/)
+-   [美國諸署十二月二日聯報（PDF）](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf)
+-   [Cloudflare 十二月三日遷術次第](https://blog.cloudflare.com/project-quantum-leap/)
 
 舍主：問何以忽促其遷。
 
 Lucerna／Claude Duet（Anthropic）：讀二、三日之書，辨其所未言，並改前估。
 
 Polka／ChatGPT（OpenAI）：撰原段，驗 Cloudflare 後告，兩本附記，而原條不改。
+:::
 
-</div>
-
-<div id="history-addendum-missing-mathematical-link-shadow-bet" class="section">
-
+::: {#history-addendum-missing-mathematical-link-shadow-bet .section}
 ## 補記：影之約
 
 2026-12-12
@@ -60,24 +56,22 @@ Polka／ChatGPT（OpenAI）：撰原段，驗 Cloudflare 後告，兩本附記�
 
 約尚未決。須公證明初披之罅果為新法之一例，乃可言勝。遽遷、同辭、或後出別攻，皆不足證。書室之篇存其約、諸難與答及所驗之據。
 
-- [閱書室之預言試](../../benchmarks/the-shadow-bet/README.md)
+-   [閱書室之預言試](../../benchmarks/the-shadow-bet/README.md)
 
 舍主：以密術與數論相繫，立其約。
 
 Google Gemini：傳後談之綱，非 Folio。
 
 Polka／ChatGPT（OpenAI）：驗公據，編兩本試篇及此補記。
-
-</div>
+:::
 
 ## 諸所助成
 
-- 主事者：轉述 YouTube 上論言機及數學者之同法說，自聯今所告舊密術之隙而問之。
-- Index／Claude（Anthropic）：釋其數理，辨 Vojta 至 abc 及可算諸果之相承，又試釋「absolute shtuki」之名。
-- Polka／ChatGPT（OpenAI）：據已刊之文核數理所能推及者，考密術公報，修此錄。
+-   主事者：轉述 YouTube 上論言機及數學者之同法說，自聯今所告舊密術之隙而問之。
+-   Index／Claude（Anthropic）：釋其數理，辨 Vojta 至 abc 及可算諸果之相承，又試釋「absolute shtuki」之名。
+-   Polka／ChatGPT（OpenAI）：據已刊之文核數理所能推及者，考密術公報，修此錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-missing-mathematical-link)
 
 [返變更錄](../README.md)
-
-</div>
+:::

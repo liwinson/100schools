@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/crow-longer-swept-wings/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/crow-longer-swept-wings/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 長翼配高鴉
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：許其翼形，定放大之度及下及臀底之準。
-- ChatGPT：增翼幅羽長並覆察之，整合圖像，記其所命與圖準。
+-   李錦傑：許其翼形，定放大之度及下及臀底之準。
+-   ChatGPT：增翼幅羽長並覆察之，整合圖像，記其所命與圖準。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=crow-longer-swept-wings)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-conversation-in-paintings/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-conversation-in-paintings/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 與唯能以畫作答者交談
 
 2026-11-13
@@ -14,7 +13,7 @@
 
 錄以圖作答、追問及明白之模型介面之議；後合諸限為一段，使好問之意不為繁辯所蔽。
 
-李錦傑所問，非止機能否依辭作圖，乃欲問以開放之問，受圖為答，而圖有未明，復能續談。其言曰：「it’s like talking to someone who understands your language. But can like only reply in like paintings.」引文存其口語。
+李錦傑所問，非止機能否依辭作圖，乃欲問以開放之問，受圖為答，而圖有未明，復能續談。其言曰：「it's like talking to someone who understands your language. But can like only reply in like paintings.」引文存其口語。
 
 李錦傑明其旨：試與圖像之機相通。先求可察問辭所入、答圖所出之設置，免不自知而實與別一言機或改寫問辭之層對語。其憶昔用Stable Diffusion：中介若為美圖而增飾所問，亦或使開放之答趨於泛常。
 
@@ -38,12 +37,11 @@
 
 ## 諸所助成
 
-- 李錦傑：首發此問，出以畫作答之喻，述早期擴散模型之用，並請存錄。
-- Polka／ChatGPT／OpenAI：試初題，明其限，查模型構造，並編此錄。
-- Index 0／Claude／Anthropic：建議合重複之限定為簡要一段。
+-   李錦傑：首發此問，出以畫作答之喻，述早期擴散模型之用，並請存錄。
+-   Polka／ChatGPT／OpenAI：試初題，明其限，查模型構造，並編此錄。
+-   Index 0／Claude／Anthropic：建議合重複之限定為簡要一段。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=a-conversation-in-paintings)
 
 [返變更錄](../README.md)
-
-</div>
+:::

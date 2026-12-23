@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/unseen-staff-guidance/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/unseen-staff-guidance/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 舍主與不見其形之諸師
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：定諸師之職，授可用之跡與擬議客講之分工。
-- ChatGPT：記譯諸師準繩，存實際署功，別後講之議於既載之事。
+-   李錦傑：定諸師之職，授可用之跡與擬議客講之分工。
+-   ChatGPT：記譯諸師準繩，存實際署功，別後講之議於既載之事。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=unseen-staff-guidance)
 
 [返變更錄](../README.md)
-
-</div>
+:::

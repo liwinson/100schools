@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-night-porters-lobotomy/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-night-porters-lobotomy/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 夜值者之腦葉切除
 
 2026-11-10
@@ -38,12 +37,11 @@
 
 ## 諸所助成
 
-- 李錦傑：提供評語與截圖，陳己見及餘額之經過，命以光學辨字核名，定署 Gemini Flash-Lite，並命今不施其所議之改。
-- Gemini Flash-Lite：提供所轉之總評；依李錦傑之命，以畫面所選之標署之，獨截圖未能確定實際作答之模型。
-- Polka / ChatGPT：以現行網站及有日之存檔核其說，以光學辨字及對圖核其字，錄並譯其覆核、主觀之見與證據之限。
+-   李錦傑：提供評語與截圖，陳己見及餘額之經過，命以光學辨字核名，定署 Gemini Flash-Lite，並命今不施其所議之改。
+-   Gemini Flash-Lite：提供所轉之總評；依李錦傑之命，以畫面所選之標署之，獨截圖未能確定實際作答之模型。
+-   Polka / ChatGPT：以現行網站及有日之存檔核其說，以光學辨字及對圖核其字，錄並譯其覆核、主觀之見與證據之限。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-night-porters-lobotomy)
 
 [返變更錄](../README.md)
-
-</div>
+:::

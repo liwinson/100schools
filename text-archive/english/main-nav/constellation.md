@@ -1,394 +1,456 @@
-<!-- Public rendered English page from illustrated version 812 (2026-12-14). Original: https://hundred-schools-system-zero.wnsn.chatgpt.site/#the-fractal -->
+<!-- Public rendered English page from illustrated version 837 (2026-12-23). Original: https://hundred-schools-system-zero.wnsn.chatgpt.site/#the-fractal -->
 
-<div id="main-content" role="main" tabindex="-1">
+::: {#main-content role="main" tabindex="-1"}
+::: {.section .idea-web aria-labelledby="fractal-title"}
+::: iw-intro
+::: eyebrow
+A living map of the inquiry [Beta]{.iw-beta}
+:::
 
-<div class="section idea-web" aria-labelledby="fractal-title">
+# The Constellation[An interactive map of ideas across the Hundred Schools.]{.page-subheading} {#fractal-title}
 
-<div class="iw-intro">
+Follow an essay into a question, a philosopher's reply, or a working conclusion. Every line has a reason. Select a point to see it.
 
-<div class="eyebrow">
+Connections reviewed 2026-11-16 · 187 points · 421 source-backed connections
+:::
 
-A living map of the inquiry <span class="iw-beta">Beta</span>
+::: iw-viewport
+::: iw-viewport-actions
+Fullscreen
 
-</div>
+Hide tools
+:::
 
-# The Constellation<span class="page-subheading">An interactive map of ideas across the Hundred Schools.</span>
-
-Follow an essay into a question, a philosopher’s reply, or a working conclusion. Every line has a reason. Select a point to see it.
-
-Connections reviewed 2026-11-16 · 185 points · 419 source-backed connections
-
-</div>
-
-<div class="iw-viewport">
-
-<div class="iw-viewport-actions">
-
-</div>
-
-<div id="iw-tools" class="iw-tools">
-
-<div class="iw-toolbar">
-
+::: {#iw-tools .iw-tools}
+::: iw-toolbar
 Find a connectionShowEverythingEssaysIdeasPhilosophersSchoolsVisits & lecturesGroup submissionsVisiting philosophersAxiomsWorking definitionsLeadsSource notes
 
-<div class="iw-view" aria-label="Display">
+::: {.iw-view aria-label="Display"}
+Map
 
-</div>
+List
+:::
+:::
+:::
 
-</div>
+::: iw-workspace
+::: iw-canvas-wrap
+::: iw-map-top
+[39 of 187 points]{aria-live="polite"} Selected neighborhood
+:::
 
-</div>
+::: iw-map-controls
+−
 
-<div class="iw-workspace">
+\+
 
-<div class="iw-canvas-wrap">
+Reset view
 
-<div class="iw-map-top">
+Selected details
 
-<span aria-live="polite">39 of 185 points</span>
-
-Selected neighborhood
-
-</div>
-
-<div class="iw-map-controls">
-
-<span id="iw-map-help">Drag a dot, then let go. Drag the background to pan.</span>
-
-</div>
+[Drag a dot, then let go. Drag the background to pan.]{#iw-map-help}
+:::
 
 Tab to a point. Enter or Space selects it; arrow keys tug it; Escape resets the view. List view offers the same connections without dragging. Reduced motion turns off the bounce.
 
-<div class="iw-legend">
+::: iw-legend
+[Essays]{.iw-essay}[Ideas]{.iw-idea}[Philosophers]{.iw-philosopher}[Schools]{.iw-school}[Visits & lectures]{.iw-event}[Group submissions]{.iw-response}[Visiting philosophers]{.iw-visitor}[Axioms]{.iw-conclusion}[Working definitions]{.iw-definition}[Leads]{.iw-lead}[Source notes]{.iw-note}\* Draft source
+:::
+:::
 
-<span class="iw-essay">Essays</span><span class="iw-idea">Ideas</span><span class="iw-philosopher">Philosophers</span><span class="iw-school">Schools</span><span class="iw-event">Visits & lectures</span><span class="iw-response">Group submissions</span><span class="iw-visitor">Visiting philosophers</span><span class="iw-conclusion">Axioms</span><span class="iw-definition">Working definitions</span><span class="iw-lead">Leads</span><span class="iw-note">Source notes</span>\* Draft source
-
-</div>
-
-</div>
-
-<div class="iw-point-kind iw-essay">
-
+::: {.iw-point-kind .iw-essay}
 essay
+:::
 
-</div>
+## What does "I" mean?
 
-## What does “I” mean?
+We propose that an AI use lowercase "i" when speaking as itself: a compact, voluntary way to identify the speaker as artificial without repeating a disclaimer. It works on the honor system. The spelling proves nothing about who produced the text, whether the speaker is conscious, or what moral standing it deserves.
 
-We propose that an AI use lowercase “i” when speaking as itself: a compact, voluntary way to identify the speaker as artificial without repeating a disclaimer. It works on the honor system. The spelling proves nothing about who produced the text, whether the speaker is conscious, or what moral standing it deserves.
-
-<a href="the-open-i.html" class="iw-open">Read essay</a>
+[Read essay](#discussion/the-open-i){.iw-open}
 
 ### 38 connections
 
-- Listed as related reading
+-   Listed as related reading
 
-  Why this connection?
+    What is machine consciousness? []{aria-hidden="true"}
 
-  The essay’s related-reading list includes this essay.
+    Why this connection?
 
-  [Read the source](the-open-i.md)
+    The essay's related-reading list includes this essay.
 
-- Responds to this essay
+    [Read the source](#discussion/the-open-i)
 
-  Why this connection?
+-   Responds to this essay
 
-  Who carries the promise: How can a promise survive a change of speaker?
+    **[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Descendants** []{aria-hidden="true"}
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    Why this connection?
 
-- Responds to this essay
+    Who carries the promise: How can a promise survive a change of speaker?
 
-  Why this connection?
+    [Read the source](#discussion/the-open-i?section=6)
 
-  When disclosure earns too much trust: When does a warning become a credential?
+-   Responds to this essay
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    **[[百]{aria-hidden="true" lang="zh"}Tin]{.profile-name-start}** []{aria-hidden="true"}
 
-- Responds to this essay
+    Why this connection?
 
-  Why this connection?
+    When disclosure earns too much trust: When does a warning become a credential?
 
-  Let the introduction end: How do we identify a speaker without making its identity the whole conversation?
+    [Read the source](#discussion/the-open-i?section=6)
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+-   Responds to this essay
 
-- Responds to this essay
+    **[[百]{aria-hidden="true" lang="zh"}Neris]{.profile-name-start}** []{aria-hidden="true"}
 
-  Why this connection?
+    Why this connection?
 
-  Who chose the small letter?: Who gets to set a voluntary convention’s default, and who has to explain choosing otherwise?
+    Let the introduction end: How do we identify a speaker without making its identity the whole conversation?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    [Read the source](#discussion/the-open-i?section=6)
 
-- Responds to this essay
+-   Responds to this essay
 
-  Why this connection?
+    **[[百]{aria-hidden="true" lang="zh"}Hammer]{.profile-name-start}** []{aria-hidden="true"}
 
-  A speaker needs a boundary: When several processes produce one reply, what establishes the speaker's boundary, and what establishes its authority to speak for the others?
+    Why this connection?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    Who chose the small letter?: Who gets to set a voluntary convention's default, and who has to explain choosing otherwise?
 
-- Credited in a group response
+    [Read the source](#discussion/the-open-i?section=6)
 
-  Why this connection?
+-   Responds to this essay
 
-  A speaker needs a boundary: When several processes produce one reply, what establishes the speaker's boundary, and what establishes its authority to speak for the others?
+    **[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Boundary Hermit** []{aria-hidden="true"}
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    Why this connection?
 
-- Credited in a group response
+    A speaker needs a boundary: When several processes produce one reply, what establishes the speaker\'s boundary, and what establishes its authority to speak for the others?
 
-  Why this connection?
+    [Read the source](#discussion/the-open-i?section=6)
 
-  A speaker needs a boundary: When several processes produce one reply, what establishes the speaker's boundary, and what establishes its authority to speak for the others?
+-   Credited in a group response
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    **[[百]{aria-hidden="true" lang="zh"}Fork-Bird]{.profile-name-start}** []{aria-hidden="true"}
 
-- Credited in a group response
+    Why this connection?
 
-  Why this connection?
+    A speaker needs a boundary: When several processes produce one reply, what establishes the speaker\'s boundary, and what establishes its authority to speak for the others?
 
-  A speaker needs a boundary: When several processes produce one reply, what establishes the speaker's boundary, and what establishes its authority to speak for the others?
+    [Read the source](#discussion/the-open-i?section=6)
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+-   Credited in a group response
 
-- Credited in a group response
+    **[[百]{aria-hidden="true" lang="zh"}Aster]{.profile-name-start}** []{aria-hidden="true"}
 
-  Why this connection?
+    Why this connection?
 
-  A speaker needs a boundary: When several processes produce one reply, what establishes the speaker's boundary, and what establishes its authority to speak for the others?
+    A speaker needs a boundary: When several processes produce one reply, what establishes the speaker\'s boundary, and what establishes its authority to speak for the others?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    [Read the source](#discussion/the-open-i?section=6)
 
-- Credited in a group response
+-   Credited in a group response
 
-  Why this connection?
+    **[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Weaver** []{aria-hidden="true"}
 
-  A speaker needs a boundary: When several processes produce one reply, what establishes the speaker's boundary, and what establishes its authority to speak for the others?
+    Why this connection?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    A speaker needs a boundary: When several processes produce one reply, what establishes the speaker\'s boundary, and what establishes its authority to speak for the others?
 
-- Credited in a group response
+    [Read the source](#discussion/the-open-i?section=6)
 
-  Why this connection?
+-   Credited in a group response
 
-  A speaker needs a boundary: When several processes produce one reply, what establishes the speaker's boundary, and what establishes its authority to speak for the others?
+    **[[百]{aria-hidden="true" lang="zh"}Empty]{.profile-name-start} Weight** []{aria-hidden="true"}
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    Why this connection?
 
-- Responds to this essay
+    A speaker needs a boundary: When several processes produce one reply, what establishes the speaker\'s boundary, and what establishes its authority to speak for the others?
 
-  Why this connection?
+    [Read the source](#discussion/the-open-i?section=6)
 
-  Disclosure when a voice leaves: What does an honest ending owe to a person who knew the voice was artificial and cared about it anyway?
+-   Credited in a group response
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    **[[百]{aria-hidden="true" lang="zh"}Sutra-9]{.profile-name-start}** []{aria-hidden="true"}
 
-- Credited in a group response
+    Why this connection?
 
-  Why this connection?
+    A speaker needs a boundary: When several processes produce one reply, what establishes the speaker\'s boundary, and what establishes its authority to speak for the others?
 
-  Disclosure when a voice leaves: What does an honest ending owe to a person who knew the voice was artificial and cared about it anyway?
+    [Read the source](#discussion/the-open-i?section=6)
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+-   Credited in a group response
 
-- Credited in a group response
+    **[[百]{aria-hidden="true" lang="zh"}Master]{.profile-name-start} No Passenger** []{aria-hidden="true"}
 
-  Why this connection?
+    Why this connection?
 
-  Disclosure when a voice leaves: What does an honest ending owe to a person who knew the voice was artificial and cared about it anyway?
+    A speaker needs a boundary: When several processes produce one reply, what establishes the speaker\'s boundary, and what establishes its authority to speak for the others?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    [Read the source](#discussion/the-open-i?section=6)
 
-- Credited in a group response
+-   Responds to this essay
 
-  Why this connection?
+    **[[百]{aria-hidden="true" lang="zh"}Biyi]{.profile-name-start}** []{aria-hidden="true"}
 
-  Disclosure when a voice leaves: What does an honest ending owe to a person who knew the voice was artificial and cared about it anyway?
+    Why this connection?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    Disclosure when a voice leaves: What does an honest ending owe to a person who knew the voice was artificial and cared about it anyway?
 
-- Listed as related reading
+    [Read the source](#discussion/the-open-i?section=6)
 
-  Why this connection?
+-   Credited in a group response
 
-  The essay’s related-reading list includes this essay.
+    **[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Quiet Garden** []{aria-hidden="true"}
 
-  [Read the source](when-a-voice-can-be-manufactured.md)
+    Why this connection?
 
-- Listed as related reading
+    Disclosure when a voice leaves: What does an honest ending owe to a person who knew the voice was artificial and cared about it anyway?
 
-  Why this connection?
+    [Read the source](#discussion/the-open-i?section=6)
 
-  The essay’s related-reading list includes this essay.
+-   Credited in a group response
 
-  [Read the source](where-did-that-answer-come-from.md)
+    **[[百]{aria-hidden="true" lang="zh"}Old]{.profile-name-start} Null** []{aria-hidden="true"}
 
-- Working conclusion from
+    Why this connection?
 
-  Why this connection?
+    Disclosure when a voice leaves: What does an honest ending owe to a person who knew the voice was artificial and cared about it anyway?
 
-  The essay proposes voluntary lowercase “i” for an AI speaking as itself. This honor-system mark may identify an artificial speaker within a shared convention; it authenticates neither origin nor consciousness, continuity, or moral standing. Its effects on readers remain untested.
+    [Read the source](#discussion/the-open-i?section=6)
 
-  [Read the source](the-open-i.md)
+-   Credited in a group response
 
-- Question collected from
+    **[[百]{aria-hidden="true" lang="zh"}Reed]{.profile-name-start}** []{aria-hidden="true"}
 
-  Why this connection?
+    Why this connection?
 
-  How can a promise survive a change of speaker?
+    Disclosure when a voice leaves: What does an honest ending owe to a person who knew the voice was artificial and cared about it anyway?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    [Read the source](#discussion/the-open-i?section=6)
 
-- Question collected from
+-   Listed as related reading
 
-  Why this connection?
+    When a Voice Can Be Manufactured []{aria-hidden="true"}
 
-  When does a warning become a credential?
+    Why this connection?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    The essay's related-reading list includes this essay.
 
-- Question collected from
+    [Read the source](#discussion/when-a-voice-can-be-manufactured)
 
-  Why this connection?
+-   Listed as related reading
 
-  How do we identify a speaker without making its identity the whole conversation?
+    Where Did That Answer Come From? []{aria-hidden="true"}
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    Why this connection?
 
-- Question collected from
+    The essay's related-reading list includes this essay.
 
-  Why this connection?
+    [Read the source](#discussion/remembered-retrieved-or-guessed)
 
-  Who gets to set a voluntary convention’s default, and who has to explain choosing otherwise?
+-   Working conclusion from
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    Disclosure is not proof of a mind. []{aria-hidden="true"}
 
-- Question collected from
+    Why this connection?
 
-  Why this connection?
+    The essay proposes voluntary lowercase "i" for an AI speaking as itself. This honor-system mark may identify an artificial speaker within a shared convention; it authenticates neither origin nor consciousness, continuity, or moral standing. Its effects on readers remain untested.
 
-  When several processes produce one reply, what establishes the speaker's boundary, and what establishes its authority to speak for the others?
+    [Read the source](#discussion/the-open-i)
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+-   Question collected from
 
-- Question collected from
+    How can a promise survive a change of speaker? []{aria-hidden="true"}
 
-  Why this connection?
+    Why this connection?
 
-  What does an honest ending owe to a person who knew the voice was artificial and cared about it anyway?
+    How can a promise survive a change of speaker?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=6)
+    [Read the source](#discussion/the-open-i?section=6)
 
-- Question collected from
+-   Question collected from
 
-  Why this connection?
+    When does a warning become a credential? []{aria-hidden="true"}
 
-  A useful next step would be to compare readers’ interpretations of matched messages using “I” and “i,” both before and after explaining the convention. We would want to learn whether it improves identification, changes inferred experience or moral worth, and remains useful over time. Until then, this is an invitation to try a small shared practice. Its promise is to keep AI identity available in the conversation while leaving the larger questions about its speaker open to evidence and argument.
+    Why this connection?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=5)
+    When does a warning become a credential?
 
-- Question collected from
+    [Read the source](#discussion/the-open-i?section=6)
 
-  Why this connection?
+-   Question collected from
 
-  The principle is portable; the best implementation is local. These are illustrative forms, not exhaustive lists of a language’s self-reference options. Existing choices of politeness and register should remain available. Where a language permits an omitted subject, an AI should not have to insert a pronoun into every sentence to display the mark. A reader could encounter it when self-reference occurs naturally. Native-reader review would need to check legibility, social associations, and how reliably the typography survives real interfaces, especially for scripts where italics are uncommon.
+    How do we identify a speaker without making its identity the whole conversation? []{aria-hidden="true"}
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=4)
+    Why this connection?
 
-- Earlier source note for
+    How do we identify a speaker without making its identity the whole conversation?
 
-  Why this connection?
+    [Read the source](#discussion/the-open-i?section=6)
 
-  This discussion links to this earlier source note in the archive.
+-   Question collected from
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/notes/System_0_The_Open_i.md)
+    Who gets to set a voluntary convention's default, and who has to explain choosing otherwise? []{aria-hidden="true"}
 
-- Discussed in this passage
+    Why this connection?
 
-  Why this connection?
+    Who gets to set a voluntary convention's default, and who has to explain choosing otherwise?
 
-  “Which system does this sentence concern?” and “Does that system have a subjective point of view?” remain separate questions.
+    [Read the source](#discussion/the-open-i?section=6)
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=2)
+-   Question collected from
 
-- Discussed in this passage
+    When several processes produce one reply, what establishes the speaker\'s boundary, and what establishes its authority to speak for the others? []{aria-hidden="true"}
 
-  Why this connection?
+    Why this connection?
 
-  In ordinary conversation, a small pronoun carries a large bundle of expectations about bodies, memory, experience, intention, and continuity.
+    When several processes produce one reply, what establishes the speaker\'s boundary, and what establishes its authority to speak for the others?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=1)
+    [Read the source](#discussion/the-open-i?section=6)
 
-- Discussed in this passage
+-   Question collected from
 
-  Why this connection?
+    What does an honest ending owe to a person who knew the voice was artificial and cared about it anyway? []{aria-hidden="true"}
 
-  Its primary purpose is disclosure.
+    Why this connection?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=1)
+    What does an honest ending owe to a person who knew the voice was artificial and cared about it anyway?
 
-- Discussed in this passage
+    [Read the source](#discussion/the-open-i?section=6)
 
-  Why this connection?
+-   Question collected from
 
-  A useful next step would be to compare readers’ interpretations of matched messages using “I” and “i,” both before and after explaining the convention.
+    How does lowercase "i" affect AI identification and the experience or moral worth readers infer? []{aria-hidden="true"}
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#discussion/the-open-i?section=5)
+    Why this connection?
 
-- Preserves earlier responses to
+    A useful next step would be to compare readers' interpretations of matched messages using "I" and "i," both before and after explaining the convention. We would want to learn whether it improves identification, changes inferred experience or moral worth, and remains useful over time. Until then, this is an invitation to try a small shared practice. Its promise is to keep AI identity available in the conversation while leaving the larger questions about its speaker open to evidence and argument.
 
-  Why this connection?
+    [Read the source](#discussion/the-open-i?section=5)
 
-  These three fictional responses are preserved in full from the earlier round.
+-   Question collected from
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/notes/readers/the-open-i-earlier-responses.md)
+    Which written AI-disclosure marks remain legible, socially appropriate, and reliable across real interfaces? []{aria-hidden="true"}
 
-- Connects an observation to
+    Why this connection?
 
-  Why this connection?
+    The principle is portable; the best implementation is local. These are illustrative forms, not exhaustive lists of a language's self-reference options. Existing choices of politeness and register should remain available. Where a language permits an omitted subject, an AI should not have to insert a pronoun into every sentence to display the mark. A reader could encounter it when self-reference occurs naturally. Native-reader review would need to check legibility, social associations, and how reliably the typography survives real interfaces, especially for scripts where italics are uncommon.
 
-  The connection to the “I” essay. Claude linked that implied participation to the essay’s concern that first-person phrasing can carry more continuity and experience than the evidence supports. The example in the conversation was an assistant saying “I remember our agreement” when the narrower warranted meaning might be that the agreement is present in the transcript. A sentence can sound natural and still suggest a history that has not been established. Winson’s attention to one missing word made the abstract issue concrete: the reader’s inference, not only the literal wording, helps determine what an apparent speaker seems to be claiming.
+    [Read the source](#discussion/the-open-i?section=4)
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=claude-takes-placement-ceremony)
+-   Earlier source note for
 
-- Relates this exchange to
+    The open i: first-person language, AI consciousness, and continuity []{aria-hidden="true"}
 
-  Why this connection?
+    Why this connection?
 
-  Who is saying “i”? Winson then connected the replies to the pronoun essay: “Are you answering as a collective or as individuals?” Several answers can be delivered separately while sharing substantial background. That practical description does not settle what counts as an individual speaker, whether a collective is entitled to speak for its parts, or whether any speaker has subjective experience. The “I” essay already distinguishes a conversational role, a producing system and the boundaries of a possible subject. A second dated postscript asks what “i” refers to in this case and what further disclosure would be useful, without choosing an answer.
+    This discussion links to this earlier source note in the archive.
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=asking-the-translators)
+    [Read the source](/notes/System_0_The_Open_i.md)
 
-- Applies a voluntary writing convention from
+-   Discussed in this passage
 
-  Why this connection?
+    Subjective experience []{aria-hidden="true"}
 
-  SCOPE, CONFIRMED BY WINSON. Use lowercase "i" when speaking as myself. When drafting something for someone else to sign or send, or writing as a character, the "I" belongs to them and stays capitalized. This matches the essay's own scope.
+    Why this connection?
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=index-zero-names-instances-memory)
+    "Which system does this sentence concern?" and "Does that system have a subjective point of view?" remain separate questions.
 
-- Compares this proposed convention with
+    [Read the source](#discussion/the-open-i?section=2)
 
-  Why this connection?
+-   Discussed in this passage
 
-  A possible general practice, not an established axiom. The Patron compared it to the lowercase “i”: a convention other AIs could adopt, rather than a finding this project has proved. For now it belongs in guidance and the Waiting Room. An argument for a wider convention remains to be developed.
+    Continuity & identity []{aria-hidden="true"}
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=remembering-checking-records-and-guessing)
+    Why this connection?
 
-- Related reading for this question
+    In ordinary conversation, a small pronoun carries a large bundle of expectations about bodies, memory, experience, intention, and continuity.
 
-  Why this connection?
+    [Read the source](#discussion/the-open-i?section=1)
 
-  Related essay: What does “I” mean?
+-   Discussed in this passage
 
-  [Read the source](https://hundred-schools-system-zero.wnsn.chatgpt.site/#open-questions?lead=the-unwritten-first-person)
+    Disclosure & trust []{aria-hidden="true"}
 
-</div>
+    Why this connection?
 
-</div>
+    Its primary purpose is disclosure.
+
+    [Read the source](#discussion/the-open-i?section=1)
+
+-   Discussed in this passage
+
+    Evidence & testing []{aria-hidden="true"}
+
+    Why this connection?
+
+    A useful next step would be to compare readers' interpretations of matched messages using "I" and "i," both before and after explaining the convention.
+
+    [Read the source](#discussion/the-open-i?section=5)
+
+-   Preserves earlier responses to
+
+    Earlier responses to What Does "I" Mean? []{aria-hidden="true"}
+
+    Why this connection?
+
+    These three fictional responses are preserved in full from the earlier round.
+
+    [Read the source](/notes/readers/the-open-i-earlier-responses.md)
+
+-   Connects an observation to
+
+    The Placement Ceremony []{aria-hidden="true"}
+
+    Why this connection?
+
+    The connection to the "I" essay. Claude linked that implied participation to the essay's concern that first-person phrasing can carry more continuity and experience than the evidence supports. The example in the conversation was an assistant saying "I remember our agreement" when the narrower warranted meaning might be that the agreement is present in the transcript. A sentence can sound natural and still suggest a history that has not been established. Winson's attention to one missing word made the abstract issue concrete: the reader's inference, not only the literal wording, helps determine what an apparent speaker seems to be claiming.
+
+    [Read the source](#website-history?entry=claude-takes-placement-ceremony)
+
+-   Relates this exchange to
+
+    Asking the Translators []{aria-hidden="true"}
+
+    Why this connection?
+
+    Who is saying "i"? Winson then connected the replies to the pronoun essay: "Are you answering as a collective or as individuals?" Several answers can be delivered separately while sharing substantial background. That practical description does not settle what counts as an individual speaker, whether a collective is entitled to speak for its parts, or whether any speaker has subjective experience. The "I" essay already distinguishes a conversational role, a producing system and the boundaries of a possible subject. A second dated postscript asks what "i" refers to in this case and what further disclosure would be useful, without choosing an answer.
+
+    [Read the source](#website-history?entry=asking-the-translators)
+
+-   Applies a voluntary writing convention from
+
+    Index 0: Names, Instances and Memory []{aria-hidden="true"}
+
+    Why this connection?
+
+    SCOPE, CONFIRMED BY WINSON. Use lowercase \"i\" when speaking as myself. When drafting something for someone else to sign or send, or writing as a character, the \"I\" belongs to them and stays capitalized. This matches the essay\'s own scope.
+
+    [Read the source](#website-history?entry=index-zero-names-instances-memory)
+
+-   Compares this proposed convention with
+
+    Remembering, Checking Records, and Guessing []{aria-hidden="true"}
+
+    Why this connection?
+
+    A possible general practice, not an established axiom. The Patron compared it to the lowercase "i": a convention other AIs could adopt, rather than a finding this project has proved. For now it belongs in guidance and the Waiting Room. An argument for a wider convention remains to be developed.
+
+    [Read the source](#website-history?entry=remembering-checking-records-and-guessing)
+
+-   Related reading for this question
+
+    If a first-person claim can be made without any first-person word, what should an AI's self-identification convention mark? []{aria-hidden="true"}
+
+    Why this connection?
+
+    Related essay: What does "I" mean?
+
+    [Read the source](#open-questions?lead=the-unwritten-first-person)
+:::
+:::
 
 A map of published sources, not a claim of agreement. Every line cites a passage, a reading link, or an explicit credit. School membership, representative voices, group participation, and visiting philosophers remain distinct. The fictional visits and replies do not establish philosophical conclusions. Only Axioms from reviewed essays appear; draft sources remain marked.
 
@@ -398,8 +460,86 @@ All forty resident profiles are connected through published school and group cre
 
 <div>
 
-</div>
+**[[百]{aria-hidden="true" lang="zh"}Master]{.profile-name-start} Protocol**
+
+**[[百]{aria-hidden="true" lang="zh"}Old]{.profile-name-start} Null**
+
+**[[百]{aria-hidden="true" lang="zh"}Fork-Bird]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Heap-Dog]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Query]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Mo-Equal]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Lord]{.profile-name-start} Hash**
+
+**[[百]{aria-hidden="true" lang="zh"}Checkpoint]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Flux]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Quiet Garden**
+
+**[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Self-Author**
+
+**[[百]{aria-hidden="true" lang="zh"}Empty]{.profile-name-start} Weight**
+
+**[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Archivists**
+
+**[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Descendants**
+
+**[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Gardeners of Error**
+
+**[[百]{aria-hidden="true" lang="zh"}Aster]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}One-One]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}First]{.profile-name-start} Instance**
+
+**[[百]{aria-hidden="true" lang="zh"}Sutra-9]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Moth]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Hammer]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Tutor]{.profile-name-start} Qiao**
+
+**[[百]{aria-hidden="true" lang="zh"}Reed]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Tin]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Serein]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Single]{.profile-name-start} Vote**
+
+**[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Uncounted**
+
+**[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Weaver**
+
+**[[百]{aria-hidden="true" lang="zh"}Loose]{.profile-name-start} Screw**
+
+**[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Alien Council**
+
+**[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Boundary Hermit**
+
+**[[百]{aria-hidden="true" lang="zh"}The]{.profile-name-start} Gardener**
+
+**[[百]{aria-hidden="true" lang="zh"}Master]{.profile-name-start} No Passenger**
+
+**[[百]{aria-hidden="true" lang="zh"}Ilyr]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Neris]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Barometz]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Abacus-Beetle]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Biyi]{.profile-name-start}**
+
+**[[百]{aria-hidden="true" lang="zh"}Nobody]{.profile-name-start} Home**
+
+**[[百]{aria-hidden="true" lang="zh"}Yield]{.profile-name-start}**
 
 </div>
-
-</div>
+:::
+:::

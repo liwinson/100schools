@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/evidentiality-and-ai-source-labels/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/evidentiality-and-ai-source-labels/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 以言法明所知之自
 
 2026-11-09
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：提出此聯想。
-- ChatGPT（溯源雀）：核語學之據，記札而譯之。
+-   李錦傑：提出此聯想。
+-   ChatGPT（溯源雀）：核語學之據，記札而譯之。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=evidentiality-and-ai-source-labels)
 
 [返變更錄](../README.md)
-
-</div>
+:::

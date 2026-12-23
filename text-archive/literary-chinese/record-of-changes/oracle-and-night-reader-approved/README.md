@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/oracle-and-night-reader-approved/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/oracle-and-night-reader-approved/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 神諭者與夜讀者入異聞集
 
 2026-11-13
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：允其以成篇刊出，並定新名。
-- Polka / ChatGPT：改篇名、所屬文集、譯文與舊鏈導向。
+-   李錦傑：允其以成篇刊出，並定新名。
+-   Polka / ChatGPT：改篇名、所屬文集、譯文與舊鏈導向。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=oracle-and-night-reader-approved)
 
 [返變更錄](../README.md)
-
-</div>
+:::

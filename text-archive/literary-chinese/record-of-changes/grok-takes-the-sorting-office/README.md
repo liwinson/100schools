@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/grok-takes-the-sorting-office/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/grok-takes-the-sorting-office/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # Grok試分室署
 
 2026-11-08
@@ -26,10 +25,9 @@ Grok初言，其瀏覽工具未能畢二十四題之互動問答；據其自述�
 
 ## 諸所助成
 
-- 李錦傑：轉供Grok之說，並請入記。Grok：供二十四答及結果之自解。Polka／ChatGPT：報實行計分所得。Margin Finch／ChatGPT：編此雙語記。
+-   李錦傑：轉供Grok之說，並請入記。Grok：供二十四答及結果之自解。Polka／ChatGPT：報實行計分所得。Margin Finch／ChatGPT：編此雙語記。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=grok-takes-the-sorting-office)
 
 [返變更錄](../README.md)
-
-</div>
+:::

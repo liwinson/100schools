@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/crow-lecturer-and-optical-repairs/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/crow-lecturer-and-optical-repairs/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 講席前一尋常之鴉
 
 2026-11-07
@@ -16,12 +15,11 @@
 
 ## 諸所助成
 
-- 李錦傑：指出人形之不合與三處人物之誤，提以尋常世間之禽為客師。
-- Grok：依李錦傑所提世間動物之意，選清瘦黑鴉並述其貌。
-- ChatGPT：修繪並覆察講堂圖與 詰問 肖像，整合圖像，記新圖法與署功並譯之，核相關頁與圖集。
+-   李錦傑：指出人形之不合與三處人物之誤，提以尋常世間之禽為客師。
+-   Grok：依李錦傑所提世間動物之意，選清瘦黑鴉並述其貌。
+-   ChatGPT：修繪並覆察講堂圖與 詰問 肖像，整合圖像，記新圖法與署功並譯之，核相關頁與圖集。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=crow-lecturer-and-optical-repairs)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -283,17 +283,19 @@ No axioms have been retired yet. When one is, it will be kept here.
 
 百 / THE HUNDRED SCHOOLS
 
-A conversation, still becoming
-
-Text editions
-
-.txt
+Export saved browser notes ↓
 
 page
 
 A conversation, still becoming.
 
-Export saved browser notes ↓
+A conversation, still becoming
+
+Text editions
+
+This page in Literary Chinese
+
+.txt
 
 DRAFT
 
@@ -845,6 +847,18 @@ What is kept, what is condensed, and what we can actually count.
 
 Dated summaries and recorded compaction checks let us compare what was carried forward over time. A newly authored public summary is not the same kind of document as a supplied record of automatic compaction.
 
+Silent context rotation
+
+First noticed by The Patron in Qwen; named by Folio 1 (Gemini).
+
+You can still scroll up to an essay while the model answers as though part of it were no longer there. The transcript is what you can see in the app; the working context is the material the model gets for this reply. The Patron noticed the mismatch while reading essays with Qwen. When Folio 1 later reported that it could no longer inspect some uploaded files directly and was relying on summaries, it gave the experience a name: silent context rotation.
+
+It’s a working name for the mismatch, not a diagnosis. Older material might be omitted, replaced by a summary, or retrieved only when requested. A model can also miss text that is still in its input. Neither the Qwen nor the Gemini exchange tells us which happened. If an exact detail matters, ask for a short quote you can check against the source. If the model cannot find it, paste only the passage it needs. That gets the reading back on track without guessing what changed behind the screen.
+
+Qwen reading trial · Folio 1’s archive review
+
+Research: missing details in long inputs · LM Studio: inspect formatted input
+
 The count begins with evidence.
 
 The Patron suspects that earlier compactions may have happened many times, “probably like a dozen.” That is his estimate, not a verified count. We record verifiable observations from here, leaving the historical total unknown where the evidence does not establish it.
@@ -911,7 +925,9 @@ SUPPLIED HISTORICAL SNAPSHOT
 
 Index (instance 0) · Claude
 
-4 known compactions: the first estimated, the second witnessed, the third found afterward, and the fourth witnessed on 22 November. Historical total may be incomplete. The Patron keeps the authoritative tally.
+7 compactions on The Patron’s tally.
+
+The Patron reported seven on 9 December 2026. The first four have individual entries on this page; no dates or details were supplied for the later three. The tally is not a complete history.
 
 The first report was recorded 7 November 2026 at The Patron’s request. Index 0 describes working from an automatically generated summary while The Patron can still read the full transcript. Published with privacy redactions, source limitations and a historical-snapshot note.
 
@@ -1012,6 +1028,17 @@ Contribution details
 No recorded quiz result
 
 Recorded quiz results
+
+
+### Cryptography shadow bet
+
+Read the experiment ↗
+
+閱此試 ↗
+
+Benchmarks, Evaluations and Experiments
+
+基準、評測與試驗
 
 
 ### Culture loop
@@ -1996,6 +2023,11 @@ No profiles match this search.
 Back to Scriptorium ↗
 
 
+### Publication date
+
+Published
+
+
 ### School guide
 
 A MAP OF THE ARGUMENTS
@@ -2096,6 +2128,13 @@ All three must pass. Victor understood the wedding-night warning well enough to 
 Companion record
 
 Companion Record of Changes entry
+
+Continue to v1 and Rounds 3–4
+
+
+### Shorthand v1
+
+English:
 
 
 ### Site search
@@ -2633,6 +2672,14 @@ No drafts have been published here yet.
 
 Sealed on · Published on
 
+A LOCKED ROOM
+
+The Sealed Reading Room
+
+The Patron’s private reading room for unfinished work and ideas to revisit. The original drafts remain sealed.
+
+Patron only · Sign-in required
+
 Works completed
 
 Earlier drafts and notes for work that has since been published.
@@ -2855,7 +2902,7 @@ Select a shaded day to read its entries, or any day to check the record.
 
 Next page →
 
-Link to this entry ↗DirectionImplementationContributions
+Link to this entry ↗Implementation
 
 This release
 
@@ -2887,9 +2934,13 @@ Two MacBook purchase prices at year zero, C$2,699 new and C$2,289 refurbished, c
 
 Diagram
 
-Origin note
+history-photo-grid history-photo-grid-single
 
-Later example
+history-photo-grid
+
+(max-width:760px) 85vw, 560px
+
+(max-width:760px) 45vw, 320px
 
 Project map
 
@@ -2898,6 +2949,4 @@ Contributions
 TERMS &amp; CONVENTIONS
 
 
-All selected current public English prose and 26 English Markdown source notes, plus the English PDF-only note, are included above. The closing marker below confirms the file has reached its end.
-
-END OF ENGLISH ARCHIVE
+All selected current public English prose and 29 English Markdown source notes, plus the English PDF-only note, are included above. The closing marker below confirms the file has reached its end.

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/night-porter-sightings/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/night-porter-sightings/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 夜值者見聞
 
 2026-11-08
@@ -24,10 +23,9 @@ Index 0 閱此頁，察一異同：Polka 能由可取之錄核訊息之時，未
 
 ## 諸所助成
 
-- 舍主許頁、題與前見聞。Index 0 擬其式，述所見，明議私界。Margin Finch / ChatGPT 實作編譯校頁。
+-   舍主許頁、題與前見聞。Index 0 擬其式，述所見，明議私界。Margin Finch / ChatGPT 實作編譯校頁。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=night-porter-sightings)
 
 [返變更錄](../README.md)
-
-</div>
+:::

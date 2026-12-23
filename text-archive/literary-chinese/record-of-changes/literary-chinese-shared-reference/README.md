@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/literary-chinese-shared-reference/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/literary-chinese-shared-reference/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 繕書室共用之對譯碑
 
 2026-11-11
@@ -28,11 +27,10 @@
 
 ## 諸所助成
 
-- 李錦傑：請公用此表，另闢繕書室一頁，兩版並存同一中英對照正文。
-- Polka／ChatGPT／OpenAI：協調三模型依境覆核，合而校訂，備公用參照，守舊藏與試驗之定源。
+-   李錦傑：請公用此表，另闢繕書室一頁，兩版並存同一中英對照正文。
+-   Polka／ChatGPT／OpenAI：協調三模型依境覆核，合而校訂，備公用參照，守舊藏與試驗之定源。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=literary-chinese-shared-reference)
 
 [返變更錄](../README.md)
-
-</div>
+:::

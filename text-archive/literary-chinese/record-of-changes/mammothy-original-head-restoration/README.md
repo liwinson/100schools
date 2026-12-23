@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/mammothy-original-head-restoration/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/mammothy-original-head-restoration/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 復瑪莫西之舊貌
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：認定早先紫衣肖像之頭貌較肖，命復用於今圖。
-- ChatGPT：復得舊肖像，修繪並覆察五處瑪莫西之貌，存他人獨圖，記其命並譯之，核圖集資產。
+-   李錦傑：認定早先紫衣肖像之頭貌較肖，命復用於今圖。
+-   ChatGPT：復得舊肖像，修繪並覆察五處瑪莫西之貌，存他人獨圖，記其命並譯之，核圖集資產。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=mammothy-original-head-restoration)
 
 [返變更錄](../README.md)
-
-</div>
+:::

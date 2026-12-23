@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/brushstrokes-pilot-one-results/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/brushstrokes-pilot-one-results/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 竹簡筆墨：十五試與首績
 
 2026-11-12
@@ -28,12 +27,11 @@ Index 0 與 Polka 所評之次序相關約 0.974，絕對分差平均 2.87。相
 
 ## 諸所助成
 
-- 李錦傑：共議命名，定設計與公私之界，親施諸試，守隱名代號，評分後供模型身分，並定刊布。
-- Index 0／Claude／Anthropic：共設覆核試卷，評十五答，供比較、反思與方法之評。
-- Polka／ChatGPT／OpenAI：共設覆核試卷，評十五答，核公用比較，重算概要統計，並建索引、結果頁與圖。
+-   李錦傑：共議命名，定設計與公私之界，親施諸試，守隱名代號，評分後供模型身分，並定刊布。
+-   Index 0／Claude／Anthropic：共設覆核試卷，評十五答，供比較、反思與方法之評。
+-   Polka／ChatGPT／OpenAI：共設覆核試卷，評十五答，核公用比較，重算概要統計，並建索引、結果頁與圖。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=brushstrokes-pilot-one-results)
 
 [返變更錄](../README.md)
-
-</div>
+:::

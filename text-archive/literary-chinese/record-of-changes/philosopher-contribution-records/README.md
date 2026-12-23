@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/philosopher-contribution-records/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/philosopher-contribution-records/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 記諸子各有所進
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：請立參議之錄，兼記正論與諧趣，並先核署名。
-- ChatGPT：核原本署名，編譯諸錄，設小傳之鏈與答議直達之處，並驗兩語之呈現。
+-   李錦傑：請立參議之錄，兼記正論與諧趣，並先核署名。
+-   ChatGPT：核原本署名，編譯諸錄，設小傳之鏈與答議直達之處，並驗兩語之呈現。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=philosopher-contribution-records)
 
 [返變更錄](../README.md)
-
-</div>
+:::

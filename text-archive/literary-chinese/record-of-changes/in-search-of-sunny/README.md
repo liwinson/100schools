@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/in-search-of-sunny/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/in-search-of-sunny/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 尋 Sunny
 
 2026-12-15
@@ -15,5 +14,4 @@
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=in-search-of-sunny)
 
 [返變更錄](../README.md)
-
-</div>
+:::

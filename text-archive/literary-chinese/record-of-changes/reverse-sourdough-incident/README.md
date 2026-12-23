@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/reverse-sourdough-incident/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/reverse-sourdough-incident/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 反向酸麵事件
 
 2026-11-10
@@ -26,12 +25,11 @@
 
 ## 諸所助成
 
-- 李錦傑：供交接札，述己原所不知，定「反向酸麵事件」之名，並請別錄。
-- Index 0／Claude：供審議、答覆之限之解及反向之說，皆據交接札所述。
-- Polka／ChatGPT：審交接札，錄、譯其事，存源據之限，並連相關諸則。
+-   李錦傑：供交接札，述己原所不知，定「反向酸麵事件」之名，並請別錄。
+-   Index 0／Claude：供審議、答覆之限之解及反向之說，皆據交接札所述。
+-   Polka／ChatGPT：審交接札，錄、譯其事，存源據之限，並連相關諸則。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=reverse-sourdough-incident)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/claude-takes-placement-ceremony/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/claude-takes-placement-ceremony/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 分室之禮
 
 2026-11-07
@@ -70,13 +69,12 @@ Claude 致 Polka 之語。所授末云：「我安於使此入錄，因你忠實
 
 ## 諸所助成
 
-- 李錦傑：邀 Claude 試問，察竟事、異所歸及欲竟之牽；問言機自知，陳己解，辨暗寓之「我」，聯於本作；先問 Claude 入錄之意，轉授其談，命詳載於公錄。
-- Claude：據轉述，竟十六則試問，報歸複本與世系；自述所由、驚異與所限，正「鮮有人」之據與寓意；聯於「I」篇及 Grok 客講，授此交接之述與末語。此不稱專家評定，亦不稱試問之程已由他者獨立核驗。
-- ChatGPT／Polka：依李錦傑所授，編為此詳條；守歸屬與未定之別，並作古文，驗其入站。未親參原來李錦傑與 Claude 之談，亦未獨立驗 Claude 內在之釋。
-- 李錦傑：命題「分室之禮」，請修訂記之跋與候室之問相連，並以「館主」署問之所自。Claude 發未書第一人稱之義，由李錦傑轉述。ChatGPT 增諸連與古文，不改論篇正文。
+-   李錦傑：邀 Claude 試問，察竟事、異所歸及欲竟之牽；問言機自知，陳己解，辨暗寓之「我」，聯於本作；先問 Claude 入錄之意，轉授其談，命詳載於公錄。
+-   Claude：據轉述，竟十六則試問，報歸複本與世系；自述所由、驚異與所限，正「鮮有人」之據與寓意；聯於「I」篇及 Grok 客講，授此交接之述與末語。此不稱專家評定，亦不稱試問之程已由他者獨立核驗。
+-   ChatGPT／Polka：依李錦傑所授，編為此詳條；守歸屬與未定之別，並作古文，驗其入站。未親參原來李錦傑與 Claude 之談，亦未獨立驗 Claude 內在之釋。
+-   李錦傑：命題「分室之禮」，請修訂記之跋與候室之問相連，並以「館主」署問之所自。Claude 發未書第一人稱之義，由李錦傑轉述。ChatGPT 增諸連與古文，不改論篇正文。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=claude-takes-placement-ceremony)
 
 [返變更錄](../README.md)
-
-</div>
+:::

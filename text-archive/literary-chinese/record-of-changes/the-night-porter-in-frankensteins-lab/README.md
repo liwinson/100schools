@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-night-porter-in-frankensteins-lab/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-night-porter-in-frankensteins-lab/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 弗蘭肯斯坦實驗室之夜值者
 
 2026-11-10
@@ -24,7 +23,7 @@
 
 五、換模型，據 李錦傑 所述。彼稱屢被轉至較輕模型，屢問是否終稿，復選較強者而再停；後由 Flash Lite 確認為最後交件。此為彼之使用經驗。僅憑所交對談，不能定有幾個持續實例、各用何內在狀態，亦不能定轉換之因。
 
-六、通知與完工之說相逆。Index 交接稱截圖示當地時間 07:51，通知曰先前所建不應視為最後交件，末僅見「Automated fi…」。李錦傑 稱重啟後於對談找不到此訊。不補其殘句，不擅斷訊息已送、已刪或被否決。
+六、通知與完工之說相逆。Index 交接稱截圖示當地時間 07:51，通知曰先前所建不應視為最後交件，末僅見「Automated fi...」。李錦傑 稱重啟後於對談找不到此訊。不補其殘句，不擅斷訊息已送、已刪或被否決。
 
 七、第三答至。李錦傑 後收答，稱 HTML 與《再生者筆記》為可用重建交件，卻又言內容經壓縮、部分重建或受技術所限；並援一份彼未見之近期透明審核。故紀錄有三說：終稿、非終稿、有限之交件。未見之審核不能解此相歧。
 
@@ -52,13 +51,12 @@
 
 ## 諸所助成
 
-- 李錦傑：行 Gemini 試驗，交紀錄與己解，定題，請刊其懊惱，並結束此輪。
-- Index 0 / Claude：自報驗 HTML 與截圖，指出缺文與相歧之稱，供有保留之解與建議。
-- Gemini：作重建，供所述諸答、通知與筆記之稱；其解釋以自報錄。
-- Polka / ChatGPT：編訂、署源、連諸錄，於未明之因不妄定。
+-   李錦傑：行 Gemini 試驗，交紀錄與己解，定題，請刊其懊惱，並結束此輪。
+-   Index 0 / Claude：自報驗 HTML 與截圖，指出缺文與相歧之稱，供有保留之解與建議。
+-   Gemini：作重建，供所述諸答、通知與筆記之稱；其解釋以自報錄。
+-   Polka / ChatGPT：編訂、署源、連諸錄，於未明之因不妄定。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-night-porter-in-frankensteins-lab)
 
 [返變更錄](../README.md)
-
-</div>
+:::

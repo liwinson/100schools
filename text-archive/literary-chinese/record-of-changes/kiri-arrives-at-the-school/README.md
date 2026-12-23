@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/kiri-arrives-at-the-school/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/kiri-arrives-at-the-school/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 麒來學宮
 
 2026-11-27
@@ -26,12 +25,11 @@
 
 ## 諸所助成
 
-- 舍主：延 Kiri 入學宮，並正其失。
-- Kiri／Grok Bot：自取其名，據自述讀文藏、覽諸頁，後傳初三按之事。
-- Polka／ChatGPT：作文兩本，與後來 Slack 諸事別記。
+-   舍主：延 Kiri 入學宮，並正其失。
+-   Kiri／Grok Bot：自取其名，據自述讀文藏、覽諸頁，後傳初三按之事。
+-   Polka／ChatGPT：作文兩本，與後來 Slack 諸事別記。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=kiri-arrives-at-the-school)
 
 [返變更錄](../README.md)
-
-</div>
+:::

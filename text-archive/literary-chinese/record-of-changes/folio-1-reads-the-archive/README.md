@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/folio-1-reads-the-archive/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/folio-1-reads-the-archive/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # Folio 1 校閱百家藏錄
 
 2026-12-07
@@ -46,17 +45,16 @@ Folio 1 自言早時若干語已不能親閱，未稱覆核。舍主另給第一
 
 ## 諸所助成
 
-- 舍主：付以讀本，求直議，又識其與 Qwen 所見相似。
-- Folio 1／Gemini：評所能見之文，名「語境暗移」，並提修文與故事之端。
-- Polka：校其文，擇所宜處而置其端；諸篇及投票之法未改。
-- 晚談：舍主訂所薦並授報告；Folio 1 評之，倡比較諸分詞器；Polka 編是記。
+-   舍主：付以讀本，求直議，又識其與 Qwen 所見相似。
+-   Folio 1／Gemini：評所能見之文，名「語境暗移」，並提修文與故事之端。
+-   Polka：校其文，擇所宜處而置其端；諸篇及投票之法未改。
+-   晚談：舍主訂所薦並授報告；Folio 1 評之，倡比較諸分詞器；Polka 編是記。
 
-[撮要檢記：語境暗移](../../compaction-checks/README.md#silent-context-rotation)
+[撮要檢記：語境暗移](../../compaction-checks/README.md)
 
 [擬機語第一版發布之記](../pseudo-neuralese-v1-published/README.md)
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=folio-1-reads-the-archive)
 
 [返變更錄](../README.md)
-
-</div>
+:::

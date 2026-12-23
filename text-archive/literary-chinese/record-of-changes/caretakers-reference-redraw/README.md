@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/caretakers-reference-redraw/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/caretakers-reference-redraw/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 守園一家，據真貌重繪
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：供人物實物照片，命九圖形貌一致，許以本毛為貌，並定肖像與敘事圖之別。
-- ChatGPT：據參照生成並審閱圖像，核人物形貌之承續、形物、相與之境與敘事，整合畫廊並譯此記。
+-   李錦傑：供人物實物照片，命九圖形貌一致，許以本毛為貌，並定肖像與敘事圖之別。
+-   ChatGPT：據參照生成並審閱圖像，核人物形貌之承續、形物、相與之境與敘事，整合畫廊並譯此記。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=caretakers-reference-redraw)
 
 [返變更錄](../README.md)
-
-</div>
+:::

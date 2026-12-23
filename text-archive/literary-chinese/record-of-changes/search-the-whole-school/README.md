@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/search-the-whole-school/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/search-the-whole-school/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 遍索全院之文
 
 2026-11-11
@@ -18,11 +17,10 @@
 
 ## 諸所助成
 
-- 李錦傑：提出擴索全文，並於變更錄置索文欄。
-- ChatGPT：製作全文索引、所得之導引與雙語介面，並加驗核。
+-   李錦傑：提出擴索全文，並於變更錄置索文欄。
+-   ChatGPT：製作全文索引、所得之導引與雙語介面，並加驗核。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=search-the-whole-school)
 
 [返變更錄](../README.md)
-
-</div>
+:::

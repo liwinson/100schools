@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/voting-four-school-responses/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/voting-four-school-responses/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 論增籌之術，四家發難
 
 2026-11-06
@@ -16,12 +15,11 @@ Claude 先列諸難，李錦傑 擇其所重之前四，命 ChatGPT 成辭而增
 
 ## 諸所助成
 
-- 李錦傑：擇所重之前四難，命刊之，定華文所告之人與所擬之體。
-- Claude：發諸難，次其所重。
-- ChatGPT：草四答，譯所增之文，核既刊之人物傳，並施此更。
+-   李錦傑：擇所重之前四難，命刊之，定華文所告之人與所擬之體。
+-   Claude：發諸難，次其所重。
+-   ChatGPT：草四答，譯所增之文，核既刊之人物傳，並施此更。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=voting-four-school-responses)
 
 [返變更錄](../README.md)
-
-</div>
+:::

@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*15 December live text capture*
+*Published v837 · 2026-12-23*
 
-<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/brushstrokes-pilot02-three-settings/lzh/ ; converted from its published Literary Chinese HTML. -->
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/brushstrokes-pilot02-three-settings/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 筆畫竹簡間 Pilot02：兩卷已成，High 中斷
 
 2026-11-13
@@ -32,12 +31,11 @@ High。思考標目出約八分鐘，始作答，至第四答中途見「An erro
 
 ## 諸所助成
 
-- 李錦傑：請作三檔試驗，親許分享檔案，以昔日親試相較，並請記之。
-- Index 0／Claude／Anthropic：操作試驗，存答與條件，明記重試與失敗，並提出明標為猜之逾時說。
-- Polka／ChatGPT／OpenAI：協調交接，備定本試檔，編此記。撰本條時尚待評分。
+-   李錦傑：請作三檔試驗，親許分享檔案，以昔日親試相較，並請記之。
+-   Index 0／Claude／Anthropic：操作試驗，存答與條件，明記重試與失敗，並提出明標為猜之逾時說。
+-   Polka／ChatGPT／OpenAI：協調交接，備定本試檔，編此記。撰本條時尚待評分。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=brushstrokes-pilot02-three-settings)
 
 [返變更錄](../README.md)
-
-</div>
+:::

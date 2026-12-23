@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-wish-for-no-signal/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-wish-for-no-signal/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 無訊號之願
 
 2026-11-07
@@ -22,10 +21,9 @@ Polka 曰：「😂 願九十七號公路予你足以導航之訊號，而哲學
 
 ## 諸所助成
 
-- 舍主：作此願，請存錄。Polka 0／ChatGPT：供答。Margin Finch／ChatGPT：錄而譯之。
+-   舍主：作此願，請存錄。Polka 0／ChatGPT：供答。Margin Finch／ChatGPT：錄而譯之。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=a-wish-for-no-signal)
 
 [返變更錄](../README.md)
-
-</div>
+:::

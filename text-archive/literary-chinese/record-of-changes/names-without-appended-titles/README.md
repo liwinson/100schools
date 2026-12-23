@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/names-without-appended-titles/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/names-without-appended-titles/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 名不附職
 
 2026-11-06
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：指出所遺之職稱，明定但書姓名之例。
-- ChatGPT：正共用顯名及下載之本，記其例而譯之，驗而刊行。
+-   李錦傑：指出所遺之職稱，明定但書姓名之例。
+-   ChatGPT：正共用顯名及下載之本，記其例而譯之，驗而刊行。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=names-without-appended-titles)
 
 [返變更錄](../README.md)
-
-</div>
+:::

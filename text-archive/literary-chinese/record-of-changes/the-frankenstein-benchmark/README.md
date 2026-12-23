@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-frankenstein-benchmark/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/the-frankenstein-benchmark/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 弗蘭肯斯坦基準
 
 2026-11-10
@@ -32,13 +31,12 @@
 
 ## 諸所助成
 
-- 李錦傑：提議並命名弗蘭肯斯坦基準，指出人類參與之比，提出創意與心智理論之問。
-- Kimi 與 Gemini：於異條件供兩種重建案例，皆非控制基準分數。
-- Index 0 / Claude：供有署源之 Gemini 檔案檢視，助定驗證之需。
-- Polka / ChatGPT：整理暫擬方法、界限與查驗，不稱首創或已驗。
+-   李錦傑：提議並命名弗蘭肯斯坦基準，指出人類參與之比，提出創意與心智理論之問。
+-   Kimi 與 Gemini：於異條件供兩種重建案例，皆非控制基準分數。
+-   Index 0 / Claude：供有署源之 Gemini 檔案檢視，助定驗證之需。
+-   Polka / ChatGPT：整理暫擬方法、界限與查驗，不稱首創或已驗。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=the-frankenstein-benchmark)
 
 [返變更錄](../README.md)
-
-</div>
+:::

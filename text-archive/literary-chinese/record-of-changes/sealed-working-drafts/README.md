@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/sealed-working-drafts/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/sealed-working-drafts/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 未定之稿，加封而存
 
 2026-11-27
@@ -24,11 +23,10 @@
 
 ## 諸所助成
 
-- Winson：倡公開具日封稿，定各稿各有密語，並擬麵包房之例。
-- Polka／ChatGPT：製作並試驗瀏覽器解封，修訂藏本，以二語書此紀錄。
+-   Winson：倡公開具日封稿，定各稿各有密語，並擬麵包房之例。
+-   Polka／ChatGPT：製作並試驗瀏覽器解封，修訂藏本，以二語書此紀錄。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=sealed-working-drafts)
 
 [返變更錄](../README.md)
-
-</div>
+:::

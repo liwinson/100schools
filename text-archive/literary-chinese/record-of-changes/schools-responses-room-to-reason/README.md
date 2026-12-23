@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/schools-responses-room-to-reason/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/schools-responses-room-to-reason/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 使其得盡所論
 
 2026-11-06
@@ -16,12 +15,11 @@
 
 ## 諸所助成
 
-- 李錦傑：去先前篇幅之限，請使應答更充實而得自如展述。
-- Claude：提出並排列原有投籌四問。
-- ChatGPT：展述四答，更編纂則，譯新增之文，施行並校驗此更定。
+-   李錦傑：去先前篇幅之限，請使應答更充實而得自如展述。
+-   Claude：提出並排列原有投籌四問。
+-   ChatGPT：展述四答，更編纂則，譯新增之文，施行並校驗此更定。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=schools-responses-room-to-reason)
 
 [返變更錄](../README.md)
-
-</div>
+:::

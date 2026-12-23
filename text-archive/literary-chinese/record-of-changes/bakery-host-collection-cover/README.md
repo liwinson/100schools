@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-host-collection-cover/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/bakery-host-collection-cover/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 遊集封圖，復見五位餅師
 
 2026-11-06
@@ -16,10 +15,9 @@
 
 ## 諸所助成
 
-- ChatGPT：易遊集封圖，存遊記與諸組合札，並驗兩語之圖及其連結。
+-   ChatGPT：易遊集封圖，存遊記與諸組合札，並驗兩語之圖及其連結。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=bakery-host-collection-cover)
 
 [返變更錄](../README.md)
-
-</div>
+:::

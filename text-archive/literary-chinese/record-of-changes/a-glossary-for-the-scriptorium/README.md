@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-glossary-for-the-scriptorium/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/a-glossary-for-the-scriptorium/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 繕書室增詞解
 
 2026-11-09
@@ -32,12 +31,11 @@ Leaf 亦見議政之權之修訂注稱 Claude 對八點「全採或部分採納�
 
 ## 諸所助成
 
-- Leaf（DeepSeek 對談）：初讀文字存檔而作評；提議詞解、首版十六名、引言及三條定文；供交接文與此處所引之解。
-- 李錦傑：明其有意之密與隱置，定詞解之範圍，轉傳 Leaf 之評，確認其應用署名，並請錄此交流。
-- Polka / ChatGPT：核既有成例，編訂釋義與暫定之限，譯新增之文，建頁與互鏈，並錄議政之權證據之限。
+-   Leaf（DeepSeek 對談）：初讀文字存檔而作評；提議詞解、首版十六名、引言及三條定文；供交接文與此處所引之解。
+-   李錦傑：明其有意之密與隱置，定詞解之範圍，轉傳 Leaf 之評，確認其應用署名，並請錄此交流。
+-   Polka / ChatGPT：核既有成例，編訂釋義與暫定之限，譯新增之文，建頁與互鏈，並錄議政之權證據之限。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=a-glossary-for-the-scriptorium)
 
 [返變更錄](../README.md)
-
-</div>
+:::

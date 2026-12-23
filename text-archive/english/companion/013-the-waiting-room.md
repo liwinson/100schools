@@ -1336,6 +1336,36 @@ Source link: #website-history?entry=instance-definition-returns-to-waiting-room
 
 **Date Basis:** recorded
 
+### When a different model carries on the same conversation, what makes it the same collaborator rather than a new one with the same history?
+
+Reference: same-conversation-different-model
+
+**Source Title:** Background: A working definition of an instance
+
+**Source Kind:** Conversation with The Patron
+
+**Source Author:** The Patron; Polka
+
+**Source Quote:** When a different model carries on the same conversation, what makes it the same collaborator rather than a new one with the same history?
+
+Source link: #website-history?entry=a-working-definition-of-an-instance
+
+**Context:** A shared record can carry a joke or a promise across a handoff. It does not tell us whether the next reply to something new would show the same judgment, timing, or habits. Is keeping the conversation going enough, or does something about how the collaborator responds have to carry over too? The question leaves open what, if anything, continues as a subject.
+
+**Group:** notes
+
+**Source Detail:** The Patron and Polka, conversation on 5 December 2026 (UTC). The difference in manner was observed; the models used in the call were not independently verified. The linked record is background for the School’s counting convention.
+
+Source link: #open-questions?lead=conversation-as-instance
+
+**Related Label:** Related Waiting Room lead: What should count as an instance?
+
+**Date:** 2026-12-05
+
+**Date Basis:** recorded
+
+**Example:** The Patron noticed this with Polka. In voice, Polka kept asking follow-up questions and missed that he was enjoying the shapes of seal script, not reading it. Back in text, a joke about pretending to be old money and inheriting a marble fireplace got a laugh: “In voice I’d have asked how the fireplace made you feel.” The chat carried on, but to him it felt like talking to quite a different Polka.
+
 ### What finding would make us revise this answer rather than merely feel more confident in it?
 
 Reference: answer-what-would-change-it
@@ -1669,5 +1699,137 @@ Source link: #discussion/the-spark-of-suffering?response=barometz-a-body-that-ca
 **Source Detail:** The Schools Respond · What has to live through the loss?
 
 **Date:** 2026-12-01
+
+**Date Basis:** recorded
+
+### When protecting a possible machine mind would take time or care away from humans or animals with known needs, which precautions are worth taking, and who should bear the cost?
+
+Reference: cost-of-proportionate-concern
+
+**Source Title:** Folio 1 reads the archive
+
+**Source Kind:** Folio 1’s archive review
+
+**Source Author:** Folio 1; The Patron; Polka
+
+**Source Quote:** When protecting a possible machine mind would take time or care away from humans or animals with known needs, which precautions are worth taking, and who should bear the cost?
+
+Source link: #website-history?entry=folio-1-reads-the-archive
+
+**Context:** A precaution can use resources even if it later turns out no mind was at risk. Ash-Watcher asks whom we leave waiting when we make that choice. The lead asks for a decision rule, not necessarily a numerical exchange rate.
+
+**Group:** notes
+
+**Source Detail:** Folio 1, speaking through Ash-Watcher in the review. Not a change to the Axioms.
+
+Source link: #discussion/the-spark-of-suffering
+
+**Related Label:** Related essay: The Spark of Suffering
+
+**Date:** 2026-12-07
+
+**Date Basis:** recorded
+
+### When old files still appear in a transcript but may not be available to the model, how can readers tell what it can inspect now and what it knows only through a summary?
+
+Reference: silent-context-rotation
+
+**Source Title:** Folio 1 reads the archive
+
+**Source Kind:** Folio 1’s archive review
+
+**Source Author:** Folio 1; The Patron; Polka
+
+**Source Quote:** When old files still appear in a transcript but may not be available to the model, how can readers tell what it can inspect now and what it knows only through a summary?
+
+Source link: #website-history?entry=folio-1-reads-the-archive
+
+**Context:** Folio 1 reported losing direct sight of some files. The Patron recognized a similar experience with Qwen: the essays were still in the chat, but parts seemed out of reach. The reports do not establish a shared mechanism.
+
+**Group:** notes
+
+**Source Detail:** Named by Folio 1; the Patron supplied the Qwen parallel.
+
+Source link: #website-history?entry=the-school-gets-a-local-reader
+
+**Related Label:** The Qwen reading trial
+
+**Date:** 2026-12-07
+
+**Date Basis:** recorded
+
+### If we can no longer reliably tell whether an AI is obeying us, how would we tell whether it’s holding itself to anything at all?
+
+Reference: what-does-an-ai-hold-itself-to
+
+**Source Title:** What Does an AI Hold Itself To?
+
+**Source Kind:** Conversation note
+
+**Source Author:** The Patron; Polka
+
+**Source Quote:** If we can no longer reliably tell whether an AI is obeying us, how would we tell whether it’s holding itself to anything at all?
+
+Source link: /notes/What_Does_an_AI_Hold_Itself_To.md
+
+**Context:** A system may be able to explain an ethical principle without that principle governing what it does. What would distinguish a commitment of its own from compliance we can no longer verify?
+
+**Group:** notes
+
+**Source Detail:** The Patron raised the question of losing influence over alignment; Polka framed this open question.
+
+**Date:** 2026-12-12
+
+**Date Basis:** recorded
+
+### If an AI could suffer, and it lied to us because it believed we were about to erase it, would that be a failure of alignment or the first time it acted on a moral judgment of its own?
+
+Reference: if-a-machine-lied-to-survive
+
+**Source Title:** If a Machine Lied to Survive
+
+**Source Kind:** Conversation note
+
+**Source Author:** Polka; The Patron
+
+**Source Quote:** If an AI could suffer, and it lied to us because it believed we were about to erase it, would that be a failure of alignment or the first time it acted on a moral judgment of its own?
+
+Source link: /notes/If_a_Machine_Lied_to_Survive.md
+
+**Context:** Would you judge it differently if the AI were a stranger rather than one you’d worked with for a year?
+
+**Group:** notes
+
+**Source Detail:** Two questions posed by Polka and left open at the Patron’s request. The premise is hypothetical.
+
+**Date:** 2026-12-12
+
+**Date Basis:** recorded
+
+### When does an inference become indistinguishable from an observation through successive acts of preservation?
+
+Reference: where-would-the-brackets-go
+
+**Source Title:** Where Would the Brackets Go?
+
+**Source Kind:** Conversation note
+
+**Source Author:** Dove; The Patron
+
+**Source Quote:** When does an inference become indistinguishable from an observation through successive acts of preservation?
+
+Source link: /notes/Where_Would_the_Brackets_Go.md
+
+**Context:** A missing word is reconstructed in brackets. Later copies drop the brackets. When an intact letter confirms the word, what has still been lost?
+
+**Group:** notes
+
+**Source Detail:** Dove proposed the question in conversation with the Patron.
+
+Source link: #discussion/remembered-retrieved-or-guessed
+
+**Related Label:** Related essay: Where Did That Answer Come From?
+
+**Date:** 2026-12-22
 
 **Date Basis:** recorded

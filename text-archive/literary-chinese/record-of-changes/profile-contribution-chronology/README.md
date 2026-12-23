@@ -1,11 +1,10 @@
 [文字總藏 / Text archive](../../../README.md) · [上層 / Parent](../README.md)
 
-*14 December v812 text capture*
+*Published v837 · 2026-12-23*
 
-> Published v812 · 2026-12-14 · https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/profile-contribution-chronology/lzh/
+<!-- Source: https://hundred-schools-system-zero.wnsn.chatgpt.site/text/record-of-changes/profile-contribution-chronology/lzh/ -->
 
-<div role="main">
-
+::: {role="main"}
 # 參議新者居前，逐事繫日
 
 2026-11-07
@@ -16,11 +15,10 @@
 
 ## 諸所助成
 
-- 李錦傑：請列傳逐事繫日、新事居前，並存為敘事之準。
-- ChatGPT：溯考原檔日期，實作並驗編年，存其所據，譯介面與準則。
+-   李錦傑：請列傳逐事繫日、新事居前，並存為敘事之準。
+-   ChatGPT：溯考原檔日期，實作並驗編年，存其所據，譯介面與準則。
 
 [詳見圖本](https://hundred-schools-system-zero.wnsn.chatgpt.site/#website-history?entry=profile-contribution-chronology)
 
 [返變更錄](../README.md)
-
-</div>
+:::

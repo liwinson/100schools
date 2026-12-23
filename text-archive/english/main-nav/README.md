@@ -2,7 +2,7 @@
 
 [English archive](../README.md) · [Companion](../companion/README.md)
 
-Follow the illustrated School’s public reading route: open a room, then read the work inside it. This collection follows the December 7 layout with newer archived readings, including the December 14 v812 captures. The Record of Changes, deeper Scriptorium material, and earlier versions are in Companion.
+Follow the illustrated School’s public reading route: open a room, then read the work inside it. Current rendered pages are from public version 837 (December 23); the profile-group supplements retain their earlier dated captures. The Record of Changes, deeper Scriptorium material, and earlier versions are in Companion.
 
 ## Home
 
