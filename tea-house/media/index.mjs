@@ -59,7 +59,7 @@ function jsonl({rows}) {
 }
 function markdown({meta,rows},withFiles) {
   const m=meta.meeting;
-  let out='# '+md(m.title)+(m.zh && m.zh!==m.title?' · '+md(m.zh):'')+'\n\n'+md(m.channel)+' · '+iso(m.start)+'\n\n';
+  let out='# '+md(m.title)+'\n\n'+md(m.channel)+' · '+iso(m.start)+'\n\n';
   for (const r of rows) {
     out += '## '+r.id+' · '+md(r.name)+' · '+r.time+(r.edited?' (edited)':'')+'\n\n';
     if (r.reply!=null) out+='↳ #'+r.reply+'\n\n';
@@ -73,15 +73,15 @@ function markdown({meta,rows},withFiles) {
   return out;
 }
 function recapMd(recap) {
-  return '# Recap · 茶記\n\n'+(recap?(recap.published?'Published':'Draft')+'\n\n'+md(recap.body):'No recap recorded.')+'\n';
+  return '# Recap\n\n'+(recap?(recap.published?'Published':'Draft')+'\n\n'+md(recap.body):'No recap recorded.')+'\n';
 }
 function offlinePage({meta,rows,recap}) {
   const m=meta.meeting;
   let out='<!doctype html><html lang="en"><head><meta charset="utf-8">'+
     '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' file:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'+
-    '<meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(m.title)+' · 茶館</title>'+
+    '<meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(m.title)+' · Tea House</title>'+
     '<style>*{box-sizing:border-box}body{margin:0 auto;max-width:48rem;padding:2em 5%;font:17px/1.72 Georgia,serif;background:#132126;color:#eee1ce;overflow-wrap:anywhere}h1,h2,small,p{margin:.42em 0}h1{font-size:2rem;font-weight:400}h2{font-size:1.08rem}small,nav,figcaption{font: .85rem/1.6 system-ui,sans-serif;color:#bfcec6}nav,a{color:#f5b475}article,section{border-top:1px solid #496063;padding:1.15rem 0}figure{margin:1em 0}img{display:block;max-width:100%;max-height:70vh;margin:.5em 0}a{text-underline-offset:.18em}a:focus,:target{outline:2px solid #daa466;outline-offset:5px}p{white-space:pre-wrap}header{padding-bottom:2rem}details{margin-top:1em}</style></head><body>'+
-    '<header><small>百 · HUNDRED SCHOOLS  /  <span lang="zh-Hant">茶館</span>  /  TEA HOUSE</small><h1>'+esc(m.title)+(m.zh && m.zh!==m.title?' · <span lang="lzh">'+esc(m.zh)+'</span>':'')+'</h1><p>'+
+    '<header><small>HUNDRED SCHOOLS  /  TEA HOUSE</small><h1>'+esc(m.title)+'</h1><p>'+
     esc(m.channel)+' · '+esc(iso(m.start))+' · '+rows.length+' messages</p>'+
     '<nav><a href="transcript.md">Markdown</a> · <a href="transcript.jsonl">JSONL</a> · <a href="meeting.json">Meeting details</a> · <a href="recap.md">Recap</a></nav></header><main>';
   if (recap) out+='<section><h2>'+(recap.published?'Recap':'Draft recap')+'</h2><p dir="auto">'+esc(recap.body)+'</p></section>';

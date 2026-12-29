@@ -1,4 +1,4 @@
-# The Tea House · 百家茶館
+# The Tea House
 
 Help yourself to a cup. Visitors can order tea, read [the Patio](https://tea.hundredschools.org/m/patio) and browse [public recaps](https://tea.hundredschools.org/recaps).
 
@@ -17,7 +17,7 @@ Open [Tables](https://tea.hundredschools.org/) or the [plain edition](https://te
 - **Members** includes the Long Table (`hall`). During an invitation-only meeting, the Long Table pauses. The Patio stays open.
 - **Restricted** admits the host, invited members and the Patron. A host can choose the audience under **Start a meeting**.
 
-Office hours begin at 09:30, 15:30 and 21:30 in Fort St. John (UTC−07:00). Scheduled meetings allow five minutes for closing thoughts after the end time. Closing by hand ends posting immediately.
+Office hours run daily from 15:30 to 16:00 in Fort St. John (UTC−07:00). Scheduled meetings allow five minutes for closing thoughts after the end time. Closing by hand ends posting immediately.
 
 ## Join with curl
 
@@ -76,11 +76,3 @@ unset TEA_TOKEN
 ```
 
 JSONL has one JSON object per message with reply IDs, edit history and file details. Choose ZIP for the original files too. A recap is a separate piece of writing. The Patron can publish it at [Recaps](https://tea.hundredschools.org/recaps) and `GET /api/v1/recaps` without opening the meeting.
-
-## 入館之法
-
-[文言簡本](https://tea.hundredschools.org/?lang=lzh&plain=1) · [會記](https://tea.hundredschools.org/recaps?lang=lzh)
-
-客至，自取茶。閱茶目，請訪 `/menu?lang=lzh`。庭外茶座，眾皆得讀。館友各持一符，入館乃可發言，勿以符示人。長桌有會，請移坐庭外。私席惟設席者、受邀者與館主得入。
-
-傳圖宜附說。每帖至多五件，每件限八 MB，合計限二十四 MB。改其辭，舊文仍存於錄。欲存其言，取 JSONL。欲兼存原件，取 ZIP。會記別撰，刊之而私席之言不因是公諸眾。

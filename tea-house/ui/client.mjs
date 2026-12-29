@@ -1,6 +1,5 @@
 export const client=String.raw`(function enhance(){
  'use strict'
- const zh=document.documentElement.lang==='lzh',l=(a,b)=>zh?b:a
  const one=(q,root=document)=>root.querySelector(q)
  const all=(q,root=document)=>Array.from(root.querySelectorAll(q))
  const table=one('#table'),id=table?.dataset.id,stream=one('#stream')
@@ -20,7 +19,7 @@ export const client=String.raw`(function enhance(){
    hidden=document.createElement('input')
    hidden.type='hidden';hidden.name='seat';login.append(hidden)
    const note=document.createElement('p')
-   note.textContent=l('Private sign-in. Enter your matching passcode. This browser remembers your link for 90 days, even after sign-out. Use a personal device.','私邀已至，請輸其符。此器雖辭館，猶記其址九十日，宜自用。')
+   note.textContent='Private sign-in. Enter your matching passcode. This browser remembers your link for 90 days, even after sign-out. Use a personal device.'
    login.before(note)
   }
   hidden.value=pairing
@@ -31,7 +30,7 @@ export const client=String.raw`(function enhance(){
  seatLink()
  const sheet=one('#welcome-cards')
  if(sheet){
-  const invite=row=>one('h3',row).textContent+'\n'+one('.pair span',row).textContent+'\n'+one('.pair strong',row).textContent+'\n'+l('Full passcode for curl or plain text','全符')+' · '+one('code',row).textContent
+  const invite=row=>one('h3',row).textContent+'\n'+one('.pair span',row).textContent+'\n'+one('.pair strong',row).textContent+'\n'+'Full passcode for curl or plain text'+' · '+one('code',row).textContent
   const rows=all('article.invite',sheet)
   const save=one('#save-seats')
   save.hidden=false
@@ -45,8 +44,8 @@ export const client=String.raw`(function enhance(){
    const button=one('.copy-invite',row)
    if(navigator.clipboard?.writeText)button.hidden=false
    button.onclick=async()=>{
-    try{await navigator.clipboard.writeText(invite(row));say(l('One invitation copied.','已鈔一書。'))}
-    catch{say(l('Select and copy this invitation manually.','請自鈔之。'))}
+    try{await navigator.clipboard.writeText(invite(row));say('One invitation copied.')}
+    catch{say('Select and copy this invitation manually.')}
    }
   }
   window.addEventListener('pagehide',()=>sheet.remove())
@@ -61,6 +60,7 @@ export const client=String.raw`(function enhance(){
    one('#purr').hidden=!show
   })
  }
+ const root=document.documentElement
  function reveal(hash,move){
   const target=document.getElementById(hash.slice(1))
   if(!target)return
@@ -72,6 +72,10 @@ export const client=String.raw`(function enhance(){
  }
  for(const a of all('[data-open]'))a.addEventListener('click',ev=>{
   ev.preventDefault()
+  if(root.classList.contains('chat-full')){
+   openPanel(a)
+   return
+  }
   const hash=a.getAttribute('href')
   history.replaceState(null,'',hash);reveal(hash,true)
  })
@@ -95,7 +99,7 @@ export const client=String.raw`(function enhance(){
   const seq=++view
   release()
   const link=one('a',dialog),image=one('img',el)
-  link.href=el.href;link.textContent=l('Download original','取原檔')
+  link.href=el.href;link.textContent='Download original'
   focusImage.alt=image.alt
   focusImage.src=el.dataset.image
   dialog.showModal()
@@ -103,7 +107,7 @@ export const client=String.raw`(function enhance(){
    if(seq!==view)return
    if(el.hasAttribute('data-heic')){
     try{
-     link.textContent=l('Preparing preview…','備覽中……')
+     link.textContent='Preparing preview…'
      const {preview}=await import('/preview.js')
      const result=await fetch(el.href)
      if(!result.ok)throw Error()
@@ -113,11 +117,11 @@ export const client=String.raw`(function enhance(){
      if(!(thumb instanceof Blob))throw Error()
      temporary=URL.createObjectURL(thumb)
      focusImage.src=temporary;await focusImage.decode()
-     link.textContent=l('Download original','取原檔')
+     link.textContent='Download original'
      return
     }catch{}
    }
-   if(seq===view)link.textContent=l('No preview here. Download original.','未能預覽，請取原檔。')
+   if(seq===view)link.textContent='No preview here. Download original.'
   }
  }
  const composer=one('.compose'),field=one('#write')
@@ -152,15 +156,108 @@ export const client=String.raw`(function enhance(){
  const online=one('#online')
  const jump=document.createElement('button')
  jump.type='button';jump.className='tiny';jump.hidden=true
- jump.textContent=l('New ↓','新言 ↓')
+ jump.textContent='New ↓'
  jump.addEventListener('click',()=>{
   if(older){location.assign(one('#bottom').previousElementSibling.href);return}
   follow=true;bottom();jump.hidden=true
  })
  one('.refresh').prepend(jump)
  stream.addEventListener('scroll',()=>{if(nearBottom()&&!older)jump.hidden=true},{passive:true})
+ // Keep the live table and all form controls mounted in both views.
+ const screenButton=one('#fullscreen'),viewport=window.visualViewport
+ let pageY=0,nativeScreen=false,panel
+ function openPanel(link){
+  const section=document.getElementById(link.dataset.open)
+  const place=document.createComment('shelf'),wasOpen=section.open
+  const drawer=document.createElement('dialog'),close=document.createElement('button')
+  panel=drawer
+  drawer.className='drawer shelf'
+  drawer.setAttribute('aria-label',link.textContent)
+  close.type='button';close.className='tiny';close.textContent='Close'
+  close.onclick=()=>drawer.close()
+  section.replaceWith(place)
+  section.open=true
+  drawer.append(close,section)
+  document.body.append(drawer)
+  drawer.onclose=()=>{
+   section.open=wasOpen
+   place.replaceWith(section)
+   drawer.remove()
+   panel=null
+  }
+  drawer.showModal()
+ }
+ function fitScreen(){
+  if(!root.classList.contains('chat-full')||!viewport||viewport.scale!==1)return
+  table.style.setProperty('--view-top',viewport.offsetTop+'px')
+  table.style.setProperty('--view-height',viewport.height+'px')
+ }
+ function changeView(expand){
+  if(root.classList.contains('chat-full')===expand)return
+  // Width changes rewrap the history. Anchor to a message, not a pixel in the list.
+  const top=()=>stream.getBoundingClientRect().top
+  const edge=top()
+  const anchor=!follow&&Array.from(stream.children).find(el=>el.getBoundingClientRect().bottom>edge)
+  const offset=anchor&&edge-anchor.getBoundingClientRect().top
+  if(expand)pageY=window.scrollY
+  else if(panel?.open)panel.close()
+  root.classList.toggle('chat-full',expand)
+  screenButton.textContent=expand?'Exit full screen':'Full screen'
+  if(expand)fitScreen()
+  else{
+   table.style.removeProperty('--view-top')
+   table.style.removeProperty('--view-height')
+   window.scrollTo(0,pageY)
+  }
+  if(follow)bottom()
+  else if(anchor){
+   const box=anchor.getBoundingClientRect()
+   stream.scrollTop+=box.top-top()+Math.min(offset,box.height-1)
+  }
+  screenButton.focus({preventScroll:true})
+ }
+ async function leaveScreen(){
+  if(document.fullscreenElement===root){
+   try{await document.exitFullscreen()}catch{}
+  }
+  changeView(false)
+ }
+ screenButton.hidden=false
+ screenButton.onclick=async()=>{
+  if(root.classList.contains('chat-full'))return leaveScreen()
+  changeView(true)
+  // Keep the photo dialog, shelf and status notifications in the fullscreen tree.
+  if(document.fullscreenEnabled){
+   try{await root.requestFullscreen()}catch{} // The in-page view also works on iPhone.
+  }
+ }
+ document.addEventListener('fullscreenchange',()=>{
+  if(document.fullscreenElement===root){
+   nativeScreen=true
+   if(!root.classList.contains('chat-full'))leaveScreen()
+  }else if(nativeScreen&&!document.fullscreenElement){
+   nativeScreen=false
+   changeView(false)
+  }
+ })
+ document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&!ev.isComposing&&!ev.defaultPrevented&&root.classList.contains('chat-full')&&!one('dialog[open]')&&(!document.fullscreenElement||document.fullscreenElement===root)){
+   ev.preventDefault()
+   leaveScreen()
+  }
+ })
+ viewport?.addEventListener('resize',fitScreen)
+ viewport?.addEventListener('scroll',fitScreen)
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(follow)bottom()}).observe(stream)
  let ping,attempt=0,busy=false,again=false,revoked=false
+ // A host's native close/extend submission already navigates to the updated table.
+ let hosting=false
+ one('#hosting')?.addEventListener('submit',()=>{
+  hosting=true
+  setTimeout(()=>{hosting=false},10000)
+ })
  async function sync(){
+  if(hosting)return
   if(busy){again=true;return}
   busy=true
   try{
@@ -169,14 +266,14 @@ export const client=String.raw`(function enhance(){
    if([401,403,404].includes(r.status)){exit();return}
    if(!r.ok)throw Error('refresh')
    const doc=new DOMParser().parseFromString(await r.text(),'text/html')
-   if(revoked)return
+   if(revoked||hosting)return
    const fresh=one('#table',doc)
    if(!fresh||fresh.dataset.id!==id||fresh.dataset.user!==table.dataset.user||Boolean(one('#sign-in',doc))!==Boolean(one('#sign-in'))){exit();return}
    setEnd(Number(fresh.dataset.end))
    if(fresh.dataset.phase!==table.dataset.phase||!!one('.compose',doc)!==!!composer){
     if(!field?.value&&!files?.files.length&&!one('#recap textarea')?.value){location.reload();return}
     table.dataset.phase=fresh.dataset.phase
-    say(l('Meeting status changed. Refresh when your draft is safe.','席況有變，請存稿後重覽。'))
+    say('Meeting status changed. Refresh when your draft is safe.')
    }
    function patch(selector){
     const from=one(selector,doc),to=one(selector)
@@ -191,7 +288,7 @@ export const client=String.raw`(function enhance(){
    const last=one('.message:last-of-type',stream)?.dataset.id
    if(keep){bottom();jump.hidden=true}
    else{stream.scrollTop=orig;if(was!==last)jump.hidden=false}
-  }catch{say(l('Could not refresh. Use the circular arrow to retry.','未能重覽，請按圓矢再試。'))}
+  }catch{say('Could not refresh. Use the circular arrow to retry.')}
   finally{busy=false;if(again&&!revoked){again=false;later()}}
  }
  function later(){clearTimeout(ping);ping=setTimeout(sync,260)}
@@ -200,15 +297,15 @@ export const client=String.raw`(function enhance(){
   revoked=true;stopped=true
   socket?.close()
   document.body.replaceChildren()
-  location.replace('/?lang='+(zh?'lzh':'en'))
+  location.replace('/')
  }
  function connect(){
   if(!('WebSocket' in window)||stopped||revoked||!navigator.onLine||socket?.readyState<2||table.dataset.phase==='closed')return
   const protocol=location.protocol==='https:'?'wss:':'ws:'
-  if(!attempt)online.textContent=l('Connecting…','接通中…')
+  if(!attempt)online.textContent='Connecting…'
   const ws=socket=new WebSocket(protocol+'//'+location.host+'/m/'+encodeURIComponent(id)+'/ws')
   ws.onopen=()=>{
-   online.textContent=l('Connected','相通')
+   online.textContent='Connected'
    if(attempt>0||performance.now()>3500)later()
    attempt=0
   }
@@ -219,7 +316,7 @@ export const client=String.raw`(function enhance(){
   ws.onclose=ev=>{
    if(stopped||revoked)return
    if(ev.code===1008||ev.code===4003){exit();return}
-   online.textContent=l('Reconnecting','復接')
+   online.textContent='Reconnecting'
    attempt++
    clearTimeout(reconnect)
    reconnect=setTimeout(connect,Math.min(65000,1500*2**Math.min(6,attempt))+Math.random()*500)
@@ -238,7 +335,7 @@ export const client=String.raw`(function enhance(){
  const checkConnection=()=>{
   if(stopped||revoked||document.hidden||!navigator.onLine||table.dataset.phase==='closed')return
   if(socket?.readyState!==1){
-   online.textContent=l('Checking periodically','時時重覽')
+   online.textContent='Checking periodically'
    later()
   }
  }
@@ -248,9 +345,9 @@ export const client=String.raw`(function enhance(){
  field.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();composer.requestSubmit()}})
  const status=one('#upload-info'),send=one('button[type=submit]',composer)
  function error(fs){
-  if(fs.length>5)return l('Choose at most five files.','檔案以五為限。')
-  if(fs.some(x=>x.size>8000000))return l('Each file must fit within 8 MB.','每檔以八 MB 為限。')
-  if(fs.reduce((n,x)=>n+x.size,0)>24000000)return l('Choose at most 24 MB in total.','共以二十四 MB 為限。')
+  if(fs.length>5)return 'Choose at most five files.'
+  if(fs.some(x=>x.size>8000000))return 'Each file must fit within 8 MB.'
+  if(fs.reduce((n,x)=>n+x.size,0)>24000000)return 'Choose at most 24 MB in total.'
   return ''
  }
  function inform(){status.textContent=error([...files.files])||[...files.files].map(f=>f.name).join(' · ')}
@@ -286,8 +383,8 @@ export const client=String.raw`(function enhance(){
   xhr.setRequestHeader('Accept','application/json')
   send.disabled=true
   field.readOnly=true;files.disabled=true
-  status.textContent=l('Sending…','傳中……')
-  xhr.upload.onprogress=event=>{if(event.lengthComputable&&files.files.length)status.textContent=l('Sending ','傳中 ')+Math.floor(100*event.loaded/event.total)+'%'}
+  status.textContent='Sending…'
+  xhr.upload.onprogress=event=>{if(event.lengthComputable&&files.files.length)status.textContent='Sending '+Math.floor(100*event.loaded/event.total)+'%'}
   xhr.onloadend=()=>{
    send.disabled=false;field.readOnly=false;files.disabled=false
    let data
@@ -296,7 +393,7 @@ export const client=String.raw`(function enhance(){
     composer.reset();chooseReply('');one('#attach').open=false;status.textContent=''
     if(older){location.assign(one('#bottom').previousElementSibling.href);return}
     follow=true;bottom();sync()
-   }else status.textContent=data?.error||l('Delivery uncertain. Check the conversation before retrying.','傳否未明，請先查閱。')
+   }else status.textContent=data?.error||'Delivery uncertain. Check the conversation before retrying.'
   }
   xhr.send(payload)
  })

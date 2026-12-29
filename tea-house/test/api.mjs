@@ -20,9 +20,16 @@ async function call(path,key='',body=null,status=200,extra={}){
  return new Uint8Array(await r.arrayBuffer())
 }
 const api=(p,...args)=>call('/api/v1/'+p,...args)
-assert.match(await call('/menu'),/龍井/)
+assert.match(await call('/menu'),/Longjing/)
 assert.match(await call('/order','','tea=longjing'),/80 °C/)
-assert.match(await call('/?lang=lzh'),/lang="lzh"/)
+const oldLink=await call('/?lang=lzh')
+assert.match(oldLink,/html lang="en"/)
+assert.doesNotMatch(oldLink,/hreflang|lang=lzh|文言/)
+assert.equal(await call('/menu?lang=lzh'),await call('/menu'))
+assert.deepEqual(await api('teas?lang=lzh'),await api('teas'))
+const auto=(await api('meetings',admin)).meetings.filter(m=>m.id.startsWith('hours-'))
+assert.equal(auto.length,2)
+for(const slot of auto){assert.match(slot.id,/-2$/);assert.equal(new Date(slot.start).toISOString().slice(11,16),'22:30');assert.equal(slot.end-slot.start,1800000)}
 assert.doesNotMatch(await call('/?plain=1'),/<script/)
 assert.equal((await api('me',admin)).role,'admin')
 await api('me','tea_invalid',null,401)

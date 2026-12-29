@@ -25,8 +25,8 @@ export const baseTeas=[
  ['shoumei','Shou Mei','壽眉','White tea · Dried leaves and a hint of honey.','白茶，葉香帶蜜。'],
  ['water','Warm water','溫水','A quiet cup of warm water.','清水一盞，溫而已。']
 ]
-export const slotNames=[['Morning office hours','晨會'],['Afternoon office hours','午後小集'],['Evening office hours','夜話']]
-export const initialChannels=[['general','General','閒談'],['office-hours','Office hours','會談'],['essays','Essays','論篇'],['workshops','Workshops','共研'],['socials','Socials','雅集'],['site-design','Site design','營造']]
+export const officeHoursSlot=1 // Blood slot 1 is 15:30 in Fort St. John. Retain its existing meeting IDs.
+export const initialChannels=[['general','General','General'],['office-hours','Office hours','Office hours'],['workshops','Workshops','Workshops']]
 export const TZ=7*3600000
 export const hasRole=u=>({member:1,steward:2,admin:3})[u?.role]||0
 export const now=()=>Date.now()

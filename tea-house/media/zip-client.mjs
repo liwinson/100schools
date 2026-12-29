@@ -1,8 +1,6 @@
 import {exportMeeting} from './index.mjs';
 
 let busy=false;
-const zh=document.documentElement.lang.startsWith('lzh');
-const t=(a,b)=>zh?b:a;
 async function get(loc) {
   const url=new URL(loc,location.origin);
   if(url.origin!==location.origin || !url.pathname.startsWith('/') || !loc)throw Error('Unexpected attachment URL');
@@ -20,14 +18,14 @@ async function save(link,u) {
   }
   if(document.querySelector('#tea-archive-status'))document.querySelector('#tea-archive-status').remove();
   const status=document.createElement('span');status.id='tea-archive-status';status.setAttribute('role','status');link.after(status);
-  status.textContent=t(' Preparing archive…',' 正輯錄…');
+  status.textContent=' Preparing archive…';
   try {
     const raw=await (await get(u.pathname.replace(/\/export\/zip$/,'/archive-data'))).json();
     const data=raw.data ?? raw;
     const files=new Map(data.files.map(f=>[f.id,f]));
     let n=0;
     const archive=await exportMeeting(data,'zip',async fileId=>{
-      status.textContent=' '+t('Saving','存檔')+' '+(++n)+' / '+files.size;
+      status.textContent=' '+'Saving'+' '+(++n)+' / '+files.size;
       return (await get(files.get(fileId).url)).arrayBuffer();
     });
     if(handle) {
@@ -40,9 +38,9 @@ async function save(link,u) {
       document.body.append(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(href),120000);
     }
-    status.textContent=t(' Archive ready.',' 錄已成。');
+    status.textContent=' Archive ready.';
   } catch {
-    status.textContent=t(' Could not save all files. Check your access and try again.',' 諸檔未能盡存，請察所許而再試。');
+    status.textContent=' Could not save all files. Check your access and try again.';
   }
 }
 

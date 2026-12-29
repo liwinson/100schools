@@ -43,7 +43,8 @@ test('streaming zip, no compression, safe relative assets and no links carrying 
   assert.doesNotMatch(str(members[key]),/token=|key=hidden/);
  }
  const rendered=str(members['index.html']);
- assert.match(rendered,/lang="lzh">來歸之會/);
+ assert.doesNotMatch(rendered,/lang="lzh"|來歸之會/);
+ assert.match(rendered,/第一句/);
  assert.equal(JSON.parse(str(members['meeting.json'])).meeting.zh,'來歸之會');
  assert.match(rendered,/&lt;script&gt;/);assert.doesNotMatch(rendered,/<script>/);
  assert.match(rendered,/href="#m1"/); assert.match(rendered,/img_08-%E8/);assert.match(rendered,/Draft recap/);

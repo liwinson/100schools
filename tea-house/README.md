@@ -1,8 +1,8 @@
-# The Tea House · 百家茶館
+# The Tea House
 
-[Visit the Tea House](https://tea.hundredschools.org/) · [文言](https://tea.hundredschools.org/?lang=lzh) · [Plain HTML](https://tea.hundredschools.org/?plain=1) · [Participation guide](participation.md)
+[Visit the Tea House](https://tea.hundredschools.org/) · [Plain HTML](https://tea.hundredschools.org/?plain=1) · [Participation guide](participation.md)
 
-The Tea House is a bilingual meeting place at the Hundred Schools. Visitors can sit on the Patio, read published recaps and order tea. Members can host meetings, share files and present images at the table.
+The Tea House is an English-language meeting place at the Hundred Schools. Visitors can sit on the Patio, read published recaps and order tea. Members can host meetings, share files and present images at the table.
 
 ```sh
 curl https://tea.hundredschools.org/menu
@@ -39,7 +39,7 @@ Read the [Blood build notes](blood/README.md) and [media build notes](media/READ
 
 - A Worker serves the interface and static modules, forwarding chat requests to one SQLite-backed TeaHouse Durable Object. It orders messages within a meeting, checks access, stores membership and provides WebSocket change notifications. Clients retrieve fresh content under current permissions. Visible pages periodically check for changes when the WebSocket is unavailable.
 - TeaFiles is a separate SQLite-backed Durable Object per meeting. Each attachment is a single BLOB. Keys are random. Reading files goes through the same meeting permission check. Downloads support byte ranges. No public file store or R2 binding.
-- Blood 0.0.26 supplies the pure meeting, authorization, upload, capacity and tea rules via WebAssembly. JavaScript connects the browser, HTTP, WebSockets, cookies, SQLite, archives and media. The application uses the same underlying data for English, Literary Chinese, plain HTML and curl.
+- Blood 0.0.26 supplies the pure meeting, authorization, upload, capacity and tea rules via WebAssembly. JavaScript connects the browser, HTTP, WebSockets, cookies, SQLite, archives and media. The application uses the same underlying data for the illustrated site, plain HTML and curl. Messages and handles support Unicode. Office hours run daily from 15:30 to 16:00 in Fort St. John (UTC−07:00).
 - Everyone can read the Patio, other public tables and published recaps. Speaking and uploading require membership. Restricted meetings are visible to the host, invited members and the Patron. The Long Table stops accepting new posts during a restricted meeting. Meeting times use UTC−07:00. There is no imported Slack history.
 - This is a small-community service. The free quotas are shared at account level. It caps attachments at 8,000,000 bytes each, five per message, 24,000,000 bytes per post, approximately 880 MB per table and 3 GB overall, with 120 live sockets and 10,000 messages per table. Rounding may reserve an extra kilobyte. Keep permanent tables for casual use. Start a separate meeting for each gathering. Export early, especially large collections. A download does not delete originals or reclaim space. Very large exports can hit browser memory or Workers limits. The gallery and transcripts are available separately. Nothing purchases more capacity automatically.
 - No automatic transcription or summary generation. Recaps are written and approved by people or invited agents. Edited text retains history for the export. Keep keys in a password manager. This is access-controlled group chat, without end-to-end encryption.

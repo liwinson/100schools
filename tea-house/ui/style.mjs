@@ -2,7 +2,6 @@ export const css=`
 :root{color-scheme:dark;--night:#0c1a1b;--ink:#102223;--deep:#0a1719;--paper:#f5e9d3;--copy:#d3ddd4;--soft:#aac0b6;--amber:#f5b671;--gold:#bf8a52;--jade:#99d0b5;--rule:#314444;--serif:Georgia,"Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{scroll-padding-top:18px;overflow-wrap:anywhere}
-html:lang(lzh){--serif:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;--body:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
 body{margin:0;min-height:100vh;background:radial-gradient(90% 860px at 35% 0,#1a302d 0,transparent 76%),var(--night);color:var(--copy);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 h1,h2,h3,p,figure,fieldset,form{margin:0}
@@ -60,7 +59,6 @@ details+details{border-top:1px solid var(--rule)}
 .mast a,.base a{font-size:14px;color:var(--copy);text-decoration:none}
 .mast .brand{color:var(--paper);font:27px/1.1 var(--serif);gap:10px;letter-spacing:-.02em;flex-shrink:0}
 .brand .mark{width:36px}
-.seal{color:#ffe4b4;background:#a0452e;box-shadow:inset 0 0 0 2px #a0452e,inset 0 0 0 2.9px #f6ba80;line-height:1.05;font-family:var(--serif);font-weight:600;font-size:14px;width:21px;padding:5px 3px;text-align:center;border-radius:2px}
 .mast nav{gap:25px}
 .mast nav a{padding:10px 1px;border-bottom:1px solid transparent}
 .mast nav .current{border-bottom-color:var(--amber);color:var(--amber)}
@@ -115,6 +113,8 @@ details+details{border-top:1px solid var(--rule)}
 .room i{display:inline-block;background:var(--jade);width:6px;height:6px;margin:0 5px 2px 0;border-radius:50%}
 .add,#past{margin-top:15px;border-top:1px solid var(--rule);padding-top:8px}
 .mobile-rail,.quicktools{display:none}
+.quicktools{justify-content:space-around;gap:8px;flex-wrap:wrap;padding:6px 12px;border-bottom:1px solid var(--rule)}
+.quicktools a{text-decoration:none;display:flex;align-items:center;min-height:34px;gap:6px;font-size:14px}
 .shelf{padding-top:3px}
 .shelf>details,.shelf>.cup{border-bottom:1px solid var(--rule)}
 .shelf>details+details{border-top:0}
@@ -136,7 +136,8 @@ details+details{border-top:1px solid var(--rule)}
 .tablehead .kicker{font-size:11px;color:var(--jade);letter-spacing:.12em}
 .tablehead h2{margin:5px 0 1px}
 .tablehead small{font-size:12px}
-.refresh{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--jade)}
+.refresh{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px 8px;font-size:12px;color:var(--jade);max-width:57%}
+.refresh button{white-space:nowrap}
 .refresh a{display:inline-grid;align-items:center;justify-items:center;width:34px;height:34px;color:var(--soft)}
 .refresh a:hover{color:var(--amber)}
 #projector section{padding:18px;background:#081416}
@@ -199,10 +200,20 @@ dialog button{font-size:22px}
 .manage h1,.journal h1{margin:8px 0 27px}
 .manage .directory{margin-top:16px}
 .manage .cup{border-bottom:1px solid var(--rule)}
+.roster,#invite-list>fieldset{max-height:min(52vh,28rem);overflow:auto;overscroll-behavior:contain;padding:3px 8px 6px 3px}
+#members>summary,#create-member>summary{min-height:46px}
 .adminitem{padding:12px 0;border-top:1px solid var(--rule);margin-top:12px}
 .journal{max-width:800px;margin:auto}
-.journal article{margin-bottom:20px}
-.journal article h2{margin:8px 0 22px}
+.recap-list{margin-top:16px;border-block:1px solid var(--rule)}
+.recap-list details{scroll-margin-top:20px}
+.recap-list summary{padding:18px 2px;color:var(--paper)}
+.recap-list summary:after{color:var(--amber);font-size:24px}
+.recap-list h2{margin:0;font:normal clamp(21px,3vw,28px)/1.2 var(--serif);overflow-wrap:anywhere}
+.recap-list small{display:block;font:normal 13px/1.5 var(--body);color:var(--soft);margin-bottom:6px}
+.recap-list .text{max-width:69ch;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.recap-list details[open]{padding-bottom:20px}
+.recap-text p+p{margin-top:1em}
+.recap-text h3{font:normal 1.34em/1.3 var(--serif);margin:1.3em 0 .45em;color:var(--amber)}
 .journal .link{margin-top:20px}
 
 @media(max-width:1080px){
@@ -212,8 +223,7 @@ dialog button{font-size:22px}
 .brand .mark{display:none}
 .layout{grid-template-columns:174px minmax(0,1fr)}
 .shelf{grid-column:2}
-.quicktools{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;padding:6px 12px;border-bottom:1px solid var(--rule)}
-.quicktools a{text-decoration:none;display:flex;align-items:center;min-height:34px;gap:6px;font-size:14px}
+.quicktools{display:flex}
 .rail{grid-row:1/3}
 .intro{padding:16px 0 16px 20px}
 .intro .row{gap:13px;margin-top:14px}
@@ -263,7 +273,8 @@ dialog button{font-size:22px}
 .kicker{font-size:10px}
 .tablehead{padding:14px}
 .tablehead h2{font-size:25px}
-.refresh{flex-direction:column;gap:2px}
+.refresh{gap:3px;max-width:52%}
+#online{order:1;flex-basis:100%;text-align:right}
 .stream{padding:0 15px;max-height:62svh;overscroll-behavior:auto}
 .message>header strong{font-size:14px}
 .quiet{padding:30px 16px 35px}
@@ -275,7 +286,6 @@ dialog button{font-size:22px}
 }
 @media(max-width:405px){
 .mast .brand{font-size:19px}
-.seal{display:none}
 .mastin{gap:8px}
 .mast .tools a{font-size:12px}
 .mast .signin,.mast .tiny{padding:5px 7px}
@@ -290,7 +300,7 @@ dialog button{font-size:22px}
 .plain{color-scheme:light dark;--night:Canvas;--ink:Canvas;--deep:Canvas;--paper:CanvasText;--copy:CanvasText;--soft:CanvasText;--amber:LinkText;--jade:CanvasText;--rule:GrayText;--serif:serif;--body:system-ui,sans-serif}
 .plain body,.plain .mast,.plain .notice,.plain .compose,.plain #sign-in,.plain .paused,.plain .table,.plain .welcome,.plain .room.active,.plain .room:hover,.plain .message:target,.plain .mobile-rail,.plain #projector section{background:Canvas;color:CanvasText;box-shadow:none}
 .plain button,.plain .button{background:ButtonFace;color:ButtonText;border:1px solid}
-.plain .hall,.plain .mark,.plain .seal,.plain .thumb img,.plain .ico,.plain .rail{display:none}
+.plain .hall,.plain .mark,.plain .thumb img,.plain .ico,.plain .rail{display:none}
 .plain .mobile-rail,.plain .layout,.plain .thumb:before,.plain .welcome{display:block}
 .plain .wrap{max-width:80ch}
 .plain .stream,.plain #gallery-list{max-height:none;overflow:visible}
@@ -306,6 +316,44 @@ dialog button{font-size:22px}
 .thumb.unavailable{padding:12px;text-align:center;background:#1c3634;border-radius:3px;font-size:14px}
 #people>p{color:var(--soft)}
 #bottom,#end{display:block}
+@media screen{
+html.chat-full{overflow:hidden;background:var(--ink)}
+.chat-full body>:not(main,dialog,.toast),.chat-full #main>:not(.layout),.chat-full .layout>:not(.table){display:none}
+.chat-full .table{
+ position:fixed;top:var(--view-top,0px);left:0;width:100%;height:100vh;height:var(--view-height,100dvh);
+ display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;border:0;border-radius:0;
+ padding:env(safe-area-inset-top) max(env(safe-area-inset-right),50% - 36rem) env(safe-area-inset-bottom) max(env(safe-area-inset-left),50% - 36rem)
+}
+.chat-full .table>*{flex:none;min-width:0}
+.chat-full .tablehead{padding:9px 16px;gap:6px}
+.chat-full .refresh{flex-shrink:0}
+.chat-full .tablehead>div:first-child{min-width:0}
+.chat-full .tablehead h2,.chat-full #small-cup{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-full .tablehead h2{font-size:23px;margin:2px 0}
+.chat-full .tablehead small{display:none}
+.chat-full .quicktools{display:flex;padding:0 12px}
+.chat-full #small-cup{max-width:25vw}
+.chat-full .table>.stream{flex:1 1 0;max-height:none;min-height:min(90px,24%);overscroll-behavior:contain}
+.chat-full #projector{max-height:25%;overflow:auto}
+.chat-full #projector img,.chat-full #projector video{max-height:17dvh}
+.chat-full .compose,.chat-full #sign-in,.chat-full .paused{padding:8px 15px;max-height:47%;overflow:auto;overscroll-behavior:contain}
+.chat-full .compose textarea{min-height:44px;height:52px;padding:6px 10px}
+.chat-full .postrow{margin-top:4px}
+.drawer.shelf{padding:14px 18px;width:min(94vw,32rem);overscroll-behavior:contain}
+.drawer>button{display:flex;margin-left:auto}
+}
+@media screen and (max-width:670px){
+.chat-full .tablehead{padding:6px 10px}
+.chat-full .tablehead h2{font-size:20px}
+.chat-full .refresh{max-width:55%}
+.chat-full .tablehead .kicker{font-size:10px}
+.chat-full .compose{padding:6px 10px}
+}
+@media screen and (max-height:640px){
+.chat-full .compose textarea{height:44px}
+.chat-full .postrow summary{padding:5px 0}
+.chat-full .tablehead{padding-block:4px}
+}
 @media print{
 .mast,.base,.shelf,.rail,.mobile-rail,.welcome,.compose,#sign-in,.quicktools,.refresh,.message>footer{display:none!important}
 body,.table,.layout,.stream{display:block;max-height:none;overflow:visible;background:white;color:black;box-shadow:none}

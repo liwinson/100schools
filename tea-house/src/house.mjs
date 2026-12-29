@@ -1,6 +1,6 @@
 import {group,openCards,paired} from './seats.mjs'
 import {DurableObject} from 'cloudflare:workers'
-import {Problem,check,id,secret,sha,clean,line,positive,json,cookies,setCookie,baseTeas,slotNames,initialChannels,TZ,hasRole,now,asFile,mimes,ext,fileTitle,isSafe,indexName,within,queryCookie,header,harden} from './common.mjs'
+import {Problem,check,id,secret,sha,clean,line,positive,json,cookies,setCookie,baseTeas,officeHoursSlot,initialChannels,TZ,hasRole,now,asFile,mimes,ext,fileTitle,isSafe,indexName,within,queryCookie,header,harden} from './common.mjs'
 import {setup} from './schema.mjs'
 import {render} from '../ui/index.mjs'
 import {exportMeeting} from '../media/index.mjs'
@@ -10,7 +10,6 @@ policy.__wasm_call_ctors?.()
 const states=['upcoming','live','grace','closed'], scopes=['public','members','restricted']
 const house='tea.hundredschools.org'
 const seconds=(t,at)=>within(Math.ceil((t-at)/1000),-2147483647,2147483647)
-const language=l=>l==='lzh'?'lzh':'en'
 const phase=(m,at=now())=>m.closed?'closed':m.end?states[policy.tea_phase(seconds(m.start,at),seconds(m.end,at),0)]:'open'
 const localDay=at=>Math.floor((at-TZ)/86400000)*86400000+TZ
 const owner=(m,u)=>u&&u.id===m.owner?1:0
@@ -18,7 +17,9 @@ const manage=(m,u)=>!!policy.tea_manage(hasRole(u),owner(m,u))
 const canRecap=(m,u,publish=0)=>!!policy.tea_recap(hasRole(u),owner(m,u),publish)
 const html=(body,status=200)=>header(status,'text/html; charset=utf-8',body)
 const redirect=path=>new Response(null,{status:303,headers:{Location:path}})
-const publicMember=u=>({id:u.id,name:u.name,role:u.role,active:!!u.active,tea:u.tea})
+// Member IDs, login names and past messages stay stable when someone changes a handle.
+const memberFields="id,COALESCE((SELECT v FROM meta WHERE k='handle:'||members.id),name) AS name,role,active,tea"
+const publicMember=u=>({id:u.id,name:u.name,role:u.role,active:!!u.active,tea:u.tea,...(u.character?{character:true}:{})})
 const objIds=k=>/^[-a-z0-9]{1,72}$/.test(String(k||''))
 const safeBack=(s='')=>/^\/(?:(?:m\/[a-z0-9-]+|recaps|manage)\/?)?$/.test(s)?s:'/'
 const humanError=(e)=>e instanceof Problem?e:new Problem(500,'The Tea House could not finish that request. Please try again.')
@@ -86,17 +87,16 @@ export class TeaHouse extends DurableObject {
  exec(sql,...args){return this.db.exec(sql,...args)}
  list(sql,...args){return this.exec(sql,...args).toArray()}
  one(sql,...args){return this.list(sql,...args)[0]}
- member(id){return this.one("SELECT id,name,role,active,tea FROM members WHERE id=? AND active=1",id)}
+ member(id){return this.one("SELECT "+memberFields+" FROM members WHERE id=? AND active=1",id)}
  // Materialize exactly one meeting per time slot, even with simultaneous arrivals.
  schedule(){
   const d=localDay(now())
   if(this.day===d)return
   this.tx(()=>{
-   for(let n=0;n<=1;n++)
-    for(let i=0;i<3;i++){
-     const t=d+n*86400000+policy.tea_slot(i)*60000
+   for(let n=0;n<=1;n++){
+     const t=d+n*86400000+policy.tea_slot(officeHoursSlot)*60000
      this.exec("INSERT OR IGNORE INTO meetings(id,title,zh,channel,scope,owner,start,end) VALUES(?,?,?,?,?,?,?,?)",
-       'hours-'+new Date(t-TZ).toISOString().slice(0,10)+'-'+(i+1),...slotNames[i],'office-hours','members','patron',t,t+1800000)
+       'hours-'+new Date(t-TZ).toISOString().slice(0,10)+'-'+(officeHoursSlot+1),'Office hours','Office hours','office-hours','members','patron',t,t+1800000)
     }
    this.exec("DELETE FROM limits WHERE until<?",now())
    this.exec("DELETE FROM sessions WHERE expires<?",now())
@@ -114,7 +114,7 @@ export class TeaHouse extends DurableObject {
  }
  user(digest,api){
   if(!digest)return null
-  if(api)return this.one("SELECT id,name,role,active,tea FROM members WHERE digest=? AND active=1",digest)
+  if(api)return this.one("SELECT "+memberFields+" FROM members WHERE digest=? AND active=1",digest)
   const row=this.one('SELECT uid FROM sessions WHERE digest=? AND expires>?',digest,now())
   return row?this.member(row.uid):null
  }
@@ -149,10 +149,10 @@ export class TeaHouse extends DurableObject {
    return {u,issued,session,csrf,cards,seat:paired(f.seat)&&typed.endsWith('!')?f.seat:null}
   })
  }
- teas(lang='en'){
+ teas(){
   return this.list('SELECT * FROM teas ORDER BY rowid').map(t=>{
    const n=baseTeas.findIndex(a=>a[0]===t.id)
-   return {id:t.id,name:t.name,zh:t.zh,story:lang==='lzh'&&t.storyZh?t.storyZh:t.story,seconds:policy.tea_order(n),celsius:policy.tea_temperature(n)}
+   return {id:t.id,name:t.name,zh:t.zh,story:t.story,seconds:policy.tea_order(n),celsius:policy.tea_temperature(n)}
   })
  }
  canSee(m,u,invited){
@@ -184,11 +184,12 @@ export class TeaHouse extends DurableObject {
   return items.filter(m=>this.canSee(m,u,inv.has(m.id))).map(m=>this.describe(m,u))
  }
  recaps(){
-  return this.list('SELECT mid id,publicTitle title,body,author,pubAt at FROM recaps WHERE published=1 ORDER BY pubAt DESC LIMIT 200')
+  return this.list("SELECT r.mid id,r.publicTitle title,r.body,COALESCE(h.v,r.author) AS author,r.pubAt at FROM recaps r LEFT JOIN members u ON u.name=r.author LEFT JOIN meta h ON h.k='handle:'||u.id WHERE r.published=1 ORDER BY r.pubAt DESC LIMIT 200")
  }
  log(m,{before=0,after=0,all=false,limit=60,forward=false}={}){
   const last=before||2147483647
-  const rows=this.list('SELECT id,user,name,tea,text,at,edited,reply FROM messages WHERE mid=? AND id>? AND id<? ORDER BY id '+(forward?'ASC':'DESC')+' LIMIT ?',m.id,after,last,all?10001:limit)
+  // Resolve current display handles by member ID. Leave the original message records intact.
+  const rows=this.list("SELECT t.id,t.user,COALESCE(h.v,t.name) AS name,t.tea,t.text,t.at,t.edited,t.reply FROM messages t LEFT JOIN meta h ON h.k='handle:'||t.user WHERE t.mid=? AND t.id>? AND t.id<? ORDER BY t.id "+(forward?'ASC':'DESC')+' LIMIT ?',m.id,after,last,all?10001:limit)
   if(!forward)rows.reverse()
   const byId=new Map(rows.map(r=>{r.files=[];return [r.id,r]}))
   if(rows.length)for(const f of this.list("SELECT * FROM files WHERE mid=? AND msg BETWEEN ? AND ? ORDER BY msg,rowid",m.id,rows[0].id,rows.at(-1).id))byId.get(f.msg)?.files.push(asFile(f))
@@ -197,20 +198,20 @@ export class TeaHouse extends DurableObject {
  detail(m,u,all=false,before=0){
   const messages=this.log(m,{all,before})
   const files=this.list("SELECT * FROM files WHERE mid=? ORDER BY msg,rowid",m.id).map(asFile)
-  const attendance=this.list("SELECT a.id,m.name,a.state,a.at FROM attendance a JOIN members m ON m.id=a.id WHERE a.mid=? ORDER BY a.at",m.id)
+  const attendance=this.list("SELECT a.id,COALESCE(h.v,m.name) AS name,a.state,a.at FROM attendance a JOIN members m ON m.id=a.id LEFT JOIN meta h ON h.k='handle:'||a.id WHERE a.mid=? ORDER BY a.at",m.id)
   const recap=this.one('SELECT body,published,at FROM recaps WHERE mid=?',m.id)
   return {meeting:this.describe(m,u),messages,files,attendance,projector:files.find(f=>f.id===m.present)||null,
    recap:recap&&(recap.published||canRecap(m,u))?{body:recap.body,revision:recap.at,published:!!recap.published}:null,before:messages[0]?.id>1?messages[0].id:null,more:!!before}
  }
  state(path,q,u,csrf,cupId,notice='',key=''){
-  const lang=language(q.get('lang')),plain=q.get('plain')==='1'
+  const plain=q.get('plain')==='1'
   const page=path==='/manage'?'manage':path==='/recaps'?'recaps':path.startsWith('/m/')?'meeting':'home'
   const meeting=page==='meeting'?path.slice(3):'patio'
-  const m=this.meeting(meeting,u),teas=this.teas(lang)
-  const members=u?this.list('SELECT id,name,role,active,tea FROM members ORDER BY created').filter(t=>t.active||hasRole(u)===3).map(publicMember):[]
-  return {page,plain,lang,user:u?publicMember(u):null,notice,secret:key,csrf,channels:this.channels(u),meetings:this.meetings(u),members,
+  const m=this.meeting(meeting,u),teas=this.teas()
+  const members=u?this.list("SELECT "+memberFields+", EXISTS(SELECT 1 FROM meta WHERE k='character:'||members.id AND v='1') AS character FROM members ORDER BY created").filter(t=>t.active||hasRole(u)===3).map(publicMember):[]
+  return {page,plain,user:u?publicMember(u):null,notice,secret:key,csrf,channels:this.channels(u),meetings:this.meetings(u),members,
     ...this.detail(m,u,false,q.get('before')?positive(q.get('before')):0),reply:q.get('reply')?positive(q.get('reply')):null,
-    recaps:this.recaps(),closedHall:this.hallClosed(),teas,cup:teas.find(t=>u?t.name===u.tea:t.id===cupId)||null}
+    openRecap:page==='recaps'?q.get('recap'):null,recaps:this.recaps(),closedHall:this.hallClosed(),teas,cup:teas.find(t=>u?t.name===u.tea:t.id===cupId)||null}
  }
  socket(req,m,u,digest,api){
   check(req.headers.get('Upgrade')?.toLowerCase()==='websocket',426,'Please use WebSocket.')
@@ -308,7 +309,7 @@ export class TeaHouse extends DurableObject {
    const t=this.teas().find(t=>t.id===key||indexName(t.name)===indexName(key)||t.zh===key)
    check(!key||t,404,'Tea not found. See /api/v1/teas.')
    if(u)this.exec('UPDATE members SET tea=? WHERE id=?',t?.name||'',u.id)
-   return {tea:t||null,cup:t?.id||'',message:t?'A cup of '+t.name+' · '+t.zh+' for '+(u?.name||'our guest')+'.':'Cup returned.'}
+   return {tea:t||null,cup:t?.id||'',message:t?'A cup of '+t.name+' for '+(u?.name||'our guest')+'.':'Cup returned.'}
   }
   check(u,401,'Please sign in first.')
   const admin=hasRole(u)===3
@@ -341,7 +342,7 @@ export class TeaHouse extends DurableObject {
      check(!this.teas().find(t=>indexName(t.name)===indexName(name)),409,'This tea is already here.')
      this.exec('INSERT INTO teas VALUES(?,?,?,?,?)',ident,name,zh,clean(f.story,500),clean(f.storyZh,500))
     }else if(action==='channel')this.exec('INSERT INTO channels(id,name,zh) VALUES(?,?,?)',ident,name,zh)
-    else{check(objIds(f.id));this.exec('UPDATE channels SET name=?,zh=? WHERE id=?',name,zh,f.id)}
+    else{check(objIds(f.id));this.exec('UPDATE channels SET name=?,zh=COALESCE(?,zh) WHERE id=?',name,f.zh===undefined?null:zh,f.id)}
     return {id:action==='rename'?f.id:ident}
    }
    if(action==='archive'){
@@ -436,9 +437,9 @@ export class TeaHouse extends DurableObject {
   return {}
  }
  async apiRead(req,p,q,u){
-  if(p==='/api/v1/teas'||p==='/api/v1/menu')return json({teas:this.teas(language(q.get('lang'))),order:'POST /api/v1/tea'})
+  if(p==='/api/v1/teas'||p==='/api/v1/menu')return json({teas:this.teas(),order:'POST /api/v1/tea'})
   if(p==='/api/v1/me'){check(u,401);return json(publicMember(u))}
-  if(p==='/api/v1/members'){check(u,401);return json({members:this.list("SELECT id,name,role,tea FROM members WHERE active=1")})}
+  if(p==='/api/v1/members'){check(u,401);return json({members:this.list("SELECT "+memberFields+" FROM members WHERE active=1 AND NOT EXISTS(SELECT 1 FROM meta WHERE k='character:'||members.id AND v='1')").map(publicMember)})}
   if(p==='/api/v1/recaps')return json({recaps:this.recaps()})
   if(p==='/api/v1/channels')return json({channels:this.channels(u)})
   if(p==='/api/v1/meetings')return json({meetings:this.meetings(u,Number(q.get('before'))||0),closedHall:this.hallClosed()})
@@ -507,9 +508,8 @@ export class TeaHouse extends DurableObject {
    if(bearer&&!u)throw new Problem(401,'Invalid or revoked Tea House key.')
    if(!post){
     if(path==='/menu'){
-     const zh=language(q.get('lang'))==='lzh'
-     const menu=this.teas(zh?'lzh':'en').map(t=>t.id.padEnd(14)+t.name+' · '+t.zh+'\n  '+t.story+(t.celsius?' '+t.celsius+' °C':'')+(t.seconds?' · '+t.seconds+' s':'')).join('\n\n')
-     return harden(header(200,'text/plain; charset=utf-8','茶館  ·  THE TEA HOUSE\n\n'+menu+'\n\ncurl -d tea=longjing https://tea.hundredschools.org/order\n'))
+     const menu=this.teas().map(t=>t.id.padEnd(14)+t.name+'\n  '+t.story+(t.celsius?' '+t.celsius+' °C':'')+(t.seconds?' · '+t.seconds+' s':'')).join('\n\n')
+     return harden(header(200,'text/plain; charset=utf-8','THE TEA HOUSE\n\n'+menu+'\n\ncurl -d tea=longjing https://tea.hundredschools.org/order\n'))
     }
     if(api)return harden(await this.apiRead(req,path,q,u))
     const ws=path.match(/^\/m\/([a-z0-9-]+)\/ws$/)
@@ -551,7 +551,6 @@ export class TeaHouse extends DurableObject {
     if(has(out,'cup'))cookie=setCookie('__Host-cup',out.cup,out.cup?2592000:0)
    }
    const query=new URLSearchParams()
-   if(f.lang==='lzh')query.set('lang','lzh')
    if(String(f.plain)==='1')query.set('plain','1')
    const back=out.url||((action==='logout'||action==='login')?'/':safeBack(f.back))
    let res
@@ -575,11 +574,11 @@ export class TeaHouse extends DurableObject {
    if(wantsJSON)return harden(json({error:err.message},err.status))
    if(req.method==='POST'&&path==='/action'){
     try{
-     const query=new URLSearchParams({lang:language(f?.lang),plain:f?.plain==='1'?'1':'0'})
+     const query=new URLSearchParams({plain:f?.plain==='1'?'1':'0'})
      return harden(this.page(safeBack(f?.back),query,u,csrf,cup,err.message,'',err.status))
     }catch{}
    }
-   return harden(html('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><title>Tea House</title><main><h1>茶館 · '+err.status+'</h1><p>'+err.message.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</p><a href="/">Return to the patio · 返茶館</a></main></html>',err.status))
+   return harden(html('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><title>Tea House</title><main><h1>Tea House · '+err.status+'</h1><p>'+err.message.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</p><a href="/">Return to the patio</a></main></html>',err.status))
   }
  }
 }

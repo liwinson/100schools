@@ -22,7 +22,7 @@ with sync_playwright() as pw:
  assert failed.locator('.notice').count() and not failed.locator('code.secret').count() and not failed.locator('#write').count()
  host=login(token)
  host.locator('nav a[href^="/manage"]').click()
- host.locator('#members > summary').click()
+ host.locator('#create-member > summary').click()
  host.locator('form[data-action=member] [name=name]').fill('Test reader')
  with host.expect_navigation() as resp: host.locator('form[data-action=member] button').click()
  member=host.locator('code.secret').inner_text()

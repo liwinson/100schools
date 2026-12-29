@@ -28,7 +28,7 @@ export default {
    try {return await env.HALL.getByName('school').fetch(req)}
    catch(e){
     if(env.LOCAL)console.error(String(e),e.stack)
-    return harden(header(503,'text/plain; charset=utf-8','The Tea House is resting. Please try again later. · 茶館暫歇，請稍後再來。'))
+    return harden(header(503,'text/plain; charset=utf-8','The Tea House is resting. Please try again later.'))
    }
  }
 }

@@ -1,8 +1,8 @@
 {
   "worker.mjs": {
-    "size": 138945,
-    "gz": 51921,
-    "sha256": "2494d845e0a61cd45cdea5cdb8e8eafd3c9027b5d7eff93ab26a1ea76a08fc8e"
+    "size": 137698,
+    "gz": 50665,
+    "sha256": "25c42b1b5be235880eacd1f0fbe603c8106f2c2556da34e20f569cdd6b53fef0"
   },
   "tea.wasm": {
     "size": 2449,

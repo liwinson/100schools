@@ -55,6 +55,52 @@ def ready(p, expr, timeout=6000):
         p.wait_for_timeout(90)
     raise Exception('unmet condition: ' + expr + ' ' + (p.locator('dialog a').inner_text() if p.locator('dialog a').is_visible() else ''))
 
+def expand(p):
+    p.get_by_role('button', name='Full screen', exact=True).click()
+    p.get_by_role('button', name='Exit full screen', exact=True).wait_for()
+    fits(p)
+    assert p.locator('#table').evaluate('''el=>{
+        const box=el.getBoundingClientRect()
+        return Math.abs(box.top)<2 && Math.abs(box.height-innerHeight)<2 &&
+               Math.abs(box.width-innerWidth)<2 && el.scrollWidth<=el.clientWidth
+    }''')
+    assert p.locator('.compose button[type=submit]').evaluate('el=>el.getBoundingClientRect().bottom<=innerHeight+1')
+
+def check_history(p):
+    p.bring_to_front()
+    p.set_viewport_size({'width': 1320, 'height': 860})
+    # Force text reflow on expansion without sending any further test posts.
+    p.evaluate('''()=>{
+        const stream=document.querySelector('#stream')
+        for(let n=0;n<32;n++){
+            const row=document.createElement('article')
+            row.className='message sample'
+            row.textContent=('A quiet moment at the long table. ').repeat(9)
+            stream.prepend(row)
+        }
+        const anchor=document.querySelectorAll('.sample')[8]
+        anchor.id='reading'
+        stream.scrollTop+=anchor.getBoundingClientRect().top-stream.getBoundingClientRect().top+12
+    }''')
+    position="Math.abs(document.querySelector('#reading').getBoundingClientRect().top-document.querySelector('#stream').getBoundingClientRect().top+12)<2"
+    ready(p, position)
+    p.wait_for_function("()=>document.querySelector('#stream').scrollTop>0", polling='raf')
+    height = p.locator('#stream').evaluate('el=>el.clientHeight')
+    expand(p)
+    if p.evaluate('document.fullscreenEnabled'):
+        ready(p, 'document.fullscreenElement===document.documentElement')
+    ready(p, position)
+    assert p.locator('#stream').evaluate('el=>el.clientHeight') > height
+    see(p, 'full')
+    if p.evaluate('!!document.fullscreenElement'):
+        p.evaluate('document.exitFullscreen()')
+    else:
+        p.keyboard.press('Escape')
+    p.get_by_role('button', name='Full screen', exact=True).wait_for()
+    ready(p, position)
+    p.evaluate("document.querySelectorAll('.sample').forEach(el=>el.remove())")
+    print('Full screen, native exit and history position OK')
+
 def run():
     p = page()
     p.goto(url + '/')
@@ -72,13 +118,32 @@ def run():
         print('Guest tea OK')
         p.set_viewport_size({'width': 390, 'height': 844})
         p.goto(url + '/?lang=lzh')
+        assert p.locator('html').get_attribute('lang') == 'en'
+        assert not p.locator('[hreflang=lzh]').count()
         see(p, 'phone', True)
         fits(p)
         p.goto(url + '/')
         login(p)
+        for n in range(18):
+            result = p.request.post(url+'/api/v1/members',headers={'Authorization':'Bearer '+file.read_text().strip()},data={'name':'🌱 Test guest '+str(n),'role':'member'})
+            assert result.ok
         p.goto(url + '/manage')
         fits(p)
         see(p, 'host')
+        assert p.locator('select[name=channel] option').all_text_contents() == ['General','Office hours','Workshops']
+        assert not p.locator('[name=zh],[name=storyZh]').count()
+        assert not p.locator('#members').evaluate('e=>e.open')
+        p.locator('#members > summary').click()
+        assert p.locator('#members .adminitem').first.is_visible()
+        assert p.locator('#members .adminitem').count() == 19
+        assert p.locator('#members .roster').evaluate('e=>e.scrollHeight>e.clientHeight')
+        fits(p)
+        p.locator('#members > summary').click()
+        assert not p.locator('#members .adminitem').first.is_visible()
+        p.set_viewport_size({'width':1280,'height':900})
+        see(p, 'widehost')
+        fits(p)
+        p.set_viewport_size({'width':390,'height':844})
         p.locator('[name="title"]').fill('Shared sketches, a conversation')
         p.locator('[name="scope"]').select_option('members')
         submit(p, 'form[data-action=start] button')
@@ -95,15 +160,25 @@ def run():
     second = p.context.new_page()
     second.set_default_timeout(5200)
     second.goto(meeting + '?lang=lzh')
-    ready(second, "document.getElementById('online').textContent==='相通'")
+    ready(second, "document.getElementById('online').textContent==='Connected'")
     second.locator('#write').fill('draft in a second window')
+    # A denied request must leave a working viewport-sized view.
+    second.evaluate("()=>{document.documentElement.requestFullscreen=()=>Promise.reject(new Error('denied'))}")
+    expand(second)
     p.locator('#write').fill('Is it time for tea? <b>Hello</b>')
     p.locator('#write').press('Control+Enter')
     p.locator('.message').first.wait_for()
     second.locator('.message').first.wait_for()
     assert second.locator('#write').input_value() == 'draft in a second window'
+    second.get_by_role('button', name='Exit full screen').click()
+    assert second.locator('#write').input_value() == 'draft in a second window'
     assert not p.locator('.text b').count()
     print('WebSocket, draft preservation and markup escaping OK')
+    p.evaluate("()=>{Object.defineProperty(document,'fullscreenEnabled',{configurable:true,value:false})}")
+    p.set_viewport_size({'width':320, 'height':568})
+    expand(p)
+    see(p, 'fullphone')
+    p.set_viewport_size({'width':390, 'height':844})
     p.locator('.reply').last.click()
     p.locator('#write').fill('Here are the pictures')
     p.locator('#attach summary').click()
@@ -115,13 +190,20 @@ def run():
     see(p, 'messages')
     fits(p)
     p.locator('.quicktools a[data-open="gallery"]').click()
-    p.locator('#gallery-list [data-heic]').last.click()
-    ready(p, "document.querySelector('dialog img').naturalWidth > 0", timeout=9000)
-    print('HEIC preview dimensions', p.locator('dialog img').evaluate('x=>[x.naturalWidth,x.naturalHeight]'))
+    p.locator('.drawer #gallery-list [data-heic]').last.click()
+    ready(p, "document.querySelector('#photo img').naturalWidth > 0", timeout=9000)
+    print('HEIC preview dimensions', p.locator('#photo img').evaluate('x=>[x.naturalWidth,x.naturalHeight]'))
     p.keyboard.press('Escape')
+    assert p.locator('.drawer').is_visible()
     p.locator('#gallery-list .thumb:not([data-heic])').last.click()
-    ready(p, "document.querySelector('dialog img').naturalWidth > 0")
+    ready(p, "document.querySelector('#photo img').naturalWidth > 0")
     p.keyboard.press('Escape')
+    p.keyboard.press('Escape')
+    p.locator('.drawer').wait_for(state='detached')
+    assert p.get_by_role('button', name='Exit full screen').is_visible()
+    p.keyboard.press('Escape')
+    assert p.get_by_role('button', name='Full screen', exact=True).is_visible()
+    p.locator('.quicktools a[data-open="gallery"]').click()
     print('Gallery, reply and image dialog OK')
     submit(p, '#gallery-list figure:last-of-type button')
     second.locator('#projector img').wait_for()
@@ -129,6 +211,7 @@ def run():
     fits(second)
     see(second, 'table')
     submit(p, '#projector button')
+    check_history(p)
     p.locator('#recap > summary').click()
     p.locator('#recap textarea').fill('This local test conversation was a success.')
     submit(p, '#recap form[data-action=recap] button')
@@ -138,12 +221,25 @@ def run():
     submit(p, '#recap form[data-action=publish] button')
     plain = page(False, 320, 750)
     plain.goto(url + '/recaps?plain=1')
-    assert plain.locator('.journal article h2').first.inner_text() == 'Public tea notes'
+    record = plain.locator('.recap-list details').first
+    assert not record.evaluate('e=>e.open')
+    assert 'Public tea notes' in record.locator('summary').inner_text()
+    record.locator('summary').click()
+    assert record.locator('.text').is_visible()
+    record.locator('a.link').click()
+    assert plain.locator('.recap-list details[open] .text').is_visible()
+    record.locator('summary').click()
+    assert not record.locator('.text').is_visible()
     fits(plain)
-    print('Public recap and plain text OK')
+    old_link = page()
+    old_link.goto(url+'/recaps?lang=lzh#recap-'+meeting.rsplit('/',1)[-1])
+    assert old_link.locator('.recap-list details[open] .text').is_visible()
+    old_link.close()
+    print('Public recap, legacy deep link and plain text OK')
     plain.goto(url + '/?plain=1')
     login(plain)
     plain.goto(meeting + '?plain=1')
+    assert not plain.locator('#fullscreen').is_visible()
     plain.locator('.message .reply').first.click()
     plain.locator('#write').fill('Thanks for the tea!')
     submit(plain, '.compose button[type=submit]')
