@@ -3,6 +3,7 @@ import {createXRQuality} from './studio-quality.js';
 // destination. Blood decides both whether a point is clear and where we land.
 export async function setupXR({
   THREE, renderer, camera, rig, scene, targets, snapshot, dispatch, button,
+  pickTargets=()=>targets, activeService=()=>true, useTag=()=>false, pointersTo=(...objects)=>scene.add(...objects),
   announce, pourTea, floorOK, chat, xrChat, scroll, voice, service, qualityDetail, tier = () => 'balanced'
 }) {
   const xr = renderer.xr
@@ -40,7 +41,7 @@ export async function setupXR({
     const beam = new THREE.Line(line, new THREE.LineBasicMaterial())
     const dot = new THREE.Mesh(bead, new THREE.MeshBasicMaterial())
     beam.visible = dot.visible = false
-    scene.add(beam, dot)
+    pointersTo(beam, dot)
     return { beam, dot }
   })
   function hide() {
@@ -58,8 +59,8 @@ export async function setupXR({
     const modal = !!(xrChat && chat?.state.open)
     if (modal) {
       if (xrChat.mesh.visible) ray.intersectObject(xrChat.mesh, false, hits)
-      if (!hits.length && scroll?.mesh.visible) ray.intersectObject(scroll.mesh, false, hits)
-    } else ray.intersectObjects(targets, false, hits)
+      if (!hits.length && activeService() && scroll?.mesh.visible) ray.intersectObject(scroll.mesh, false, hits)
+    } else ray.intersectObjects(pickTargets(), false, hits)
     const hit = hits.find(h => h.object.visible)
     const tag = hit?.object.userData
     const seat = tag?.seats?.[hit.instanceId] ?? tag?.seat
@@ -76,7 +77,7 @@ export async function setupXR({
       beam.position.copy(ray.ray.origin)
       beam.quaternion.copy(quat)
       beam.scale.z = hit ? hit.distance : 2
-      beam.material.color.setHex(modal ? (hit ? 0xffd78e : 0xb8aca0) : tag?.art || tag?.drawer || tag?.pourTea ? 0x9bdec6 : seat ? 0xffc359 : floor ? 0x6cffe1 : 0xb8aca0)
+      beam.material.color.setHex(modal ? (hit ? 0xffd78e : 0xb8aca0) : tag?.portal || tag?.destination!=null || tag?.art || tag?.drawer || tag?.pourTea ? 0x9bdec6 : seat ? 0xffc359 : floor ? 0x6cffe1 : 0xb8aca0)
       dot.visible = !!hit
       if (hit) {
         dot.position.copy(hit.point)
@@ -86,7 +87,8 @@ export async function setupXR({
     } else if (modal) {
       if (hit && hit.object===scroll?.mesh) scroll.activate(hit.uv)
       else if (hit) xrChat.activate(hit.uv)
-    } else if (tag?.pourTea) pourTea()
+    } else if (tag && useTag(tag)) return
+    else if (tag?.pourTea) pourTea()
     else if (seat) dispatch(3, seat)
     else if (floor) dispatch(2, x, z)
   }
@@ -101,7 +103,7 @@ export async function setupXR({
   }
   function grabStart(event){
     const hand=event.inputSource;
-    if(!service||!hand||chat?.state.open||session?.visibilityState!=='visible'||!previous)return;
+    if(!activeService()||!service||!hand||chat?.state.open||session?.visibilityState!=='visible'||!previous)return;
     consumed.delete(hand);
     const hit=aim(hand,event.frame,null,true), pose=gripPose(hand,event.frame);
     if(hit&&hit.distance<=2.2&&pose&&service.begin(hand,hit,pose.point,pose.rotation,performance.now()))consumed.add(hand);
@@ -118,6 +120,7 @@ export async function setupXR({
   function center() { previous = null; service?.releaseAll(); adaptive?.reset(); }
   function place(s, pose) {
     const { position: p, orientation: q } = pose.transform
+    if(previous && previous.campus!==s.campus) previous=null
     if (!previous) baseY = p.y
     const arrived = !previous || s.x !== previous.x || s.z !== previous.z || s.seat !== previous.seat
     if (!previous || (arrived && s.seat)) {

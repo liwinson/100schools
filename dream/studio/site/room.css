@@ -141,3 +141,13 @@ body[data-ready="text"] .dream-opening { display: none; }
 #meeting-window [data-action="record"],#meeting-window [data-action="send-clip"]{background:#274e43;color:#fff4da}
 #settings-panel{max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain}
 #settings-panel summary{cursor:pointer;font-weight:bold}
+
+#illustration{max-width:96vw;padding:12px;background:var(--paper);border:none;border-radius:7px;color:var(--ink)}
+#illustration::backdrop{background:#0d2222cf}#illustration form{text-align:right;margin-bottom:8px}
+#illustration button{padding:7px 14px;color:white;background:#244439;border:0;border-radius:4px}
+#illustration img{display:block;width:min(91vw,154vh);height:auto;margin:0 auto 8px}
+body[data-campus=out] .intro{margin-bottom:12px}
+body[data-campus=out] .plan canvas{height:158px}
+body[data-campus=out] .stop b{font:22px serif}
+@media(max-width:800px){#campus-nav{display:grid;gap:10px}#campus-nav .picker{display:flex;align-items:center;gap:12px;white-space:nowrap;order:0}
+#campus-nav .picker select{width:0;flex-grow:1;margin-top:0}#campus-nav .stop{padding:7px 2px}body[data-campus=out] .stop b{display:none}}

@@ -6,7 +6,7 @@ on:
       - dream/studio/campus/request.json
       - .github/workflows/dream-campus.yml
 permissions:
-  contents: read
+  contents: write
 jobs:
   walk:
     runs-on: ubuntu-24.04
@@ -40,3 +40,13 @@ jobs:
             dream/studio/Dream-Campus.html
             dream/studio/build/walk
             dream/studio/campus/PLAY.md
+      - name: Retain only the isolated visual evidence on a preview branch
+        if: always() && hashFiles('dream/studio/build/walk/*.jpg') != ''
+        run: |
+          git config user.name "Dream campus previews"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ref="dream/views-${GITHUB_SHA:0:12}"
+          git switch -c "$ref"
+          git add -f build/walk
+          git commit -m "Save local offline renders and route report for ${GITHUB_SHA:0:12}"
+          git push origin "HEAD:refs/heads/$ref"

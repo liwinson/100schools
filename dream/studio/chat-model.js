@@ -116,5 +116,9 @@ export function createChatModel({fetcher=fetch,online=location.protocol!=='file:
   });
  }
  function leave(){if(!state.room||!token)return back();cancel();return run(async(call,valid)=>{await call('rooms/'+state.room.id+'/attendance',{state:'left'});if(valid()){stash();state.room=null;state.entries=[];state.draft='';state.stage='rooms';state.status='Left the meeting.';}});}
- return {state,touch:change,files,postVoice,toggle,close,setDraft,back,beginConnect,connect,disconnect,selectRoom,refresh,send,leave,listen(f){listeners.add(f);return()=>listeners.delete(f);}};
+ async function hallOpen(signal){
+  const v=await api('rooms',{},token,signal);
+  return v.closedHall===false && availableRooms(v).some(r=>r.id==='hall');
+ }
+ return {hallOpen,state,touch:change,files,postVoice,toggle,close,setDraft,back,beginConnect,connect,disconnect,selectRoom,refresh,send,leave,listen(f){listeners.add(f);return()=>listeners.delete(f);}};
 }

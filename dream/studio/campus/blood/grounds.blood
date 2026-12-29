@@ -74,7 +74,8 @@ pub fn segment(x: i32, z: i32, a: i32, b: i32) -> i32 {
     if dx < 0 { dx = -dx }
     if dz < 0 { dz = -dz }
     if dx > 1700 || dz > 1700 { return 0 }
-    let steps = (dx + dz) / 6 + 1
+    let steps = dx
+    if dz > steps { steps = dz }
     let i = 1
     while i < steps {
         if legal(x + (a - x) * i / steps, z + (b - z) * i / steps) == 0 { return 0 }
@@ -109,5 +110,6 @@ test "public path around either side and safe water" {
     assert legal(-2400,-3800) == 1
     assert legal(-2600,-3800) == 0
     assert legal(0,0) == 0
+    assert segment(517,944,511,954) == 0
     assert seat(20,1) == pack(-260,-2900,0)
 }
