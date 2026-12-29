@@ -1,0 +1,8 @@
+Package {
+    name: "tea"
+    src: "."
+    entry: "tea.root"
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["tea_*"] }
+}

@@ -1,0 +1,26 @@
+private/
+node_modules/
+.wrangler/
+*.log
+dist/
+*.local
+.dev.vars
+.env*
+*.sqlite*
+*.tgz
+blood/.build/
+
+
+# Local exports, previews, uploads, and generated browser assets
+*.zip
+*.db*
+*.heic
+!media/test/fixture.heic
+__pycache__/
+*.py[cod]
+uploads/
+exports/
+*.jsonl
+media/zip-client.js
+media/heic-worker.js
+ui/.*.png

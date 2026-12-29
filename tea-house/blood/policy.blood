@@ -1,0 +1,125 @@
+namespace tea
+
+// All public exports use signed i32s. Host supplies the two clock deltas
+// rounded upward to seconds. The five minutes after closing allow late replies.
+@export("tea_phase")
+pub fn phase(start_left: i32, end_left: i32, closed: i32) -> i32 {
+    if closed != 0 { return 3 }
+    if start_left > 0 { return 0 }
+    if end_left > 0 { return 1 }
+    if end_left > -300 { return 2 }
+    3
+}
+
+// Minute-of-day in Fort St. John (UTC−07:00) for scheduled office hours.
+@export("tea_slot")
+pub fn slot(index: i32) -> i32 {
+    if index == 0 { return 570 }
+    if index == 1 { return 930 }
+    if index == 2 { return 1290 }
+    -1
+}
+
+@export("tea_duration")
+pub fn duration(minutes: i32) -> i32 {
+    if minutes < 1 || minutes > 1440 { return 0 }
+    1
+}
+
+// Count and total include this file. Decimal bytes avoid surprises for phone photos.
+@export("tea_upload")
+pub fn upload(size: i32, count: i32, total: i32) -> i32 {
+    if size < 1 || size > 8000000 { return 0 }
+    if count < 1 || count > 5 { return 0 }
+    if total < size || total > 24000000 { return 0 }
+    1
+}
+
+// Scope 0 public, 1 members, 2 restricted.
+// Role 0 guest, 1 member, 2 steward, 3 patron.
+@export("tea_access")
+pub fn access(scope: i32, invited: i32, role: i32, owner: i32) -> i32 {
+    if scope < 0 || scope > 2 || role < 0 || role > 3 { return 0 }
+    if scope == 0 { return 1 }
+    if role == 0 { return 0 }
+    if scope == 1 || role == 3 || owner == 1 || invited == 1 { return 1 }
+    0
+}
+
+// Meeting access is checked separately before these role decisions.
+@export("tea_manage")
+pub fn manage(role: i32, owner: i32) -> i32 {
+    if role < 1 || role > 3 { return 0 }
+    if role == 3 || owner == 1 { return 1 }
+    0
+}
+
+// Publish and unpublish both use publish = 1. Drafts use publish = 0.
+@export("tea_recap")
+pub fn recap(role: i32, owner: i32, publish: i32) -> i32 {
+    if publish < 0 || publish > 1 { return 0 }
+    if role == 3 { return 1 }
+    if publish == 1 { return 0 }
+    if role == 2 { return 1 }
+    manage(role, owner)
+}
+
+// The host rounds each byte count up to decimal kB before crossing the i32 ABI.
+// Bound the request first, then compare against remaining capacity to avoid overflow.
+@export("tea_budget")
+pub fn budget(room_kb: i32, total_kb: i32, post_kb: i32) -> i32 {
+    if post_kb < 0 || post_kb > 24000 { return 0 }
+    if room_kb < 0 || room_kb > 880000 - post_kb { return 0 }
+    if total_kb < 0 || total_kb > 3000000 - post_kb { return 0 }
+    1
+}
+
+@export("tea_can_post")
+pub fn can_post(role: i32, allowed: i32, state: i32) -> i32 {
+    if role < 1 || role > 3 || allowed != 1 { return 0 }
+    if state == 1 || state == 2 { return 1 }
+    0
+}
+
+// Suggested seconds for the first infusion in a small pot.
+// Longjing, Tieguanyin, ripe Pu'er, jasmine, Shou Mei, warm water.
+// Warm water and unknown additions need no timer.
+@export("tea_order")
+pub fn order(cup: i32) -> i32 {
+    if cup == 0 { return 90 }
+    if cup == 1 { return 60 }
+    if cup == 2 { return 30 }
+    if cup == 3 { return 120 }
+    if cup == 4 { return 120 }
+    0
+}
+
+// Suggested water temperature in degrees Celsius, zero if unspecified.
+@export("tea_temperature")
+pub fn temperature(cup: i32) -> i32 {
+    if cup == 0 { return 80 }
+    if cup == 1 { return 95 }
+    if cup == 2 { return 100 }
+    if cup == 3 { return 80 }
+    if cup == 4 { return 95 }
+    if cup == 5 { return 45 }
+    0
+}
+
+@export("tea_abi")
+pub fn root(tag: i32) -> i32 {
+    if tag == 0 {
+        let _ = phase(0, 1, 0)
+        let _ = slot(0)
+        let _ = duration(30)
+        let _ = upload(1, 1, 1)
+        let _ = access(0, 0, 0, 0)
+        let _ = manage(1, 1)
+        let _ = recap(2, 0, 0)
+        let _ = budget(0, 0, 1)
+        let _ = can_post(1, 1, 1)
+        let _ = order(1)
+        let _ = temperature(1)
+    }
+    1
+}

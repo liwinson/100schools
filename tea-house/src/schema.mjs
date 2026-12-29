@@ -1,0 +1,20 @@
+export function setup(db){
+ db.exec("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT NOT NULL)")
+ if(db.exec("SELECT v FROM meta WHERE k='schema'").toArray().length) return
+ db.exec("CREATE TABLE IF NOT EXISTS members(id TEXT PRIMARY KEY, name TEXT NOT NULL, norm TEXT NOT NULL UNIQUE, role TEXT NOT NULL, digest TEXT UNIQUE, active INTEGER NOT NULL DEFAULT 1, tea TEXT DEFAULT '', created INTEGER NOT NULL)")
+ db.exec("CREATE TABLE IF NOT EXISTS sessions(digest TEXT PRIMARY KEY, uid TEXT, expires INTEGER)")
+ db.exec("CREATE INDEX IF NOT EXISTS sessions_user ON sessions(uid)")
+ db.exec("CREATE TABLE IF NOT EXISTS channels(id TEXT PRIMARY KEY,name TEXT NOT NULL,zh TEXT,archived INTEGER DEFAULT 0)")
+ db.exec("CREATE TABLE IF NOT EXISTS teas(id TEXT PRIMARY KEY,name TEXT,zh TEXT,story TEXT,storyZh TEXT)")
+ db.exec("CREATE TABLE IF NOT EXISTS meetings(id TEXT PRIMARY KEY,title TEXT,zh TEXT,channel TEXT,scope TEXT,owner TEXT,start INTEGER,end INTEGER,closed INTEGER DEFAULT 0,present TEXT,bytes INTEGER DEFAULT 0,idx INTEGER DEFAULT 0,fig INTEGER DEFAULT 0)")
+ db.exec("CREATE INDEX IF NOT EXISTS meeting_start ON meetings(start DESC)")
+ db.exec("CREATE TABLE IF NOT EXISTS guests(mid TEXT,uid TEXT,PRIMARY KEY(mid,uid)) WITHOUT ROWID")
+ db.exec("CREATE TABLE IF NOT EXISTS messages(mid TEXT, id INTEGER, user TEXT, name TEXT, tea TEXT, text TEXT, at INTEGER, edited INTEGER, reply INTEGER,nonce TEXT,PRIMARY KEY(mid,id),UNIQUE(mid,user,nonce)) WITHOUT ROWID")
+ db.exec("CREATE TABLE IF NOT EXISTS edits(mid TEXT,id INTEGER,text TEXT,at INTEGER)")
+ db.exec("CREATE TABLE IF NOT EXISTS attendance(mid TEXT,id TEXT,state TEXT,at INTEGER,PRIMARY KEY(mid,id)) WITHOUT ROWID")
+ db.exec("CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY,mid TEXT,msg INTEGER,name TEXT,mime TEXT,size INTEGER,caption TEXT,figure INTEGER)")
+ db.exec("CREATE INDEX IF NOT EXISTS fpos ON files(mid,msg)")
+ db.exec("CREATE TABLE IF NOT EXISTS recaps(mid TEXT PRIMARY KEY,body TEXT,author TEXT,at INTEGER,published INTEGER DEFAULT 0,pubAt INTEGER, publicTitle TEXT)")
+ db.exec("CREATE TABLE IF NOT EXISTS limits(k TEXT PRIMARY KEY, until INTEGER, count INTEGER)")
+ db.exec("CREATE INDEX IF NOT EXISTS limitexpiry ON limits(until)")
+}

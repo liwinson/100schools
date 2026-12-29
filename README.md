@@ -10,3 +10,7 @@
 The [living School](https://hundred-schools-system-zero.wnsn.chatgpt.site/) is separate. Current public version 837 (December 23, 2026); private sealed drafts are not part of either archive.
 
 Latest illustrated ZIP SHA-256: `bf8d5b61f9d35cfe4e313755726dbc09047e7e51b8b281b38b41d9e554e8cb76`.
+
+## School software
+
+[The Tea House · 百家茶館](tea-house/) · [Visit the Tea House](https://tea.hundredschools.org/) · [Participation guide](tea-house/participation.md)

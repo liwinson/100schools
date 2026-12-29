@@ -1,0 +1,46 @@
+{
+  "name": "hundredschools-tea",
+  "main": "dist/worker.mjs",
+  "compatibility_date": "2026-07-30",
+  "workers_dev": false,
+  "preview_urls": false,
+  "no_bundle": true,
+  "find_additional_modules": true,
+  "rules": [
+    {
+      "type": "CompiledWasm",
+      "globs": [
+        "**/*.wasm"
+      ],
+      "fallthrough": true
+    },
+    {
+      "type": "Data",
+      "globs": [
+        "**/*.bin"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "HALL",
+        "class_name": "TeaHouse"
+      },
+      {
+        "name": "FILES",
+        "class_name": "TeaFiles"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "TeaHouse",
+        "TeaFiles"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "tea-house",
+  "version": "1.0.0",
+  "description": "The Tea House · 百家茶館",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs && node tools/local.mjs",
+    "test": "node blood/test.mjs && node --test media/test/export.mjs && node tools/build.mjs && bash test/api.sh",
+    "media": "node media/build-preview.mjs && node media/build-zip.mjs",
+    "verify": "npm test && node tools/verify.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "devDependencies": {
+    "esbuild": "^0.27.4",
+    "fflate": "^0.8.2",
+    "wrangler": "^4.177.0"
+  },
+  "private": true
+}
