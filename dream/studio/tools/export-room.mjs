@@ -5,7 +5,7 @@ import {buildRoom} from '../scene.js';
 const folder='build/raw';
 await mkdir(folder,{recursive:true});
 const room=new THREE.Scene();
-buildRoom(THREE,room);
+buildRoom(THREE,room,{movableService:true});
 room.updateMatrixWorld(true);
 const entries=[];
 async function arrayFile(name, array) {

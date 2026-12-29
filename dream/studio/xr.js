@@ -1,8 +1,9 @@
+import {createXRQuality} from './studio-quality.js';
 // Browser boundary for the seated hall. The host never computes a legal
 // destination. Blood decides both whether a point is clear and where we land.
 export async function setupXR({
   THREE, renderer, camera, rig, scene, targets, snapshot, dispatch, button,
-  announce, pourTea, floorOK, chat, xrChat, tier = () => 'balanced'
+  announce, pourTea, floorOK, chat, xrChat, service, qualityDetail, tier = () => 'balanced'
 }) {
   const xr = renderer.xr
   const label = button.textContent
@@ -22,7 +23,7 @@ export async function setupXR({
 
   xr.enabled = true
   let session = null, space, previous, baseY, heading, latched, nextTurn, exitPressed
-  let faceButtons = new WeakMap()
+  let faceButtons = new WeakMap(), consumed = new WeakSet(), adaptive
   let desktopFov, desktopZoom
   const step = Math.PI / 6
   const point = new THREE.Vector3()
@@ -45,7 +46,7 @@ export async function setupXR({
   function hide() {
     for (const { beam, dot } of pointers) beam.visible = dot.visible = false
   }
-  function aim(source, frame, pointer) {
+  function aim(source, frame, pointer, probeOnly=false) {
     if (source.targetRayMode !== 'tracked-pointer') return
     const pose = frame.getPose(source.targetRaySpace, space)
     if (!pose) return
@@ -64,6 +65,7 @@ export async function setupXR({
     const x = hit ? Math.round(hit.point.x * 100) : 0
     const z = hit ? Math.round(hit.point.z * 100) : 0
     const floor = tag?.floor && (!floorOK || floorOK(x, z))
+    if (probeOnly) return hit;
     if (pointer) {
       const { beam, dot } = pointer
       beam.visible = true
@@ -73,7 +75,7 @@ export async function setupXR({
       beam.position.copy(ray.ray.origin)
       beam.quaternion.copy(quat)
       beam.scale.z = hit ? hit.distance : 2
-      beam.material.color.setHex(modal ? (hit ? 0xffd78e : 0xb8aca0) : tag?.pourTea ? 0x9bdec6 : seat ? 0xffc359 : floor ? 0x6cffe1 : 0xb8aca0)
+      beam.material.color.setHex(modal ? (hit ? 0xffd78e : 0xb8aca0) : tag?.art || tag?.drawer || tag?.pourTea ? 0x9bdec6 : seat ? 0xffc359 : floor ? 0x6cffe1 : 0xb8aca0)
       dot.visible = !!hit
       if (hit) {
         dot.position.copy(hit.point)
@@ -89,13 +91,29 @@ export async function setupXR({
   function select(event) {
     if (session?.visibilityState === 'visible' && previous) aim(event.inputSource, event.frame)
   }
-  function squeeze() {
+  function gripPose(source,frame){
+    const pose=frame?.getPose(source.gripSpace||source.targetRaySpace,space);
+    if(!pose)return null;
+    return {point:new THREE.Vector3().copy(pose.transform.position).applyMatrix4(rig.matrixWorld),
+      rotation:new THREE.Quaternion().copy(pose.transform.orientation).premultiply(rig.quaternion)};
+  }
+  function grabStart(event){
+    const hand=event.inputSource;
+    if(!service||!hand||chat?.state.open||session?.visibilityState!=='visible'||!previous)return;
+    consumed.delete(hand);
+    const hit=aim(hand,event.frame,null,true), pose=gripPose(hand,event.frame);
+    if(hit&&hit.distance<=2.2&&pose&&service.begin(hand,hit,pose.point,pose.rotation,performance.now()))consumed.add(hand);
+  }
+  function grabEnd(event){if(event.inputSource)service?.end(event.inputSource);}
+  function squeeze(event) {
+    if(event.inputSource&&consumed.has(event.inputSource))return;
     if (session?.visibilityState === 'visible' && previous && !(xrChat && chat?.state.open)) dispatch(5)
   }
+  function inputsChanged(event){for(const hand of event.removed)service?.end(hand,false);}
 
   // Recenter once on entry and reference resets. Never cancel normal tracking
   // by subtracting a fresh viewer pose each frame. A snap pivots at the head.
-  function center() { previous = null }
+  function center() { previous = null; service?.releaseAll(); adaptive?.reset(); }
   function place(s, pose) {
     const { position: p, orientation: q } = pose.transform
     if (!previous) baseY = p.y
@@ -120,8 +138,9 @@ export async function setupXR({
     if (!session || !space || !xrFrame || xrFrame.session !== session) return
     hide()
     const pose = session.visibilityState === 'visible' && xrFrame.getViewerPose(space)
-    if (!pose) { latched = exitPressed = true; faceButtons = new WeakMap(); return }
+    if (!pose) { service?.releaseAll(); adaptive?.reset(); latched = exitPressed = true; faceButtons = new WeakMap(); return }
 
+    adaptive?.frame(time,pose,session);
     const wasOpen = !!(xrChat && chat?.state.open)
     let stick = 0, exit = false, toggle = false
     for (const source of session.inputSources) {
@@ -147,7 +166,9 @@ export async function setupXR({
       latched = true
       nextTurn = time + 300
     }
-    place(snapshot(), pose)
+    const next=snapshot();
+    if(chat?.state.open || (previous&&(next.seat!==previous.seat||next.turn!==previous.turn||next.x!==previous.x||next.z!==previous.z)))service?.releaseAll();
+    place(next, pose)
     if (xrChat) {
       const { position, orientation } = pose.transform
       point.copy(position).applyMatrix4(rig.matrixWorld)
@@ -157,6 +178,7 @@ export async function setupXR({
     }
     let n = 0
     for (const source of session.inputSources) {
+      if(service?.holding(source)){const contact=gripPose(source,xrFrame);if(contact)service.move(source,contact.point,contact.rotation,time);else service.end(source,false);}
       if (source.targetRayMode === 'tracked-pointer' && n < 2) aim(source, xrFrame, pointers[n++])
     }
   }
@@ -175,6 +197,8 @@ export async function setupXR({
     space?.removeEventListener('reset', center)
     session.removeEventListener('select', select)
     session.removeEventListener('squeeze', squeeze)
+    session.removeEventListener('squeezestart',grabStart);session.removeEventListener('squeezeend',grabEnd);session.removeEventListener('inputsourceschange',inputsChanged);
+    service?.releaseAll();qualityDetail?.(true);
     session = space = previous = null
     button.textContent = label
     button.disabled = false
@@ -195,7 +219,9 @@ export async function setupXR({
       try { await s.requestReferenceSpace(type) } catch { type = 'local' }
       if (s !== session) return
       const quality = tier()
-      const scale = quality === 'comfort' ? 0.75 : quality === 'detail' ? 1 : 0.9
+      adaptive=createXRQuality(xr,quality,qualityDetail);
+      const scale=adaptive.maxScale;
+      consumed=new WeakSet();
       xr.setFramebufferScaleFactor(scale)
       xr.setReferenceSpaceType(type)
       await xr.setSession(s)
@@ -204,6 +230,7 @@ export async function setupXR({
       space.addEventListener('reset', center)
       s.addEventListener('select', select)
       s.addEventListener('squeeze', squeeze)
+      s.addEventListener('squeezestart',grabStart);s.addEventListener('squeezeend',grabEnd);s.addEventListener('inputsourceschange',inputsChanged);
       button.textContent = 'Exit VR'
       button.disabled = false
       const rates = Array.from(s.supportedFrameRates || [])
@@ -228,5 +255,5 @@ export async function setupXR({
   }
   button.addEventListener('click', enter)
   button.disabled = false
-  return { frame, end }
+  return { frame, end, detail:()=>adaptive?.state??null }
 }

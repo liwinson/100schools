@@ -1,3 +1,6 @@
+import {lightStudio} from './studio-light.js';
+import {createStudioService} from './studio-service.js';
+import {createEaves} from './studio-weather.js';
 import {createDreamButterfly} from "./dream-butterfly.js";
 import {installOpening} from "./boot-pavilion.js";
 import {hall, tableZ, cushionRows, nookX, nookZ, smallTables} from "./layout.js";
@@ -26,7 +29,7 @@ const firstRepeatWait = 1100, repeatWait = 300;
 let walkDeadline = 0;
 const announce = message => { status.textContent = message; };
 let dirty = true;
-let teaService;
+let teaService, studio, lighting, desktopHold, fineEffects=true;
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 function pourTea(){if(teaService?.pour(reduceMotion.matches)){dirty=true;announce("Serving tea at the counter.");}}
 let world, state, renderer, xrHost, targets = [];
@@ -34,13 +37,13 @@ let dragYaw = 0, pitch = -0.10, lastTime = 0, activeDrag;
 let remainderX = 0, remainderZ = 0;
 const chat=createChatModel();
 const syncMeeting=bindMeetingWindow(chat,()=>!!renderer?.xr.isPresenting);
-chat.listen(s=>{if(s.open)stopWalking();dirty=true;});
+chat.listen(s=>{if(s.open){stopWalking();releaseGrip(false);}dirty=true;});
 window.addEventListener("pagehide",()=>{chat.close();chat.disconnect();});
 const scene = new THREE.Scene();
 const loadedArt = new Set();
 scene.addEventListener("artready",event=>{
     loadedArt.add(event.asset);opening.mark(event.asset);
-    if (loadedArt.has("garden") && loadedArt.has("wood") && loadedArt.has("lacquer") && loadedArt.has("labels") && loadedArt.has("rainMaterials")) document.body.dataset.artReady="yes";
+    if (loadedArt.has("garden") && loadedArt.has("wood") && loadedArt.has("lacquer") && loadedArt.has("labels") && loadedArt.has("rainMaterials") && loadedArt.has("studio")) document.body.dataset.artReady="yes";
     dirty = true;
 });
 const camera = new THREE.PerspectiveCamera(68, 1, 0.04, 70);
@@ -115,6 +118,7 @@ function dispatch(op,a=0,b=0) {
     if (next < 0) return false;
     const changed = next !== state;
     state = next;
+    if(changed&&(op===0||op===2||op===3||op===4||op===5))releaseGrip(false);
     if (op !== 1) { remainderX=0; remainderZ=0; }
     if (op === 0 || op === 3) {dragYaw=0; pitch=op===3 ? -.14 : -.10;}
     if (changed || op===0 || op===3) refresh();
@@ -184,7 +188,7 @@ get("settings").onclick=()=>{
     controls.hidden=!controls.hidden; get("settings").setAttribute("aria-expanded",String(!controls.hidden));
 };
 get("low").onchange=e=>dispatch(6,e.target.checked?1:0);
-get("quality").onchange=resize;
+get("quality").onchange=()=>{fineEffects=get("quality").value!=="0.85";lighting?.setDetail(fineEffects);resize();};
 get("left").onclick=()=>dispatch(4,1);
 get("right").onclick=()=>dispatch(4,-1);
 get("forward").onclick=()=>moveLocal(0,1,.15);
@@ -196,7 +200,7 @@ document.querySelectorAll(".stop").forEach(b=>b.onclick=()=>{
 view.addEventListener("keydown",event=>{
     const {code,repeat}=event;
     if(code==="Escape" || event.metaKey || event.altKey || event.ctrlKey || event.isComposing){
-        stopWalking();
+        stopWalking();releaseGrip(false);
         return;
     }
     if(document.hidden || document.activeElement!==view || renderer?.xr.isPresenting) return;
@@ -222,6 +226,25 @@ view.addEventListener("contextmenu",stopWalking);
 window.addEventListener("blur",stopWalking);
 window.addEventListener("pagehide",stopWalking);
 document.addEventListener("visibilitychange",stopWalking);
+const desktopKey='desktop';
+function releaseGrip(toss=true){studio?.end(desktopKey,toss);if(!toss)studio?.releaseAll();desktopHold=null;activeDrag=null;}
+window.addEventListener('blur',()=>releaseGrip(false));document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseGrip(false);});
+function handRay(e){
+  const rect=view.getBoundingClientRect();
+  pointerRay.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},camera);
+  return pointerRay.ray;
+}
+function desktopMove(e){
+  if(!desktopHold)return;
+  desktopHold.x=e.clientX;desktopHold.y=e.clientY;
+  const ray=handRay(e),point=ray.at(desktopHold.depth,new THREE.Vector3());
+  point.y+=desktopHold.lift;
+  const orientation=camera.getWorldQuaternion(new THREE.Quaternion());
+  if(e.shiftKey)orientation.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),Math.max(-1.65,Math.min(1.65,(e.clientX-desktopHold.originX)*.012))));
+  studio.move(desktopKey,point,orientation,performance.now());dirty=true;
+}
+view.addEventListener('wheel',e=>{if(!desktopHold)return;e.preventDefault();
+  desktopHold.lift=Math.min(.80,Math.max(-.12,desktopHold.lift-Math.sign(e.deltaY)*.04));desktopMove(e);},{passive:false});
 function pointAt(e) {
     const rect=view.getBoundingClientRect();
     pointerRay.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},camera);
@@ -238,9 +261,16 @@ function pointAt(e) {
 view.onpointerdown=e=>{
     if(!world || !renderer || e.button!==0 || !e.isPrimary) return;
     view.focus({preventScroll:true}); view.setPointerCapture(e.pointerId);
+    if(studio&&!chat.state.open){
+      const ray=handRay(e),hit=pointerRay.intersectObjects(targets,false)[0];
+      if(hit && hit.distance<3.5 && studio.begin(desktopKey,hit,hit.point,camera.getWorldQuaternion(new THREE.Quaternion()),performance.now())){
+        desktopHold={depth:hit.distance,lift:0,originX:e.clientX,x:e.clientX,y:e.clientY}; dirty=true;return;
+      }
+    }
     activeDrag={x:e.clientX,y:e.clientY,yaw:dragYaw,pitch,moved:false};
 };
 view.onpointermove=e=>{
+    if(e.isPrimary&&desktopHold){desktopMove(e);return;}
     if(!e.isPrimary || !activeDrag) return;
     const dx=e.clientX-activeDrag.x,dy=e.clientY-activeDrag.y;
     if(Math.abs(dx)+Math.abs(dy)>5) activeDrag.moved=true;
@@ -248,8 +278,9 @@ view.onpointermove=e=>{
         dragYaw=activeDrag.yaw-dx*.005; pitch=Math.max(-1.25,Math.min(1.25,activeDrag.pitch-dy*.005));refresh();
     }
 };
-view.onpointerup=e=>{if(e.isPrimary && activeDrag && !activeDrag.moved)pointAt(e); if(e.isPrimary)activeDrag=null;};
-view.onpointercancel=()=>{activeDrag=null;};
+view.onpointerup=e=>{if(desktopHold&&e.isPrimary){releaseGrip();return;}if(e.isPrimary && activeDrag && !activeDrag.moved)pointAt(e); if(e.isPrimary)activeDrag=null;};
+view.onpointercancel=()=>releaseGrip(false);
+view.addEventListener('lostpointercapture',()=>{if(desktopHold)releaseGrip(false);});
 function visibleError(message) {
     opening.fail();
     get("viewport-error").hidden=false; get("viewport-error").textContent=message; announce(message);
@@ -263,25 +294,36 @@ async function start() {
     state=world.room_next(0,0,0,0);opening.mark("world"); refresh();
     try {renderer=new THREE.WebGLRenderer({canvas:view,antialias:true,powerPreference:"high-performance"});}
     catch {document.body.dataset.ready="text"; refresh(); new ResizeObserver(()=>drawPlan(snapshot())).observe(get("plan")); visibleError("3D graphics are unavailable here. The seat selector and floor plan still work.");return;}
-    ({targets}=buildRoom(THREE,scene));
+    ({targets}=buildRoom(THREE,scene,{movableService:true}));
     teaService=createTeaPour(THREE,scene);
     opening.mark("geometry");
     const xrChat=createXRChat(THREE,scene,chat);
     targets.push(...teaService.targets);
+    const work=await Promise.allSettled([lightStudio(scene,renderer),createStudioService(scene,renderer)]);
+    if(work[0].status==='fulfilled')lighting=work[0].value;
+    if(work[1].status==='fulfilled'){studio=work[1].value;targets.push(...studio.targets);get('reset-service').disabled=false;get('reset-service').onclick=()=>{releaseGrip(false);studio.reset();dirty=true;announce('The tea service is back in place.');};}
+    for(const r of work)if(r.status==='rejected')console.warn('Studio asset unavailable',r.reason?.message);
+    document.body.dataset.studio=lighting&&studio?'ready':'partial';
+    document.body.dataset.bakedReceivers=String(lighting?.receivers||0);
+    scene.dispatchEvent({type:'artready',asset:'studio'});
+    fineEffects=get('quality').value!=='0.85';lighting?.setDetail(fineEffects);
     indexRoom(targets); pointerRay.firstHitOnly=true;
     resize(); new ResizeObserver(resize).observe(viewport);
     renderer.xr.addEventListener("sessionstart",()=>{stopWalking();chat.close();syncMeeting();});
     renderer.xr.addEventListener("sessionend",()=>{stopWalking();chat.close();syncMeeting();refresh();resize();});
     const steam=kettleSteam(THREE,scene);
+    const eaves=createEaves(scene);
     const butterfly=createDreamButterfly(THREE,scene);
     get("pour-tea").disabled=false;
     get("pour-tea").onclick=pourTea;
     let lastSteamFrame=-1000;
-    const timing=setupTiming(renderer,get("quality"));
+    const timing=setupTiming(renderer,get("quality"),()=>xrHost?.detail?.());
     renderer.setAnimationLoop((time,frame)=>{
         if(renderer.xr.isPresenting) xrHost?.frame(time,frame); else walk(time);
+        if(!document.hidden&&studio?.frame(time))dirty=true;
         if(teaService.frame(time)) dirty=true;
-        const mist=!reduceMotion.matches && get("quality").value!=="0.85" && !document.hidden;
+        const mist=fineEffects && !reduceMotion.matches && get("quality").value!=="0.85" && !document.hidden;
+        if(eaves(time,mist))dirty=true;
         if(butterfly.frame(time,mist && Math.abs(rig.position.z-tableZ)<5 && Math.abs(rig.position.x)<5))dirty=true;
         const closeToKettle=rig.position.z<4.5 && Math.abs(rig.position.x)<3.25;
         if(mist && closeToKettle && time-lastSteamFrame>=1000/20){lastSteamFrame=time;dirty=true;}
@@ -294,7 +336,7 @@ async function start() {
         }
     });
     document.body.dataset.ready="yes"; announce("Tap a cushion to sit. Drag to look around.");
-    xrHost=await setupXR({THREE,renderer,camera,rig,scene,targets,snapshot,dispatch,button:get("vr"),announce,chat,xrChat,pourTea,
+    xrHost=await setupXR({THREE,renderer,camera,rig,scene,targets,snapshot,dispatch,button:get("vr"),announce,chat,xrChat,pourTea,service:studio,qualityDetail:on=>{fineEffects=on&&get("quality").value!=="0.85";lighting?.setDetail(fineEffects);},
         floorOK:(x,z)=>world.room_floor(x,z)===1,tier:()=>get("quality").value==="0.85"?"comfort":get("quality").value==="2"?"detail":"balanced"});
 }
 start().catch(error=>visibleError("Room setup needs attention. "+error.message));

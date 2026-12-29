@@ -23,7 +23,7 @@ class Intervals {
             p95Ms:this.percentile(.95),p99Ms:this.percentile(.99),maxMs:+this.max.toFixed(2)};
     }
 }
-export function setupTiming(renderer, quality) {
+export function setupTiming(renderer, quality, adaptive=()=>null) {
     const capture = document.getElementById("capture");
     const report = document.getElementById("timing-report");
     const readout = document.getElementById("timing-status");
@@ -61,7 +61,7 @@ export function setupTiming(renderer, quality) {
         const s=current, result={mode:s.mode,startedUTC:s.startUTC,durationSeconds:+((performance.now()-s.start)/1000).toFixed(1),
             userAgent:navigator.userAgent,qualityAtStart:s.tier,qualityAtEnd:quality.value,
             supportedFrameRates:s.rates,lastReportedHz:s.rate,layerSize:[s.layerWidth,s.layerHeight],
-            callbackIntervals:s.all.result(),byMinute:s.windows.map(w=>w?.result()??null),
+            adaptiveRendering:adaptive()??null,callbackIntervals:s.all.result(),byMinute:s.windows.map(w=>w?.result()??null),
             visibilityChanges:s.interruptions,maxDrawCalls:s.calls,maxRenderedTriangles:s.triangles};
         if(url)URL.revokeObjectURL(url);
         url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));

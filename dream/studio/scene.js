@@ -12,7 +12,7 @@ import {hall, tableZ, cushionRows, nookX, nookZ, smallTables} from './layout.js'
 // Metres, +Z out to the patio. Only Blood decides whether a target is legal.
 // Static modelling primitives go into indexed batches with baked vertex light.
 // The renderer has no shadow-map, postprocessing, font or network dependency.
-export function buildRoom(T, scene) {
+export function buildRoom(T, scene, {movableService=false}={}) {
   const targets = [], pi = Math.PI
   let seed = 1929
   const rand = () => ((seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
@@ -408,11 +408,11 @@ export function buildRoom(T, scene) {
     for(let i=0;i<9;i++) box(s*2.76,.403,tableZ-.14+i*.035,.009,.099,.021,i%2?brass:jade)
     cyl(s*.92,.461,tableZ,.252,.028,beam)
     cyl(s*.92,.477,tableZ,.219,.012,panel)
-    // The studio service occupies these two coasters after its models load.
+    if(!movableService)pot(s*.92,.483,tableZ,s<0?0x476570:clay)
     for(let i=0;i<6;i++){
       const x=i*.92-2.3
       box(x,.442,tableZ+s*.416,.38,.011,.24,0x643738)
-      // Movable bowls use the same authored place settings.
+      if(!movableService)cup(x,.448,tableZ+s*.414,rice,.065)
     }
   }
   // Sleeping ginger cat on the right reading mat.

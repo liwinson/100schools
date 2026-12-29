@@ -10,7 +10,7 @@ const html=sourceHTML.replace(/(\.\/app\.js|\.\/room\.css)\?v=[a-f0-9]+/g,'$1');
 const version=data=>createHash('sha256').update(data).digest('hex').slice(0,12);
 await writeFile('site/index.html', html.replace('./app.js"', './app.js?v='+version(js)+'"').replace('./room.css"', './room.css?v='+version(css)+'"'));
 let embedded = js;
-for (const [name, type] of [['textiles-and-walnut-23f333e17a74.webp','image/webp'],['rain-lake.webp','image/webp'],['rain-materials.webp','image/webp'],['lotus-lacquer.webp','image/webp'],['caddy-labels.webp','image/webp']]) {
+for (const [name, type] of [['textiles-and-walnut-23f333e17a74.webp','image/webp'],['rain-lake.webp','image/webp'],['rain-materials.webp','image/webp'],['lotus-lacquer.webp','image/webp'],['caddy-labels.webp','image/webp'],['studio-light.webp','image/webp'],['studio-table.webp','image/webp'],['studio-counter.webp','image/webp'],['studio-finishes.webp','image/webp'],['tea-service.glb','model/gltf-binary'],['studio-uv.gz','application/octet-stream']]) {
     const image = await readFile('site/'+name);
     embedded = embedded.replaceAll('./'+name, 'data:'+type+';base64,'+image.toString('base64'));
 }

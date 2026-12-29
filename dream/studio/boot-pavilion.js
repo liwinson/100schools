@@ -6,7 +6,8 @@ const checkpoints = new Map([
   ['wood', 'Loading timber and textiles'],
   ['lacquer', 'Loading the lacquerwork'],
   ['labels', 'Loading the tea caddies'],
-  ['rainMaterials', 'Loading the wet stone']
+  ['rainMaterials', 'Loading the wet stone'],
+  ['studio', 'Setting the porcelain in the lamplight']
 ]);
 
 export function installOpening(parent) {

@@ -53,7 +53,9 @@ function dress(material, uniforms) {
 async function loadUV(scene){
   const res=await fetch('./studio-uv.gz');
   if(!res.ok)throw new Error('Room lighting coordinates '+res.status);
-  const bytes=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const response=await res.arrayBuffer();
+  const marker=new Uint8Array(response,0,2);
+  const bytes=marker[0]===31&&marker[1]===139?await new Response(new Blob([response]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():response;
   const len=new DataView(bytes).getUint32(0,true);
   const records=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,4,len)));
   const uv=new Uint16Array(bytes.slice(4+len));
