@@ -6,8 +6,8 @@ node tests/clearance.mjs
 node tests/picking.mjs
 node tests/pour.mjs
 python -m playwright install --with-deps chromium
-python tests/browser.py
 python tests/meeting_picking.py
+python tests/browser.py
 baseline=bcfbbab6396278275cc74158e3e47280bfa26b33
 old="$RUNNER_TEMP/dream-previous"
 mkdir -p "$old"

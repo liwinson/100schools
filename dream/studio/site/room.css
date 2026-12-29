@@ -139,3 +139,5 @@ body[data-ready="text"] .dream-opening { display: none; }
 #wall-name{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #wall-preview canvas{display:block;width:100%;margin:0 auto 10px}
 #meeting-window [data-action="record"],#meeting-window [data-action="send-clip"]{background:#274e43;color:#fff4da}
+#settings-panel{max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain}
+#settings-panel summary{cursor:pointer;font-weight:bold}
