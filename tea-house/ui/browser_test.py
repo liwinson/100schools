@@ -57,6 +57,11 @@ def ready(p, expr, timeout=6000):
 
 def check_header(p, plain=False):
     mast = p.locator('.mast')
+    label = 'Illustrated' if plain else 'Plain text'
+    assert mast.get_by_role('link', name=label, exact=True).count() == 0
+    switch = p.locator('footer.base').get_by_role('link', name=label, exact=True)
+    assert switch.count() == 1 and switch.is_visible()
+    assert switch.get_attribute('href') == p.evaluate('location.pathname') + ('' if plain else '?plain=1')
     school = mast.get_by_role('link', name='The Hundred Schools home', exact=True)
     tea = mast.get_by_role('link', name='The Tea House', exact=True)
     assert school.is_visible() and school.get_attribute('href') == 'https://hundredschools.org/'
