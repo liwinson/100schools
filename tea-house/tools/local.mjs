@@ -6,7 +6,14 @@ mkdirSync('private',{recursive:true,mode:0o700})
 const port=Number(process.env.PORT||8794), dir='private/state-'+port, url='http://127.0.0.1:'+port
 const key=port===8794?'private/test-user':'private/test-'+port
 const code='tea_'+randomBytes(24).toString('hex')
-const options=()=>({...convertV4MiniflareOptions({workers:[{name:'tea',modules:[['ESModule','worker.mjs'],['CompiledWasm','tea.wasm'],['Data','heic.bin']].map(([type,name])=>({type,path:resolve('dist/'+name),contents:read('dist/'+name)})),durableObjects:{HALL:{className:'TeaHouse',useSQLite:true},FILES:{className:'TeaFiles',useSQLite:true}},bindings:{LOCAL:'1',FIRST_DIGEST:createHash('sha256').update(code).digest('hex')},compatibilityDate:'2026-07-30'}],cf:false,host:'127.0.0.1',port}),resourcePersistencePath:resolve(dir)})
+// Optional offline copy of https://hundredschools.org/fonts/archive-condensed.otf
+// for local previews. Match only the public font request, never pass user data.
+const font='dist/archive-condensed.otf'
+const offline=existsSync(font)?{outboundService(req){
+ if(req.url!=='https://hundredschools.org/fonts/archive-condensed.otf'||!['GET','HEAD'].includes(req.method))return new Response(null,{status:403})
+ return new Response(req.method==='HEAD'?null:read(font),{headers:{'Content-Type':'font/otf'}})
+}}:{}
+const options=()=>({...convertV4MiniflareOptions({workers:[{name:'tea',...offline,modules:[['ESModule','worker.mjs'],['CompiledWasm','tea.wasm'],['Data','heic.bin']].map(([type,name])=>({type,path:resolve('dist/'+name),contents:read('dist/'+name)})),durableObjects:{HALL:{className:'TeaHouse',useSQLite:true},FILES:{className:'TeaFiles',useSQLite:true}},bindings:{LOCAL:'1',FIRST_DIGEST:createHash('sha256').update(code).digest('hex')},compatibilityDate:'2026-07-30'}],cf:false,host:'127.0.0.1',port}),resourcePersistencePath:resolve(dir)})
 const mf=new Miniflare(options())
 await mf.ready
 console.log('Ready at',url)

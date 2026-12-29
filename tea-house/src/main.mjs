@@ -17,6 +17,15 @@ export default {
    const url=new URL(req.url)
    if(url.origin!=='https://tea.hundredschools.org'&&!(env.LOCAL&&['localhost','127.0.0.1'].includes(url.hostname)))return new Response('Unknown host.',{status:403})
    if(['GET','HEAD'].includes(req.method)){
+    // Serve only the School's shared display face. No visitor headers or
+    // query parameters pass to the School. Retain the local CSS fallback.
+    if(url.pathname==='/fonts/archive-condensed.otf'){
+     const font=await fetch('https://hundredschools.org/fonts/archive-condensed.otf',{method:req.method,redirect:'manual'}).catch(()=>null)
+     if(font?.status!==200||!font.headers.get('Content-Type')?.startsWith('font/otf'))return harden(header(503,'text/plain','Font unavailable.'))
+     const resp=header(200,'font/otf',font.body)
+     resp.headers.set('Cache-Control','public, max-age=604800')
+     return harden(resp)
+    }
     const a=assets.get(url.pathname)
     if(a||url.pathname==='/heic-worker.js'){
      const [type,body]=a||[js,null]
