@@ -1,0 +1,296 @@
+{
+  "source": "821fdca471e6b43c2e6d60ee51dd74d3d509dd30",
+  "pages": {
+    "desktop": {
+      "startup_seconds_software": 2.85,
+      "baked": "19",
+      "geometry": "{\"triangles\":155444,\"batches\":42,\"labels\":37}"
+    },
+    "survey": {
+      "startup_seconds_software": 4.71,
+      "baked": "19",
+      "geometry": "{\"triangles\":155444,\"batches\":42,\"labels\":37}"
+    },
+    "detached": {
+      "startup_seconds_software": 1.71,
+      "baked": "19",
+      "geometry": "{\"triangles\":155444,\"batches\":42,\"labels\":37}"
+    },
+    "touch": {
+      "startup_seconds_software": 3.74,
+      "baked": "19",
+      "geometry": "{\"triangles\":155444,\"batches\":42,\"labels\":37}"
+    },
+    "original": {
+      "startup_seconds_software": 3.86,
+      "baked": "19",
+      "geometry": null
+    }
+  },
+  "views": {
+    "gate": {
+      "calls": 43,
+      "triangles": 151932,
+      "pose": {
+        "x": 0,
+        "z": 35,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "atrium": {
+      "calls": 38,
+      "triangles": 145214,
+      "pose": {
+        "x": 0,
+        "z": 21.7,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "signpost": {
+      "calls": 37,
+      "triangles": 145212,
+      "pose": {
+        "x": 0,
+        "z": 16,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "quad": {
+      "calls": 31,
+      "triangles": 128396,
+      "pose": {
+        "x": 7,
+        "z": 10.5,
+        "turn": 1,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "library": {
+      "calls": 16,
+      "triangles": 62233,
+      "pose": {
+        "x": -8.6,
+        "z": 0,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "commons": {
+      "calls": 16,
+      "triangles": 65226,
+      "pose": {
+        "x": 8.6,
+        "z": 0,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "house": {
+      "calls": 25,
+      "triangles": 94327,
+      "pose": {
+        "x": 0,
+        "z": -10.6,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "west": {
+      "calls": 23,
+      "triangles": 83827,
+      "pose": {
+        "x": -8.35,
+        "z": -16,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "east": {
+      "calls": 23,
+      "triangles": 82002,
+      "pose": {
+        "x": 8.35,
+        "z": -16,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "patio": {
+      "calls": 18,
+      "triangles": 66823,
+      "pose": {
+        "x": 0,
+        "z": -28,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "seated": {
+      "calls": 17,
+      "triangles": 57746,
+      "pose": {
+        "x": -2.6,
+        "z": -30.4,
+        "turn": 0,
+        "seat": 20,
+        "low": false,
+        "eye": 1.16,
+        "campus": true
+      }
+    },
+    "garden": {
+      "calls": 11,
+      "triangles": 39152,
+      "pose": {
+        "x": -27,
+        "z": 21,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "bridge": {
+      "calls": 16,
+      "triangles": 42257,
+      "pose": {
+        "x": -24,
+        "z": -32,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "bank": {
+      "calls": 39,
+      "triangles": 151597,
+      "pose": {
+        "x": 0,
+        "z": -52,
+        "turn": 6,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "yard": {
+      "calls": 14,
+      "triangles": 50575,
+      "pose": {
+        "x": 15.8,
+        "z": 21,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "map": {
+      "calls": 19,
+      "triangles": 79236,
+      "pose": {
+        "x": 0.4,
+        "z": 20,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "closed": {
+      "calls": 27,
+      "triangles": 94331,
+      "pose": {
+        "x": 0,
+        "z": -10.6,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "interior": {
+      "calls": 57,
+      "triangles": 288276,
+      "pose": {
+        "x": 0,
+        "z": 5.43,
+        "seat": 0,
+        "turn": 0,
+        "low": false,
+        "eye": 1.58
+      }
+    },
+    "survey": {
+      "calls": 48,
+      "triangles": 160080,
+      "pose": {
+        "x": 0,
+        "z": 35,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "campus": true
+      }
+    },
+    "mobile": {
+      "calls": 16,
+      "triangles": 66809,
+      "pose": {
+        "x": -2.6,
+        "z": -30.4,
+        "turn": 0,
+        "seat": 20,
+        "low": false,
+        "eye": 1.16,
+        "campus": true
+      }
+    }
+  },
+  "requests": [
+    "POST rooms",
+    "POST rooms",
+    "POST rooms"
+  ]
+}
