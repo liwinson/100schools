@@ -5,7 +5,7 @@ import {createTeaDynamics} from '../tea-dynamics.js';
 import {createXRQuality} from '../studio-quality.js';
 import {tableZ} from '../layout.js';
 
-test('bowls settle on place mats, grips preserve offsets and release into the same world',async()=>{
+test('bowls settle on their saucers, grips preserve offsets and release into the same world',async()=>{
  const sim=await createTeaDynamics(()=>import('../site/studio-rapier.js'));
  try{
   const origin=new T.Vector3(-.46,.68,tableZ+.414),cup=sim.add('cup',origin);
@@ -19,6 +19,11 @@ test('bowls settle on place mats, grips preserve offsets and release into the sa
   assert(sim.end('left',true,160*1000/90));assert.equal(sim.holding('left'),false);
   for(let k=161;k<300;k++)at(k);
   assert(Math.abs(cup.body.translation().y-.458)<.009);
+  const upper=sim.add('cup',new T.Vector3(-.46,.62,tableZ+.414));
+  for(let k=300;k<600;k++)at(k);
+  const separation=upper.body.translation().y-cup.body.translation().y;
+  assert(separation>.015&&separation<.047,'two hollow cups nest above the saucer');
+  assert(Math.abs(upper.body.rotation().w)>.98);
   sim.resetAll();assert(Math.abs(cup.body.translation().y-origin.y)<.0001);
  }finally{sim.dispose();}
 });

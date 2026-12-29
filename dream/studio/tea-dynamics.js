@@ -17,7 +17,7 @@ export async function createTeaDynamics(loadEngine=()=>import('./studio-rapier.j
     for(let k=0;k<6;k++){
       const x=k*.92-2.30,z=tableZ+sign*.414;
       box(x,.442,tableZ+sign*.416,.19,.006,.12);
-      world.createCollider(RAPIER.ColliderDesc.cylinder(.004,.104).setTranslation(x,.454,z).setFriction(.57));
+      world.createCollider(RAPIER.ColliderDesc.cylinder(.036,.104).setTranslation(x,.422,z).setFriction(.57));
     }
     for(const p of smallTables)box(sign*p.x,.326,p.z,.785,.029,.41);
     box(sign*nookX,.066,nookZ,.95,.062,.73);
