@@ -39,11 +39,30 @@ def open_page(br,url,label,w=1520,h=940):
 def choose(p,i):
     p.select_option('#places',str(i))
     settle(p)
+def step(p,*segments):
+    p.evaluate("""path=>{
+        for(const [id,n] of path){
+            for(let i=0;i<n;i++)document.getElementById(id).click();
+        }
+    }""",segments)
+    settle(p)
+    return pose(p)
 def middle(p):
     b=p.locator('#view').bounding_box()
     p.mouse.click(b['x']+b['width']*.5,b['y']+b['height']*.5)
+def annotate():
+    im=Image.open(out/'survey.jpg')
+    pen=ImageDraw.Draw(im)
+    def at(x,z):return ((.5+x/148)*im.width,(.5+(z+7)/102)*im.height)
+    for x,z,dx,dz in [(-16,0,1,0),(16,0,-1,0),(0,-14,0,1),(4,-26,0,-1),(0,29,0,-1),(0,20,0,-1),(22,21,-1,0),(42,-42,0,-1)]:
+        for sz,color in [(1.22,'#383427'),(1,'#ffde90')]:
+            pen.polygon([at(x+sz*(u*dx-v*dz),z+sz*(u*dz+v*dx)) for u,v in [(-.5,-.38),(2,-.38),(2,-1.14),(3.7,0),(2,1.14),(2,.38),(-.5,.38)]],fill=color)
+    pen.text(at(42,-42),'N',fill='#ffdf8d',stroke_width=2,stroke_fill='#292821',anchor='mt',font_size=22)
+    pen.line([at(27,35),at(37,35)],width=5,fill='white')
+    pen.text(at(32,34),'10 m',anchor='mb',font_size=16,stroke_width=2,stroke_fill='#292821')
+    im.save(out/'entrances.jpg',quality=93)
 def make_sheet():
-    names=['gate','atrium','signpost','quad','library','commons','house','interior','seated','garden','bridge','survey']
+    names=['gate','atrium','signpost','quad','library','commons','house','interior','seated','garden','bridge','entrances']
     tileW,tileH=500,300
     im=Image.new('RGB',(tileW*3,4*tileH),'#f5efdf')
     d=ImageDraw.Draw(im)
@@ -72,25 +91,46 @@ with serve() as url,sync_playwright() as pw:
             if mode[0]=='error':return route.fulfill(status=503,json={})
             route.fulfill(json={'closedHall':mode[0]=='closed','rooms':[{'id':'hall','phase':'open','scope':'public','title':'Hall'}]})
         p.route('**/chat-api/**',roster)
+        # From the south side at x=4, the hidden northern door is directly
+        # in line. A level click must stop against the building.
+        choose(p,6)
+        a=step(p,['right',3],['forward',27],['left',3])
+        box=p.locator('#view').bounding_box()
+        p.mouse.click(box['x']+box['width']*.5,box['y']+box['height']*.583)
+        settle(p)
+        assert not report['requests'] and pose(p)==a,'Selected a hidden rear target'
         choose(p,6);middle(p)
         p.wait_for_function("()=>document.querySelector('#status').textContent.includes('unavailable')",timeout=7500)
         assert pose(p).get('campus')
         take(p,'closed')
-        for i in [7,8]:
-            choose(p,i);p.click('#go-pond');assert pose(p)['seat']==20
+        for turn,opposite in [('left','right'),('right','left')]:
+            choose(p,6)
+            a=step(p,[turn,3],['forward',56],[opposite,3],['forward',116],[opposite,3],['forward',56],[turn,3])
+            print('walked',turn,a)
+            assert a['campus'] and abs(a['x'])<.1 and abs(a['z']+28)<.1
+            p.click('#go-pond');assert pose(p)['seat']==20
             p.click('#rise');assert pose(p)['seat']==0
+        assert report['requests']==['POST rooms']
         mode[0]='error';p.click('#go-tea')
         p.wait_for_function("()=>document.querySelector('#status').textContent.includes('unavailable')")
         assert pose(p).get('campus')
         mode[0]='open';p.click('#go-tea');p.wait_for_selector('#back-pond')
         assert pose(p)['z']==5.43
         take(p,'interior')
+        # Traverse the actual aisle using the same steps available on a phone.
+        a=step(p,['right',3],['forward',25],['left',3],['forward',68])
+        print('north threshold',a)
+        assert a['campus'] and a['z']==-27.4
+        choose(p,9)
+        a=step(p,['right',3],['forward',27],['right',3],['forward',10])
+        p.wait_for_selector('#back-pond')
+        assert pose(p)['turn']==6 and pose(p)['z']==-4.08
         p.select_option('#seat-choice','3');assert pose(p)['seat']==3
         p.click('#rise');p.click('#back-pond');assert pose(p)['z']==-27.4
-        assert report['requests']==['POST rooms']*3, report['requests']
+        assert report['requests']==['POST rooms']*4, report['requests']
         p.close()
         p=open_page(br,url+'?campus=1&survey','survey',1520,1050)
-        take(p,'survey');p.close();make_sheet()
+        take(p,'survey');p.close();annotate();make_sheet()
         p=open_page(br,(ROOT/'Dream-Campus.html').as_uri(),'detached')
         p.click('#go-tea');p.wait_for_selector('#back-pond')
         assert pose(p)['z']==5.43

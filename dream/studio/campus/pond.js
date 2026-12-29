@@ -301,6 +301,11 @@ export function buildPond(T,kit){
    beam([1.37,3.73,-56.7],[x,y,z],.21,bark,.08);
    ball(x,y,z,2.41,1.72,2.37,any([0xecaf2e,0xf4c54b,0xe8b536]));
    ball(x,y+.79,z,1.86,1.22,1.71,0xf6d85b);
+   // Split the ginkgo canopy into loose scalloped fans on its lit edge.
+   for(let a=0;a<12;a++){
+     const m=a*2.4+.6*j,dr=1.84+.46*cos(9*m);
+     ball(x+dr*sin(m),y+.54+.77*sin(m*5),z+dr*cos(m),.75,.52,.64,[0xf6d45b,0xffdd7d,0xe9ae38][a%3]);
+   }
  }
  box(2,.46,-54.3,3.62,.12,.53,oak);
  for(const d of [-1,1])box(2+1.36*d,.22,-54.3,.24,.45,.48,wood);
@@ -308,8 +313,18 @@ export function buildPond(T,kit){
    const x=rand()*78-39, z=-63-rand()*6,h=4+rand()*5;
    pole(x,h*.34,z,.18,h*.65,bark,5);
    for(let l=0;l<3;l++){
-     const cone=new T.ConeGeometry((3.43-l*.72),h*.61,8,1,true);
-     geo(cone.translate(x,h*(.51+.20*l),z),any([0x376951,0x35604d,0x518461,0x4c8056]));
+     // Ragged pine sprays on several tiers. Seeded profiles avoid an even
+     // line of perfect cones when seen looking over the water.
+     const a=[],b=[],m=i*.79+l*2.52,rad=3.13-.59*l;
+     const pt=(j,t,e)=>[x+sin(m+turn*j/13)*rad*t,h*(.18+.21*l+e),z+cos(m+turn*j/13)*rad*t];
+     for(let j=0;j<13;j++){
+       const peak=pt(j,.09,.58),left=pt(j,.79,.148),right=pt(j+1,.79,.148);
+       const fan=pt(j+.5,1+.15*sin(j*13.6+m),.065+.055*cos(j*2+m));
+       a.push(...left,...right,...peak,...left,...fan,...right);
+       b.push(...pt(j+.18,.47,.31),...fan,...pt(j+.82,.47,.31));
+     }
+     tri(a,any([0x376951,0x35604d,0x518461,0x4c8056]));
+     tri(b,l===2?0x698c67:0x43664f);
    }
  }
  return jadeSurface(T,kit);

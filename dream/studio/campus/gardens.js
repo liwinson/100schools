@@ -98,6 +98,14 @@ export function buildGardens(T,kit){
         leaf(center.clone().addScaledVector(u,-w),center.clone().add(vec(w*sn(a),w*(rand()-.48),w*cs(a))),w*.66,hue);
         if(j%2===0)facet(center,center.clone().add(vec(-w*.56,w*.64,-w*.15)),center.clone().add(vec(w*.57,w*.71,w*.47)),palette[4]);
       }
+      // Break up the silhouette with sunlit leaf tips and low blossom sprays.
+      for(let n=0;n<15;n++){
+        const a=n*2.4+tilt,h=.49*sn(i*.62+n*3.8),r=R*(.93+.08*cs(n*5.3));
+        const p=vec(X+sn(a)*r,Y+h*R,Z+cs(a)*r);
+        const base=p.clone().add(vec(-sn(a)*.22,.044,-cs(a)*.22));
+        leaf(base,p.clone().add(vec(.17*sn(a),-.08+.115*cs(a),.17*cs(a))),.092,palette[h>0?4:2]);
+        if((palette===plum||palette===pear)&&n%3===0)blossom(p.x,p.y,p.z,.085*S,palette[4]);
+      }
       if(fruit){
         for(const k of [-.44,.2])ball(X+k*R,Y-.83*R,Z+.31*R,.117,.115,.117,pick([0xec7528,0xf0a831,0xc65321]));
       }else if(palette===plum||palette===pear){

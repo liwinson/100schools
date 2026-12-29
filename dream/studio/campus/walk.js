@@ -38,8 +38,8 @@ export function makeWalk(w){
     if(z>=1650)return 'Atrium';
     if(z>1100)return 'Enchanted Signpost';
     if(z<-960&&Math.abs(x)<630)return 'Tea House doorstep';
-    if(x<-1130)return 'Library walk';
-    if(x>1130)return 'Commons walk';
+    if(x<=-830&&Math.abs(z)<310)return 'Library walk';
+    if(x>=830&&Math.abs(z)<310)return 'Commons walk';
     return 'Quadrangle';
   }
   jump(0);return {snap,dispatch,clear,title,jump};
@@ -72,7 +72,7 @@ export function drawCampusPlan(ctx,w,h,s,yaw){
   for(const [x,z,u,v] of [[-23,0,14,20],[26,0,20,24],[0,-20,13.2,12],[29,21,14,12],[-7.75,20,9.5,7],[7.75,20,9.5,7]])rect(x,z,u,v,'#594238');
   rect(0,0,9,18,'#829b61');rect(0,0,9,.7,'#374b42');
   ctx.font='bold 5px system-ui';ctx.fillStyle='#8b3621';ctx.textAlign='center';
-  for(const [u,v,a] of [[-14,1,Math.PI/2],[14,1,-Math.PI/2],[0,-12,Math.PI],[0,-28,0],[0,29,0]]){
+  for(const [u,v,a] of [[-14,1,Math.PI/2],[14,1,-Math.PI/2],[0,-12,Math.PI],[4,-28,0],[0,29,0]]){
     ctx.save();ctx.translate(u,v);ctx.rotate(a);ctx.fillText('▲',0,1.5);ctx.restore();
   }
   ctx.fillStyle='#163c39';ctx.fillText('N',37,-47);

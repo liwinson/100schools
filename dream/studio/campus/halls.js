@@ -135,10 +135,41 @@ export function buildHalls(T, kit) {
     function portal(x,z,w){
       const r=w/2;
       plane(x,1.54,z,w,.01+3.06,night);
-      // A shadow return, an amber transom and two folded panel doors.
+      // Deep reveal, folded side leaves and two lacquer doors.
       plane(x,1.4,z+.004,w-.36,2.8,0x39262a);
       plane(x,1.24,z+.008,w-.63,2.48,0x5e392b);
       plane(x,1.27,z+.012,w-.83,2.54,0x302026);
+      const leaf=r-.434;
+      for(const n of sides){
+        const u=x+n*leaf/2, width=leaf-.034;
+        plane(u,1.416,z+.035,width,2.694,0x823e24);
+        plane(u,1.436,z+.042,width-.088,2.532,0x452524);
+        plane(u,1.445,z+.048,width-.115,2.48,0x9b4626);
+        for(let j=0;j<6;j++)plane(u+(j-2.5)*(width-.13)/6,.66,z+.053,.006,.849,0x653625);
+        for(const y of [.204,1.035,1.58,2.64])block(u,y,z+.07,width-.058,.068,.055,0x743720);
+        for(const y of [.235,1.063,1.547,2.60])plane(u,y,z+.104,width-.09,.011,brass);
+        for(const side of sides)plane(u+side*(width/2-.077),1.42,z+.082,.015,2.357,copper);
+        const W=width-.207;
+        plane(u,2.092,z+.061,W+.053,.942,0x3e2826);
+        plane(u,2.094,z+.067,W,.892,0xffd685);
+        for(let i=-2;i<=2;i++){
+          plane(u+W*i/5,2.09,z+.077,.021,.906,tea);
+          const a=u+W*i/5;
+          for(const v of [-1,1]){
+            const h=2.09+v*.277;
+            quad(tea,at(a-W*.1,h,z+.079),at(a,h+.12,z+.079),at(a+W*.1,h,z+.079),at(a,h-.12,z+.079));
+            quad(silk,at(a-W*.069,h,z+.085),at(a,h+.083,z+.085),at(a+W*.069,h,z+.085),at(a,h-.083,z+.085));
+          }
+        }
+        for(const y of [1.82,2.36])plane(u,y,z+.089,W,.027,tea);
+        plane(u,1.308,z+.066,width-.20,.352,0x68341f);
+        for(let j=1;j<5;j++)for(const y of [.36,.92,2.695])dot(x+n*leaf*j/5,y,z+.088,.025,copper);
+        const grip=x+n*.174;
+        kit.geo(new T.CircleGeometry(.125,12),copper,...at(grip,1.347,z+.081),1,1,1,theta);
+        kit.geo(new T.CircleGeometry(.093,12),tea,...at(grip,1.347,z+.088),1,1,1,theta);
+        dot(grip,1.354,z+.106,.056,brass);
+        kit.geo(new T.TorusGeometry(.09,.019,5,18),brass,...at(grip,1.273,z+.143),1,1,1,theta);
+      }
       for(let j=0;j<3;j++)plane(x,.06+j*.061,z+.018,w-.32-j*.36,.055,j===0?0xb78451:tea);
       for(const n of sides){
         const sx=x+n*(r+.136);
@@ -231,7 +262,7 @@ export function buildHalls(T, kit) {
       }
     }
     const nameWidth=kind==='commons'?6.25:kind==='lab'?5.32:kind==='tea'?3.95:4.65;
-    front.plaque(0,3.59,.351,nameWidth,.85,title,sub);
+    front.plaque(0,3.58,.789,nameWidth,.77,title,sub);
     if(double||kind==='lab'){
       const pediment=double?9.68:7.6;
       front.block(0,4.12,.4,pediment-.95,.18,1.23,beam);

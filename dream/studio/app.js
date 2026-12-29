@@ -69,7 +69,7 @@ function changeSpace(out){
 function travel(id){
     if(!grounds||!grounds.jump(id))return;
     doorRequest?.abort();doorRequest=null;
-    stopWalking();dragYaw=0;pitch=id>=20?-.14:id===15?0:-.065;
+    stopWalking();dragYaw=0;pitch=id>=20?-.12:id===15?0:id===6?.112:[0,1,2,4,5,14].includes(id)?.054:-.055;
     if(!outside)changeSpace(true);else refresh();
     announce(names[id]+(id>=20?' · seated.':id===6?' · Tap the door to enter.':''));
 }

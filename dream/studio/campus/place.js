@@ -113,8 +113,13 @@ export async function campusView(T){
   for(let i=0;i<22;i++)flecks.push(Math.cos(i*2.4)*(.45+i*.035),Math.sin(i*1.45)*1.2,Math.sin(i*2.4)*.69);
   const sparks=kit.add(new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(flecks,3)),new T.PointsMaterial({size:.043,color:0xffdb87})));
   sparks.position.set(poleX,2.72,post);
+  // Nearest-hit blockers prevent remote selection through a solid façade.
+  for(const [x,z,w,d,h] of [[0,-20,13.2,12,4.24],[-23,0,14,20,7.5],[26,0,20,24,8],[29,21,14,12,4.6],
+    [-7.82,20,9.36,7,4.25],[7.82,20,9.36,7,4.25],[-9.27,29,11.46,.46,2],[9.27,29,11.46,.46,2]]){
+    hit(x,h/2,z,w,h,d,0,{wall:true});
+  }
   for(const root of roots){
-    hit(...root.front,root.kind==='tea'?2.66:3.48,2.83,.5,root.yaw,{portal:root.kind});
+    hit(...root.front,root.kind==='tea'||root.kind==='lab'?2.66:3.48,2.83,.5,root.yaw,{portal:root.kind});
     if(root.rear)hit(...root.rear,2.7,2.8,.5,Math.PI,{portal:'rear'});
   }
   for(const [i,x,z,w,d] of [[20,-2.6,-30.4,1.2,1.1],[21,2.6,-30.4,1.2,1.1],[22,-30,18.7,2.36,.89],[23,7,30.5,2.72,.82],[24,-9.9,3,.78,2.64],[25,9.9,3,.78,2.64]])hit(x,.47,z,w,.87,d,0,{seat:i});
