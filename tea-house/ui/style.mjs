@@ -57,6 +57,9 @@ details+details{border-top:1px solid var(--rule)}
 .mastin,.brand,.tools,.mast nav,.base{display:flex;align-items:center;gap:24px}
 .mastin{min-height:80px;gap:clamp(28px,5vw,88px)}
 .mast a,.base a{font-size:14px;color:var(--copy);text-decoration:none}
+.brand-links{display:flex;align-items:center;gap:16px}
+.mast .school-home{display:grid;align-items:center;min-height:44px;min-width:40px;color:#e4a363;letter-spacing:2.7px}
+.school-home .seal{font:38px var(--serif);padding-right:14px;border-right:1px solid #67716b}
 .mast .brand{color:var(--paper);font:27px/1.1 var(--serif);gap:10px;letter-spacing:-.02em;flex-shrink:0}
 .brand .mark{width:36px}
 .mast nav{gap:25px}
@@ -115,6 +118,7 @@ details+details{border-top:1px solid var(--rule)}
 .mobile-rail,.quicktools{display:none}
 .quicktools{justify-content:space-around;gap:8px;flex-wrap:wrap;padding:6px 12px;border-bottom:1px solid var(--rule)}
 .quicktools a{text-decoration:none;display:flex;align-items:center;min-height:34px;gap:6px;font-size:14px}
+.quicktools button{display:none}
 .shelf{padding-top:3px}
 .shelf>details,.shelf>.cup{border-bottom:1px solid var(--rule)}
 .shelf>details+details{border-top:0}
@@ -252,7 +256,7 @@ dialog button{font-size:22px}
 }
 @media(max-width:670px){
 .mastin .tools{display:contents}
-.mast .brand{margin-right:auto}
+.brand-links{margin-right:auto}
 .mast a,.mast .tools a{font-size:13px}
 .mast .brand{font-size:22px}
 .mastin{gap:10px}
@@ -284,6 +288,11 @@ dialog button{font-size:22px}
 .shelf{padding:0 9px}
 .base{gap:14px 22px;margin-top:20px}
 }
+@media(max-width:580px){
+.brand-links{gap:8px}
+.mast .school-home{letter-spacing:.035em}
+.school-home .seal{font-size:28px;padding-right:8px}
+}
 @media(max-width:405px){
 .mast .brand{font-size:19px}
 .mastin{gap:8px}
@@ -292,8 +301,6 @@ dialog button{font-size:22px}
 .quicktools .ico{display:none}
 }
 @media(max-width:348px){
-.mast .brand{width:100%;padding-bottom:7px}
-.mast .tools{display:flex}
 .mastin{gap:4px}
 .mast nav{gap:4px}
 }
@@ -305,6 +312,8 @@ dialog button{font-size:22px}
 .plain .wrap{max-width:80ch}
 .plain .stream,.plain #gallery-list{max-height:none;overflow:visible}
 .plain .mastin{flex-wrap:wrap;gap:10px;padding:8px 0}
+.plain .school-home{color:LinkText}
+@media(max-width:348px){.plain .mastin{gap:4px}}
 .plain .tools{margin:0}
 .plain .mast nav{gap:12px}
 .plain .table{margin-top:1em}
@@ -319,11 +328,12 @@ dialog button{font-size:22px}
 @media screen{
 html.chat-full{overflow:hidden;background:var(--ink)}
 .chat-full body>:not(main,dialog,.toast),.chat-full #main>:not(.layout),.chat-full .layout>:not(.table){display:none}
-.chat-full .table{
+.chat-full .layout{
  position:fixed;top:var(--view-top,0px);left:0;width:100%;height:100vh;height:var(--view-height,100dvh);
- display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;border:0;border-radius:0;
- padding:env(safe-area-inset-top) max(env(safe-area-inset-right),50% - 36rem) env(safe-area-inset-bottom) max(env(safe-area-inset-left),50% - 36rem)
+ grid-template: minmax(0,1fr) / minmax(0,1fr);align-items:stretch;gap:0;background:var(--night);
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
 }
+.chat-full .table{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;border:0;border-radius:0}
 .chat-full .table>*{flex:none;min-width:0}
 .chat-full .tablehead{padding:9px 16px;gap:6px}
 .chat-full .refresh{flex-shrink:0}
@@ -332,7 +342,9 @@ html.chat-full{overflow:hidden;background:var(--ink)}
 .chat-full .tablehead h2{font-size:23px;margin:2px 0}
 .chat-full .tablehead small{display:none}
 .chat-full .quicktools{display:flex;padding:0 12px}
-.chat-full #small-cup{max-width:25vw}
+.chat-full .quicktools a:not([data-open=gallery]){display:none}
+.chat-full .quicktools button{display:flex;padding:0;background:none;border:0;color:var(--amber);min-height:36px}
+.chat-full .quicktools button:hover{color:var(--paper)}
 .chat-full .table>.stream{flex:1 1 0;max-height:none;min-height:min(90px,24%);overscroll-behavior:contain}
 .chat-full #projector{max-height:25%;overflow:auto}
 .chat-full #projector img,.chat-full #projector video{max-height:17dvh}
@@ -341,6 +353,21 @@ html.chat-full{overflow:hidden;background:var(--ink)}
 .chat-full .postrow{margin-top:4px}
 .drawer.shelf{padding:14px 18px;width:min(94vw,32rem);overscroll-behavior:contain}
 .drawer>button{display:flex;margin-left:auto}
+.drawer>.rail{display:block}
+}
+@media screen and (min-width:896px){
+.chat-full .layout{grid-template-columns:clamp(180px,19vw,310px) minmax(0,1fr) clamp(235px,24vw,360px)}
+.chat-full .layout>.rail,.chat-full .layout>.shelf{
+ display:block;grid-row:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#516961 transparent;
+ padding:12px clamp(12px,1.5vw,24px) 24px
+}
+.chat-full .layout>.rail{grid-column:1;padding-top:21px}
+.chat-full .layout>.shelf{grid-column:3}
+.chat-full .layout>.shelf #gallery-list{max-height:none;overflow:visible}
+.chat-full .table{grid-row:1;grid-column:2;border-inline:1px solid var(--rule)}
+.chat-full .tablehead{padding:12px 22px}
+.chat-full .tablehead small{display:block}
+.chat-full .quicktools{display:none}
 }
 @media screen and (max-width:670px){
 .chat-full .tablehead{padding:6px 10px}

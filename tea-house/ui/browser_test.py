@@ -55,20 +55,50 @@ def ready(p, expr, timeout=6000):
         p.wait_for_timeout(90)
     raise Exception('unmet condition: ' + expr + ' ' + (p.locator('dialog a').inner_text() if p.locator('dialog a').is_visible() else ''))
 
+def check_header(p, plain=False):
+    mast = p.locator('.mast')
+    school = mast.get_by_role('link', name='The Hundred Schools home', exact=True)
+    tea = mast.get_by_role('link', name='The Tea House', exact=True)
+    assert school.is_visible() and school.get_attribute('href') == 'https://hundredschools.org/'
+    assert tea.is_visible() and tea.get_attribute('href') == ('/?plain=1' if plain else '/')
+    assert school.locator('.seal').inner_text() == '百'
+    size = '28px' if p.viewport_size['width'] <= 580 else '38px'
+    assert school.locator('.seal').evaluate('el=>getComputedStyle(el).fontSize') == size
+    seal, brand = school.bounding_box(), tea.bounding_box()
+    assert seal['x'] + seal['width'] <= brand['x']
+    assert abs(seal['y'] + seal['height']/2 - brand['y'] - brand['height']/2) < 2
+
 def expand(p):
     p.get_by_role('button', name='Full screen', exact=True).click()
     p.get_by_role('button', name='Exit full screen', exact=True).wait_for()
+    assert not p.locator('.mast').is_visible()
+    assert not p.locator('.welcome').is_visible()
     fits(p)
-    assert p.locator('#table').evaluate('''el=>{
+    assert p.locator('.layout').evaluate('''el=>{
         const box=el.getBoundingClientRect()
         return Math.abs(box.top)<2 && Math.abs(box.height-innerHeight)<2 &&
                Math.abs(box.width-innerWidth)<2 && el.scrollWidth<=el.clientWidth
     }''')
     assert p.locator('.compose button[type=submit]').evaluate('el=>el.getBoundingClientRect().bottom<=innerHeight+1')
+    if p.viewport_size['width'] >= 896:
+        assert not p.locator('.quicktools').is_visible()
+        assert p.evaluate('''()=>{
+            const sidebars=['.layout>.rail','.layout>.shelf'].map(s=>document.querySelector(s))
+            const [left,right]=sidebars.map(el=>el.getBoundingClientRect())
+            const middle=document.querySelector('#table').getBoundingClientRect()
+            return [left,middle,right].every(box=>box.width>0 && Math.abs(box.height-innerHeight)<2) &&
+                   left.right<=middle.left && middle.right<=right.left &&
+                   sidebars.every(el=>getComputedStyle(el).overflowY==='auto' && el.scrollWidth<=el.clientWidth)
+        }''')
+    else:
+        assert not p.locator('.layout>.rail').is_visible()
+        assert not p.locator('.layout>.shelf').is_visible()
+        assert p.locator('.quicktools').evaluate('el=>Math.abs(el.clientWidth-innerWidth)<2')
 
-def check_history(p):
+def check_history(p, width=1366, height=900):
     p.bring_to_front()
-    p.set_viewport_size({'width': 1320, 'height': 860})
+    p.set_viewport_size({'width': width, 'height': height})
+    p.locator('#write').fill('Keep my place')
     # Force text reflow on expansion without sending any further test posts.
     p.evaluate('''()=>{
         const stream=document.querySelector('#stream')
@@ -85,21 +115,55 @@ def check_history(p):
     position="Math.abs(document.querySelector('#reading').getBoundingClientRect().top-document.querySelector('#stream').getBoundingClientRect().top+12)<2"
     ready(p, position)
     p.wait_for_function("()=>document.querySelector('#stream').scrollTop>0", polling='raf')
-    height = p.locator('#stream').evaluate('el=>el.clientHeight')
+    original_height = p.locator('#stream').evaluate('el=>el.clientHeight')
     expand(p)
     if p.evaluate('document.fullscreenEnabled'):
         ready(p, 'document.fullscreenElement===document.documentElement')
     ready(p, position)
-    assert p.locator('#stream').evaluate('el=>el.clientHeight') > height
-    see(p, 'full')
+    assert p.locator('#stream').evaluate('el=>el.clientHeight') > original_height
+    see(p, 'full'+str(width))
+    if width >= 896:
+        # Exercise independent scroll containers even on a quiet local test table.
+        assert p.evaluate('''()=>{
+            const sides=['.layout>.rail','.layout>.shelf'].map(s=>document.querySelector(s))
+            const fillers=sides.map(el=>{
+                const space=document.createElement('div')
+                space.style.height='150vh'
+                el.append(space)
+                return space
+            })
+            sides[0].scrollTop=60
+            sides[1].scrollTop=150
+            const independent=sides[0].scrollTop===60 && sides[1].scrollTop===150
+            fillers.forEach(space=>space.remove())
+            return independent
+        }''')
+    else:
+        for title, content in [('Browse tables','.rail .room'),('Meeting details','.shelf #roster')]:
+            trigger = p.get_by_role('button', name=title, exact=True)
+            trigger.click()
+            drawer = p.get_by_role('dialog', name=title)
+            drawer.locator(content).first.wait_for()
+            assert trigger.get_attribute('aria-expanded') == 'true'
+            if title=='Browse tables':
+                p.keyboard.press('Escape')
+            else:
+                drawer.get_by_role('button', name='Close', exact=True).click()
+            p.locator('.drawer').wait_for(state='detached')
+            assert trigger.get_attribute('aria-expanded') == 'false'
+            ready(p, position)
+    assert p.locator('#write').input_value() == 'Keep my place'
+    ready(p, position)
     if p.evaluate('!!document.fullscreenElement'):
         p.evaluate('document.exitFullscreen()')
     else:
         p.keyboard.press('Escape')
     p.get_by_role('button', name='Full screen', exact=True).wait_for()
     ready(p, position)
+    assert p.locator('#write').input_value() == 'Keep my place'
+    p.locator('#write').fill('')
     p.evaluate("document.querySelectorAll('.sample').forEach(el=>el.remove())")
-    print('Full screen, native exit and history position OK')
+    print('Full screen, side panels, draft and history OK at',width)
 
 def run():
     p = page()
@@ -108,6 +172,7 @@ def run():
         p.locator('#cat-button').click()
         ready(p, "document.getElementById('online').textContent==='Connected'")
         see(p, 'desk')
+        check_header(p)
         fits(p)
         assert p.locator('#cat-button').get_attribute('aria-pressed') == 'true'
         image = p.locator('.scene').screenshot()
@@ -154,6 +219,7 @@ def run():
         print('Attendance OK')
         for width in [320, 360, 390, 428, 720, 1024, 1250]:
             p.set_viewport_size({'width': width, 'height': 800})
+            check_header(p)
             fits(p)
     meeting = p.url.split('?')[0]
     p.set_viewport_size({'width': 390, 'height': 844})
@@ -161,6 +227,7 @@ def run():
     second.set_default_timeout(5200)
     second.goto(meeting + '?lang=lzh')
     ready(second, "document.getElementById('online').textContent==='Connected'")
+    second.set_viewport_size({'width':1024,'height':768})
     second.locator('#write').fill('draft in a second window')
     # A denied request must leave a working viewport-sized view.
     second.evaluate("()=>{document.documentElement.requestFullscreen=()=>Promise.reject(new Error('denied'))}")
@@ -212,6 +279,7 @@ def run():
     see(second, 'table')
     submit(p, '#projector button')
     check_history(p)
+    check_history(p, 390, 844)
     p.locator('#recap > summary').click()
     p.locator('#recap textarea').fill('This local test conversation was a success.')
     submit(p, '#recap form[data-action=recap] button')
@@ -239,6 +307,7 @@ def run():
     plain.goto(url + '/?plain=1')
     login(plain)
     plain.goto(meeting + '?plain=1')
+    check_header(plain, plain=True)
     assert not plain.locator('#fullscreen').is_visible()
     plain.locator('.message .reply').first.click()
     plain.locator('#write').fill('Thanks for the tea!')

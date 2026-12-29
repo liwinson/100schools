@@ -164,10 +164,21 @@ export const client=String.raw`(function enhance(){
  one('.refresh').prepend(jump)
  stream.addEventListener('scroll',()=>{if(nearBottom()&&!older)jump.hidden=true},{passive:true})
  // Keep the live table and all form controls mounted in both views.
- const screenButton=one('#fullscreen'),viewport=window.visualViewport
+ const layout=table.closest('.layout'),screenButton=one('#fullscreen'),viewport=window.visualViewport
+ const wide=window.matchMedia('(min-width:896px)')
  let pageY=0,nativeScreen=false,panel
- function openPanel(link){
-  const section=document.getElementById(link.dataset.open)
+ for(const side of all('.rail,.shelf',layout)){
+  const button=document.createElement('button')
+  button.type='button'
+  button.textContent=side.getAttribute('aria-label')
+  button.setAttribute('aria-haspopup','dialog')
+  button.setAttribute('aria-expanded','false')
+  button.onclick=()=>openPanel(button,side)
+  if(side.matches('.rail'))one('.quicktools').prepend(button)
+  else one('.quicktools').append(button)
+ }
+ function openPanel(link,section=document.getElementById(link.dataset.open)){
+  if(panel)return
   const place=document.createComment('shelf'),wasOpen=section.open
   const drawer=document.createElement('dialog'),close=document.createElement('button')
   panel=drawer
@@ -176,21 +187,28 @@ export const client=String.raw`(function enhance(){
   close.type='button';close.className='tiny';close.textContent='Close'
   close.onclick=()=>drawer.close()
   section.replaceWith(place)
-  section.open=true
+  if(section.matches('details'))section.open=true
+  link.setAttribute('aria-expanded','true')
   drawer.append(close,section)
   document.body.append(drawer)
   drawer.onclose=()=>{
-   section.open=wasOpen
+   if(section.matches('details'))section.open=wasOpen
+   link.setAttribute('aria-expanded','false')
    place.replaceWith(section)
    drawer.remove()
    panel=null
+   if(wide.matches&&root.classList.contains('chat-full'))screenButton.focus({preventScroll:true})
   }
   drawer.showModal()
  }
+ wide.addEventListener?.('change',()=>{
+  if(wide.matches&&panel?.open&&!dialog.open)panel.close()
+ })
+ dialog.addEventListener('close',()=>{if(wide.matches&&panel?.open)panel.close()})
  function fitScreen(){
   if(!root.classList.contains('chat-full')||!viewport||viewport.scale!==1)return
-  table.style.setProperty('--view-top',viewport.offsetTop+'px')
-  table.style.setProperty('--view-height',viewport.height+'px')
+  layout.style.setProperty('--view-top',viewport.offsetTop+'px')
+  layout.style.setProperty('--view-height',viewport.height+'px')
  }
  function changeView(expand){
   if(root.classList.contains('chat-full')===expand)return
@@ -205,8 +223,8 @@ export const client=String.raw`(function enhance(){
   screenButton.textContent=expand?'Exit full screen':'Full screen'
   if(expand)fitScreen()
   else{
-   table.style.removeProperty('--view-top')
-   table.style.removeProperty('--view-height')
+   layout.style.removeProperty('--view-top')
+   layout.style.removeProperty('--view-height')
    window.scrollTo(0,pageY)
   }
   if(follow)bottom()
