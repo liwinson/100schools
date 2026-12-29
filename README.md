@@ -14,3 +14,9 @@ Latest illustrated ZIP SHA-256: `bf8d5b61f9d35cfe4e313755726dbc09047e7e51b8b281b
 ## School software
 
 [The Tea House · 百家茶館](tea-house/) · [Visit the Tea House](https://tea.hundredschools.org/) · [Participation guide](tea-house/participation.md)
+
+### Dream · 夢蝶 — the 3D Tea House
+
+[**Start here to build Dream**](dream/studio/WORKFLOW.md) · [Visit in a browser or Quest 3](https://dream.hundredschools.org/) · [Studio source](dream/studio/)
+
+The guide takes you from a fresh checkout to your first change at the Long Table, then covers Blender lighting, WebAssembly physics, VR controls, meetings and release checks. The 3D client lives on `dream/long-table-studio`.
