@@ -1,0 +1,281 @@
+{
+  "commit": "894fd628a86844c6ea995d8970819f79a4ceb738",
+  "art": {
+    "engine": "Cycles CPU",
+    "diffuseSamples": 64,
+    "probeSamples": 24,
+    "maxBounces": 5,
+    "atlas": 2048,
+    "receivers": 19,
+    "geometry": 26,
+    "triangles": 115310,
+    "probes": [
+      "Long Table",
+      "counter"
+    ],
+    "irradiancePercentiles": [
+      0.010727444663643837,
+      0.14837253093719482,
+      0.7535834312438965,
+      2.764120805263514
+    ]
+  },
+  "chromium": {
+    "browser": "161.0.8219.4",
+    "renderer": "Chromium SwiftShader",
+    "comparisonMeanChannelDifference": 19.48,
+    "views": [
+      {
+        "edition": "previous",
+        "bakedReceivers": 0,
+        "shaderErrors": [],
+        "heldAndReleased": false
+      },
+      {
+        "edition": "studio",
+        "bakedReceivers": 19,
+        "shaderErrors": [],
+        "heldAndReleased": true
+      }
+    ]
+  },
+  "physics": "Rapier 0.17.3, fixed 90 Hz step",
+  "tests": [
+    "rigid body contacts and grip release",
+    "adaptive XR timing fixture",
+    "Blood clearance",
+    "indexed picking",
+    "pour timing",
+    "mocked XR meeting and seated input",
+    "Quest keyboard fixture",
+    "meeting attachment and WAV contract",
+    "projected files and synthetic microphone recording",
+    "desktop release",
+    "mobile",
+    "plain HTML and offline edition"
+  ],
+  "deviceMeasurement": null,
+  "files": {
+    "/app.js": {
+      "hash": "b84edee8d2097b80a9fd3c7c54a5a1f2",
+      "sha": "b84edee8d2097b80a9fd3c7c54a5a1f20253e07578f30875c98f0a30202b51a3",
+      "size": 934161,
+      "gzLength": 265120,
+      "type": "text/javascript",
+      "parts": [
+        "b84edee8d2097b80a9fd3c7c54a5a1f2.000",
+        "b84edee8d2097b80a9fd3c7c54a5a1f2.001",
+        "b84edee8d2097b80a9fd3c7c54a5a1f2.002"
+      ]
+    },
+    "/caddy-labels.webp": {
+      "hash": "30e2b405245744ffcd9ee6bbf278b40c",
+      "sha": "30e2b405245744ffcd9ee6bbf278b40c95874ba720da05b4b44b1c69ebb0126b",
+      "size": 33864,
+      "gzLength": 33897,
+      "type": "image/webp",
+      "parts": [
+        "30e2b405245744ffcd9ee6bbf278b40c.000"
+      ]
+    },
+    "/index.html": {
+      "hash": "9086a17d8d061cbc69a9a1b9b5416b79",
+      "sha": "9086a17d8d061cbc69a9a1b9b5416b79935f2a098a2ec06b5375a8bf1e9e8c97",
+      "size": 7684,
+      "gzLength": 2895,
+      "type": "text/html",
+      "parts": [
+        "9086a17d8d061cbc69a9a1b9b5416b79.000"
+      ]
+    },
+    "/licenses.txt": {
+      "hash": "9db719fe5be4c1c123624b326fa31c21",
+      "sha": "9db719fe5be4c1c123624b326fa31c21ad4e3f64b91b91b68e50678c70aa5815",
+      "size": 14566,
+      "gzLength": 4526,
+      "type": "text/plain",
+      "parts": [
+        "9db719fe5be4c1c123624b326fa31c21.000"
+      ]
+    },
+    "/lotus-lacquer.webp": {
+      "hash": "fe287b6472421ff7d7daf201732dd056",
+      "sha": "fe287b6472421ff7d7daf201732dd056fc0f3abf262abd7e64695f5a47dcc35b",
+      "size": 453998,
+      "gzLength": 454156,
+      "type": "image/webp",
+      "parts": [
+        "fe287b6472421ff7d7daf201732dd056.000",
+        "fe287b6472421ff7d7daf201732dd056.001",
+        "fe287b6472421ff7d7daf201732dd056.002",
+        "fe287b6472421ff7d7daf201732dd056.003",
+        "fe287b6472421ff7d7daf201732dd056.004"
+      ]
+    },
+    "/rain-lake.webp": {
+      "hash": "cafa5e2bfc56470d516c37051d32e049",
+      "sha": "cafa5e2bfc56470d516c37051d32e049d1a908bd99819b1c197c5932a292525c",
+      "size": 293830,
+      "gzLength": 293938,
+      "type": "image/webp",
+      "parts": [
+        "cafa5e2bfc56470d516c37051d32e049.000",
+        "cafa5e2bfc56470d516c37051d32e049.001",
+        "cafa5e2bfc56470d516c37051d32e049.002"
+      ]
+    },
+    "/rain-materials.webp": {
+      "hash": "ba7a8b94f23cb6d8208484ad4e3ddbe8",
+      "sha": "ba7a8b94f23cb6d8208484ad4e3ddbe83e96a011f8e82a62aa98e0208e11e036",
+      "size": 375094,
+      "gzLength": 375227,
+      "type": "image/webp",
+      "parts": [
+        "ba7a8b94f23cb6d8208484ad4e3ddbe8.000",
+        "ba7a8b94f23cb6d8208484ad4e3ddbe8.001",
+        "ba7a8b94f23cb6d8208484ad4e3ddbe8.002",
+        "ba7a8b94f23cb6d8208484ad4e3ddbe8.003"
+      ]
+    },
+    "/room.css": {
+      "hash": "0efee8a04ae9d0e2a3dcb10f41dcdf49",
+      "sha": "0efee8a04ae9d0e2a3dcb10f41dcdf495f87ca914bc916eca36039045cfe3c8f",
+      "size": 12667,
+      "gzLength": 4228,
+      "type": "text/css",
+      "parts": [
+        "0efee8a04ae9d0e2a3dcb10f41dcdf49.000"
+      ]
+    },
+    "/studio-counter.webp": {
+      "hash": "88cd31742f82c0fa5b580827d0f36eda",
+      "sha": "88cd31742f82c0fa5b580827d0f36edabd8f12158458931f94a1a595d54891e0",
+      "size": 62734,
+      "gzLength": 62772,
+      "type": "image/webp",
+      "parts": [
+        "88cd31742f82c0fa5b580827d0f36eda.000"
+      ]
+    },
+    "/studio-finishes.webp": {
+      "hash": "2c23d0ab4a1b32635068f385b0067917",
+      "sha": "2c23d0ab4a1b32635068f385b00679170003b8bf3cb210883cc9f34aa54e184a",
+      "size": 501876,
+      "gzLength": 502049,
+      "type": "image/webp",
+      "parts": [
+        "2c23d0ab4a1b32635068f385b0067917.000",
+        "2c23d0ab4a1b32635068f385b0067917.001",
+        "2c23d0ab4a1b32635068f385b0067917.002",
+        "2c23d0ab4a1b32635068f385b0067917.003",
+        "2c23d0ab4a1b32635068f385b0067917.004",
+        "2c23d0ab4a1b32635068f385b0067917.005"
+      ]
+    },
+    "/studio-light.webp": {
+      "hash": "ccb3dc1c0ac685644694607eecfcb028",
+      "sha": "ccb3dc1c0ac685644694607eecfcb0284163a930d29fdc924c9fe196a1593887",
+      "size": 542300,
+      "gzLength": 542041,
+      "type": "image/webp",
+      "parts": [
+        "ccb3dc1c0ac685644694607eecfcb028.000",
+        "ccb3dc1c0ac685644694607eecfcb028.001",
+        "ccb3dc1c0ac685644694607eecfcb028.002",
+        "ccb3dc1c0ac685644694607eecfcb028.003",
+        "ccb3dc1c0ac685644694607eecfcb028.004",
+        "ccb3dc1c0ac685644694607eecfcb028.005"
+      ]
+    },
+    "/studio-rapier.js": {
+      "hash": "db4b8a5a01dea2b435eefb47c2a631b2",
+      "sha": "db4b8a5a01dea2b435eefb47c2a631b277226edbf703266205f9fe4e5a58c1ea",
+      "size": 2405775,
+      "gzLength": 895207,
+      "type": "text/javascript",
+      "parts": [
+        "db4b8a5a01dea2b435eefb47c2a631b2.000",
+        "db4b8a5a01dea2b435eefb47c2a631b2.001",
+        "db4b8a5a01dea2b435eefb47c2a631b2.002",
+        "db4b8a5a01dea2b435eefb47c2a631b2.003",
+        "db4b8a5a01dea2b435eefb47c2a631b2.004",
+        "db4b8a5a01dea2b435eefb47c2a631b2.005",
+        "db4b8a5a01dea2b435eefb47c2a631b2.006",
+        "db4b8a5a01dea2b435eefb47c2a631b2.007",
+        "db4b8a5a01dea2b435eefb47c2a631b2.008",
+        "db4b8a5a01dea2b435eefb47c2a631b2.009"
+      ]
+    },
+    "/studio-table.webp": {
+      "hash": "3a9993585075c1d7b4a60c42df5eb532",
+      "sha": "3a9993585075c1d7b4a60c42df5eb53248f1a2f45f930dad297cb3609ecacf9d",
+      "size": 107098,
+      "gzLength": 107151,
+      "type": "image/webp",
+      "parts": [
+        "3a9993585075c1d7b4a60c42df5eb532.000",
+        "3a9993585075c1d7b4a60c42df5eb532.001"
+      ]
+    },
+    "/studio-uv.gz": {
+      "hash": "597d30f2cc70af7acc60e8f94629ed78",
+      "sha": "597d30f2cc70af7acc60e8f94629ed78b3a70ccfd633e4a104a43f3b3ca0902e",
+      "size": 608336,
+      "gzLength": 551856,
+      "type": "application/octet-stream",
+      "parts": [
+        "597d30f2cc70af7acc60e8f94629ed78.000",
+        "597d30f2cc70af7acc60e8f94629ed78.001",
+        "597d30f2cc70af7acc60e8f94629ed78.002",
+        "597d30f2cc70af7acc60e8f94629ed78.003",
+        "597d30f2cc70af7acc60e8f94629ed78.004",
+        "597d30f2cc70af7acc60e8f94629ed78.005"
+      ]
+    },
+    "/tea-service.glb": {
+      "hash": "f1cbf080492990e02b041607c84fb4af",
+      "sha": "f1cbf080492990e02b041607c84fb4af9092fe3c0d921be1b4642bdb9feb64ff",
+      "size": 1781248,
+      "gzLength": 1254985,
+      "type": "model/gltf-binary",
+      "parts": [
+        "f1cbf080492990e02b041607c84fb4af.000",
+        "f1cbf080492990e02b041607c84fb4af.001",
+        "f1cbf080492990e02b041607c84fb4af.002",
+        "f1cbf080492990e02b041607c84fb4af.003",
+        "f1cbf080492990e02b041607c84fb4af.004",
+        "f1cbf080492990e02b041607c84fb4af.005",
+        "f1cbf080492990e02b041607c84fb4af.006",
+        "f1cbf080492990e02b041607c84fb4af.007",
+        "f1cbf080492990e02b041607c84fb4af.008",
+        "f1cbf080492990e02b041607c84fb4af.009",
+        "f1cbf080492990e02b041607c84fb4af.010",
+        "f1cbf080492990e02b041607c84fb4af.011",
+        "f1cbf080492990e02b041607c84fb4af.012"
+      ]
+    },
+    "/textiles-and-walnut-23f333e17a74.webp": {
+      "hash": "23f333e17a7460ce3e873cc56989cdb8",
+      "sha": "23f333e17a7460ce3e873cc56989cdb8dee6b913d531df25c51153cf5dbbc487",
+      "size": 323926,
+      "gzLength": 324044,
+      "type": "image/webp",
+      "parts": [
+        "23f333e17a7460ce3e873cc56989cdb8.000",
+        "23f333e17a7460ce3e873cc56989cdb8.001",
+        "23f333e17a7460ce3e873cc56989cdb8.002",
+        "23f333e17a7460ce3e873cc56989cdb8.003"
+      ]
+    },
+    "/world.wasm": {
+      "hash": "7e191e0eaa117655680085a7ce251e13",
+      "sha": "7e191e0eaa117655680085a7ce251e1314ad41d43756275f54460d8cc08176cf",
+      "size": 2987,
+      "gzLength": 1674,
+      "type": "application/wasm",
+      "parts": [
+        "7e191e0eaa117655680085a7ce251e13.000"
+      ]
+    }
+  }
+}
