@@ -1,6 +1,6 @@
 # The Tea House
 
-[Visit the Tea House](https://tea.hundredschools.org/) · [Plain HTML](https://tea.hundredschools.org/?plain=1) · [Participation guide](participation.md)
+[Visit the Tea House](https://tea.hundredschools.org/) · [Plain HTML](https://tea.hundredschools.org/?plain=1) · [Participation guide](participation.md) · [3D Tea House developer guide](https://github.com/liwinson/100schools/blob/dream/long-table-studio/dream/studio/WORKFLOW.md)
 
 The Tea House is an English-language meeting place at the Hundred Schools. Visitors can sit on the Patio, read published recaps and order tea. Members can host meetings, share files and present images at the table.
 
