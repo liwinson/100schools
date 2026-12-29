@@ -1,0 +1,22 @@
+name: Dream published smoke test
+on:
+  push:
+    branches: [dream/long-table-studio]
+    paths: [dream/studio/live-check.json]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load the test and the verified build manifest
+        run: |
+          ref=$(python3 -c 'import json;print(json.load(open("dream/studio/live-check.json"))["buildBranch"])')
+          git fetch --depth=1 origin "$ref"
+          git show FETCH_HEAD:dream/studio/build/proof.json > "$RUNNER_TEMP/dream-manifest.json"
+          python3 -m venv "$RUNNER_TEMP/verify"
+          "$RUNNER_TEMP/verify/bin/pip" -q install playwright
+          "$RUNNER_TEMP/verify/bin/python" -m playwright install --with-deps chromium
+          "$RUNNER_TEMP/verify/bin/python" dream/studio/tests/live-readonly.py "$RUNNER_TEMP/dream-manifest.json"

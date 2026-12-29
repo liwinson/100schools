@@ -1,3 +1,4 @@
+import {makeTeaware} from './teaware.js';
 import {lightStudio} from './studio-light.js';
 import {createStudioService} from './studio-service.js';
 import {createEaves} from './studio-weather.js';
@@ -303,6 +304,14 @@ async function start() {
     const work=await Promise.allSettled([lightStudio(scene,renderer),createStudioService(scene,renderer)]);
     if(work[0].status==='fulfilled')lighting=work[0].value;
     if(work[1].status==='fulfilled'){studio=work[1].value;targets.push(...studio.targets);get('reset-service').disabled=false;get('reset-service').onclick=()=>{releaseGrip(false);studio.reset();dirty=true;announce('The tea service is back in place.');};}
+    if(!studio){
+      const legacy=makeTeaware(THREE,(geo,mat,name)=>{const mesh=new THREE.Mesh(geo,mat);mesh.name=name+' • fallback';scene.add(mesh);targets.push(mesh);return mesh;});
+      for(const sign of [-1,1]){
+        legacy.pot(sign*.92,.483,tableZ,sign<0?0x476570:0x915631);
+        for(let i=0;i<6;i++)legacy.cup(i*.92-2.30,.448,tableZ+sign*.414,0xebdec4,.065);
+      }
+      legacy.finish();
+    }
     for(const r of work)if(r.status==='rejected')console.warn('Studio asset unavailable',r.reason?.message);
     document.body.dataset.studio=lighting&&studio?'ready':'partial';
     document.body.dataset.bakedReceivers=String(lighting?.receivers||0);

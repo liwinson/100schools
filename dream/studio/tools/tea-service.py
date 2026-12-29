@@ -71,8 +71,14 @@ for h,r in [(.232,.018),(.243,.014)]: band('Gilt fillet',r,h,.0012,bronze,pot)
 spout=bezier((.106,0,.069,.050),(.178,0,.066,.043),(.182,0,.159,.027),(.230,0,.190,.020),22)
 spout+=bezier(spout[-1],(.244,0,.200,.019),(.252,0,.207,.018),(.267,0,.207,.021),12)[1:]
 tube('Swan-neck spout',spout,celadon,pot,32)
-tube('Rolled lip and deep open spout',[(x,y,z,r*.72) for x,y,z,r in reversed(spout[-10:])],dark,pot,32)
-tube('Spout lip', [spout[-2],spout[-1],(*spout[-1][:3],spout[-1][3]*.72)],celadon,pot,32)
+inner=tube('Deep open spout bore',[(x,y,z,r*.72) for x,y,z,r in reversed(spout[-10:])],dark,pot,32)
+inner.data.flip_normals()
+end=Vector(spout[-1][:3]); direction=(end-Vector(spout[-2][:3])).normalized()
+axis=Vector((0,1,0)); axis2=direction.cross(axis).normalized()
+lip=[]
+for advance,ratio in [(-.001,.96),(0,1.),(.0015,.96),(.0015,.76),(0,.72),(-.001,.72)]:
+    lip.append([end+advance*direction+spout[-1][3]*ratio*(axis*cos(2*pi*i/32)+axis2*sin(2*pi*i/32)) for i in range(32)])
+surface('Rounded porcelain mouth around the open bore',lip,celadon,pot)
 handle=bezier((-.112,0,.148,.022),(-.229,0,.260,.019),(-.264,0,.088,.016),(-.162,0,.068,.017),36)
 handle+=bezier(handle[-1],(-.147,0,.061,.018),(-.128,0,.065,.022),(-.113,0,.073,.023),9)[1:]
 tube('Swept celadon handle',handle,celadon,pot,26)

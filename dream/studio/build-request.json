@@ -1,5 +1,5 @@
 {
   "edition": "long-table-studio",
-  "stage": "integrated-browser-playtest",
-  "generation": 2
+  "stage": "release-candidate",
+  "generation": 3
 }

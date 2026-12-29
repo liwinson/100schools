@@ -15,7 +15,8 @@ for (const [name, type] of [['textiles-and-walnut-23f333e17a74.webp','image/webp
     const image = await readFile('site/'+name);
     embedded = embedded.replaceAll('./'+name, 'data:'+type+';base64,'+image.toString('base64'));
 }
-const license=(await Promise.all(['LICENSE-Three.txt','LICENSE-BVH.txt'].map(p=>readFile(p,'utf8')))).join('\n\n');
+const license=(await Promise.all(['LICENSE-Three.txt','LICENSE-BVH.txt','LICENSE-Rapier.txt'].map(p=>readFile(p,'utf8')))).join('\n\n');
+await writeFile('site/licenses.txt',license+'\n\n'+await readFile('blood/LICENSE-Blood','utf8'));
 const offlineShell=html.replaceAll('./rain-lake.webp','data:image/webp;base64,'+(await readFile('site/rain-lake.webp')).toString('base64'));
 await writeFile('Tea-House.html',offlineShell.replace('</body>',()=>'<script type="text/plain" id="three-license">'+license+'</script></body>').replace('<link rel="stylesheet" href="./room.css">',()=>'<style>'+css+'</style>')
 .replace('<script type="module" src="./app.js"></script>',()=>'<script id="world-bytes" type="application/octet-stream">'+wasm.toString('base64')+'</script><script>'+embedded.replace(/<\/script/gi,'<\\/script')+'</script>'));

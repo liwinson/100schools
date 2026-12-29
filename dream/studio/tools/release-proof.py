@@ -2,7 +2,7 @@ import os,json,hashlib,gzip
 from pathlib import Path
 from PIL import Image
 site=Path('site'); build=Path('build'); transport=build/'transport';transport.mkdir(exist_ok=True)
-type_map={'.js':'text/javascript','.css':'text/css','.html':'text/html','.webp':'image/webp','.wasm':'application/wasm','.glb':'model/gltf-binary','.gz':'application/octet-stream'}
+type_map={'.js':'text/javascript','.css':'text/css','.html':'text/html','.webp':'image/webp','.wasm':'application/wasm','.glb':'model/gltf-binary','.gz':'application/octet-stream','.txt':'text/plain'}
 files={}
 for p in sorted(site.iterdir()):
     if not p.is_file() or p.suffix not in type_map: continue

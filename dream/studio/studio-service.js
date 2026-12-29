@@ -75,6 +75,5 @@ export async function createStudioService(scene,renderer){
   sync();
   return {targets:meshes,begin,move,end,holding:key=>grip.has(key),
     releaseAll(){for(const key of [...grip.keys()])end(key,false);},reset(){dyn.resetAll();slide=0;drawer.position.z=-2.711;sync();},
-    frame(time){const active=dyn.frame(time);if(active)sync();return active||grip.size>0;},
-    sample(){return {pot:Object.values(pots[0].body.translation()),cups:cups.length,held:grip.size,drawer:slide};}};
+    frame(time){const active=dyn.frame(time);if(active)sync();return active||grip.size>0;}};
 }
