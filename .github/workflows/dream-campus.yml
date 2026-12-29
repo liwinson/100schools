@@ -1,0 +1,42 @@
+name: Dream campus preview
+on:
+  push:
+    branches: [dream/campus-courtyard]
+    paths:
+      - dream/studio/campus/request.json
+      - .github/workflows/dream-campus.yml
+permissions:
+  contents: read
+jobs:
+  walk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: dream/studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile campus in Blood and run native tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang-19 lld-19
+          bash campus/build-blood.sh
+      - name: Assemble the isolated preview
+        if: hashFiles('dream/studio/campus/build.sh') != ''
+        run: bash campus/build.sh
+      - name: Test the physical paths and interaction
+        if: hashFiles('dream/studio/campus/test.sh') != ''
+        run: bash campus/test.sh
+      - name: Save the private playtest
+        if: always() && hashFiles('dream/studio/Dream-Campus.html') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dream-Campus
+          retention-days: 30
+          path: |
+            dream/studio/Dream-Campus.html
+            dream/studio/build/walk
+            dream/studio/campus/PLAY.md

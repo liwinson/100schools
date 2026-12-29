@@ -1,0 +1,113 @@
+namespace room
+// Outdoor ABI 1. Right handed, +X east and -Z north, centimetres.
+// Bounds include a walking clearance. Protected interiors have no outdoor cells.
+@export("campus_floor")
+pub fn legal(x: i32, z: i32) -> i32 {
+    if x < -4100 || x > 4100 || z < -5350 || z > 3890 { return 0 }
+    let u = x
+    if u < 0 { u = -u }
+    if z < -3150 && z > -4950 && u < 2050 { return 0 }
+    if x > -3050 && x < -2000 && z < -3550 && z > -4150 && (x < -2500 || x > -2300) { return 0 }
+    if z >= -4350 && z <= -3370 && ((x > -2590 && x < -2500) || (x < -2210 && x > -2300)) { return 0 }
+    if u < 696 && z > -2636 && z < -1364 { return 0 }
+    if z < -2960 && z > -3130 && u >= 190 && u <= 440 { return 0 }
+    if x > -3040 && x < -1560 && z > -1040 && z < 1040 { return 0 }
+    if x > 1560 && x < 3640 && z > -1240 && z < 1240 { return 0 }
+    if x > 2160 && x < 3640 && z > 1460 && z < 2740 { return 0 }
+    if u < 1290 && u > 250 && z > 1610 && z < 2390 { return 0 }
+    if u < 1550 && u > 241 && z > 2800 && z < 3000 { return 0 }
+    if x > -1550 && x < -850 && z > 3310 && z < 3690 { return 0 }
+    if x > 530 && x < 870 && z > 3000 && z < 3110 { return 0 }
+    if z > -950 && z < 950 && u < 515 { return 0 }
+    if u > 922 && u < 1055 && ((z > 135 && z < 465) || (z > -465 && z < -135)) { return 0 }
+    if x >= -215 && x <= -105 && z >= 1220 && z <= 1340 { return 0 }
+    if ((x >= -3830 && x <= -2870) || (x >= -2530 && x <= -1670)) && ((z >= 1270 && z <= 1930) || (z >= 2270 && z <= 2930)) { return 0 }
+    let v = z
+    if v < 0 { v = -v }
+    if u > 1170 && u < 1310 && v > 750 && v < 890 { return 0 }
+    if u > 1090 && u < 1230 && ((z > -1770 && z < -1630) || (z > -2470 && z < -2330)) { return 0 }
+    if u > 930 && u < 1070 && z > 1340 && z < 1480 { return 0 }
+    if u > 1330 && u < 1470 && z > 2530 && z < 2670 { return 0 }
+    if u > 1830 && u < 1970 && ((z > -2870 && z < -2730) || (z > 1530 && z < 1670)) { return 0 }
+    1
+}
+
+fn pack(x: i32, z: i32, t: i32) -> i32 {
+    (x + 6400) | ((z + 6400) << 14) | (t << 28)
+}
+@export("campus_stop")
+pub fn stop(id: i32) -> i32 {
+    if id == 0 { return pack(0, 3500, 0) }
+    if id == 1 { return pack(0, 2170, 0) }
+    if id == 2 { return pack(0, 1600, 0) }
+    if id == 3 { return pack(700, 1050, 1) }
+    if id == 4 { return pack(-860, 0, 3) }
+    if id == 5 { return pack(860, 0, 9) }
+    if id == 6 { return pack(0, -1060, 0) }
+    if id == 7 { return pack(-835, -1600, 0) }
+    if id == 8 { return pack(835, -1600, 0) }
+    if id == 9 { return pack(0, -2800, 0) }
+    if id == 10 { return pack(-2700, 2100, 3) }
+    if id == 11 { return pack(-2400, -3200, 0) }
+    if id == 12 { return pack(0, -5200, 6) }
+    if id == 13 { return pack(-700, 3500, 3) }
+    if id == 14 { return pack(1580, 2100, 9) }
+    if id == 15 { return pack(40, 2000, 3) }
+    if id == 16 { return pack(0, -1290, 6) }
+    if id == 17 { return pack(400, -2740, 0) }
+    if id == 18 { return pack(700, 3200, 0) }
+    if id == 19 { return pack(-1500, 2100, 3) }
+    if id == 20 { return pack(-260, -3040, 0) }
+    if id == 21 { return pack(260, -3040, 0) }
+    if id == 22 { return pack(-3000, 1870, 6) }
+    if id == 23 { return pack(700, 3050, 6) }
+    if id == 24 { return pack(-990, 300, 9) }
+    if id == 25 { return pack(990, 300, 3) }
+    -1
+}
+// Reject a teleport that cuts through the hall, court or shoreline.
+@export("campus_segment")
+pub fn segment(x: i32, z: i32, a: i32, b: i32) -> i32 {
+    if legal(x,z) == 0 || legal(a,b) == 0 { return 0 }
+    let dx = a - x
+    let dz = b - z
+    if dx < 0 { dx = -dx }
+    if dz < 0 { dz = -dz }
+    if dx > 1700 || dz > 1700 { return 0 }
+    let steps = (dx + dz) / 6 + 1
+    let i = 1
+    while i < steps {
+        if legal(x + (a - x) * i / steps, z + (b - z) * i / steps) == 0 { return 0 }
+        i = i + 1
+    }
+    1
+}
+@export("campus_seat")
+pub fn seat(id: i32, rise: i32) -> i32 {
+    if id < 20 || id > 25 { return -1 }
+    if rise == 0 { return stop(id) }
+    if id == 20 { return pack(-260,-2900,0) }
+    if id == 21 { return pack(260,-2900,0) }
+    if id == 22 { return pack(-3000,2010,6) }
+    if id == 23 { return pack(700,3180,6) }
+    if id == 24 { return pack(-870,300,9) }
+    pack(870,300,3)
+}
+@export("campus_abi")
+pub fn root(tag: i32) -> i32 {
+    let _ = stop(tag)
+    let _ = seat(tag,1)
+    let _ = segment(0,0,tag,0)
+    1
+}
+test "public path around either side and safe water" {
+    assert segment(-830,-1350,-830,-2850) == 1
+    assert segment(830,-1350,830,-2850) == 1
+    assert segment(0,-1350,0,-2850) == 0
+    assert segment(0,2400,0,1400) == 1
+    assert legal(0,-3400) == 0
+    assert legal(-2400,-3800) == 1
+    assert legal(-2600,-3800) == 0
+    assert legal(0,0) == 0
+    assert seat(20,1) == pack(-260,-2900,0)
+}
