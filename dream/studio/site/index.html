@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#302f27"><title>Dream · Tea House · Hundred Schools</title><link rel="stylesheet" href="./room.css?v=9f113ff70813"></head>
+<body><header><div class="brand"><b lang="zh">百家</b> Hundred Schools</div><span>Dream · 夢蝶</span></header>
+<main><aside><small class="edition">RAIN PAVILION</small><h1>Tea House <em lang="zh">茶館</em></h1><p class="intro">Enter from the patio. Take a cushion and look back across the hall.</p>
+<nav aria-label="Room destinations"><button class="stop current" data-place="patio"><b>門</b><span>Patio entrance<small>Look into the hall</small></span><i>↗</i></button><button class="stop" data-place="table"><b>席</b><span>Long Table<small>Twelve floor cushions</small></span><i>↗</i></button><button class="stop" data-place="reading"><b>書</b><span>Reading corners<small>Two upholstered mats</small></span><i>↗</i></button></nav>
+<label class="picker">Choose a specific cushion<select id="seat-choice"><option value="">Select a seat…</option></select></label>
+<div class="plan"><canvas id="plan" role="img" aria-label="Floor plan with current position and facing direction"></canvas><small>Hall plan <span>13.2 × 12 m</span></small></div>
+
+<a class="plain" href="https://tea.hundredschools.org/?plain=1" target="_blank" rel="noopener noreferrer">Open the ordinary Tea House ↗</a></aside>
+<section class="stage" aria-label="Interactive room"><div id="viewport"><canvas id="view" tabindex="0" aria-label="Tea House 3D view. Drag to look. Tap a cushion to sit or the floor to move."></canvas>
+<div class="dream-opening">
+    <img src="./rain-lake.webp" fetchpriority="high" class="dream-opening__lake" alt="" draggable="false">
+    <div class="dream-opening__caption">
+      <div class="dream-opening__name">
+        <span class="dream-opening__chinese" lang="zh-Hant">聽雨亭</span>
+        <span class="dream-opening__title">The Rain Pavilion</span>
+      </div>
+      <div class="dream-opening__loading">
+        <div class="dream-opening__label">
+          <span class="dream-opening__stage" role="status">Opening the Tea House</span>
+          <span class="dream-opening__count" aria-hidden="true"></span>
+        </div>
+        <progress aria-label="Tea House loading progress"></progress>
+      </div>
+    </div></div>
+<div id="camera-status"><span></span><strong id="location">Patio entrance</strong></div><p id="viewport-error" hidden></p>
+<div id="settings-panel" hidden><label>Render quality <select id="quality"><option value="1.5">Standard</option><option value="2">Fine detail</option><option value="0.85">Light</option></select></label><label><input id="low" type="checkbox"> Lower walking viewpoint</label><p>Drag to look. Walk with W A S D or the arrow keys. Press Esc to stop. Turn with Q or E. Tap a cushion to sit or the floor to move.</p><p>In VR, point and squeeze the trigger to sit or teleport. Flick a thumbstick sideways to turn. Squeeze the grip to rise. Point at the celadon ewer and pull the trigger to pour. Press A or X to open the meeting window from your seat. Point and pull the trigger to choose a table or type. B or Y closes the window first, then exits VR.</p><button id="pour-tea" disabled>Pour tea at the counter</button> <button id="capture" disabled>Record frame intervals</button><p id="timing-status"></p><a id="timing-report" download="Tea-House-timing.json" hidden>Download timing report</a></div></div>
+<div class="toolbar"><div><button id="left" aria-label="Turn left 30 degrees">↶</button><button id="forward" aria-label="Step forward">↑</button><button id="right" aria-label="Turn right 30 degrees">↷</button><button id="rise" hidden>Stand up</button></div><div><button id="focus-room" aria-pressed="false">Expand</button><button id="meeting-toggle" aria-controls="meeting-window" aria-expanded="false">Meeting</button><button id="settings" aria-controls="settings-panel" aria-expanded="false">Controls</button><button id="vr" disabled>Enter VR</button></div></div><div class="foot"><span id="status" role="status">Opening the room…</span><span>3D Tea House</span></div></section></main>
+<dialog id="meeting-window" aria-labelledby="meeting-title">
+<div class="meeting-head"><div><small id="meeting-identity">Tea House</small><h2 id="meeting-title">Meetings</h2></div><button type="button" data-action="close">Close</button></div>
+<section id="meeting-rooms"><div id="table-list"></div><div class="actions"><button type="button" data-action="refresh">Refresh</button><button type="button" data-action="connect-view">Connect</button><button type="button" data-action="disconnect">Disconnect</button></div></section>
+<form id="meeting-connect"><label for="meeting-code">Full API passcode</label><input id="meeting-code" type="password" autocomplete="off" maxlength="150" autocapitalize="none" spellcheck="false"><p>Your individual code goes through Dream to the Tea House. It stays in memory for this visit.</p><div class="actions"><button type="button" data-action="back">Back</button><button>Connect</button></div></form>
+<section id="meeting-chat"><ol id="message-list" aria-label="Recent messages"></ol><form id="meeting-compose"><label for="message-draft">Message</label><textarea id="message-draft" rows="2" maxlength="2000"></textarea><button>Send</button></form><div class="actions"><button type="button" data-action="back">Tables</button><button type="button" data-action="refresh">Refresh</button><button type="button" data-action="leave">Leave table</button><button type="button" data-action="connect-view">Connect</button></div></section>
+<p class="meeting-status" id="meeting-status" role="status"></p></dialog>
+<noscript>The 3D room needs JavaScript. The ordinary Tea House link opens the text interface.</noscript><script type="module" src="./app.js?v=2413260be4d5"></script></body></html>

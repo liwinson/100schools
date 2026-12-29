@@ -1,0 +1,113 @@
+"""Exercise the in-room terminal against same-origin message fixtures."""
+import os
+import re
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+from browser import ROOT, expect_pose, serve
+
+
+def main():
+    key = "workshop-fixture-seat"
+    errors, outside, actions = [], [], []
+    messages = [{"id": 1, "name": "Text visitor", "text": "First pot is ready.", "attachmentCount": 0}]
+    room = {"id": "hall", "title": "Long Table", "scope": "public", "phase": "open"}
+    with serve() as base, sync_playwright() as playwright:
+        def intercept(route):
+            req = route.request
+            url = urlsplit(req.url)
+            if url.scheme in ("http", "https") and url.netloc != urlsplit(base).netloc:
+                outside.append(req.url)
+                return route.abort()
+            if not url.path.startswith("/chat-api/"):
+                return route.continue_()
+            assert req.method == "POST"
+            assert not url.query
+            action = url.path.removeprefix("/chat-api/")
+            body = req.post_data_json
+            auth = req.headers.get("authorization")
+            actions.append((action, body))
+            if action == "session":
+                assert auth == "Bearer " + key
+                reply = {"member": {"id": "rugged-fixture", "name": "Seated visitor"}}
+            elif action == "rooms":
+                reply = {"rooms": [room], "closedHall": False}
+            elif action == "rooms/hall/attendance":
+                assert auth == "Bearer " + key and body["state"] in ("present", "left")
+                reply = {"ok": True}
+            elif action == "rooms/hall/messages" and not body:
+                reply = {"meeting": "hall", "messages": messages, "next": len(messages), "latest": len(messages)}
+            elif action == "rooms/hall/messages":
+                assert auth == "Bearer " + key and body["nonce"]
+                messages.append({"id": len(messages)+1, "name": "Seated visitor", "text": body["text"], "attachmentCount": 0})
+                reply = {"ok": True, "id": len(messages), "duplicate": False}
+            else:
+                raise AssertionError("Unexpected terminal endpoint " + action)
+            route.fulfill(json=reply)
+
+        chromium = os.getenv("CHROMIUM_EXECUTABLE")
+        with playwright.chromium.launch(executable_path=chromium, args=[
+            "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"
+        ]) as browser:
+            print("Chromium", browser.version)
+            with browser.new_context(viewport={"width": 1280, "height": 800}) as context:
+                context.route("**/*", intercept)
+                page = context.new_page()
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto(base)
+                page.wait_for_function("document.body.dataset.ready === 'yes'", timeout=60000)
+                page.locator('[data-place="table"]').click()
+                expect_pose(page, seat=3)
+                seated = page.evaluate("JSON.parse(document.body.dataset.pose)")
+                dialog = page.locator("dialog#meeting-window")
+                page.locator("#meeting-toggle").click()
+                expect(dialog).to_be_visible()
+                dialog.get_by_role("button", name="Connect", exact=True).click()
+                field = dialog.get_by_label("Full API passcode", exact=True)
+                expect(field).to_have_attribute("type", "password")
+                field.fill(key)
+                dialog.get_by_role("button", name="Connect", exact=True).click()
+                dialog.get_by_role("button", name=re.compile(r"^Join\b", re.I)).first.click()
+                expect(dialog.get_by_text("First pot is ready.", exact=False)).to_be_visible()
+                # Keyboard events that would turn a focused scene must remain in the composer.
+                composer = dialog.get_by_label("Message", exact=True)
+                composer.press_sequentially("Tea with ewe and quince.", delay=5)
+                dialog.get_by_role("button", name="Send", exact=True).click()
+                expect(dialog.get_by_text("Tea with ewe and quince.", exact=False)).to_be_visible()
+                expect(composer).to_have_value("")
+                messages.append({"id": 3, "name": "Text visitor", "text": "I can see you.", "attachmentCount": 0})
+                dialog.get_by_role("button", name="Refresh", exact=True).click()
+                expect(dialog.get_by_text("I can see you.", exact=False)).to_be_visible()
+                composer.fill("Unsent tea order")
+                dialog.get_by_role("button", name="Close", exact=True).click()
+                expect(dialog).to_be_hidden()
+                assert page.url == base
+                restored = page.evaluate("JSON.parse(document.body.dataset.pose)")
+                assert restored == seated, (seated, restored)
+                page.locator("#meeting-toggle").click()
+                expect(composer).to_have_value("Unsent tea order")
+                assert [data for action, data in actions if action.endswith("attendance")] == [{"state": "present"}]
+                assert len([data for action, data in actions if action.endswith("messages") and "text" in data]) == 1
+                print("PASS seated desktop reader, sign-in, attendance, send, refresh, preserved draft and pose")
+            with browser.new_context(offline=True) as context:
+                page = context.new_page()
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.on("request", lambda req: outside.append(req.url) if req.url.startswith(("http://", "https://")) else None)
+                page.goto((ROOT / "Tea-House.html").as_uri())
+                page.wait_for_function("document.body.dataset.ready === 'yes'", timeout=60000)
+                page.locator('[data-place="table"]').click()
+                page.locator("#meeting-toggle").click()
+                dialog = page.locator("dialog#meeting-window")
+                expect(dialog).to_be_visible()
+                expect(dialog.get_by_text(re.compile(r"Connect to dream\.hundredschools\.org"))).to_be_visible()
+                dialog.get_by_role("button", name="Close", exact=True).click()
+                expect_pose(page, seat=3)
+                print("PASS offline terminal feedback and local room controls")
+    assert not outside, outside
+    assert not errors, errors
+    print("PASS no off-origin HTTP requests or uncaught page errors")
+
+
+if __name__ == "__main__":
+    main()

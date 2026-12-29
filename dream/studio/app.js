@@ -1,0 +1,300 @@
+import {createDreamButterfly} from "./dream-butterfly.js";
+import {installOpening} from "./boot-pavilion.js";
+import {hall, tableZ, cushionRows, nookX, nookZ, smallTables} from "./layout.js";
+import * as THREE from "three";
+import {indexRoom} from "./picking.js";
+import {setupTiming} from "./timing.js";
+import {buildRoom} from "./scene.js";
+import {createTeaPour} from "./tea-pour.js";
+import {kettleSteam} from "./steam.js";
+import {createChatModel} from "./chat-model.js";
+import {bindMeetingWindow} from "./chat-desktop.js";
+import {createXRChat} from "./immersive-chat.js";
+import {setupXR} from "./xr.js";
+
+const get = id => document.getElementById(id);
+const view = get("view");
+const viewport = get("viewport");
+const opening=installOpening(viewport);
+THREE.DefaultLoadingManager.onError=()=>opening.fail();
+const status = get("status");
+const controls = get("settings-panel");
+const seatChoice = get("seat-choice");
+const movementKeys = new Set(["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"]);
+const keys = new Set();
+const firstRepeatWait = 1100, repeatWait = 300;
+let walkDeadline = 0;
+const announce = message => { status.textContent = message; };
+let dirty = true;
+let teaService;
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+function pourTea(){if(teaService?.pour(reduceMotion.matches)){dirty=true;announce("Serving tea at the counter.");}}
+let world, state, renderer, xrHost, targets = [];
+let dragYaw = 0, pitch = -0.10, lastTime = 0, activeDrag;
+let remainderX = 0, remainderZ = 0;
+const chat=createChatModel();
+const syncMeeting=bindMeetingWindow(chat,()=>!!renderer?.xr.isPresenting);
+chat.listen(s=>{if(s.open)stopWalking();dirty=true;});
+window.addEventListener("pagehide",()=>{chat.close();chat.disconnect();});
+const scene = new THREE.Scene();
+const loadedArt = new Set();
+scene.addEventListener("artready",event=>{
+    loadedArt.add(event.asset);opening.mark(event.asset);
+    if (loadedArt.has("garden") && loadedArt.has("wood") && loadedArt.has("lacquer") && loadedArt.has("labels") && loadedArt.has("rainMaterials")) document.body.dataset.artReady="yes";
+    dirty = true;
+});
+const camera = new THREE.PerspectiveCamera(68, 1, 0.04, 70);
+const rig = new THREE.Group();
+rig.add(camera);
+scene.add(rig);
+const pointerRay = new THREE.Raycaster();
+
+function snapshot() {
+    return {x: ((state & 2047) - 640) / 100, z: (((state >>> 11) & 2047) - 512) / 100,
+        seat: (state >>> 22) & 15, turn: (state >>> 26) & 15, low: (state >>> 30) === 1, eye: world.room_eye(state) / 100};
+}
+function seatName(seat) {
+    if (seat >= 13) return seat === 13 ? "West reading mat" : "East reading mat";
+    return "Long Table · cushion " + seat;
+}
+for (let seat = 1; seat <= 14; seat++) seatChoice.add(new Option(seatName(seat), String(seat)));
+
+function drawPlan(s) {
+    const plan = get("plan");
+    const context = plan.getContext("2d");
+    if (!context) return;
+    const w = plan.clientWidth, h = plan.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (plan.width !== Math.round(w * dpr) || plan.height !== Math.round(h * dpr)) {
+        plan.width = Math.round(w * dpr); plan.height = Math.round(h * dpr);
+    }
+    context.setTransform(dpr,0,0,dpr,0,0); context.clearRect(0,0,w,h);
+    const {back,door,halfWidth,deckEnd}=hall;
+    const scale = Math.min(w/(halfWidth*2+1),h/(deckEnd-back+1));
+    context.translate(w/2,(.5-back)*scale); context.scale(scale,scale);
+    context.lineWidth = .12; context.strokeStyle = "#808473";
+    context.strokeRect(-halfWidth,back,halfWidth*2,door-back);
+    context.strokeRect(-4.8,door,9.6,deckEnd-door);
+    context.fillStyle = "#eeeadd"; context.fillRect(-1.8,door-.16,3.6,.32);
+    context.fillStyle = "#aaa48e";
+    context.fillRect(-5.94,back,11.88,.64);
+    context.fillRect(-3.03,-3.65,6.06,.94);
+    context.fillRect(-2.74,tableZ-.615,5.48,1.23);
+    for (const side of [-1,1]) {
+        context.fillRect(side*nookX-.955,nookZ-.725,1.91,1.45);
+        for (const {x,z} of smallTables) context.fillRect(side*x-.785,z-.41,1.57,.82);
+    }
+    context.fillStyle = "#697665";
+    for(let i=0;i<6;i++) for(const z of cushionRows) context.fillRect(-2.60+i*.92,z-.28,.6,.56);
+    context.translate(s.x,s.z); context.rotate(-s.turn*Math.PI/6-dragYaw);
+    context.beginPath(); context.moveTo(0,-.7); context.lineTo(.45,.5); context.lineTo(0,.32); context.lineTo(-.45,.5); context.closePath();
+    context.fillStyle="#b54929"; context.fill();
+}
+function refresh() {
+    dirty = true;
+    const s = snapshot();
+    document.body.dataset.pose = JSON.stringify(s);
+    const name = s.seat ? seatName(s.seat) : s.z >= hall.door ? "Patio entrance" : "Main hall";
+    get("location").textContent = name; get("rise").hidden = !s.seat; get("low").checked = s.low;
+    seatChoice.value = s.seat ? String(s.seat) : "";
+    const place = s.seat > 12 ? "reading" : s.seat ? "table" : s.z >= hall.door ? "patio" : "";
+    document.querySelectorAll(".stop").forEach(b => {
+        b.classList.toggle("current",b.dataset.place === place);
+        b.setAttribute("aria-pressed", String(b.dataset.place === place));
+    });
+    if (!renderer?.xr.isPresenting) {
+        rig.position.set(s.x, 0, s.z); rig.rotation.set(0,s.turn*Math.PI/6+dragYaw,0);
+        camera.position.set(0,s.eye,0); camera.rotation.set(pitch,0,0,"YXZ");
+    }
+    drawPlan(s);
+}
+function dispatch(op,a=0,b=0) {
+    if (!world || ![op,a,b].every(i=>Number.isInteger(i) && i>=-2147483648 && i<=2147483647)) return false;
+    const next = world.room_next(state,op,a,b);
+    if (next < 0) return false;
+    const changed = next !== state;
+    state = next;
+    if (op !== 1) { remainderX=0; remainderZ=0; }
+    if (op === 0 || op === 3) {dragYaw=0; pitch=op===3 ? -.14 : -.10;}
+    if (changed || op===0 || op===3) refresh();
+    return changed;
+}
+function visit(op,a=0,b=0) {
+    stopWalking();
+    dispatch(op,a,b);
+    if(world) announce(get("location").textContent + (snapshot().seat ? " · seated." : " · standing."));
+}
+function moveLocal(side, forward, metres) {
+    if (!world) return;
+    const yaw = snapshot().turn*Math.PI/6 + dragYaw;
+    remainderX += 100*metres*(side*Math.cos(yaw)-forward*Math.sin(yaw));
+    remainderZ += 100*metres*(-side*Math.sin(yaw)-forward*Math.cos(yaw));
+    const x = Math.trunc(remainderX), z = Math.trunc(remainderZ);
+    remainderX -= x; remainderZ -= z;
+    if (x || z) dispatch(1,x,z);
+}
+function stopWalking() {
+    keys.clear();
+    walkDeadline=0;
+    remainderX=remainderZ=0;
+}
+function walk(time) {
+    const dt = Math.min(.075,Math.max(0,(time-lastTime)/1000)); lastTime=time;
+    if(!keys.size) return;
+    if(performance.now()>=walkDeadline || document.activeElement!==view || document.hidden){
+        stopWalking();
+        return;
+    }
+    const active = (...codes)=>codes.some(k=>keys.has(k))?1:0;
+    const forward=active("KeyW","ArrowUp")-active("KeyS","ArrowDown");
+    const side=active("KeyD","ArrowRight")-active("KeyA","ArrowLeft");
+    const length=Math.hypot(side,forward);
+    if(length) moveLocal(side/length,forward/length,dt*1.45);
+}
+function resize() {
+    dirty = true;
+    if(renderer && !renderer.xr.isPresenting) {
+        renderer.setPixelRatio(Math.min(Number(get("quality").value), devicePixelRatio || 1));
+        renderer.setSize(viewport.clientWidth, viewport.clientHeight, false);
+        camera.aspect=viewport.clientWidth/viewport.clientHeight;
+        camera.updateProjectionMatrix();
+    }
+    if(world) drawPlan(snapshot());
+}
+get("focus-room").onclick=async()=>{
+    const expand=!document.body.classList.contains("room-full");
+    document.body.classList.toggle("room-full",expand);
+    get("focus-room").textContent=expand?"Restore view":"Expand";
+    get("focus-room").setAttribute("aria-pressed",String(expand));
+    try {
+        if(expand&&document.fullscreenEnabled)await document.documentElement.requestFullscreen();
+        else if(!expand&&document.fullscreenElement)await document.exitFullscreen();
+    } catch {} // The CSS view also works when a browser denies native fullscreen.
+    resize();
+};
+document.addEventListener("fullscreenchange",()=>{
+    if(!document.fullscreenElement){
+        document.body.classList.remove("room-full");
+        get("focus-room").textContent="Expand";get("focus-room").setAttribute("aria-pressed","false");
+    }
+    resize();
+});
+get("settings").onclick=()=>{
+    controls.hidden=!controls.hidden; get("settings").setAttribute("aria-expanded",String(!controls.hidden));
+};
+get("low").onchange=e=>dispatch(6,e.target.checked?1:0);
+get("quality").onchange=resize;
+get("left").onclick=()=>dispatch(4,1);
+get("right").onclick=()=>dispatch(4,-1);
+get("forward").onclick=()=>moveLocal(0,1,.15);
+get("rise").onclick=()=>visit(5);
+seatChoice.onchange=()=>{if(seatChoice.value) visit(3,Number(seatChoice.value));};
+document.querySelectorAll(".stop").forEach(b=>b.onclick=()=>{
+    if(b.dataset.place==="patio") visit(0); else visit(3,b.dataset.place==="table"?3:13);
+});
+view.addEventListener("keydown",event=>{
+    const {code,repeat}=event;
+    if(code==="Escape" || event.metaKey || event.altKey || event.ctrlKey || event.isComposing){
+        stopWalking();
+        return;
+    }
+    if(document.hidden || document.activeElement!==view || renderer?.xr.isPresenting) return;
+    if(code==="KeyC"){event.preventDefault();if(!repeat)chat.toggle();return;}
+    if(code==="KeyQ" || code==="KeyE"){
+        event.preventDefault();
+        if(!repeat) dispatch(4,code==="KeyQ"?1:-1);
+        return;
+    }
+    if(!movementKeys.has(code)) return;
+    event.preventDefault();
+    if(repeat && !keys.has(code)) return;
+    keys.add(code);
+    walkDeadline=performance.now()+(repeat?repeatWait:firstRepeatWait);
+});
+window.addEventListener("keyup",event=>{
+    if(!keys.delete(event.code)) return;
+    if(keys.size) walkDeadline=performance.now()+firstRepeatWait;
+    else stopWalking();
+},true);
+view.addEventListener("blur",stopWalking);
+view.addEventListener("contextmenu",stopWalking);
+window.addEventListener("blur",stopWalking);
+window.addEventListener("pagehide",stopWalking);
+document.addEventListener("visibilitychange",stopWalking);
+function pointAt(e) {
+    const rect=view.getBoundingClientRect();
+    pointerRay.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},camera);
+    const hit=pointerRay.intersectObjects(targets,false)[0];
+    if (!hit) return;
+    const id=hit.object.userData.seat ?? hit.object.userData.seats?.[hit.instanceId];
+    if(hit.object.userData.pourTea) pourTea();
+    else if(id) visit(3,id);
+    else if(hit.object.userData.floor){
+        const x=Math.round(hit.point.x*100), z=Math.round(hit.point.z*100);
+        if(world.room_floor(x,z)) visit(2,x,z); else announce("Choose a clear patch of floor.");
+    }
+}
+view.onpointerdown=e=>{
+    if(!world || !renderer || e.button!==0 || !e.isPrimary) return;
+    view.focus({preventScroll:true}); view.setPointerCapture(e.pointerId);
+    activeDrag={x:e.clientX,y:e.clientY,yaw:dragYaw,pitch,moved:false};
+};
+view.onpointermove=e=>{
+    if(!e.isPrimary || !activeDrag) return;
+    const dx=e.clientX-activeDrag.x,dy=e.clientY-activeDrag.y;
+    if(Math.abs(dx)+Math.abs(dy)>5) activeDrag.moved=true;
+    if(activeDrag.moved){
+        dragYaw=activeDrag.yaw-dx*.005; pitch=Math.max(-1.25,Math.min(1.25,activeDrag.pitch-dy*.005));refresh();
+    }
+};
+view.onpointerup=e=>{if(e.isPrimary && activeDrag && !activeDrag.moved)pointAt(e); if(e.isPrimary)activeDrag=null;};
+view.onpointercancel=()=>{activeDrag=null;};
+function visibleError(message) {
+    opening.fail();
+    get("viewport-error").hidden=false; get("viewport-error").textContent=message; announce(message);
+}
+async function start() {
+    const inline=document.getElementById("world-bytes");
+    const bytes=inline ? Uint8Array.from(atob(inline.textContent.trim()),c=>c.charCodeAt(0)) : await (await fetch("./world.wasm")).arrayBuffer();
+    const {instance}=await WebAssembly.instantiate(bytes,{});
+    world=instance.exports;
+    if(world.room_abi(0)!==1)throw new Error("This room needs version 1 of its world module.");
+    state=world.room_next(0,0,0,0);opening.mark("world"); refresh();
+    try {renderer=new THREE.WebGLRenderer({canvas:view,antialias:true,powerPreference:"high-performance"});}
+    catch {document.body.dataset.ready="text"; refresh(); new ResizeObserver(()=>drawPlan(snapshot())).observe(get("plan")); visibleError("3D graphics are unavailable here. The seat selector and floor plan still work.");return;}
+    ({targets}=buildRoom(THREE,scene));
+    teaService=createTeaPour(THREE,scene);
+    opening.mark("geometry");
+    const xrChat=createXRChat(THREE,scene,chat);
+    targets.push(...teaService.targets);
+    indexRoom(targets); pointerRay.firstHitOnly=true;
+    resize(); new ResizeObserver(resize).observe(viewport);
+    renderer.xr.addEventListener("sessionstart",()=>{stopWalking();chat.close();syncMeeting();});
+    renderer.xr.addEventListener("sessionend",()=>{stopWalking();chat.close();syncMeeting();refresh();resize();});
+    const steam=kettleSteam(THREE,scene);
+    const butterfly=createDreamButterfly(THREE,scene);
+    get("pour-tea").disabled=false;
+    get("pour-tea").onclick=pourTea;
+    let lastSteamFrame=-1000;
+    const timing=setupTiming(renderer,get("quality"));
+    renderer.setAnimationLoop((time,frame)=>{
+        if(renderer.xr.isPresenting) xrHost?.frame(time,frame); else walk(time);
+        if(teaService.frame(time)) dirty=true;
+        const mist=!reduceMotion.matches && get("quality").value!=="0.85" && !document.hidden;
+        if(butterfly.frame(time,mist && Math.abs(rig.position.z-tableZ)<5 && Math.abs(rig.position.x)<5))dirty=true;
+        const closeToKettle=rig.position.z<4.5 && Math.abs(rig.position.x)<3.25;
+        if(mist && closeToKettle && time-lastSteamFrame>=1000/20){lastSteamFrame=time;dirty=true;}
+        if(renderer.xr.isPresenting || dirty || timing.active()){
+            steam(time,mist);
+            renderer.render(scene,camera);
+            if(document.body.dataset.artReady==="yes")opening.finish();
+            dirty=false;
+            timing.frame(time);
+        }
+    });
+    document.body.dataset.ready="yes"; announce("Tap a cushion to sit. Drag to look around.");
+    xrHost=await setupXR({THREE,renderer,camera,rig,scene,targets,snapshot,dispatch,button:get("vr"),announce,chat,xrChat,pourTea,
+        floorOK:(x,z)=>world.room_floor(x,z)===1,tier:()=>get("quality").value==="0.85"?"comfort":get("quality").value==="2"?"detail":"balanced"});
+}
+start().catch(error=>visibleError("Room setup needs attention. "+error.message));

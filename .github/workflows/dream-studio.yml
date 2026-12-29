@@ -1,0 +1,56 @@
+name: Dream studio
+on:
+  push:
+    branches: [dream/long-table-studio]
+    paths:
+      - dream/studio/build-request.json
+      - .github/workflows/dream-studio.yml
+permissions:
+  contents: write
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: dream/studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned client dependencies
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --no-audit --no-fund
+          node --test tests/chat-contract.mjs tests/xr-chat.mjs
+      - name: Install the art and QA tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -q blender
+          python3 -m venv "$RUNNER_TEMP/dream-venv"
+          "$RUNNER_TEMP/dream-venv/bin/pip" -q install pillow numpy scipy playwright
+          echo "$RUNNER_TEMP/dream-venv/bin" >> "$GITHUB_PATH"
+      - name: Bake, build and playtest
+        if: hashFiles('dream/studio/tools/studio-build.sh') != ''
+        run: bash tools/studio-build.sh
+      - name: Save authored Blender projects and playtest captures
+        if: hashFiles('dream/studio/build/proof.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dream-Studio-${{ github.run_id }}
+          path: |
+            dream/studio/build/*.blend
+            dream/studio/build/proof.json
+            dream/studio/build/previews
+            dream/studio/Tea-House.html
+          retention-days: 14
+      - name: Preserve the verified shipping bytes in the Dream build branch
+        if: hashFiles('dream/studio/build/proof.json') != ''
+        run: |
+          git config user.name "Dream studio build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "dream/artifacts-${GITHUB_SHA:0:12}"
+          git add -f site package-lock.json build/proof.json build/previews
+          git commit -m "Preserve Dream studio verified assets for ${GITHUB_SHA:0:12}"
+          git push origin "HEAD:refs/heads/dream/artifacts-${GITHUB_SHA:0:12}"
