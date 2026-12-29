@@ -22,5 +22,12 @@ with sync_playwright() as p:
         page.locator('#view').focus();page.keyboard.press('c')
         page.locator('#meeting-window[open]').wait_for(timeout=10000)
         page.locator('#meeting-window [data-action="close"]').click()
+        page.locator('#settings').click()
+        page.locator('#capture').click()
+        page.wait_for_timeout(4200)
+        page.locator('#capture').click()
+        timing=page.locator('#timing-report').evaluate("async a=>await (await fetch(a.href)).json()")
+        assert timing['maxDrawCalls']>0 and timing['maxRenderedTriangles']>0
+        print('Seated public WebGL draw submission',json.dumps({'softwareRenderer':True,'drawCalls':timing['maxDrawCalls'],'renderedTriangles':timing['maxRenderedTriangles']}))
         assert not errors,errors
 print('Public asset hashes, seated view, ready studio and C meeting shortcut checked for '+proof['commit'])
