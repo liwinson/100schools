@@ -1,13 +1,13 @@
 import * as T from 'three';
-import RAPIER from '@dimforge/rapier3d-compat';
 import {tableZ,smallTables,nookX,nookZ} from './layout.js';
 
 let initializing;
 export async function createTeaDynamics(){
+  const {default:RAPIER}=await import('./studio-rapier.js');
   await (initializing??=RAPIER.init());
   const world=new RAPIER.World({x:0,y:-9.81,z:0});
   const dt=1/90;world.timestep=dt;
-  const articles=[], holds=new Map(),v=new T.Vector3(),q=new T.Quaternion();
+  const articles=[], holds=new Map();
   function box(x,y,z,hx,hy,hz){world.createCollider(RAPIER.ColliderDesc.cuboid(hx,hy,hz).setTranslation(x,y,z).setFriction(.62));}
   box(0,-.061,1.2,6.65,.060,8.55);box(0,.395,tableZ,2.74,.040,.615);
   box(0,.879,-3.18,3.03,.043,.47);box(0,1.05,-5.55,6.58,1.05,.22);

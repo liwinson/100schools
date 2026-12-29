@@ -3,14 +3,15 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
-await build({absWorkingDir:process.cwd(),entryPoints:['app.js'],outfile:'site/app.js',bundle:true,format:'iife',target:'es2020',minify:true,legalComments:'inline'});
+await build({entryPoints:['studio-rapier.js'],outfile:'site/studio-rapier.js',bundle:true,format:'esm',target:'es2020',minify:true,legalComments:'inline'});
+await build({external:['./studio-rapier.js'],absWorkingDir:process.cwd(),entryPoints:['app.js'],outfile:'site/app.js',bundle:true,format:'iife',target:'es2020',minify:true,legalComments:'inline'});
 // Embed the same compiled module and renderer for an offline, double-clickable edition.
 const [sourceHTML, css, js, wasm] = await Promise.all([readFile('site/index.html','utf8'),readFile('site/room.css','utf8'),readFile('site/app.js','utf8'),readFile('site/world.wasm')]);
 const html=sourceHTML.replace(/(\.\/app\.js|\.\/room\.css)\?v=[a-f0-9]+/g,'$1');
 const version=data=>createHash('sha256').update(data).digest('hex').slice(0,12);
 await writeFile('site/index.html', html.replace('./app.js"', './app.js?v='+version(js)+'"').replace('./room.css"', './room.css?v='+version(css)+'"'));
 let embedded = js;
-for (const [name, type] of [['textiles-and-walnut-23f333e17a74.webp','image/webp'],['rain-lake.webp','image/webp'],['rain-materials.webp','image/webp'],['lotus-lacquer.webp','image/webp'],['caddy-labels.webp','image/webp'],['studio-light.webp','image/webp'],['studio-table.webp','image/webp'],['studio-counter.webp','image/webp'],['studio-finishes.webp','image/webp'],['tea-service.glb','model/gltf-binary'],['studio-uv.gz','application/octet-stream']]) {
+for (const [name, type] of [['textiles-and-walnut-23f333e17a74.webp','image/webp'],['rain-lake.webp','image/webp'],['rain-materials.webp','image/webp'],['lotus-lacquer.webp','image/webp'],['caddy-labels.webp','image/webp'],['studio-light.webp','image/webp'],['studio-table.webp','image/webp'],['studio-counter.webp','image/webp'],['studio-finishes.webp','image/webp'],['tea-service.glb','model/gltf-binary'],['studio-uv.gz','application/octet-stream'],['studio-rapier.js','text/javascript']]) {
     const image = await readFile('site/'+name);
     embedded = embedded.replaceAll('./'+name, 'data:'+type+';base64,'+image.toString('base64'));
 }

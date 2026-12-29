@@ -5,7 +5,7 @@ export function createXRQuality(xr,tier,update=()=>{}){
   const state={tier,bufferScale:maxScale,level:0,viewportScale:null,foveation:null,refreshHz:null,adaptiveViewport:false};
   function apply(views){
     const requested=Math.max(.65,1-level*.10);
-    xr.setFoveation?.(Math.min(1,base+.15*level));state.foveation=xr.getFoveation?.()??null;
+    if(applied!==level)xr.setFoveation?.(Math.min(1,base+.15*level));state.foveation=xr.getFoveation?.()??null;
     let available=false;
     for(const v of views||[]){if(typeof v.requestViewportScale!=='function'||v.recommendedViewportScale===null)continue;
       try{v.requestViewportScale(requested);available=true;}catch{}}

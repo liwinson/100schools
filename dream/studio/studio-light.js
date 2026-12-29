@@ -65,8 +65,24 @@ async function loadUV(scene){
     const g=mesh?.geometry;
     if(!g||g.attributes.position.count!==entry.vertices||(g.index?.count??g.attributes.position.count)!==entry.corners)
       throw Error('Stale lighting topology at '+entry.name);
-    const geo=g.index?g.toNonIndexed():g.clone();
-    geo.setAttribute('studioUV',new T.Uint16BufferAttribute(uv.subarray(entry.offset,entry.offset+entry.corners*2),2,true));
+    // Split only actual UV seams. Shared original vertices still get GPU reuse.
+    const lookup=new Map(), originals=[], coords=[], indices=new Uint32Array(entry.corners);
+    for(let i=0;i<entry.corners;i++){
+      const index=g.index?g.index.getX(i):i, at=entry.offset+i*2, u=uv[at],v=uv[at+1];
+      const key=index*4294967296+u*65536+v;let id=lookup.get(key);
+      if(id===undefined){id=originals.length;lookup.set(key,id);originals.push(index);coords.push(u,v);}
+      indices[i]=id;
+    }
+    const geo=new T.BufferGeometry();
+    for(const [key,attr] of Object.entries(g.attributes)){
+      const data=new attr.array.constructor(originals.length*attr.itemSize);
+      for(let i=0;i<originals.length;i++){const off=originals[i]*attr.itemSize;
+        for(let j=0;j<attr.itemSize;j++)data[i*attr.itemSize+j]=attr.array[off+j];}
+      geo.setAttribute(key,new T.BufferAttribute(data,attr.itemSize,attr.normalized));
+    }
+    geo.setIndex(new T.BufferAttribute(originals.length<=65535?Uint16Array.from(indices):indices,1));
+    geo.setAttribute('studioUV',new T.Uint16BufferAttribute(coords,2,true));
+    for(const g0 of g.groups)geo.addGroup(g0.start,g0.count,g0.materialIndex);
     prepared.push([mesh,geo]);
   }
   return prepared;

@@ -227,7 +227,7 @@ window.addEventListener("blur",stopWalking);
 window.addEventListener("pagehide",stopWalking);
 document.addEventListener("visibilitychange",stopWalking);
 const desktopKey='desktop';
-function releaseGrip(toss=true){studio?.end(desktopKey,toss);if(!toss)studio?.releaseAll();desktopHold=null;activeDrag=null;}
+function releaseGrip(toss=true){document.body.dataset.hand="free";studio?.end(desktopKey,toss);if(!toss)studio?.releaseAll();desktopHold=null;activeDrag=null;}
 window.addEventListener('blur',()=>releaseGrip(false));document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseGrip(false);});
 function handRay(e){
   const rect=view.getBoundingClientRect();
@@ -264,6 +264,7 @@ view.onpointerdown=e=>{
     if(studio&&!chat.state.open){
       const ray=handRay(e),hit=pointerRay.intersectObjects(targets,false)[0];
       if(hit && hit.distance<3.5 && studio.begin(desktopKey,hit,hit.point,camera.getWorldQuaternion(new THREE.Quaternion()),performance.now())){
+        document.body.dataset.hand='holding';
         desktopHold={depth:hit.distance,lift:0,originX:e.clientX,x:e.clientX,y:e.clientY}; dirty=true;return;
       }
     }
