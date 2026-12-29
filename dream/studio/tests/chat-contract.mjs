@@ -161,6 +161,10 @@ test('meeting file index, bytes and voice upload use a scoped bearer and reject 
      {id:'drawing',mime:'image/webp',size:3,name:'Drawing',url:'https://untrusted.example/x'},
      {id:'script',mime:'text/html',size:3,name:'Executable'}]});
    if(url.endsWith('/files/drawing'))return new Response('raw',{headers:{'content-type':'image/webp'}});
+   if(url.endsWith('/files/md')||url.endsWith('/files/txt')||url.endsWith('/files/html')){
+     return new Response('**Tea**',{headers:{'content-type':'application/octet-stream',
+       'content-disposition':"attachment; filename*=UTF-8''Tea%20notes."+url.split('/').at(-1)}});
+   }
    if(url.endsWith('/files/script'))return new Response('bad',{headers:{'content-type':'text/html'}});
    assert.equal(url,tea+'/api/v1/meetings/hall/messages');
    assert.equal(init.method,'POST');assert.equal(init.headers.get('Idempotency-Key'),'synthetic-clip-1234');
@@ -183,6 +187,11 @@ test('meeting file index, bytes and voice upload use a scoped bearer and reject 
    Origin:dream,Authorization:'Bearer '+key,'Content-Type':'audio/wav','Content-Length':String(note.size),'Idempotency-Key':'synthetic-clip-1234'},body:note}),upstream);
  assert.equal(post.status,200);
  assert.equal(seen.length,4);
+ for(const [id,type] of [['md','text/markdown'],['txt','text/plain'],['html',null]]){
+   const doc=await request('files',{fileId:id});
+   if(!type)assert.equal(doc.status,415);
+   else{assert.equal(doc.headers.get('content-type'),type);assert.equal(await doc.text(),'**Tea**');}
+ }
 });
 test('native keyboard preserves previous dictation, dismissal never sends or closes, and stale text cannot leak',()=>{
  const model=createChatModel({online:true,fetcher:()=>assert.fail(),schedule:()=>1,unschedule(){}});
@@ -200,4 +209,25 @@ test('Markdown wraps long lines and treats markup as text',()=>{
  const pages=paginate('# First\n'+('大'.repeat(50)+'\n').repeat(5)+'<img src=x>',true,s=>s.length,14);
  assert.equal(pages[0][0].style,'heading');assert.equal(pages[0][0].text,'First');
  assert.equal(pages.flat().at(-1).text,'<img src=x>');assert.equal(pages.length,3);
+});
+
+test('a stale file fetch cannot restore another table’s preview after close',async t=>{
+ const {createGallery}=await import('../projection.js');
+ const saved=Object.getOwnPropertyDescriptor(globalThis,'document');
+ const ctx={createLinearGradient:()=>({addColorStop(){}}),fillRect(){},strokeRect(){},fillText(){},measureText:()=>({width:1})};
+ Object.defineProperty(globalThis,'document',{value:{createElement:()=>({getContext:()=>ctx})},configurable:true});
+ t.after(()=>saved?Object.defineProperty(globalThis,'document',saved):delete globalThis.document);
+ let notify,resolve,indexCalls=0;
+ const room={id:'room'};
+ const state={open:true,stage:'chat',room,entries:[],readStamp:1,presented:null};
+ const model={state,touch(){notify(state);},listen(f){notify=f;},files(id){
+   if(!id){indexCalls++;return Promise.resolve({files:[{id:'notes',name:'Tea',mime:'text/plain',size:3}]});}
+   return new Promise(done=>resolve=done);
+ }};
+ const g=createGallery(model,{});
+ await notify(state);assert.equal(g.current.id,'notes');
+ state.open=false;await notify(state);
+ resolve(new Blob(['tea'],{type:'text/plain'}));
+ await new Promise(done=>setImmediate(done));
+ assert.equal(g.current,null);assert.equal(g.pages.length,0);assert.equal(indexCalls,1);
 });

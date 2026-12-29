@@ -28,10 +28,14 @@ export function createXRChat(THREE, scene, model, tools = {}) {
   let hits = [], cachedRows = [], revision = -1, dirty = true;
   let stage = '', roomId = '', page = 0, endLine = null;
   let filePage = 0, browse = '', aside = false, relocated = false;
-  const center = new THREE.Vector3(), facing = new THREE.Vector3(), origin = new THREE.Vector3();
+  const facing = new THREE.Vector3(), origin = new THREE.Vector3();
   function reposition(){
     direction.copy(facing);
-    if(aside)direction.applyAxisAngle(new THREE.Vector3(0,1,0),Math.PI*.265);
+    if(aside){
+      // Shift away from the bearing of the tea medallion, from either end of the table.
+      const side=facing.x*(-4.965-origin.z)+facing.z*origin.x;
+      direction.applyAxisAngle(new THREE.Vector3(0,1,0),side<0?-Math.PI*.28:Math.PI*.28);
+    }
     position.copy(origin).addScaledVector(direction,1.04);position.y -= .055;
     mesh.position.copy(scene.worldToLocal(position));mesh.lookAt(origin);mesh.updateMatrixWorld();
     relocated = aside;

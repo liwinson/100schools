@@ -94,7 +94,13 @@ export async function handleChat(request,fetchTea=fetch){
   const r=await fetchTea(ROOT+p.path,{method:p.form?'POST':'GET',headers:h,body:p.form,redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15000)});
   if(!r.ok){await r.body?.cancel();const code=Object.hasOwn(reasons,r.status)?r.status:502;throw new Refusal(code,reasons[code]||'The Tea House is unreachable.');}
   if(p.action==='file'){
-    const mime=(r.headers.get('content-type')||'').split(';')[0].trim();
+    let mime=(r.headers.get('content-type')||'').split(';')[0].trim();
+    // Tea House intentionally serves text as an attachment. Accept only its
+    // own encoded .txt / .md filename and keep the bytes inert in the client.
+    if(mime==='application/octet-stream'){
+      const match=/^attachment;\s*filename\*=UTF-8''[^;]*\.(md|txt)$/i.exec(r.headers.get('Content-Disposition')||'');
+      if(match)mime=match[1].toLowerCase()==='md'?'text/markdown':'text/plain';
+    }
     if(!mediaType.test(mime)){await r.body?.cancel();throw new Refusal(415,'Unsupported attachment.');}
     return new Response(r.body,{headers:{...headers,'Content-Type':mime,'Content-Security-Policy':"default-src 'none'; sandbox",'Cross-Origin-Resource-Policy':'same-origin'}});
   }

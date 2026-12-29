@@ -52,6 +52,7 @@ export function bindMeetingWindow(model,isImmersive,{gallery,voice}){
     if(!visible){
       if(dialog.open)dialog.close();
       code.value='';draft.value='';transcript.replaceChildren();tables.replaceChildren();
+      if(oldFiles){oldFiles=null;chooser.replaceChildren();get('wall-name').textContent='';}
       lastEntries=lastRooms=lastMember=stage=null;
       return;
     }
@@ -62,7 +63,7 @@ export function bindMeetingWindow(model,isImmersive,{gallery,voice}){
     get('meeting-title').textContent=connecting?'Connect to Tea House':reading?s.room.title:'Meetings';
     get('meeting-identity').textContent=s.member?s.member.name:'Tea House · guest';
     get('meeting-rooms').hidden=!rooms;get('meeting-connect').hidden=!connecting;
-    get('meeting-chat').hidden=!reading;get('meeting-compose').hidden=!s.member;
+    get('meeting-chat').hidden=!reading;
     get('meeting-status').textContent=s.status;
     const idle=voice.phase==='idle',ready=voice.phase==='ready';
     get('meeting-compose').hidden=!s.member||!idle;

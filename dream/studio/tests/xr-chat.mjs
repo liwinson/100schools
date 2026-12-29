@@ -11,7 +11,7 @@ function setGlobal(t, name, value) {
   t.after(() => original ? Object.defineProperty(globalThis, name, original) : delete globalThis[name]);
 }
 
-function panelFixture(t) {
+function panelFixture(t,tools={}) {
   const text = [], posted = [];
   setGlobal(t, 'document', { createElement: () => ({ getContext: () => ({
     measureText: str => ({ width: str.length * 11 }), fillText: str => text.push(str), fillRect() {}, strokeRect() {}
@@ -32,7 +32,7 @@ function panelFixture(t) {
       return Response.json({ messages });
     }
   });
-  const scene = new THREE.Scene(), panel = createXRChat(THREE, scene, model);
+  const scene = new THREE.Scene(), panel = createXRChat(THREE, scene, model,tools);
   const eye = new THREE.Vector3(0, 1.6, 0), forward = new THREE.Vector3(0, 0, -1);
   const tap = (x, y) => panel.activate(new THREE.Vector2(x / 1024, 1 - y / 720));
   const redraw = () => panel.update(eye, forward);
@@ -63,6 +63,22 @@ test('guest and member controls, masked passcode, stationary panel and revision-
   assert(tap(925, 41)); assert.equal(panel.mesh.visible, false);
 });
 
+test('seated user can project a file and stay in the meeting, dock chat and open the OS input', async t=>{
+  const opened=[], projected=[], files=[{id:'drawing',name:'Lake',mime:'image/png'},{id:'notes',name:'Tea',mime:'text/markdown'}];
+  const {model,panel,tap,redraw,settled,posted}=panelFixture(t,{
+    input:{supported:()=>true,open(){opened.push('keyboard');return true;},release(){}},
+    gallery:{files,select:f=>projected.push(f.id)},
+    voice:{phase:'idle',record:()=>opened.push('mic')}
+  });
+  model.toggle();await settled();await model.connect('q');await model.selectRoom('table0');
+  model.setDraft('Unsent thought');redraw();const initial=panel.mesh.position.clone();
+  assert(tap(900,260));assert(tap(240,195));assert.deepEqual(projected,['notes']);
+  assert.equal(model.state.draft,'Unsent thought');assert.equal(model.state.open,true);
+  assert(tap(915,325));assert(!panel.mesh.position.equals(initial));
+  assert(tap(915,325));assert(panel.mesh.position.equals(initial));
+  assert(tap(411,655));assert(tap(930,420));assert.deepEqual(opened,['keyboard','mic']);
+  assert.deepEqual(posted,['present']);
+});
 test('controller rays reach the modal overlay from a rotated seat and movement resumes after close', async t => {
   const { scene, panel, model } = panelFixture(t);
   const rig = new THREE.Group(), camera = new THREE.PerspectiveCamera();
@@ -82,7 +98,10 @@ test('controller rays reach the modal overlay from a rotated seat and movement r
   const renderer = { xr: { setFramebufferScaleFactor() {}, setReferenceSpaceType() {}, setSession: async () => {},
     getReferenceSpace: () => space, getBaseLayer: () => null, getFoveation: () => .8 } };
   const roomActions = [];
-  const host = await setupXR({ THREE, scene, rig, camera, renderer, button, chat: model, xrChat: panel,
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
+  screen.visible=false;scene.add(screen);
+  const scroll={mesh:screen,activate:()=>roomActions.push('scroll')};
+  const host = await setupXR({ THREE, scene, rig, camera, renderer, button, chat: model, xrChat: panel, scroll,
     targets: [furniture], snapshot: () => ({ x: 2, z: 2.5, turn: 0, eye: 1.6, seat: 1 }),
     dispatch: (...args) => roomActions.push(args), pourTea: () => roomActions.push('pour') });
   button.dispatchEvent(new Event('click')); await new Promise(resolve => setImmediate(resolve));
@@ -100,8 +119,16 @@ test('controller rays reach the modal overlay from a rotated seat and movement r
   const rowPoint = new THREE.Vector3(0, (.5 - 142 / 720) * panel.mesh.geometry.parameters.height, 0);
   const target = rig.worldToLocal(panel.mesh.localToWorld(rowPoint));
   controller.setFromUnitVectors(new THREE.Vector3(0, 0, -1), target.sub(origin).normalize());
+  // A wall closer than the always-on-top chat must not swallow its trigger.
+  screen.position.copy(rig.localToWorld(origin.clone())).lerp(panel.mesh.position,.6);
+  screen.quaternion.copy(panel.mesh.quaternion);screen.visible=true;screen.updateMatrixWorld();
   select(); await new Promise(resolve => setImmediate(resolve));
   assert.equal(model.state.room.id, 'table0');
+  const saved=controller.clone();
+  const outsidePoint=rig.worldToLocal(panel.mesh.localToWorld(new THREE.Vector3(.85,0,0)));
+  controller.setFromUnitVectors(new THREE.Vector3(0,0,-1),outsidePoint.sub(origin).normalize());
+  select();assert.deepEqual(roomActions,['scroll']);roomActions.length=0;
+  screen.visible=false;controller.copy(saved);
   session.dispatchEvent(new Event('squeeze')); inputs[0].gamepad.axes[2] = 1; advance();
   assert.deepEqual(roomActions, []);
   press(1, 4, true); advance(); assert.equal(panel.mesh.visible, false); // Second hand, first still held.

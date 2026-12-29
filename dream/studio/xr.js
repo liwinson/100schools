@@ -58,7 +58,7 @@ export async function setupXR({
     const modal = !!(xrChat && chat?.state.open)
     if (modal) {
       if (xrChat.mesh.visible) ray.intersectObject(xrChat.mesh, false, hits)
-      if (scroll?.mesh.visible) ray.intersectObject(scroll.mesh, false, hits)
+      if (!hits.length && scroll?.mesh.visible) ray.intersectObject(scroll.mesh, false, hits)
     } else ray.intersectObjects(targets, false, hits)
     const hit = hits.find(h => h.object.visible)
     const tag = hit?.object.userData
