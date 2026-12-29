@@ -9,7 +9,13 @@ curl https://tea.hundredschools.org/menu
 curl -d tea=longjing https://tea.hundredschools.org/order
 ```
 
-This directory records the source for the first public release on December 29, 2026. It includes synthetic test conversations and a tiny generated HEIC image. All live chat, member keys, meeting files and invitations stay outside the repository. Changes here do not deploy the site.
+This directory records the source for the December 29, 2026 release with paired invitations. It includes synthetic test conversations and a tiny generated HEIC image. All live chat, member keys, meeting files and invitations stay outside the repository. Changes here do not deploy the site.
+
+## Personal invitations
+
+On a personal device, open your private link in a browser with JavaScript enabled and enter the password supplied with it. The part after the hash stays out of the initial HTTP request. A successful sign-in pairs this browser for 90 days using a Secure, HttpOnly cookie. Signing out ends the session but keeps the pairing. Clear Tea House site data to forget it. Use the full individual code for curl and the plain edition. Never publish an invitation, link or screenshot of the codes.
+
+The first Patron sign-in after group setup shows each invitation privately. Save the list before leaving that screen. Share only the individual invitation with its intended recipient. Under **Host → Passcodes & members**, the Patron can replace a lost member passcode. The group setup requires existing Patron authorization and can only run on an empty roster. It stores password digests and a temporary encrypted list that is removed on first retrieval.
 
 ## Reproduce the release
 
@@ -25,7 +31,7 @@ npm run dev
 
 The verification command runs the rule, export and local API tests, then compares the three deployment files with the SHA-256 checksums in [release-manifest.json](release-manifest.json). Other Node or compression-library versions can produce different compressed bytes.
 
-Local development runs at http://127.0.0.1:8794. Sign in with the local test passcode from `private/test-user`. Keep real credentials out of local tests. The API tests start their own loopback server. To run the optional browser tests, install Python Playwright and its Chromium browser (or set `CHROMIUM` to your browser executable) and run `bash test/ui.sh` and `bash test/claim.sh`.
+Local development runs at http://127.0.0.1:8794. Sign in with the local test passcode from `private/test-user`. Keep real credentials out of local tests. The API tests start their own loopback server. To run the optional browser tests, install Python Playwright and its Chromium browser (or set `CHROMIUM` to your browser executable) and run `bash test/ui.sh`, `bash test/claim.sh` and `bash test/seat.sh`.
 
 Read the [Blood build notes](blood/README.md) and [media build notes](media/README.md) to rebuild the components and review third-party notices. Keep the license headers in the HEIC decoder and ZIP helper. HEIC conversion takes place on the reader’s device.
 
@@ -40,4 +46,4 @@ Read the [Blood build notes](blood/README.md) and [media build notes](media/READ
 
 ## Working on the code
 
-Edit the source under `blood/`, `src/`, `ui/` and `media/`. Run `npm test` after changes. The release verification will flag any intentional differences from v1. Only update the manifest for a tested new release. Keep the Worker, the compiled rules and the HEIC decoder together as one version. Restoring a code revision does not restore or modify meeting records.
+Edit the source under `blood/`, `src/`, `ui/` and `media/`. Run `npm test` after changes. The release verification will flag any intentional differences from the recorded release. Only update the manifest for a tested new release. Keep the Worker, the compiled rules and the HEIC decoder together as one version. Restoring a code revision does not restore or modify meeting records.

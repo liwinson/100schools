@@ -11,6 +11,47 @@ export const client=String.raw`(function enhance(){
   toast.textContent=t;toast.hidden=false
   clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,6500)
  }
+ function seatLink(){
+  const pairing=/^#seat=([A-Za-z0-9_-]{22})$/.exec(location.hash)?.[1]
+  const login=one('form.login')
+  if(!pairing||!login)return
+  let hidden=one('input[name=seat]',login)
+  if(!hidden){
+   hidden=document.createElement('input')
+   hidden.type='hidden';hidden.name='seat';login.append(hidden)
+   const note=document.createElement('p')
+   note.textContent=l('Private sign-in. Enter your matching passcode. This browser remembers your link for 90 days, even after sign-out. Use a personal device.','私邀已至，請輸其符。此器雖辭館，猶記其址九十日，宜自用。')
+   login.before(note)
+  }
+  hidden.value=pairing
+  one('input[type=password]',login).focus({preventScroll:true})
+  login.scrollIntoView({block:'center'})
+ }
+ window.addEventListener('hashchange',seatLink)
+ seatLink()
+ const sheet=one('#welcome-cards')
+ if(sheet){
+  const invite=row=>one('h3',row).textContent+'\n'+one('.pair span',row).textContent+'\n'+one('.pair strong',row).textContent+'\n'+l('Full passcode for curl or plain text','全符')+' · '+one('code',row).textContent
+  const rows=all('article.invite',sheet)
+  const save=one('#save-seats')
+  save.hidden=false
+  save.onclick=()=>{
+   const url=URL.createObjectURL(new Blob([rows.map(invite).join('\n\n')+'\n'],{type:'text/plain;charset=utf-8'}))
+   const a=document.createElement('a')
+   a.href=url;a.download='Tea-House-private-invitations.txt';document.body.append(a);a.click();a.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),60000)
+  }
+  for(const row of rows){
+   const button=one('.copy-invite',row)
+   if(navigator.clipboard?.writeText)button.hidden=false
+   button.onclick=async()=>{
+    try{await navigator.clipboard.writeText(invite(row));say(l('One invitation copied.','已鈔一書。'))}
+    catch{say(l('Select and copy this invitation manually.','請自鈔之。'))}
+   }
+  }
+  window.addEventListener('pagehide',()=>sheet.remove())
+  window.addEventListener('pageshow',ev=>{if(ev.persisted)location.replace('/manage')})
+ }
  const cat=one('#cat-button')
  if(cat){
   cat.hidden=false

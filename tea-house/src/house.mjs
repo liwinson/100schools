@@ -1,3 +1,4 @@
+import {group,openCards,paired} from './seats.mjs'
 import {DurableObject} from 'cloudflare:workers'
 import {Problem,check,id,secret,sha,clean,line,positive,json,cookies,setCookie,baseTeas,slotNames,initialChannels,TZ,hasRole,now,asFile,mimes,ext,fileTitle,isSafe,indexName,within,queryCookie,header,harden} from './common.mjs'
 import {setup} from './schema.mjs'
@@ -117,13 +118,19 @@ export class TeaHouse extends DurableObject {
   const row=this.one('SELECT uid FROM sessions WHERE digest=? AND expires>?',digest,now())
   return row?this.member(row.uid):null
  }
- async login(f,ip){
+ async login(f,ip,savedSeat){
   this.limit('entry:'+ip,15,60000)
-  const code=line(f.code,160)
+  const typed=line(f.code,160)
+  const pairing=f.seat||savedSeat
+  const code=typed.endsWith('!')&&paired(pairing)?typed+pairing:typed
   check(code.length>=8,401,'Please check your invitation code.')
   const [digest,newCode,session]=[await sha(code),secret(),secret()]
   const [newDigest,sd,csrf]=await Promise.all([sha(newCode),sha(session),sha('form:'+session)])
   const expires=now()+30*86400000
+  const first=this.user(digest,true)
+  const packet=first?.id==='patron'?this.one("SELECT v FROM meta WHERE k='welcome'")?.v:null
+  const opened=packet?await openCards(code,packet):[]
+  const verified=await Promise.all(opened.map(async x=>({...x,digest:await sha(x.code)})))
   return this.tx(()=>{
    let issued=''
    if(!this.one("SELECT id FROM members WHERE id='patron'")&&this.env.FIRST_DIGEST&&digest===this.env.FIRST_DIGEST){
@@ -134,7 +141,12 @@ export class TeaHouse extends DurableObject {
    check(u,401,'That code is invalid or expired.')
    this.exec('INSERT INTO sessions VALUES(?,?,?)',sd,u.id,expires)
    this.exec('DELETE FROM sessions WHERE digest IN (SELECT digest FROM sessions WHERE uid=? ORDER BY expires DESC LIMIT -1 OFFSET 12)',u.id)
-   return {u,issued,session,csrf}
+   let cards=[]
+   if(u.id==='patron'&&packet&&this.one("SELECT v FROM meta WHERE k='welcome'")?.v===packet){
+    cards=verified.filter(c=>this.one('SELECT 1 FROM members WHERE id=? AND digest=? AND active=1',c.id,c.digest)).map(({name,code})=>({name,code}))
+    this.exec("DELETE FROM meta WHERE k='welcome'")
+   }
+   return {u,issued,session,csrf,cards,seat:paired(f.seat)&&typed.endsWith('!')?f.seat:null}
   })
  }
  teas(lang='en'){
@@ -301,6 +313,24 @@ export class TeaHouse extends DurableObject {
   check(u,401,'Please sign in first.')
   const admin=hasRole(u)===3
   this.limit('post:'+u.id,90,60000)
+  if(action==='seatGroup'){
+   check(admin&&api&&u.id==='patron',403)
+   const empty=()=>check(!this.one("SELECT 1 FROM members WHERE id!='patron' LIMIT 1"),409,'Seats already issued.')
+   empty()
+   const batch=await group(f)
+   this.tx(()=>{
+    check(this.user(digest,true)?.id==='patron',401)
+    empty()
+    for(const seat of batch.seats){
+     this.exec('INSERT INTO members(id,name,norm,role,digest,created) VALUES(?,?,?,?,?,?)',seat.id,seat.name,indexName(seat.name),seat.role,seat.digest,now())
+    }
+    this.exec("INSERT INTO meta(k,v) VALUES('welcome',?)",batch.packet)
+    this.exec("UPDATE members SET digest=? WHERE id='patron'",batch.digest)
+    this.exec("DELETE FROM sessions WHERE uid='patron'")
+   })
+   try{this.notify()}catch{}
+   return {welcome:batch.welcome,count:batch.seats.length}
+  }
   if(['member','rotate','revoke','channel','rename','archive','addtea'].includes(action)){
    check(admin,403,'For the Patron only.')
    if(action==='addtea'||action==='channel'||action==='rename'){
@@ -333,6 +363,7 @@ export class TeaHouse extends DurableObject {
    check(target.id!==u.id||action==='rotate',403,'The Patron cannot be revoked.')
    this.tx(()=>{
     this.exec('UPDATE members SET active=?,digest=? WHERE id=?',action==='rotate'?1:0,action==='rotate'?hash:null,target.id)
+    if(target.id==='patron')this.exec("DELETE FROM meta WHERE k='welcome'")
     if(target.id!==u.id||api)this.exec('DELETE FROM sessions WHERE uid=?',target.id)
     else this.exec('DELETE FROM sessions WHERE uid=? AND digest!=?',target.id,digest)
    })
@@ -449,8 +480,9 @@ export class TeaHouse extends DurableObject {
   if(action==='archive-data')return json(data)
   return await exportMeeting(data,k,key=>this.filesFor(mid).get(key))
  }
- page(path,q,u,csrf,cup,notice='',issued='',status=200){
+ page(path,q,u,csrf,cup,notice='',issued='',status=200,cards=[]){
   const view=this.state(path,q,u,csrf,cup,notice,issued)
+  if(u?.id==='patron'&&path==='/manage')view.cards=cards
   const page=render(view).replace('</head>','<link rel="icon" href="/favicon.svg"></head>')
   return html(view.plain?page:page.replace('</head>','<script defer src="/zip-client.js"></script></head>'),status)
  }
@@ -500,12 +532,14 @@ export class TeaHouse extends DurableObject {
     if(u)check(f.csrf===csrf||req.headers.get('X-Tea-CSRF')===csrf,403,'Please reload this page to refresh your session.')
     else check(action==='login'||action==='tea',401,'Please sign in.')
    }
-   let out={},cookie=null
+   let out={},cookie=null,pairCookie=null
    if(action==='login'){
-    const logged=await this.login(f,ip)
+    const logged=await this.login(f,ip,cookies(req)['__Host-seat'])
     u=logged.u;csrf=logged.csrf
     cookie=setCookie('__Host-tea',logged.session)
     out={secret:logged.issued||undefined}
+    if(logged.cards.length)out.cards=logged.cards
+    if(logged.seat)pairCookie=setCookie('__Host-seat',logged.seat,90*86400)
     if(cup&&this.teas().find(t=>t.id===cup)&&!u.tea){const t=await this.change('tea',{tea:cup},[],u);u.tea=t.tea.name}
    }else if(action==='logout'){
     this.exec('DELETE FROM sessions WHERE digest=?',digest)
@@ -528,9 +562,10 @@ export class TeaHouse extends DurableObject {
     res=header(200,'text/plain; charset=utf-8',deco+out.message+'\n'+info)
    }
    else if(wantsJSON)res=json({ok:true,...out})
-   else if(out.secret)res=this.page('/manage',query,u,csrf,cup,'',out.secret)
+   else if(out.secret||out.cards)res=this.page('/manage',query,u,csrf,cup,'',out.secret||'',200,out.cards)
    else res=redirect(back+(query.size?'?'+query:'')+(action==='message'?'#bottom':''))
    if(cookie)res.headers.append('Set-Cookie',cookie)
+   if(pairCookie)res.headers.append('Set-Cookie',pairCookie)
    if(action==='logout')res.headers.append('Set-Cookie',setCookie('__Host-cup','',0))
    return harden(res)
   }catch(exc){

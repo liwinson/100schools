@@ -71,7 +71,7 @@ details+details{border-top:1px solid var(--rule)}
 .base{border-top:1px solid var(--rule);justify-content:space-between;flex-wrap:wrap;padding:23px 0 42px;margin-top:40px}
 .base a{font-size:13px;color:var(--soft)}
 .notice,.toast{background:#2b3929;border:1px solid var(--amber);padding:15px 20px;margin:18px auto;color:var(--paper);border-radius:6px;white-space:pre-line}
-.secret{display:block;word-break:break-all;user-select:all;color:var(--amber);font-size:1.1rem}
+#welcome-cards{max-width:48rem;margin:1.5rem auto}#welcome-cards h1{font-size:2rem}.invite{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1.1rem}.invite .pair{overflow-wrap:anywhere;margin:.6rem 0}.invite summary{font-size:.9rem}.invite .secret{font-size:.95rem}.secret{display:block;word-break:break-all;user-select:all;color:var(--amber);font-size:1.1rem}
 .toast{position:fixed;bottom:16px;right:4vw;max-width:min(500px,92vw);box-shadow:0 16px 45px #0006;z-index:20}
 .kicker,.group>h3{font:600 11px/1.4 var(--body);letter-spacing:.15em;text-transform:uppercase;color:var(--amber);text-decoration:none}
 .welcome{position:relative;display:grid;grid-template-columns:39% 61%;align-items:center;border:1px solid #4d5043;box-shadow:0 8px 30px #06111144;border-radius:9px;overflow:hidden;background:#142524;margin:30px auto}

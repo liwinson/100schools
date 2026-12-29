@@ -7,5 +7,5 @@ for (const name of ['worker.mjs','tea.wasm','heic.bin']) {
   assert.equal(data.byteLength, manifest[name].size, name + ' size differs')
   const sha = createHash('sha256').update(data).digest('hex')
   assert.equal(sha, manifest[name].sha256, name + ' differs from the release')
-  console.log(name, sha, 'matches v1')
+  console.log(name, sha, 'matches the recorded release')
 }
