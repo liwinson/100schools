@@ -1,0 +1,26 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {setupXR} from '../xr.js';
+const hand={targetRayMode:'tracked-pointer',targetRaySpace:{},gripSpace:{}};
+const target=new T.Mesh(new T.BoxGeometry(.22,.12,.18),new T.MeshBasicMaterial());
+target.userData.art=['cup'];target.position.set(0,.99,-.55);
+const scene=new T.Scene(),rig=new T.Group(),camera=new T.PerspectiveCamera();scene.add(rig,target);rig.add(camera);scene.updateMatrixWorld(true);
+const session=new EventTarget(),space=new EventTarget(),button=new EventTarget();
+Object.assign(session,{inputSources:[hand],visibilityState:'visible',requestReferenceSpace:async()=>space,end:async()=>session.dispatchEvent(new Event('end'))});
+Object.defineProperty(globalThis,'navigator',{value:{xr:{isSessionSupported:async()=>true,requestSession:async()=>session}},configurable:true});
+globalThis.window={isSecureContext:true};
+const chat={state:{open:false}},actions=[],seen=[];let current=null,available=true;
+const service={begin(key,hit,pt){assert.equal(hit.object,target);assert(Math.abs(pt.y-.99)<1e-6);seen.push('grab');current=key;return true;},
+holding:k=>current===k,move:k=>seen.push('move'),end(k){if(current===k){seen.push('release');current=null;}},releaseAll(){current=null;}};
+const xr={setFramebufferScaleFactor(){},setReferenceSpaceType(){},setSession:async()=>{},getBaseLayer:()=>null,getReferenceSpace:()=>space,getFoveation:()=>.4};
+const reader=await setupXR({THREE:T,scene,rig,camera,renderer:{xr},button,targets:[target],chat,service,snapshot:()=>({x:0,z:0,eye:.99,turn:0,seat:1}),dispatch:op=>actions.push(op)});
+button.dispatchEvent(new Event('click'));await new Promise(r=>setImmediate(r));
+const transform={position:new T.Vector3(0,1.40,0),orientation:new T.Quaternion()};
+const frame={session,getViewerPose:()=>({views:[],transform}),getPose:space=>space===hand.gripSpace&&!available?null:{transform}};
+const event=type=>session.dispatchEvent(Object.assign(new Event(type),{inputSource:hand,frame}));
+reader.frame(20,frame);event('squeezestart');reader.frame(32,frame);event('squeezeend');event('squeeze');
+assert.deepEqual(seen,['grab','move','release']);assert.deepEqual(actions,[]);
+event('squeezestart');available=false;reader.frame(44,frame);assert.equal(current,null);
+chat.state.open=true;event('squeezestart');assert.equal(current,null);
+chat.state.open=false;available=true;target.visible=false;event('squeezestart');event('squeeze');assert.deepEqual(actions,[5]);
+await reader.end();console.log('PASS controller grip, release-before-squeeze ordering, lost tracking, modal priority and empty-hand rise');

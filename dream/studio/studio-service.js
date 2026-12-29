@@ -8,11 +8,14 @@ export async function createStudioService(scene,renderer){
   const meshes=[],batches=[],pots=[],cups=[];
   for(const side of [-1,1]){
     pots.push(dyn.add('pot',new T.Vector3(side*.92,.484,tableZ),side===-1?-.48:2.64));
-    for(let i=0;i<6;i++)cups.push(dyn.add('cup',new T.Vector3(i*.92-2.3,.451,tableZ+side*.414),side===1?2.6:.50));
+    for(let i=0;i<6;i++)cups.push(dyn.add('cup',new T.Vector3(i*.92-2.3,.460,tableZ+side*.414),side===1?2.6:.50));
   }
+  const fixed=(position,yaw)=>({static:true,position,rotation:new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),yaw)});
+  const saucers=cups.map(c=>fixed(new T.Vector3(c.origin.x,.448,c.origin.z),0));
+  const treats=[fixed(new T.Vector3(.14,.436,tableZ+.312),.45),fixed(new T.Vector3(-1.79,.450,tableZ+.04),-1.16)];
   const unit=new T.Vector3(1,1,1),p=new T.Vector3(),rot=new T.Quaternion(),matrix=new T.Matrix4(),dummy=new T.Matrix4();
   file.scene.updateMatrixWorld(true);
-  for(const [name,items] of [['RiverEwer',pots],['RiverBowl',cups]]){
+  for(const [name,items] of [['RiverEwer',pots],['RiverBowl',cups],['RiverSaucer',saucers],['TeaOfferings',treats]]){
     const root=file.scene.getObjectByName(name);
     if(!root)throw Error('Missing authored service '+name);
     const inv=root.matrixWorld.clone().invert();
@@ -20,7 +23,7 @@ export async function createStudioService(scene,renderer){
       if(!o.isMesh)return;
       const local=inv.clone().multiply(o.matrixWorld), inst=new T.InstancedMesh(o.geometry,o.material,items.length);
       inst.name=name+' · '+o.material.name;inst.castShadow=true;inst.receiveShadow=true;inst.frustumCulled=false;
-      inst.instanceMatrix.setUsage(T.DynamicDrawUsage);inst.userData.art=items;
+      inst.instanceMatrix.setUsage(T.DynamicDrawUsage);if(!items[0].static)inst.userData.art=items;
       batches.push({inst,local,items});meshes.push(inst);scene.add(inst);
     });
   }
@@ -41,7 +44,8 @@ export async function createStudioService(scene,renderer){
   stream.name='Oolong from the tilted spout';stream.visible=false;scene.add(stream);
   function sync(){
     for(const b of batches){for(let i=0;i<b.items.length;i++){
-      dyn.position(b.items[i],p,rot);matrix.compose(p,rot,unit);dummy.multiplyMatrices(matrix,b.local);b.inst.setMatrixAt(i,dummy);}
+      const item=b.items[i];if(item.static){p.copy(item.position);rot.copy(item.rotation);}else dyn.position(item,p,rot);
+      matrix.compose(p,rot,unit);dummy.multiplyMatrices(matrix,b.local);b.inst.setMatrixAt(i,dummy);}
       b.inst.instanceMatrix.needsUpdate=true;b.inst.computeBoundingSphere();}
     stream.visible=false;
     for(const a of pots){

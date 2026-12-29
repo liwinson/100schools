@@ -12,7 +12,7 @@ room=json.loads((raw/'rooms.json').read_text())
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene
 sc.render.engine='CYCLES'
-sc.cycles.samples=16
+sc.cycles.samples=64
 sc.cycles.max_bounces=5
 sc.cycles.diffuse_bounces=4
 sc.cycles.transparent_max_bounces=4
@@ -110,7 +110,7 @@ else: cam.cycles.panorama_type='EQUIRECTANGULAR'
 ob.rotation_euler=Vector((0,1,0)).to_track_quat('-Z','Y').to_euler()
 sc.render.resolution_x=768; sc.render.resolution_y=384; sc.render.resolution_percentage=100
 sc.render.image_settings.file_format='OPEN_EXR'; sc.render.image_settings.color_mode='RGB'
-sc.cycles.samples=12
+sc.cycles.samples=24
 for label,point in [('table',(0,.97,1.54)),('counter',(0,1.36,-3.23))]:
     ob.location=coord(point)
     path=out/('probe-'+label+'.exr')
@@ -122,6 +122,6 @@ for label,point in [('table',(0,.97,1.54)),('counter',(0,1.36,-3.23))]:
     bpy.data.images.remove(capture)
 image.filepath_raw=str(out/'room-irradiance.exr'); image.file_format='OPEN_EXR'; image.save(); image.pack()
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'Tea-Hall-Lighting.blend'),compress=True)
-(out/'light-report.json').write_text(json.dumps(dict(engine='Cycles CPU',diffuseSamples=16,maxBounces=5,atlas=size,
+(out/'light-report.json').write_text(json.dumps(dict(engine='Cycles CPU',diffuseSamples=64,probeSamples=24,maxBounces=5,atlas=size,
     receivers=len(header),geometry=len(room),triangles=len(tris),probes=['Long Table','counter'],
     irradiancePercentiles=np.percentile(lit[lit>.001],[10,50,90,99]).tolist())))

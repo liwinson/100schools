@@ -11,14 +11,14 @@ test('bowls settle on place mats, grips preserve offsets and release into the sa
   const origin=new T.Vector3(-.46,.68,tableZ+.414),cup=sim.add('cup',origin);
   const at=k=>sim.frame(k*1000/90);
   for(let k=0;k<135;k++)at(k);
-  assert(Math.abs(cup.body.translation().y-.448)<.014,'mat contact');
+  assert(Math.abs(cup.body.translation().y-.458)<.009,'saucer contact');
   const pt=new T.Vector3().copy(cup.body.translation()).add(new T.Vector3(.04,.05,.01)), rot=new T.Quaternion();
   assert(sim.begin('left',cup,pt,rot,1500));assert.equal(sim.begin('right',cup,pt,rot,1500),false);
   for(let k=136;k<=160;k++){pt.y+=.004;sim.move('left',pt,rot,k*1000/90);at(k);}
   assert(cup.body.translation().y>.515);
   assert(sim.end('left',true,160*1000/90));assert.equal(sim.holding('left'),false);
   for(let k=161;k<300;k++)at(k);
-  assert(Math.abs(cup.body.translation().y-.448)<.014);
+  assert(Math.abs(cup.body.translation().y-.458)<.009);
   sim.resetAll();assert(Math.abs(cup.body.translation().y-origin.y)<.0001);
  }finally{sim.dispose();}
 });

@@ -109,7 +109,7 @@ export async function lightStudio(scene,renderer) {
   const uniforms={};
   ['studioLight','studioTable','studioCounter','studioFinishes'].forEach((key,i)=>{
     const tex=textures[i];tex.colorSpace=T.NoColorSpace; tex.generateMipmaps=true;
-    tex.minFilter=T.LinearMipmapLinearFilter;tex.anisotropy=i===0||i===3?4:1;
+    tex.minFilter=i===0?T.LinearFilter:T.LinearMipmapLinearFilter;tex.anisotropy=i===0||i===3?4:1;
     if(i===1||i===2)tex.wrapS=T.RepeatWrapping;
     if(i===3)tex.flipY=false;
     tex.needsUpdate=true;uniforms[key]={value:tex};
@@ -119,14 +119,15 @@ export async function lightStudio(scene,renderer) {
     const old=mesh.geometry;mesh.geometry=geo;old.dispose();
     if(!seen.has(mesh.material)){dress(mesh.material,uniforms);seen.add(mesh.material);}
   }
+  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.87;
   const capture=envMap(renderer,textures[1]);scene.environment=capture.texture;scene.environmentIntensity=.95;
-  scene.add(new T.HemisphereLight(0xc2e7ec,0x85644a,1.05));
-  const key=new T.SpotLight(0xffd499,42,13,.98,.48,2);
+  scene.add(new T.HemisphereLight(0xc2e7ec,0x85644a,.78));
+  const key=new T.SpotLight(0xffd499,32,13,.98,.48,2);
   key.position.set(-1.63,2.65,2.54);key.target.position.set(0,.4,tableZ);
   key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.00038;key.shadow.normalBias=.002;
   key.shadow.camera.near=.20;key.shadow.camera.far=8;
   scene.add(key,key.target);
-  const rim=new T.DirectionalLight(0xc1dfeb,1.5);rim.position.set(5,4,0);scene.add(rim);
+  const rim=new T.DirectionalLight(0xc1dfeb,1.13);rim.position.set(5,4,0);scene.add(rim);
   const shadow=new T.Mesh(new T.PlaneGeometry(5.48,1.23),new T.ShadowMaterial({opacity:.31,depthWrite:false}));
   shadow.rotation.x=-Math.PI/2;shadow.position.set(0,.451,tableZ);shadow.receiveShadow=true;shadow.renderOrder=1;scene.add(shadow);
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;

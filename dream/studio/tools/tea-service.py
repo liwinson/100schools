@@ -19,6 +19,12 @@ ink=mat('Quiet river • underglaze iron and cobalt',(1,1,1),.24,0,.35)
 im=bpy.data.images.load(str(Path('build/river-porcelain.jpg').resolve())); im.pack()
 tex=ink.node_tree.nodes.new('ShaderNodeTexImage'); tex.image=im
 ink.node_tree.links.new(tex.outputs[0],ink.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+grain=bpy.data.images.load(str(Path('build/porcelain-normal.png').resolve())); grain.colorspace_settings.name='Non-Color';grain.pack()
+for m in [ink,celadon]:
+    detail=m.node_tree.nodes.new('ShaderNodeTexImage'); detail.image=grain
+    bump=m.node_tree.nodes.new('ShaderNodeNormalMap');bump.inputs['Strength'].default_value=.5
+    m.node_tree.links.new(detail.outputs['Color'],bump.inputs['Color'])
+    m.node_tree.links.new(bump.outputs['Normal'],m.node_tree.nodes.get('Principled BSDF').inputs['Normal'])
 bronze=mat('Burnished brass wire',(.49,.28,.105),.27,.79,.13)
 foot=mat('Unglazed stoneware foot',(.23,.16,.118),.77)
 tea=mat('Amber oolong',(.12,.038,.009),.105,.03,.65)
@@ -88,9 +94,40 @@ lathe('Porcelain bowl outside',[(.025,.002),(.031,.002),(.033,.008),(.034,.013),
 lathe('Glazed interior',[(.066,.076),(.065,.079),(.063,.079),(.062,.076),(.058,.062),(.050,.044),(.036,.022),(.023,.016),(.002,.016)],celadon,cup,72)
 band('Fine iron rim',.064,.078,.00085,bronze,cup,72)
 lathe('Tea surface and meniscus',[(.058,.061),(.056,.0597),(.044,.0590),(.002,.0590)],tea,cup,72)
+saucer=root('RiverSaucer')
+lathe('Porcelain saucer with raised well',[(.003,.004),(.043,.004),(.048,.001),(.051,.002),(.055,.007),(.081,.008),(.099,.012),(.107,.017),(.108,.020),(.106,.021),(.097,.018),(.080,.014),(.054,.010),(.037,.010),(.003,.010)],celadon,saucer,72)
+band('Fine inlaid blue rim',.101,.0184,.0010,dark,saucer,72)
+band('Inner brush ring',.074,.0128,.0007,ink,saucer,72)
+food=root('TeaOfferings')
+bamboo=mat('Steamed bamboo',(.42,.239,.095),.66)
+paper=mat('Warm steamer lining',(.68,.62,.47),.86)
+bun=mat('Pleated dough',(.73,.62,.44),.74,0,.035)
+orange=mat('Dried mandarin skin',(.77,.214,.030),.65)
+lathe('Split bamboo box',[(.002,.002),(.084,.002),(.092,.006),(.098,.012),(.101,.035),(.100,.038),(.096,.038),(.094,.034),(.09,.013),(.083,.010),(.002,.010)],bamboo,food,64)
+for z in [.008,.012,.027,.034]: band('Bound bamboo reeds',.096+.10*z,z,.0018,bamboo,food,64)
+lathe('Rice-paper disk',[(.090,.013),(.075,.012),(.002,.012)],paper,food,48)
+for xx,yy,rad,stretch in [(-.038,.021,.042,1.),(.026,-.033,.039,.88)]:
+    profile=[(.003,.013),(.68*rad,.014),(.92*rad,.020),(rad,.027),(.93*rad,.037),(.77*rad,.049),(.53*rad,.057),(.29*rad,.060),(.10*rad,.058),(.002,.055)]
+    rows=[]
+    for i,(rr,zz) in enumerate(profile):
+        row=[]
+        for j in range(64):
+            th=2*pi*j/64; twist=.75*(i/len(profile)); fold=.50+.50*cos(10*(th+twist))
+            rr0=rr*(1-.125*fold*min(1,i/4))
+            row.append((xx+rr0*cos(th),yy+rr0*sin(th),.013+(zz-.013)*stretch+.0022*fold))
+        rows.append(row)
+    surface('Pleated lotus bun',rows,bun,food)
+peel=[]
+for i in range(28):
+    th=i/27*1.7*pi
+    xx=.038+.018*cos(th);yy=.030+.018*sin(th);zz=.016+i*.00085
+    peel.append([(xx+.004*cos(th),yy+.004*sin(th),zz-.006),(xx+.006*cos(th),yy+.006*sin(th),zz+.004),
+                 (xx+.0048*cos(th),yy+.0048*sin(th),zz+.005),(xx+.0029*cos(th),yy+.0029*sin(th),zz-.005)])
+surface('A curling sliver of mandarin peel',peel,orange,food)
+pot.location.x=-.24;cup.location.x=.15;saucer.location.x=.40;food.location.x=.70
 # Editable objects remain named and grouped. Exporter joins slots by root for bounded draw cost.
 bpy.ops.wm.save_as_mainfile(filepath=str(Path('build/Tea-Service.blend').resolve()),compress=True)
-for par in [pot,cup]:
+for par in [pot,cup,saucer,food]:
     bpy.ops.object.select_all(action='DESELECT')
     children=list(par.children)
     for o in children: o.select_set(True)

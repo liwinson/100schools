@@ -48,7 +48,41 @@ for top in [105,634]:
     for o in [0,6,29,35]: d.rectangle((0,top+o,w,top+o+2),fill=(58,93,114))
     for i in range(0,w,32):
         line([(i,top+24),(i+2,top+11),(i+25,top+11),(i+25,top+21),(i+10,top+21),(i+10,top+16),(i+19,top+16)],(74,113,129),2)
+# Brushed contours break up the mountain wash. The wading birds are placed on
+# several sides so one complete silhouette reads from either bank of cushions.
+for i in range(630):
+    xx=rng.randint(0,w-1); yy=rng.randrange(320,446)
+    ridge=318+74*math.sin(2*math.pi*xx/w*3+.8)+31.8*math.cos(2*math.pi*xx/w*6)
+    if yy>ridge+3:
+        l=rng.randint(3,18)
+        line([(xx,yy),(xx+l*.30,yy+4),(xx+l,yy+rng.randrange(5,13))],rng.choice([(110,151,151),(134,165,161),(92,134,140)]),1)
+for cx,cy,ss,face in [(118,490,.78,-1),(502,475,1.02,1),(905,484,.80,-1),(1230,474,1.08,1)]:
+    def bird(p): return [(cx+face*x*ss,cy+y*ss) for x,y in p]
+    for xx,knee in [(-15,-19),(2,10)]:
+        line(bird([(xx,0),(knee,28),(knee-5,67),(knee-15,70),(knee-3,68),(knee+5,72)]),(42,69,81),3)
+    line(bird([(-63,-4),(-36,-16),(-11,-33),(8,-26),(27,-54),(26,-72),(21,-83),(23,-93),(34,-99),(47,-96)]),(40,73,89),9)
+    line(bird([(11,-27),(25,-50),(29,-64),(25,-81),(25,-89),(37,-97),(48,-94)]),(223,225,204),5)
+    d.polygon(bird([(-67,2),(-39,-16),(-25,-29),(-8,-38),(13,-40),(25,-33),(24,-18),(12,-6),(-10,3),(-39,4)]),fill=(39,75,96))
+    d.polygon(bird([(-47,-2),(-25,-22),(-4,-33),(15,-34),(20,-25),(9,-18),(-18,-5)]),fill=(193,212,208))
+    for j in range(8):
+        line(bird([(11-j*3,-29+j),(2-j*4,-21+j*.6),(-20-j*4,-7+j*.7)]),rng.choice([(88,128,143),(56,96,115),(222,226,213)]),2)
+    line(bird([(44,-95),(62,-93),(76,-91),(55,-90),(42,-92)]),(49,74,84),2)
+    bx,by=bird([(38,-98)])[0]
+    d.ellipse((bx-4,by-2,bx+6,by+1),fill=(131,81,57))
+    for j in range(3):line(bird([(20,-91),(9-j*4,-82),(-1-j*5,-80+j*2)]),(44,78,96),2)
+    for j in range(5):
+        ky=69+j*5
+        line(bird([(-44+j*4,ky),(-20,ky-1),(7,ky),(25-j*3,ky-1)]),(96,143,149),1)
+# Fine oxide pinholes underneath a continuous glaze. Keep the coarse painted motif legible.
+for i in range(1900):
+    xx=rng.randrange(w);yy=rng.randrange(100,672)
+    if rng.random()<.18:d.point((xx,yy),fill=(87,121,128))
 Path('build').mkdir(exist_ok=True)
+stone=np_rng.normal(0,1,(512,1024)); waves=gaussian_filter(stone,2.1,mode='wrap')*.17+gaussian_filter(stone,.68,mode='wrap')*.06
+dx=(np.roll(waves,-1,1)-np.roll(waves,1,1));dy=(np.roll(waves,-1,0)-np.roll(waves,1,0))
+norm=np.stack([-dx,-dy,np.ones_like(dx)],2);norm/=np.linalg.norm(norm,axis=2,keepdims=True)
+Image.fromarray(np.round(255*(norm*.5+.5)).astype('uint8')).save('build/porcelain-normal.png')
+
 image.save('build/river-porcelain.jpg',quality=94,subsampling=0)
 # Tangent-space detail and roughness, all original material layers at fixed scale.
 src=np.asarray(Image.open('site/rain-materials.webp').convert('RGB').resize((1024,1024)),float)/255

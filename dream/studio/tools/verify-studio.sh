@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 node --test tests/studio.mjs tests/xr-chat.mjs tests/chat-contract.mjs
+node tests/xr-grips.mjs
 node tests/clearance.mjs
 node tests/picking.mjs
 node tests/pour.mjs
