@@ -11,6 +11,10 @@ from browser import ROOT, expect_pose, serve
 def main():
     key = "workshop-fixture-seat"
     errors, outside, actions = [], [], []
+    clips = []
+    media = {"mountain": ("image/webp", (ROOT / "site" / "rain-lake.webp").read_bytes(), "Rain lake"),
+             "notes": ("text/markdown", ("# Tea tasting\n" + "Green tea · steep for two minutes.\n"*16 + "[safe link](https://invalid.example)\n![](https://invalid.example/x)").encode(), "Tea tasting"),
+             "letter": ("text/plain", b"A note from a friend.", "A note")}
     messages = [{"id": 1, "name": "Text visitor", "text": "First pot is ready.", "attachmentCount": 0}]
     room = {"id": "hall", "title": "Long Table", "scope": "public", "phase": "open"}
     with serve() as base, sync_playwright() as playwright:
@@ -25,6 +29,13 @@ def main():
             assert req.method == "POST"
             assert not url.query
             action = url.path.removeprefix("/chat-api/")
+            if action == "rooms/hall/voice":
+                assert req.headers.get("authorization") == "Bearer " + key
+                assert req.headers.get("idempotency-key") and req.headers.get("content-type") == "audio/wav"
+                data=req.post_data_buffer
+                assert data[:4]==b"RIFF" and data[8:12]==b"WAVE" and 44<len(data)<=3840044
+                clips.append(len(data))
+                return route.fulfill(json={"ok":True,"id":4,"duplicate":False})
             body = req.post_data_json
             auth = req.headers.get("authorization")
             actions.append((action, body))
@@ -36,6 +47,12 @@ def main():
             elif action == "rooms/hall/attendance":
                 assert auth == "Bearer " + key and body["state"] in ("present", "left")
                 reply = {"ok": True}
+            elif action == "rooms/hall/files":
+                assert auth == "Bearer " + key
+                if "fileId" in body:
+                    mime,data,title=media[body["fileId"]]
+                    return route.fulfill(body=data, content_type=mime)
+                reply={"files":[{"id":k,"name":title,"mime":mime,"caption":title,"size":len(data)} for k,(mime,data,title) in media.items()]}
             elif action == "rooms/hall/messages" and not body:
                 reply = {"meeting": "hall", "messages": messages, "next": len(messages), "latest": len(messages)}
             elif action == "rooms/hall/messages":
@@ -48,7 +65,7 @@ def main():
 
         chromium = os.getenv("CHROMIUM_EXECUTABLE")
         with playwright.chromium.launch(executable_path=chromium, args=[
-            "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"
+            "--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream","--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"
         ]) as browser:
             print("Chromium", browser.version)
             with browser.new_context(viewport={"width": 1280, "height": 800}) as context:
@@ -80,6 +97,38 @@ def main():
                 dialog.get_by_role("button", name="Refresh", exact=True).click()
                 expect(dialog.get_by_text("I can see you.", exact=False)).to_be_visible()
                 composer.fill("Unsent tea order")
+                picker=dialog.locator("#project-files")
+                expect(picker).to_be_enabled()
+                picker.select_option("mountain")
+                dialog.locator('[data-action="wall"]').click()
+                label=dialog.locator("#wall-name")
+                expect(label).to_have_text("Rain lake")
+                page.wait_for_timeout(1000)
+                page.screenshot(path=str(ROOT/"build/previews/scroll.jpg"),quality=88)
+                dialog.locator('[data-action="next"]').click()
+                expect(label).to_contain_text("Page 1 / 2")
+                page.keyboard.press("ArrowRight")
+                expect(label).to_contain_text("Page 2 / 2")
+                dialog.locator('[data-action="zoom"]').click()
+                page.screenshot(path=str(ROOT/"build/previews/notes.jpg"),quality=85)
+                dialog.locator('[data-action="next"]').click()
+                expect(label).to_contain_text("A note")
+                dialog.locator('[data-action="chat"]').click()
+                expect(composer).to_have_value("Unsent tea order")
+                for decision in ("discard","send-clip"):
+                    dialog.locator('[data-action="record"]').click()
+                    expect(dialog.locator("#voice-label")).to_contain_text("Recording",timeout=12000)
+                    page.wait_for_timeout(1200)
+                    dialog.locator('[data-action="finish"]').click()
+                    expect(dialog.locator('[data-action="listen"]')).to_be_visible(timeout=15000)
+                    assert not clips
+                    if decision=="discard":
+                        dialog.locator('[data-action="listen"]').click()
+                    dialog.locator('[data-action="'+decision+'"]').click()
+                    expect(composer).to_be_visible()
+                    expect(composer).to_have_value("Unsent tea order")
+                assert len(clips)==1
+                print("PASS projected meeting art, paged inert Markdown, plain text, synthetic mic WAV review, discard and explicit send",clips)
                 dialog.get_by_role("button", name="Close", exact=True).click()
                 expect(dialog).to_be_hidden()
                 assert page.url == base

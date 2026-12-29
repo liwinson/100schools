@@ -1,5 +1,6 @@
 // Spatial chat stays where the visitor opened it. Selecting controls never moves the rig.
-export function createXRChat(THREE, scene, model) {
+export function createXRChat(THREE, scene, model, tools = {}) {
+  const {input, gallery, voice} = tools;
   const width = 1024, height = 720;
   const canvas = document.createElement('canvas');
   canvas.width = width;
@@ -26,6 +27,15 @@ export function createXRChat(THREE, scene, model) {
   const lastDirection = new THREE.Vector3(0, 0, -1);
   let hits = [], cachedRows = [], revision = -1, dirty = true;
   let stage = '', roomId = '', page = 0, endLine = null;
+  let filePage = 0, browse = '', aside = false, relocated = false;
+  const center = new THREE.Vector3(), facing = new THREE.Vector3(), origin = new THREE.Vector3();
+  function reposition(){
+    direction.copy(facing);
+    if(aside)direction.applyAxisAngle(new THREE.Vector3(0,1,0),Math.PI*.265);
+    position.copy(origin).addScaledVector(direction,1.04);position.y -= .055;
+    mesh.position.copy(scene.worldToLocal(position));mesh.lookAt(origin);mesh.updateMatrixWorld();
+    relocated = aside;
+  }
   let keyboardOpen = false, shift = false, symbols = false;
 
   function fill(x, y, w, h, color, border) {
@@ -160,13 +170,69 @@ export function createXRChat(THREE, scene, model) {
       const n = end + capacity; endLine = n >= lines.length ? null : n; dirty = true;
     }, false, end >= lines.length);
   }
+  function filePanel(){
+    const files = gallery.files.slice().reverse();
+    const last = Math.max(0,Math.ceil(files.length/6)-1);
+    filePage=Math.min(last,filePage);
+    if(browse==='zoom'){
+      ctx.drawImage(gallery.canvas,58,108,908,526);
+      button(24,644,252,56,'‹ Previous',()=>gallery.turn(-1),false,!gallery.canTurn());
+      button(290,644,202,56,'Files',()=>{browse='files';dirty=true;});
+      button(506,644,215,56,'Chat',()=>{browse='';dirty=true;});
+      button(735,644,265,56,'Next ›',()=>gallery.turn(1),false,!gallery.canTurn());
+      return;
+    }
+    print('Pick a file for your wall. Audio plays here.',28,139,23,gold);
+    files.slice(filePage*6,filePage*6+6).forEach((f,i)=>{
+      const audio=f.mime.startsWith('audio/'), y=173+65*i;
+      const current=audio?voice.playing===f.id:f.id===gallery.current?.id;
+      fill(24,y,976,57,current?key:card,rim);
+      ctx.font=font(23);print(fit(f.name,735),44,y+29);
+      print(audio?(current?'Stop':'Play'):'Project  ›',836,y+29,22,gold,true);
+      hits.push({x:24,y,w:976,h:57,act:()=>{
+        gallery.select(f);
+        if(!audio){browse='';keyboardOpen=false;}
+        dirty=true;
+      }});
+    });
+    if(!files.length)print('No supported files sent yet.',28,210,24,muted);
+    if(last){
+      button(24,570,240,53,'‹ Newer files',()=>{filePage--;dirty=true;},false,!filePage);
+      print((filePage+1)+' / '+(last+1),472,597);
+      button(758,570,242,53,'Older files ›',()=>{filePage++;dirty=true;},false,filePage===last);
+    }
+    button(24,640,474,58,'Back to chat',()=>{browse='';dirty=true;});
+    button(510,640,490,58,'Close-up',()=>{browse='zoom';dirty=true;},false,!gallery.current);
+  }
+  function voicePanel(s){
+    const active=voice.phase==='recording',ready=voice.phase==='ready';
+    print(voice.label(),30,587,26,active?'#ffac8b':gold,true);
+    if(active)button(24,625,630,66,'Stop recording',voice.stop,true);
+    if(ready){
+      button(24,625,299,66,voice.playing?'Stop playback':'Listen',()=>voice.listen());
+      button(333,625,321,66,'Send voice note',voice.send,true,s.busy);
+    }
+    if(voice.phase!=='sending')button(669,625,331,66,'Discard',voice.cancel);
+  }
   function draw(s) {
     hits = []; header(s);
     if (s.stage === 'rooms') { rooms(s); return; }
     if (s.stage !== 'chat' && s.stage !== 'connect') return;
+    if (s.stage==='chat' && browse && gallery){filePanel();return;}
+    const recording = voice && voice.phase!=='idle';
     const fieldY = keyboardOpen ? 321 : 630;
     if (s.stage === 'chat') {
-      history(s, fieldY);
+      history(s, recording ? 548 : fieldY);
+      if(recording){voicePanel(s);return;}
+      if(gallery){
+        button(836,237,164,54,'Files  '+gallery.files.length,()=>{browse='files';filePage=0;keyboardOpen=false;dirty=true;},true);
+        if(!keyboardOpen){
+          button(836,308,164,54,aside?'Center chat':'Move aside',()=>{aside=!aside;dirty=true;});
+          if(s.member&&voice)button(836,395,164,64,'Voice note',voice.record,false,s.busy);
+          if(s.member&&input?.supported())button(836,472,164,54,'ABC keys',()=>{keyboardOpen=true;dirty=true;});
+          if(voice?.playing)button(836,548,164,54,'Stop audio',()=>voice.listen({id:voice.playing}));
+        }
+      }
       if (!s.member) {
         print('Reading as a guest. Connect to join and reply.', 27, 655, 22, muted);
         return;
@@ -174,19 +240,21 @@ export function createXRChat(THREE, scene, model) {
     } else {
       print('Your full individual API passcode goes through Dream to Tea House', 27, 145, 23);
       print('and stays in memory for this visit.', 27, 181, 23);
-      print('Select the field below to use the controller keyboard.', 27, 231, 21, muted);
+      print('Select the passcode field to type.', 27, 231, 21, muted);
+      if(input?.supported()&&!keyboardOpen)button(24,285,310,58,'Use controller keys',()=>{keyboardOpen=true;dirty=true;});
     }
     const password = s.stage === 'connect', value = s.draft;
-    const shown = password ? (value ? '•'.repeat(Math.min(Array.from(value).length, 28)) : 'Individual API passcode') : (value || 'Write a message…');
+    const shown = password ? (value ? '•'.repeat(Math.min(Array.from(value).length, 28)) : 'Individual API passcode') : (value || (input?.supported()?'Tap for Quest keyboard · use its mic to dictate':'Write a message…'));
     fill(24, fieldY, 777, 54, card, rim);
     ctx.font = font(24); print(fit(shown, 741, true), 41, fieldY + 27, 24, value ? ink : muted);
-    if (!s.busy) hits.push({ x: 24, y: fieldY, w: 777, h: 54, act: () => { keyboardOpen = true; dirty = true; } });
+    if (!s.busy) hits.push({ x: 24, y: fieldY, w: 777, h: 54, act: () => { keyboardOpen = !input?.open(); dirty = true; } });
     button(813, fieldY, 187, 54, password ? 'Connect' : 'Send',
       () => password ? model.connect(model.state.draft) : model.send(), true, s.busy || !value.trim());
     if (keyboardOpen) keyboard(s);
   }
 
   function hide() {
+    input?.release();
     if (model.state.open) model.close();
     if (mesh.visible) {
       mesh.visible = false; hits = []; cachedRows = [];
@@ -201,18 +269,17 @@ export function createXRChat(THREE, scene, model) {
       if (!viewerPos || !viewerForward) return;
       direction.copy(viewerForward); direction.y = 0;
       if (direction.lengthSq() > 1e-5) lastDirection.copy(direction.normalize());
-      position.copy(viewerPos).addScaledVector(lastDirection, 1.04);
-      position.y -= .055;
       scene.updateWorldMatrix(true, false);
-      mesh.position.copy(scene.worldToLocal(position));
-      mesh.lookAt(viewerPos); mesh.updateMatrixWorld();
+      origin.copy(viewerPos);facing.copy(lastDirection);aside=false;reposition();
       mesh.visible = true; dirty = true;
     }
     const nextId = s.room?.id || '';
     if (stage !== s.stage || roomId !== nextId) {
-      stage = s.stage; roomId = nextId; keyboardOpen = stage === 'connect';
+      stage = s.stage; roomId = nextId; keyboardOpen = stage === 'connect' && !input?.supported();
+      aside=false;browse='';
       shift = symbols = false; endLine = null; page = 0; cachedRows = []; dirty = true;
     }
+    if(aside!==relocated)reposition();
     if (dirty || s.revision !== revision) {
       draw(s); texture.needsUpdate = true; revision = s.revision; dirty = false;
     }

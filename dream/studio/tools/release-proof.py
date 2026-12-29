@@ -15,7 +15,7 @@ for p in sorted(site.iterdir()):
 art=json.loads((build/'light-report.json').read_text())
 qa=json.loads((build/'browser-report.json').read_text())
 proof=dict(commit=os.environ.get('GITHUB_SHA'),art=art,chromium=qa,physics='Rapier 0.17.3, fixed 90 Hz step',
-           tests=['rigid body contacts and grip release','adaptive XR timing fixture','Blood clearance','indexed picking','pour timing','mocked XR meeting and seated input','desktop release','mobile','plain HTML and offline edition'],
+           tests=['rigid body contacts and grip release','adaptive XR timing fixture','Blood clearance','indexed picking','pour timing','mocked XR meeting and seated input','Quest keyboard fixture','meeting attachment and WAV contract','projected files and synthetic microphone recording','desktop release','mobile','plain HTML and offline edition'],
            deviceMeasurement=None,files=files)
 (build/'proof.json').write_text(json.dumps(proof,indent=2)+'\n')
 print(json.dumps({k:v for k,v in proof.items() if k!='files'},indent=2))

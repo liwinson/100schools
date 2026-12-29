@@ -122,3 +122,20 @@ body[data-ready="text"] .dream-opening { display: none; }
   .dream-opening__chinese, .dream-opening__count { color: CanvasText; }
   .dream-opening progress { appearance: auto; }
 }
+
+#file-tray{display:flex;gap:.45rem;margin:0 0 .65rem}
+#project-files{min-width:0;flex:1;padding:.4rem .6rem;color:#254343;border:1px solid #a59779;background:#fffbef;border-radius:6px;font:inherit}
+#record-voice{align-items:center;padding:1rem 0}
+#record-voice b{width:100%}
+#meeting-window[data-wall]>.meeting-head,#meeting-window[data-wall]>#meeting-chat,#meeting-window[data-wall]>.meeting-status{display:none}
+#meeting-window[data-wall]{margin:auto auto 3vh;color:#f5e8d0;background:#142924ee;width:min(28rem,94vw);border-color:#c3a071;box-shadow:0 4px 20px #0004}
+#meeting-window[data-wall]::backdrop{background:transparent}
+#meeting-window[data-wall="zoom"]{margin:auto;width:min(1140px,96vw,124vh);max-height:97dvh}
+#meeting-window[data-wall="zoom"]::backdrop{background:#091610ab}
+#wall-strip{padding:10px;text-align:center}
+#wall-strip .actions{justify-content:center;flex-wrap:nowrap;gap:6px;margin-top:6px}
+#wall-strip button{font-size:16px;padding:.4rem .65rem;min-height:42px;min-width:44px}
+#wall-strip button[aria-label]{font-size:26px;line-height:1}
+#wall-name{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wall-preview canvas{display:block;width:100%;margin:0 auto 10px}
+#meeting-window [data-action="record"],#meeting-window [data-action="send-clip"]{background:#274e43;color:#fff4da}

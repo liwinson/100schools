@@ -3,7 +3,7 @@ import {createXRQuality} from './studio-quality.js';
 // destination. Blood decides both whether a point is clear and where we land.
 export async function setupXR({
   THREE, renderer, camera, rig, scene, targets, snapshot, dispatch, button,
-  announce, pourTea, floorOK, chat, xrChat, service, qualityDetail, tier = () => 'balanced'
+  announce, pourTea, floorOK, chat, xrChat, scroll, voice, service, qualityDetail, tier = () => 'balanced'
 }) {
   const xr = renderer.xr
   const label = button.textContent
@@ -58,6 +58,7 @@ export async function setupXR({
     const modal = !!(xrChat && chat?.state.open)
     if (modal) {
       if (xrChat.mesh.visible) ray.intersectObject(xrChat.mesh, false, hits)
+      if (scroll?.mesh.visible) ray.intersectObject(scroll.mesh, false, hits)
     } else ray.intersectObjects(targets, false, hits)
     const hit = hits.find(h => h.object.visible)
     const tag = hit?.object.userData
@@ -83,7 +84,8 @@ export async function setupXR({
         dot.material.color.copy(beam.material.color)
       }
     } else if (modal) {
-      if (hit) xrChat.activate(hit.uv)
+      if (hit && hit.object===scroll?.mesh) scroll.activate(hit.uv)
+      else if (hit) xrChat.activate(hit.uv)
     } else if (tag?.pourTea) pourTea()
     else if (seat) dispatch(3, seat)
     else if (floor) dispatch(2, x, z)
@@ -187,7 +189,9 @@ export async function setupXR({
     try { await session?.end() }
     catch { announce('Use the headset menu to exit VR.') }
   }
+  function visibility(){if(session?.visibilityState==='hidden')voice?.suspend();}
   function stop() {
+    session.removeEventListener('visibilitychange',visibility)
     hide()
     xrChat?.hide()
     // Three updates the supplied perspective camera during XR rendering.
@@ -214,6 +218,7 @@ export async function setupXR({
       nextTurn = 0
       faceButtons = new WeakMap()
       latched = exitPressed = true // require controls neutral on arrival
+      s.addEventListener('visibilitychange',visibility)
       s.addEventListener('end', stop, { once: true })
       let type = 'local-floor'
       try { await s.requestReferenceSpace(type) } catch { type = 'local' }

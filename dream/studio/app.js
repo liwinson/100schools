@@ -11,6 +11,8 @@ import {setupTiming} from "./timing.js";
 import {buildRoom} from "./scene.js";
 import {createTeaPour} from "./tea-pour.js";
 import {kettleSteam} from "./steam.js";
+import {questInput,voiceNotes} from './meeting-input.js';
+import {createGallery,hangingScroll} from './projection.js';
 import {createChatModel} from "./chat-model.js";
 import {bindMeetingWindow} from "./chat-desktop.js";
 import {createXRChat} from "./immersive-chat.js";
@@ -37,7 +39,9 @@ let world, state, renderer, xrHost, targets = [];
 let dragYaw = 0, pitch = -0.10, lastTime = 0, activeDrag;
 let remainderX = 0, remainderZ = 0;
 const chat=createChatModel();
-const syncMeeting=bindMeetingWindow(chat,()=>!!renderer?.xr.isPresenting);
+const voice=voiceNotes(chat);
+const gallery=createGallery(chat,voice),input=questInput(chat,()=>renderer?.xr.getSession());
+const syncMeeting=bindMeetingWindow(chat,()=>!!renderer?.xr.isPresenting,{gallery,voice});
 chat.listen(s=>{if(s.open){stopWalking();releaseGrip(false);}dirty=true;});
 window.addEventListener("pagehide",()=>{chat.close();chat.disconnect();});
 const scene = new THREE.Scene();
@@ -299,7 +303,7 @@ async function start() {
     ({targets}=buildRoom(THREE,scene,{movableService:true}));
     teaService=createTeaPour(THREE,scene);
     opening.mark("geometry");
-    const xrChat=createXRChat(THREE,scene,chat);
+    const xrChat=createXRChat(THREE,scene,chat,{gallery,voice,input});
     targets.push(...teaService.targets);
     const work=await Promise.allSettled([lightStudio(scene,renderer),createStudioService(scene,renderer)]);
     if(work[0].status==='fulfilled')lighting=work[0].value;
@@ -317,6 +321,19 @@ async function start() {
     document.body.dataset.bakedReceivers=String(lighting?.receivers||0);
     scene.dispatchEvent({type:'artready',asset:'studio'});
     fineEffects=get('quality').value!=='0.85';lighting?.setDetail(fineEffects);
+    const scroll=hangingScroll(THREE,scene,chat,gallery,reduceMotion);
+    syncMeeting({
+      aim(show){
+        if(renderer.xr.isPresenting)return;
+        refresh();
+        if(show){camera.lookAt(0,2.19,-4.965);camera.updateMatrixWorld();dirty=true;}
+      },
+      tap(e){
+        const box=view.getBoundingClientRect();
+        if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)return;
+        handRay(e);scroll.activate(pointerRay.intersectObject(scroll.mesh,false)[0]?.uv);
+      }
+    });
     indexRoom(targets); pointerRay.firstHitOnly=true;
     resize(); new ResizeObserver(resize).observe(viewport);
     renderer.xr.addEventListener("sessionstart",()=>{stopWalking();chat.close();syncMeeting();});
@@ -331,6 +348,7 @@ async function start() {
     renderer.setAnimationLoop((time,frame)=>{
         if(renderer.xr.isPresenting) xrHost?.frame(time,frame); else walk(time);
         if(!document.hidden&&studio?.frame(time))dirty=true;
+        if(scroll.frame(time))dirty=true;
         if(teaService.frame(time)) dirty=true;
         const mist=fineEffects && !reduceMotion.matches && get("quality").value!=="0.85" && !document.hidden;
         if(eaves(time,mist))dirty=true;
@@ -346,7 +364,7 @@ async function start() {
         }
     });
     document.body.dataset.ready="yes"; announce("Tap a cushion to sit. Drag to look around.");
-    xrHost=await setupXR({THREE,renderer,camera,rig,scene,targets,snapshot,dispatch,button:get("vr"),announce,chat,xrChat,pourTea,service:studio,qualityDetail:on=>{fineEffects=on&&get("quality").value!=="0.85";lighting?.setDetail(fineEffects);},
+    xrHost=await setupXR({THREE,renderer,camera,rig,scene,targets,snapshot,dispatch,button:get("vr"),announce,chat,xrChat,scroll,voice,pourTea,service:studio,qualityDetail:on=>{fineEffects=on&&get("quality").value!=="0.85";lighting?.setDetail(fineEffects);},
         floorOK:(x,z)=>world.room_floor(x,z)===1,tier:()=>get("quality").value==="0.85"?"comfort":get("quality").value==="2"?"detail":"balanced"});
 }
 start().catch(error=>visibleError("Room setup needs attention. "+error.message));

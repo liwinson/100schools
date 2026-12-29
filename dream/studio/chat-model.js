@@ -1,13 +1,16 @@
 export function createChatModel({fetcher=fetch,online=location.protocol!=='file:',schedule=setInterval,unschedule=clearInterval}={}) {
- const state={open:false,stage:'rooms',rooms:[],room:null,entries:[],draft:'',status:'',busy:false,member:null,revision:0};
+ const state={open:false,stage:'rooms',rooms:[],room:null,entries:[],draft:'',status:'',busy:false,member:null,revision:0,readStamp:null,presented:null};
  const listeners=new Set(),drafts=new Map(),pending=new Map();let token='',timer=null,epoch=0,request=null;
- function change(){state.revision++;for(const fn of listeners)fn(state);}
+ function change(){if(!state.open||state.stage!=='chat')state.readStamp=null;state.revision++;for(const fn of listeners)fn(state);}
  function cancel(){++epoch;request?.abort();request=null;state.busy=false;}
  function erase(){cancel();token='';drafts.clear();pending.clear();Object.assign(state,{stage:'rooms',member:null,room:null,rooms:[],entries:[],draft:'',status:''});}
  async function api(path,body={},auth=token,signal){
   if(!online)throw new Error('Connect to dream.hundredschools.org to use the live terminal.');
   const h={'Content-Type':'application/json'};if(auth)h.Authorization='Bearer '+auth;
-  const r=await fetcher('/chat-api/'+path,{method:'POST',headers:h,body:JSON.stringify(body),credentials:'omit',cache:'no-store',signal});
+  const voice=path.endsWith('/voice'),binary=path.endsWith('/files')&&body.fileId;
+  if(voice){h['Content-Type']='audio/wav';h['Idempotency-Key']=body.nonce;}
+  const r=await fetcher('/chat-api/'+path,{method:'POST',headers:h,body:voice?body.clip:JSON.stringify(body),credentials:'omit',cache:'no-store',signal});
+  if(binary&&r.ok)return r.blob();
   let data;try{data=await r.json();}catch{throw new Error('The live meeting service is unavailable.');}
   if(!r.ok){const e=new Error(data.error||'Could not reach the Tea House.');e.status=r.status;throw e;}return data;
  }
@@ -42,7 +45,10 @@ export function createChatModel({fetcher=fetch,online=location.protocol!=='file:
    if(valid()&&(e.status===403||e.status===404))forgetRoom(id);
    throw e;
   }
-  if(valid()&&state.room?.id===id){state.entries=v.messages.map(m=>({id:m.id,author:m.name,text:m.text+(m.attachmentCount?' ['+m.attachmentCount+' attachment'+(m.attachmentCount===1?'':'s')+']':'')}));}
+  if(valid()&&state.room?.id===id){
+    state.readStamp=v.latest??v.messages.at(-1)?.id??0;
+    state.presented=v.projector||null;
+    state.entries=v.messages.map(m=>({id:m.id,author:m.name,text:m.text+(m.attachmentCount?' ['+m.attachmentCount+' attachment'+(m.attachmentCount===1?'':'s')+']':'')}));}
  }
  function refresh(quiet=false){
   if(state.stage==='connect')return;if(!quiet&&request&&!state.busy)cancel();
@@ -85,6 +91,30 @@ export function createChatModel({fetcher=fetch,online=location.protocol!=='file:
     state.status=v.duplicate?'Message already delivered.':'Message delivered.';change();await read(call,valid);
   });
  }
+ async function files(fileId,signal){
+  const id=state.room?.id;
+  if(!id||!state.open||state.readStamp===null)throw Error('Select a meeting first.');
+  try{return await api('rooms/'+id+'/files',fileId?{fileId}:{},token,signal);}
+  catch(e){
+    if(!signal.aborted&&state.room?.id===id&&state.open){
+      if(e.status===401){erase();state.stage='connect';change();}
+      else if(e.status===403||(!fileId&&e.status===404)){cancel();forgetRoom(id);change();}
+      else if(fileId&&e.status===404)refresh(true);
+    }
+    throw e;
+  }
+ }
+ function postVoice(clip,nonce,confirmed){
+  if(!state.open||state.busy||state.stage!=='chat'||!token||!clip)return;
+  if(request)cancel();
+  const id=state.room.id;
+  return run(async(call,valid)=>{
+    const v=await call('rooms/'+id+'/voice',{clip,nonce});
+    if(!valid())return;
+    confirmed();state.status=v.duplicate?'Voice note already delivered.':'Voice note delivered.';
+    change();await read(call,valid);
+  });
+ }
  function leave(){if(!state.room||!token)return back();cancel();return run(async(call,valid)=>{await call('rooms/'+state.room.id+'/attendance',{state:'left'});if(valid()){stash();state.room=null;state.entries=[];state.draft='';state.stage='rooms';state.status='Left the meeting.';}});}
- return {state,toggle,close,setDraft,back,beginConnect,connect,disconnect,selectRoom,refresh,send,leave,listen(f){listeners.add(f);return()=>listeners.delete(f);}};
+ return {state,touch:change,files,postVoice,toggle,close,setDraft,back,beginConnect,connect,disconnect,selectRoom,refresh,send,leave,listen(f){listeners.add(f);return()=>listeners.delete(f);}};
 }

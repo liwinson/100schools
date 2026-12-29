@@ -1,17 +1,45 @@
 // Both the immersive panel and this dialog subscribe to the same visit.
-export function bindMeetingWindow(model,isImmersive){
+export function bindMeetingWindow(model,isImmersive,{gallery,voice}){
+  let oldFiles,shown=false,zoom=false,picking;
+  const action=name=>dialog.querySelector('[data-action="'+name+'"]');
   const get=id=>document.getElementById(id);
   const dialog=get('meeting-window'),toggle=get('meeting-toggle');
   const code=get('meeting-code'),draft=get('message-draft');
   const transcript=get('message-list'),tables=get('table-list');
   let lastEntries=null,lastRooms=null,lastMember=null,stage=null;
-  const commands={close:model.close,refresh:()=>model.refresh(),back:model.back,
+  function wall(open,large=false){
+    shown=open;zoom=large||document.body.dataset.ready==='text';
+    if(shown)dialog.dataset.wall=zoom?'zoom':'wall';else delete dialog.dataset.wall;
+    get('wall-strip').hidden=!shown;get('wall-preview').hidden=!zoom;
+    action('zoom').textContent=zoom?'View wall':'Close-up';
+    action('zoom').hidden=document.body.dataset.ready==='text';
+    if(shown)action('chat').focus();
+    else if(dialog.open)action('wall').focus();
+    dialog.scrollTop=0;
+    picking?.aim(shown&&!zoom);
+  }
+  get('wall-preview').append(gallery.canvas);
+  const chooser=get('project-files');
+  chooser.onchange=()=>{
+    const file=gallery.files.find(f=>f.id===chooser.value);
+    if(file)gallery.select(file);
+    chooser.selectedIndex=0;
+  };
+  const commands={record:voice.record,finish:voice.stop,discard:voice.cancel,'send-clip':voice.send,
+    listen:()=>voice.listen(),'stop-audio':()=>voice.listen({id:voice.playing}),
+    wall:()=>wall(true),zoom:()=>wall(true,!zoom),chat:()=>wall(false),
+    previous:()=>gallery.turn(-1),next:()=>gallery.turn(1),close:model.close,refresh:()=>model.refresh(),back:model.back,
     'connect-view':model.beginConnect,disconnect:model.disconnect,leave:model.leave};
   dialog.addEventListener('click',e=>{
+    if(shown&&!zoom&&e.target===dialog)picking?.tap(e);
     const button=e.target.closest('button[data-action]');
     if(button)commands[button.dataset.action]?.();
   });
-  dialog.addEventListener('cancel',e=>{e.preventDefault();model.close();});
+  dialog.addEventListener('cancel',e=>{e.preventDefault();if(shown)wall(false);else model.close();});
+  dialog.addEventListener('keydown',e=>{
+    if(!shown||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();gallery.turn(e.key==='ArrowLeft'?-1:1);
+  });
   toggle.onclick=model.toggle;
   get('meeting-connect').onsubmit=e=>{e.preventDefault();model.connect(code.value);};
   get('meeting-compose').onsubmit=e=>{e.preventDefault();model.send();};
@@ -19,6 +47,7 @@ export function bindMeetingWindow(model,isImmersive){
   draft.oninput=()=>model.setDraft(draft.value);
   function paint(s){
     const visible=s.open&&!isImmersive();
+    if(shown&&(!visible||s.stage!=='chat'))wall(false);
     toggle.setAttribute('aria-expanded',String(visible));
     if(!visible){
       if(dialog.open)dialog.close();
@@ -35,6 +64,25 @@ export function bindMeetingWindow(model,isImmersive){
     get('meeting-rooms').hidden=!rooms;get('meeting-connect').hidden=!connecting;
     get('meeting-chat').hidden=!reading;get('meeting-compose').hidden=!s.member;
     get('meeting-status').textContent=s.status;
+    const idle=voice.phase==='idle',ready=voice.phase==='ready';
+    get('meeting-compose').hidden=!s.member||!idle;
+    get('record-voice').hidden=!s.member||idle;
+    get('voice-label').textContent=voice.label();
+    action('finish').hidden=voice.phase!=='recording';
+    action('discard').hidden=voice.phase==='sending';
+    action('listen').hidden=action('send-clip').hidden=!ready;
+    action('listen').textContent=voice.playing?'Stop playback':'Listen';
+    action('send-clip').disabled=action('record').disabled=s.busy;
+    action('stop-audio').hidden=!voice.playing||!idle;
+    get('file-tray').hidden=!idle;
+    get('wall-name').textContent=gallery.label();
+    action('previous').disabled=action('next').disabled=!gallery.canTurn();
+    if(oldFiles!==gallery.files){
+      oldFiles=gallery.files;
+      chooser.replaceChildren(new Option(oldFiles.length?'Files · '+oldFiles.length:'No files yet',''));
+      for(const f of oldFiles.slice().reverse())chooser.add(new Option((f.mime.startsWith('audio/')?'Play · ':'Project · ')+f.name,f.id));
+      chooser.disabled=!oldFiles.length;
+    }
     for(const b of dialog.querySelectorAll('[data-action="connect-view"]'))b.hidden=!!s.member;
     dialog.querySelector('[data-action="disconnect"]').hidden=!s.member;
     dialog.querySelector('[data-action="leave"]').hidden=!s.member;
@@ -65,5 +113,5 @@ export function bindMeetingWindow(model,isImmersive){
     if(changed&&connecting)code.focus();
   }
   model.listen(paint);paint(model.state);
-  return ()=>paint(model.state);
+  return controls=>{if(controls)picking=controls;paint(model.state);};
 }

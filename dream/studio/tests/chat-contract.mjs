@@ -149,3 +149,55 @@ test('a late private response after disconnect cannot restore member state', asy
   assert.deepEqual(model.state.entries, []);
   assert.deepEqual(model.state.rooms, []);
 });
+
+import {monoWave,questInput} from '../meeting-input.js';
+import {paginate} from '../projection.js';
+test('meeting file index, bytes and voice upload use a scoped bearer and reject other content',async()=>{
+ const seen=[];
+ const upstream=async(url,init)=>{
+   assert.equal(init.headers.get('Authorization'),'Bearer '+key);
+   assert.equal(init.redirect,'manual');seen.push(url);
+   if(url.endsWith('/files'))return Response.json({files:[
+     {id:'drawing',mime:'image/webp',size:3,name:'Drawing',url:'https://untrusted.example/x'},
+     {id:'script',mime:'text/html',size:3,name:'Executable'}]});
+   if(url.endsWith('/files/drawing'))return new Response('raw',{headers:{'content-type':'image/webp'}});
+   if(url.endsWith('/files/script'))return new Response('bad',{headers:{'content-type':'text/html'}});
+   assert.equal(url,tea+'/api/v1/meetings/hall/messages');
+   assert.equal(init.method,'POST');assert.equal(init.headers.get('Idempotency-Key'),'synthetic-clip-1234');
+   const f=init.body.get('file');assert.match(f.name,/\.wav$/);assert.equal(f.type,'audio/wav');assert.equal(f.size,50);
+   return Response.json({ok:true,id:1});
+ };
+ const request=(name,body,auth=true,origin=dream)=>handleChat(new Request(dream+'/chat-api/rooms/hall/'+name,{
+   method:'POST',headers:{Origin:origin,'Idempotency-Key':'synthetic-clip-1234','Content-Type':name==='voice'?'audio/wav':'application/json',
+    ...(auth?{Authorization:'Bearer '+key}:{})},body:name==='voice'?body:JSON.stringify(body)}),upstream);
+ const index=await (await request('files',{})).json();
+ assert.equal(index.files.length,1);assert(!('url' in index.files[0]));
+ const r=await request('files',{fileId:'drawing'});
+ assert.equal(await r.text(),'raw');assert.equal(r.headers.get('cache-control'),'private, no-store');
+ assert.equal((await request('files',{fileId:'script'})).status,415);
+ assert.equal((await request('files',{fileId:'../secret'})).status,400);
+ const note=monoWave([.2,.6,-.4]);
+ assert.equal((await request('voice',note,false)).status,401);
+ assert.equal((await request('voice',note,true,'https://elsewhere.example')).status,403);
+ const post=await handleChat(new Request(dream+'/chat-api/rooms/hall/voice',{method:'POST',headers:{
+   Origin:dream,Authorization:'Bearer '+key,'Content-Type':'audio/wav','Content-Length':String(note.size),'Idempotency-Key':'synthetic-clip-1234'},body:note}),upstream);
+ assert.equal(post.status,200);
+ assert.equal(seen.length,4);
+});
+test('native keyboard preserves previous dictation, dismissal never sends or closes, and stale text cannot leak',()=>{
+ const model=createChatModel({online:true,fetcher:()=>assert.fail(),schedule:()=>1,unschedule(){}});
+ Object.assign(model.state,{stage:'chat',open:true,room:{id:'hall'},draft:'A cup'});
+ const doc={body:{appendChild(f){doc.field=f;}},createElement:()=>({style:{},setAttribute(){},focus(){doc.activeElement=this;},remove(){doc.field=null;}})};
+ const session={isSystemKeyboardSupported:true},kb=questInput(model,()=>session,doc);
+ model.touch();
+ assert(kb.open());const f=doc.field;
+ f.value='of tea';f.oninput();f.onblur();
+ assert.equal(model.state.draft,'A cup of tea');assert(model.state.open);assert(!doc.field);
+ assert(kb.open());const stale=doc.field;model.close();assert.equal(stale.oninput,null);assert.equal(stale.value,'');
+ session.isSystemKeyboardSupported=false;assert(!kb.open());
+});
+test('Markdown wraps long lines and treats markup as text',()=>{
+ const pages=paginate('# First\n'+('大'.repeat(50)+'\n').repeat(5)+'<img src=x>',true,s=>s.length,14);
+ assert.equal(pages[0][0].style,'heading');assert.equal(pages[0][0].text,'First');
+ assert.equal(pages.flat().at(-1).text,'<img src=x>');assert.equal(pages.length,3);
+});

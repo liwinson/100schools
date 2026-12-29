@@ -1,5 +1,6 @@
 {
   "edition": "long-table-studio",
-  "stage": "art-directed-release",
-  "generation": 6
+  "stage": "meeting-scroll",
+  "generation": 7,
+  "reuseArt": "425a381a3b5b6023790094f3bea88fb676e77b25"
 }
