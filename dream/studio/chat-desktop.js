@@ -19,6 +19,12 @@ export function bindMeetingWindow(model,isImmersive,{gallery,voice}){
     picking?.aim(shown&&!zoom);
   }
   get('wall-preview').append(gallery.canvas);
+  gallery.canvas.addEventListener('click',e=>{
+    const b=gallery.canvas.getBoundingClientRect();
+    if(!shown||!zoom||e.clientY-b.top>.43*b.height)return;
+    const x=(e.clientX-b.left)/b.width;
+    if(x<.169||x>.831)gallery.turn(x<.169?-1:1);
+  });
   const chooser=get('project-files');
   chooser.onchange=()=>{
     const file=gallery.files.find(f=>f.id===chooser.value);

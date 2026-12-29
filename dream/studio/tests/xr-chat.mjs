@@ -14,7 +14,7 @@ function setGlobal(t, name, value) {
 function panelFixture(t,tools={}) {
   const text = [], posted = [];
   setGlobal(t, 'document', { createElement: () => ({ getContext: () => ({
-    measureText: str => ({ width: str.length * 11 }), fillText: str => text.push(str), fillRect() {}, strokeRect() {}
+    measureText: str => ({ width: str.length * 11 }), fillText: str => text.push(str), drawImage(){}, fillRect() {}, strokeRect() {}
   }) }) });
   const rooms = Array.from({ length: 9 }, (_, i) => ({ id: 'table' + i, title: 'Table ' + i, phase: 'open' }));
   const messages = Array.from({ length: 28 }, (_, i) => ({ id: i, name: 'Reader', text: 'Line ' + i }));
@@ -67,7 +67,7 @@ test('seated user can project a file and stay in the meeting, dock chat and open
   const opened=[], projected=[], files=[{id:'drawing',name:'Lake',mime:'image/png'},{id:'notes',name:'Tea',mime:'text/markdown'}];
   const {model,panel,tap,redraw,settled,posted}=panelFixture(t,{
     input:{supported:()=>true,open(){opened.push('keyboard');return true;},release(){}},
-    gallery:{files,select:f=>projected.push(f.id)},
+    gallery:{files,current:files[0],canTurn:()=>true,turn:d=>projected.push(d),select:f=>projected.push(f.id)},
     voice:{phase:'idle',record:()=>opened.push('mic')}
   });
   model.toggle();await settled();await model.connect('q');await model.selectRoom('table0');
@@ -76,6 +76,8 @@ test('seated user can project a file and stay in the meeting, dock chat and open
   assert.equal(model.state.draft,'Unsent thought');assert.equal(model.state.open,true);
   assert(tap(915,325));assert(!panel.mesh.position.equals(initial));
   assert(tap(915,325));assert(panel.mesh.position.equals(initial));
+  assert(tap(900,260));assert(tap(760,669));assert(tap(902,201));assert(tap(119,201));
+  assert.deepEqual(projected,['notes',1,-1]);assert(tap(594,666));
   assert(tap(411,655));assert(tap(930,420));assert.deepEqual(opened,['keyboard','mic']);
   assert.deepEqual(posted,['present']);
 });

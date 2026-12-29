@@ -180,6 +180,10 @@ export function createXRChat(THREE, scene, model, tools = {}) {
     filePage=Math.min(last,filePage);
     if(browse==='zoom'){
       ctx.drawImage(gallery.canvas,58,108,908,526);
+      if(gallery.canTurn()){
+        hits.push({x:58,y:108,w:154,h:224,act:()=>gallery.turn(-1)},
+          {x:812,y:108,w:154,h:224,act:()=>gallery.turn(1)});
+      }
       button(24,644,252,56,'‹ Previous',()=>gallery.turn(-1),false,!gallery.canTurn());
       button(290,644,202,56,'Files',()=>{browse='files';dirty=true;});
       button(506,644,215,56,'Chat',()=>{browse='';dirty=true;});
