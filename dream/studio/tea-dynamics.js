@@ -2,8 +2,8 @@ import * as T from 'three';
 import {tableZ,smallTables,nookX,nookZ} from './layout.js';
 
 let initializing;
-export async function createTeaDynamics(){
-  const {default:RAPIER}=await import('./studio-rapier.js');
+export async function createTeaDynamics(loadEngine=()=>import('./studio-rapier.js')){
+  const {default:RAPIER}=await loadEngine();
   await (initializing??=RAPIER.init());
   const world=new RAPIER.World({x:0,y:-9.81,z:0});
   const dt=1/90;world.timestep=dt;

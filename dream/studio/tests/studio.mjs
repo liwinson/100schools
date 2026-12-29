@@ -6,7 +6,7 @@ import {createXRQuality} from '../studio-quality.js';
 import {tableZ} from '../layout.js';
 
 test('bowls settle on place mats, grips preserve offsets and release into the same world',async()=>{
- const sim=await createTeaDynamics();
+ const sim=await createTeaDynamics(()=>import('../site/studio-rapier.js'));
  try{
   const origin=new T.Vector3(-.46,.68,tableZ+.414),cup=sim.add('cup',origin);
   const at=k=>sim.frame(k*1000/90);
