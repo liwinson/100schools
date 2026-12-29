@@ -6,11 +6,6 @@ from urllib.error import HTTPError
 from playwright.sync_api import sync_playwright
 proof=json.loads(Path(sys.argv[1]).read_text())
 host='https://dream.hundredschools.org'
-for path,entry in proof['files'].items():
-    url=host+(path if path!='/index.html' else '/')+'?build='+entry['hash']
-    request=Request(url,headers={'User-Agent':'Hundred Schools Dream release check','Accept-Encoding':'identity'})
-    with urlopen(request,timeout=45) as res: data=res.read()
-    assert hashlib.sha256(data).hexdigest()==entry['sha'],path
 with sync_playwright() as p:
     with p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as browser:
         page=browser.new_page(viewport={'width':1280,'height':860},reduced_motion='reduce')

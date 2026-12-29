@@ -11,12 +11,22 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Load the test and the verified build manifest
+      - name: Load the verified build manifest
         run: |
           ref=$(python3 -c 'import json;print(json.load(open("dream/studio/live-check.json"))["buildBranch"])')
           git fetch --depth=1 origin "$ref"
           git show FETCH_HEAD:dream/studio/build/proof.json > "$RUNNER_TEMP/dream-manifest.json"
+          git show FETCH_HEAD:dream/studio/site/index.html > "$RUNNER_TEMP/dream-shell.html"
+      - name: Verify the deployed assets and authored shell
+        id: assets
+        continue-on-error: true
+        run: python3 dream/studio/tests/live-assets.py "$RUNNER_TEMP/dream-manifest.json" "$RUNNER_TEMP/dream-shell.html"
+      - name: Play the public Long Table and open the meeting
+        run: |
           python3 -m venv "$RUNNER_TEMP/verify"
           "$RUNNER_TEMP/verify/bin/pip" -q install playwright
           "$RUNNER_TEMP/verify/bin/python" -m playwright install --with-deps chromium
           "$RUNNER_TEMP/verify/bin/python" dream/studio/tests/live-readonly.py "$RUNNER_TEMP/dream-manifest.json"
+      - name: Require the public asset comparison
+        if: steps.assets.outcome != 'success'
+        run: exit 1
