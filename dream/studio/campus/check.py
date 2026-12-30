@@ -81,6 +81,12 @@ with serve() as url,sync_playwright() as pw:
         assert pose(p)['z']==35
         for i,name in [(0,'gate'),(1,'atrium'),(2,'signpost'),(3,'quad'),(4,'library'),(5,'commons'),(6,'house'),(7,'west'),(8,'east'),(9,'patio'),(20,'seated'),(10,'garden'),(11,'bridge'),(12,'bank'),(14,'yard'),(15,'map')]:
             choose(p,i);take(p,name)
+        # Exercise the Signpost from its standing stop. Its Tea House arm
+        # is 0.91 m to the left and 1.30 m up, 3.05 m from the eye.
+        choose(p,2)
+        bb=p.locator('#view').bounding_box()
+        p.mouse.click(bb['x']+bb['width']*.5-.22*bb['height'],bb['y']+.23*bb['height'])
+        assert pose(p)['z']==-10.6 and pose(p)['x']==0,'Signpost arm did not land at the entrance'
         p.click('#atlas')
         assert p.locator('#illustration img').evaluate('(img)=>img.naturalWidth')>1000
         p.keyboard.press('Escape')
@@ -96,7 +102,7 @@ with serve() as url,sync_playwright() as pw:
         choose(p,6)
         a=step(p,['right',3],['forward',27],['left',3])
         box=p.locator('#view').bounding_box()
-        p.mouse.click(box['x']+box['width']*.5,box['y']+box['height']*.583)
+        p.mouse.click(box['x']+box['width']*.5,box['y']+box['height']*.667)
         settle(p)
         assert not report['requests'] and pose(p)==a,'Selected a hidden rear target'
         choose(p,6);middle(p)
@@ -128,6 +134,18 @@ with serve() as url,sync_playwright() as pw:
         p.select_option('#seat-choice','3');assert pose(p)['seat']==3
         p.click('#rise');p.click('#back-pond');assert pose(p)['z']==-27.4
         assert report['requests']==['POST rooms']*4, report['requests']
+        # Verify that landing, releasing and tabbing away clear the last walk.
+        choose(p,0)
+        p.focus('#view')
+        p.keyboard.down('w')
+        p.wait_for_function('()=>JSON.parse(document.body.dataset.pose).z<35')
+        p.keyboard.up('w')
+        before=pose(p);p.wait_for_timeout(240)
+        assert pose(p)==before
+        p.keyboard.down('w')
+        p.focus('#places');p.keyboard.up('w')
+        before=pose(p);p.wait_for_timeout(240)
+        assert pose(p)==before
         p.close()
         p=open_page(br,url+'?campus=1&survey','survey',1520,1050)
         take(p,'survey');p.close();annotate();make_sheet()

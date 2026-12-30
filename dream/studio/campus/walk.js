@@ -32,7 +32,8 @@ export function makeWalk(w){
     if(z<-4950)return 'North bank';
     if(x<-2070&&z<-3180)return 'Two Star Bridge';
     if(z<-2636)return 'Pond patio';
-    if(z<-1360)return x<0?'West path':'East path';
+    if(z<=-2636&&Math.abs(x-400)<150)return 'Rear landing';
+    if(z<-1360&&Math.abs(x)>630)return x<0?'West path':'East path';
     if(z>1170&&x<-1500)return 'Mixed garden';
     if(z>1450&&x>1320)return 'Measuring Yard';
     if(z>=1650)return 'Atrium';

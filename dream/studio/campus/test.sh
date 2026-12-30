@@ -3,6 +3,7 @@ set -euo pipefail
 mkdir -p build/walk
 node --test tests/studio.mjs tests/xr-chat.mjs tests/chat-contract.mjs
 node tests/xr-grips.mjs
+node campus/controllers.mjs
 node tests/clearance.mjs
 node tests/picking.mjs
 node tests/pour.mjs
