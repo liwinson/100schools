@@ -475,6 +475,7 @@ export function buildHalls(T, kit) {
     f.plaque(0,3.786,.341,2.78,.556,'The Hundred Schools');
     f.child(0,0,PI).plaque(0,3.80,.341,2.46,.532,'Front Gate');
     for(const n of sides)f.lantern(n*2.72,2.83,.24);
+    work(f.child(0,.376,0),3.54,'portal-knot');
     kit.shadow(0,29,5.5,1.6,.22);
   }
   {
@@ -631,6 +632,7 @@ export function buildHalls(T, kit) {
       }
       facet.block(0,3.038,.153,2.337,.136,.384,jade);
     }else if(j===2){
+      work(f.child(0,2.7,0),-.554,'wick');
       facet.canopy(.096,0,2.912,2.781,1.711,.771,0x5f6669,false);
       for(const t of sides)facet.lantern(t*.862,2.127,.506,.594);
     }else{

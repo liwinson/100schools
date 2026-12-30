@@ -7,12 +7,27 @@ const side=[-1,1],tau=Math.PI*2,half=tau*.25;
 const sin=Math.sin,cos=Math.cos;
 // Tilted beds of grey limestone. The tall joint faces and broken toes use
 // the same local envelope. Plant placement keeps its independent random stream.
-function limestone(T,geo,x,y,z,w,h,d,seed){
+function limestone(T,geo,x,y,z,w,h,d,seed,spine=false){
  const xyz=[],indices=[];
  const dip=.106+.047*sin(seed),skew=.134*cos(seed*3.7);
  const main=[[0,1],[.29,.96],[.39,.81],[.425,.94],[.615,.84],
              [.65,.73],[.681,.816],[.856,.695],[.942,.467]];
  const toe=[[0,1],[.42,.912],[.54,.69],[.6,.855],[.89,.586]];
+ // The return cut exposes two softer beds. Their thickness drifts across
+ // the face. Use the same root, shoulder and crown as the surveyed ridge.
+ if(spine){
+    const low=.318+.081*sin(3.2*seed), high=.638+.061*cos(1.31*seed);
+    const split=.031+.014*cos(.82*seed);
+    main[1][0]=low-.068;
+    main[2][0]=low;
+    main[3][0]=low+.026+split;
+    main[4][0]=high-.055;
+    main[5][0]=high;
+    main[6][0]=high+.067-split;
+    toe[1][0]=low+.062;
+    toe[2][0]=high-.073;
+    toe[3][0]=high+.027;
+ }
  function slab(u,v,rx,rz,rise,rings,sides,s){
    const start=xyz.length/3;
    const lean=.27*sin(2.77*s),crest=.115*cos(s*1.8);
@@ -24,7 +39,12 @@ function limestone(T,geo,x,y,z,w,h,d,seed){
        // slightly at each vertical joint, breaking up the horizontal lips.
        const a=tau*i/sides+s*.269+.094*sin(7*i+s);
        const notch=.88+.091*sin(5*i+s)+.058*cos(2*a-s);
-       const q=r*notch*(1+.053*cos(s+2.2*i+.83*j));
+       // Ledges die away at different joints on each block. Only erode
+       // inward, leaving room for the lamps and the upper walking line.
+       let lip=r;
+       if(spine&&j===3)lip-=.117*(.5+.5*sin(2*a+s));
+       if(spine&&j===6)lip-=.087*(.5+.5*cos(a-3*s));
+       const q=lip*notch*(1+.053*cos(s+2.2*i+.83*j));
        const dx=q*cos(a),dz=q*sin(a);
        const b=u+rx*(dx+lean*f),c=v+rz*(dz+crest*f);
        const seam=.048*sin(2*a+s)+.043*cos(5*a-s+.19*j);
@@ -116,6 +136,8 @@ export function panorama(T,k,bench,lamp){
        box(19,3.664,-55+t*.15,2.58,.568,.19,dark);
        sign(19,3.665,-55+t*.267,2.47,.492,t===1?0:Math.PI,t===1?'Moon Gate':'Moon path');
     }
+    // Hang on the inside of the jamb, below and clear of the lamp cap.
+    porchLife(T,k,(x,y,z)=>[21.45+x,y-.2,-54.745+z],'portal-knot');
     box(19,3.994,-55,2.963,.122,.698,glaze);
     for(const d of side)endcap((x,y,z)=>[x,y,z],19+1.425*d,4.04,-55,d,.728);
  });
@@ -157,13 +179,15 @@ export function panorama(T,k,bench,lamp){
    for(const x of [19.59,19.93,20.27])
       arch([p(x,2.04),p(x+.144,1.899),p(x,1.76)],[.035],light,5);
    // Beyond the masonry the divider breaks into a planted stone spine.
+   const fronds=[1.48,0,.83,1.21,0,1.59,1.13,0,.91,1.06];
    for(let i=0;i<10;i++){
       const x=30.7+1.732*i,r=i<5?.72:1.003;
       const base=2.02+i*.066,high=1.76+.67*cos(.93*i);
       // Absolute elevations on this shared pad. Lower the eastern ends
       // into their banks without raising the skyline in the bronze view.
-      limestone(T,geo,...at(x,base-high,z),i===9?1.18:1.42,2*high,r,i*1.793+.73);
-      spray(...at(x,base+high*.805,z),1.83,1.24,9,i*2.1,-.31,.14,1.11);
+      limestone(T,geo,...at(x,base-high,z),i===9?1.18:1.42,2*high,r,i*1.793+.73,true);
+      const span=fronds[i];
+      if(span)spray(...at(x,base+high*.805,z),span,.76*span,9,i*2.1,-.31,.14,.9+.14*sin(i));
    }
  });
  trailEdge(k);

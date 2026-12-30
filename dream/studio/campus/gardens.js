@@ -188,6 +188,7 @@ export function buildGardens(T,kit){
   for(let i=-2;i<=2;i++)kit.spray(-30+i*.458,2.13+.214*cs(i),19.159,1.33,1.686,3,i*.29,-.097,i*.061,1.31);
   shadow(-30,18.6,1.45,.82,.41);
   kit.sign(-30,2.27,18.849,1.27,.35,0,'Wisteria seat');
+  porchLife(T,kit,(x,y,z)=>[-29.12+x,y,18.796+z],'cuttings');
   // Peonies, banks of iris-like flowers and low evergreen groundcover.
   tree(-23.47,15.12,1.03,plum,false,false);
   for(let j=0;j<4;j++){

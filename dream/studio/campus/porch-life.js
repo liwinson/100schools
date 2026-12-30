@@ -277,6 +277,78 @@ export function porchLife(T,k,at,kind){
       b(.263,Y+.146,.162,.175,.287,.16,red);
       for(let i=0;i<3;i++)b(.263,Y+.306,.124+.048*i,.149,.166+i*.061,.027,i===1?warm:paper,i*.041);
       break;
+    case 'wick': {
+      // A short wall rack within reach of the lanterns. Keep the wick
+      // shears on their own brass peg above the spool of twisted cotton.
+      const y=1.266;
+      b(0,y+.21,.032,.62,.554,.065,walnut);
+      b(0,y+.47,.065,.677,.047,.112,cedar);
+      b(0,y-.036,.165,.694,.073,.352,cedar);
+      for(const d of sides)b(.254*d,y-.112,.101,.039,.171,.125,walnut,d*.13);
+      b(0,y-.026,.344,.655,.012,.008,reed);
+      // A plugged celadon oil flask with a fine foot and a flared lip.
+      const x=-.143;
+      rod(x,y+.02,Z,.096,.04,jade);
+      bead(x,y+.147,Z,.142,.156,.126,celadon);
+      taper(x,y+.27,Z,.045,.112,.102,celadon);
+      rod(x,y+.34,Z,.044,.057,jade);
+      rod(x,y+.37,Z,.063,.027,celadon);
+      rod(x,y+.403,Z,.037,.046,reed);
+      rod(.155,y+.083,Z,.065,.135,paper);
+      for(const j of [0,1])rod(.155,y+.011+j*.141,Z,.083,.022,red);
+      b(.095,y+.069,Z+.032,.096,.014,.013,warm,-.68);
+      b(.121,y+.421,.091,.16,.024,.077,brass);
+      for(const d of sides){
+        ring(.121+d*.054,y+.396,.118,.044,.012,brass);
+        b(.121+d*.005,y+.283,.116+d*.011,.023,.172,.018,pewter,-d*.395);
+      }
+      bead(.121,y+.284,.138,.019,.019,.014,brass);
+      break;
+    }
+    case 'cuttings': {
+      // A split-bamboo picking basket on the pergola post, clear of the seat.
+      const z=.162;
+      hook(1.349);
+      ring(0,1.152,z,.203,.017,reed,pi);
+      taper(0,1.036,z,.198,.13,.251,cedar);
+      for(const i of [0,1,2]){
+        const r=.146+i*.026;
+        taper(0,.947+i*.095,z,r+.006,r,.024,reed);
+      }
+      rod(0,1.166,z,.194,.012,walnut);
+      for(const d of sides){
+        b(d*.191,1.131,z,.037,.103,.045,red);
+        b(-.03+d*.087,1.214,z+.064,.015,.225,.018,jade,-d*.69);
+      }
+      // One cut raceme lies over the lip. The stem and leaves face the path.
+      b(.093,1.223,z+.097,.19,.024,.041,jade,.278);
+      b(.186,1.184,z+.154,.12,.016,.023,jade,-.69,-.61);
+      for(const d of sides)b(.109+d*.088,1.253,z+.08,.137,.045,.05,d<0?0x73904d:jade,d*.43);
+      for(let j=0;j<5;j++){
+        const r=.059-.008*j;
+        bead(.208+.018*Math.sin(j*4),1.173-j*.055,z+.187,r,r*1.16,r,j%2?0x9258aa:0xd2a3e9);
+      }
+      break;
+    }
+    case 'portal-knot': {
+      // Silk through pierced jade. Both gateposts carry the same local work.
+      const y=1.938;
+      b(0,y+.221,.044,.058,.057,.103,brass);
+      b(0,y+.151,.096,.027,.172,.028,red);
+      ring(0,y,.094,.116,.037,jade);
+      ring(0,y,.123,.116,.011,celadon);
+      for(const d of sides){
+        b(d*.046,y-.159,.098,.027,.153,.025,red,d*.63);
+        b(d*.046,y-.269,.098,.027,.153,.025,red,-d*.63);
+      }
+      b(0,y-.215,.094,.181,.018,.018,red);
+      bead(0,y-.215,.112,.038,.042,.036,brass);
+      b(0,y-.371,.093,.034,.17,.036,red);
+      for(const j of [-1,0,1])
+        b(.022*j,y-.54+.017*j,.094,.023,.251,.028,j===0?0xda5936:red,.073*j);
+      b(0,y-.42,.098,.076,.056,.043,brass);
+      break;
+    }
     case 'gate':hat(1.286,.317);break;
     case 'bus':
       satchel(-1.585,.539,-.702,.558,0x197279);

@@ -66,26 +66,37 @@ export function trailEdge(k){
    }
  }
 
- // Meadows in the sun, fern and tea in the shade. Leave breaks between clumps.
- for(const [s,offset,size,cell] of [
-   [20,-1.33,.44,9],[23.3,1.49,.48,6],[26.3,1.32,.39,6],[27.6,-1.42,.52,9],
-   [29.4,1.46,.58,7],[32.1,-1.27,.41,6],[35,1.50,.54,6],[37.2,-1.49,.43,9],
-   [39.5,1.25,.34,6],[40.9,-1.38,.39,7],[42.1,1.49,.63,7],[44.5,1.38,.42,6],
-   [47.2,-1.43,.51,9],[49.8,1.54,.43,5],[52.3,-1.4,.42,6],[56.1,1.51,.54,9],
-   [58.2,-1.33,.35,6],[60.3,1.41,.46,9],[61.5,-1.33,.32,6],[63.7,1.24,.36,7]
+ // Uneven sweeps along the shoulder, with a few isolated seedlings.
+ // Arc start, signed offset, extent, plants, tallest leaf, main herbarium cell.
+ // Daisies favour the sunny bend. Ferns follow the shaded seam.
+ for(const [s,offset,run,count,size,cell] of [
+   [16.8, 1.51,1.36,4,.37,6], [19.6,-1.52,.41,2,.44,9],
+   [21.7, 1.64,3.71,9,.51,6], [26.2,-1.38,1.17,4,.46,9],
+   [27.9, 1.56,.27,2,.33,6],  [29.1, 1.74,2.01,6,.49,7],
+   [33.7, 1.61,2.46,7,.44,6], [37.4,-1.45,.69,3,.38,9],
+   [39.2, 1.38,.11,1,.31,6],  [41.9, 1.68,2.78,8,.59,7],
+   [46.3,-1.56,1.65,5,.44,9], [49.2, 1.75,.85,3,.52,5],
+   [51.9,-1.41,.36,2,.33,9],  [54.3, 1.46,2.15,7,.53,9],
+   [58.6,-1.53,.46,2,.38,6],  [60.2, 1.57,2.32,7,.43,9],
+   [63.6, 1.26,.27,2,.28,6]
  ]){
-   const count=3+Math.floor(random()*3);
+   const peak=.18+.64*random(),skew=(random()-.5)*.49;
    for(let i=0;i<count;i++){
-     const t=i-(count-1)/2,r=size*(.69+.36*random());
-     const [x,z]=edge(s+t*size*.75,offset+(random()-.5)*.29);
+     const t=(i+.18+.64*random())/count;
+     const r=size*(.73+.32*random())*(1-.71*Math.abs(t-peak));
+     const side=Math.max(1.02+.64*r,Math.abs(offset)+skew*(t-.5)+(random()-.5)*.52);
+     const [x,z]=edge(s+t*run,Math.sign(offset)*side);
+     if(lamps.some(([a,b])=>Math.hypot(x-a,z-b)<.32))continue;
      const ground=surface(x,z),yaw=random()*Math.PI;
-     if(lamps.some(([a,b])=>Math.hypot(x-a,z-b)<.29))continue;
-     for(const turn of [yaw,yaw+1.48]){
-       // The folded leaf card roots forward of its centre. Face that toe uphill.
+     const species=cell===7&&t<.28?6:cell===9&&t>.72?7:cell;
+     const h=r*(species===6?1.22:species===7?.71:1.06);
+     for(const turn of [yaw,yaw+1.08+.74*random()]){
+       // Face the folded leaf toe uphill, rooting it below the rendered soil.
        const dx=.275*r*Math.sin(turn),dz=.275*r*Math.cos(turn);
        const front=surface(x+dx,z+dz),back=surface(x-dx,z-dz);
        const y=Math.min(ground,Math.max(front,back))-k.at(x,z);
-       spray(x,y+.31*r,z,r,.95*r,cell,front>back?turn:turn+Math.PI,-.12,.17*(random()-.5),.79+.19*random());
+       spray(x,y+.34*h,z,r,h,species,front>back?turn:turn+Math.PI,
+             -.06-.29*random(),.36*(random()-.5),.78+.23*random());
      }
      shadow(x,z,.57*r,.48*r,.37);
    }
