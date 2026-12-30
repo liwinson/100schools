@@ -271,3 +271,9 @@ body[data-campus=wing] .plan canvas{height:145px}body[data-campus=wing] #annex-n
 @media(max-height:500px){.book-head small{display:none}.book-head h2{font-size:19px}.book-head,.book-foot{padding-block:4px}.reading-desk{max-height:100dvh}.rack-tools{position:static}}
 
 #door-light{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);color:#ffecd1;background:#162e29e6;border:1px solid #f9d99b85;font:18px/1.37 Georgia,serif;pointer-events:none;border-radius:8px;padding:.75em 1.3em;z-index:3;box-shadow:0 5px 30px #231c1555}
+
+.reading-desk .book-foot{flex-wrap:wrap;row-gap:6px}
+.book-plain{white-space:pre-wrap;max-width:67ch;margin:0 auto;padding:.5rem 1.4rem 2.2rem;color:#342a1c;font:normal 1.21rem/1.69 Georgia,serif;overflow-wrap:anywhere;user-select:text}
+.book-plain:lang(zh){line-height:1.88;letter-spacing:.025em;font-size:1.32rem}
+.book-plain p:first-child{font-size:1.19em;color:#735323}
+@media(max-width:615px){.book-plain{font-size:1.04rem;padding:.5rem .56rem}}

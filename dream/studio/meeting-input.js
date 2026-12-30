@@ -1,6 +1,6 @@
 // Quest Browser exposes a keyboard for a focused DOM field within immersive VR.
 // Start with an empty edit buffer each time. The OS can replace its entire value.
-export function questInput(model,session,doc=document){
+export function questInput(model,session,doc=document,name='Meeting message'){
   let field;
   function release(){
     const f=field;field=null;
@@ -14,7 +14,7 @@ export function questInput(model,session,doc=document){
     const f=field=doc.createElement('input');
     f.type=password?'password':'text';f.autocomplete='off';
     if(password){f.autocapitalize='none';f.spellcheck=false;}
-    f.setAttribute('aria-label',password?'Tea House passcode':'Meeting message');
+    f.setAttribute('aria-label',password?'Tea House passcode':name);
     f.style.cssText='position:fixed;top:1px;left:1px;width:180px;height:32px;opacity:0;pointer-events:none;font-size:18px';
     doc.body.appendChild(f);
     const copy=()=>{
