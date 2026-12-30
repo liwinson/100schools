@@ -1,7 +1,9 @@
 // Garden of four seasons. All foliage and flower strokes are modeled in 3D.
 // Anchors in metres, +Z toward the gate. Fixed seed keeps the composition stable.
 import {porchLife} from './porch-life.js';
+import {understory} from './understory.js';
 export function buildGardens(T,kit){
+  const {edging,bush,bloom}=understory(T,kit);
   const {box,pole,ball,shadow}=kit;
   const tau=Math.PI*2, sn=Math.sin, cs=Math.cos;
   let seed=81941;
@@ -56,8 +58,8 @@ export function buildGardens(T,kit){
     const dot=c.clone().addScaledVector(vec(sn(a),-.98,cs(a)),.03*r);
     facet(dot.clone().addScaledVector(u,.35*r),dot.clone().addScaledVector(u,-.35*r),dot.clone().addScaledVector(v,.4*r),0xffd052);
   }
-  function flowers(x,y,z,r,colors,n=5){
-    ball(x,y+r*.37,z,r,.61*r,.83*r,pick(jade.slice(0,3)));
+  function flowers(x,y,z,r,colors,n=5,cell=4){
+    bush(x,y,z,r,r*1.086,pick(jade.slice(0,3)),cell);
     for(let i=0;i<n;i++){
       const a=i*2.4,u=.14+.8*Math.sqrt((i+1)/n);
       const X=x+u*r*sn(a),Z=z+u*.8*r*cs(a);
@@ -120,11 +122,13 @@ export function buildGardens(T,kit){
     if(bed){
       for(let i=0;i<5;i++){
         const a=i*tau/5;
-        ball(x+.56*sn(a),.11,z+.56*cs(a),.31,.21+rand()*.16,.29,pick(rocks));
+        edging(x+.56*sn(a),.11,z+.56*cs(a),.31,.21+rand()*.16,.29,pick(rocks));
       }
       for(let i=0;i<3;i++){
         const a=i*2.09;
-        flowers(x+.54*sn(a),.21,z+.54*cs(a),.38,petals,3);
+        // Ferns in the shaded roots, lighter daisies or camellia on the edge.
+        const cell=i===0?9:i===1?6:palette===plum?4:7;
+        flowers(x+.54*sn(a),.15,z+.54*cs(a),.38,petals,3,cell);
       }
     }
   }
@@ -163,7 +167,7 @@ export function buildGardens(T,kit){
   tree(-33.1,16.9,.86,jade,true,false);
   tree(-30.9,14.15,1.03,pear,false,false);
   for(let i=0;i<9;i++){
-    flowers(-37.45+.68*i,.01,18.23+.18*cs(i),.45,pick([[0xef7190,0xffa6b1],[0xfbe499,0xffe5d1]]),4);
+    flowers(-37.45+.68*i,.01,18.23+.18*cs(i),.45,pick([[0xef7190,0xffa6b1],[0xfbe499,0xffe5d1]]),4,6);
   }
   for(const x of [-30.88,-29.12]){
     for(const z of [17.14,18.74])pole(x,1.28,z,.058,2.56,0x75472e);
@@ -174,9 +178,16 @@ export function buildGardens(T,kit){
     box(-30,2.63,z,2.17,.08,.095,0xaf7941);
     for(let k=0;k<3;k++){
       const x=-30.76+.73*k+.12*sn(i+k);
-      ball(x,2.73,z,.6,.24,.42,pick(greens.slice(1,4)));
+      // Overlapping drifts above the beams, with racemes under the trellis.
+      const tint=pick(greens.slice(1,4)),a=i*1.612+k*2.38;
       const n=2+Math.floor(rand()*3);
-      for(let j=0;j<n;j++)ball(x+.08*cs(i+j),2.50-.132*j,z-.12,.138-j*.023,.13,.118-j*.018,pick([0x8759a9,0xad8bd4,0xd4b2e6]));
+      kit.spray(x,2.683,z,1.136,.946,3,a,-1.29,.153*sn(a),.791+.146*greens.indexOf(tint));
+      // The last beam carries a sign, so train its lowest blooms inwards.
+      const trail=z-(i===5 ? .302 : .12);
+      kit.spray(x,2.578-.038*n,trail,.725,.313+.155*n,3,i===5 ? .103*cs(a) : a*.69,-.114,.101*sn(a),.915);
+      facet(vec(x-.016,2.745,z),vec(x+.016,2.745,z),vec(x,2.625-.108*n,trail),grain[1]);
+      for(let j=0;j<n;j++)bloom(x+.025*cs(i+j),2.53-.108*j,trail,.113-j*.018,
+        pick([0x8759a9,0xad8bd4,0xd4b2e6]),true);
     }
   }
   for(let i=0;i<4;i++)box(-30,.382,18.492+i*.133,1.62,.076,.12,i%2?0xab6534:0xb97640);
@@ -197,7 +208,7 @@ export function buildGardens(T,kit){
       const x=-24.28+i*.92, z=13.76+j*1.31+.23*sn(.85*i+j);
       if(Math.hypot(x+19,z-16)<1||Math.hypot(x+23.47,z-15.12)<.68)continue;
       const r=.51+rand()*.29;
-      flowers(x,.02,z,r,color,5);shadow(x,z,r*1.65,r*1.18,.33);
+      flowers(x,.02,z,r,color,5,[4,5,6,4][j]);shadow(x,z,r*1.65,r*1.18,.33);
     }
   }
   function label(x,z,yaw,text){
@@ -224,12 +235,16 @@ export function buildGardens(T,kit){
           }
           if(n%2===0)ball(px,.68,z,.062,.128,.055,0xda5321);
         }else if(i===3){
-          ball(px,.42,z,.46,.39,.45,pick(jade.slice(0,2)));
-          ball(px,.64,z,.39,.28,.34,pick(greens.slice(0,3)));
+          // Tea is plucked from the top. Keep the pale new shoots just
+          // above a dense, clipped layer of mature glossy leaves.
+          bush(px,.15,z,.44,.75,pick(jade.slice(0,2)),7);
+          const tone=pick(greens.slice(0,3));
+          kit.spray(px+.137*d,.736,z+.057*sn(n),.446,.473,7,d*1.46+.16*cs(n),
+            -.704,.218*sn(n+d),1.04+.117*greens.indexOf(tone));
           rosette(px,.84,z,.28,jade,4);
         }else{
           rosette(px,.154,z,i===1 ? .42:.33,crop,7);
-          if(i===1)ball(px,.31,z,.18,.19,.21,0xabc162);
+          if(i===1)bush(px,.15,z,.258,.364,0x80a358,8);
           else blossom(px,.43,z,.101,0xd4bfd9);
         }
       }
@@ -242,7 +257,7 @@ export function buildGardens(T,kit){
   frame(-23.47,26,2.54,5.3,0x9e8567);
   for(let k=0;k<6;k++)for(let i=0;i<3;i++){
     const x=-24.27+i*.81,z=23.98+k*.81;
-    flowers(x,.15,z,.39,pick([[0xffd156,0xffedbb],[0xc18bc5,0xffad96]]),3);
+    flowers(x,.15,z,.39,pick([[0xffd156,0xffedbb],[0xc18bc5,0xffad96]]),3,8);
   }
   label(-23.4,23.22,Math.PI,'Herbs');
   for(const x of [-21.3,-17.76]){
