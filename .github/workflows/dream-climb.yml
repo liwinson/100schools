@@ -46,6 +46,12 @@ jobs:
           python tools/courtyard.py
           node build.mjs
           node tools/island.mjs
+      - name: Provide the offline playable to the parallel facade survey
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dream-Observatory-preview
+          path: dream/studio/Dream-Campus.html
+          retention-days: 14
       - name: Check desktop and mobile Red Chamber framing and fullscreen
         run: python -u tests/red-chamber-page.py
       - name: Walk the marked route through the game controls

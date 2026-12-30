@@ -1,0 +1,70 @@
+name: Dream campus exterior comparisons
+on:
+  push:
+    branches: [dream/winding-observatory]
+    paths: [dream/studio/campus/climb-request.json]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the previous playable for the four matched comparisons
+        uses: actions/download-artifact@v4
+        with:
+          name: Dream-Observatory
+          run-id: 52693486206
+          github-token: ${{ github.token }}
+          path: prior
+      - name: Prepare a single fixed browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cameras"
+          "$RUNNER_TEMP/cameras/bin/pip" -q install pillow playwright
+          "$RUNNER_TEMP/cameras/bin/python" -m playwright install --with-deps chromium
+          echo "$RUNNER_TEMP/cameras/bin" >> "$GITHUB_PATH"
+      - name: Record the four earlier camera poses
+        working-directory: dream/studio
+        run: |
+          python -u tests/exterior-review.py --pin 31c8700b40a96b780497a1d55995909d5cf5f009 --url "file://$GITHUB_WORKSPACE/prior/Dream-Campus.html" --out build/facade-before --only observatory commons library tea
+      - name: Download exactly the second playable for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for i in $(seq 1 40); do
+            id="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dream-climb.yml/runs?head_sha=$GITHUB_SHA&event=push" --jq '.workflow_runs[0].id // empty')"
+            if [ -n "$id" ]; then
+              artifacts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name=="Dream-Observatory-preview") | .id')"
+              if [ -n "$artifacts" ]; then
+                gh run download "$id" -n Dream-Observatory-preview -D candidate
+                test -s candidate/Dream-Campus.html
+                exit 0
+              fi
+              status="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '.status')"
+              if [ "$status" = completed ]; then exit 1; fi
+            fi
+            sleep 15
+          done
+          exit 1
+      - name: Walk all campus exteriors and compare the four anchors
+        working-directory: dream/studio
+        run: |
+          python -u tests/exterior-review.py --pin "$GITHUB_SHA" --url "file://$GITHUB_WORKSPACE/candidate/Dream-Campus.html" --out build/exterior-review --baseline build/facade-before
+      - name: Save the individual photographs and contact sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dream-exteriors
+          path: |
+            dream/studio/build/facade-before
+            dream/studio/build/exterior-review
+      - name: Pin the matched before-and-after plates
+        run: |
+          git config user.name 'Dream campus previews'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f dream/studio/build/facade-before dream/studio/build/exterior-review
+          git commit -m "Pin paired facade photos and the campus-wide exterior survey"
+          git push origin "HEAD:refs/heads/dream/facades-${GITHUB_SHA:0:12}"
