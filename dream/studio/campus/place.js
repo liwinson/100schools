@@ -101,6 +101,9 @@ export async function campusView(T,options={}){
     [-7.82,20,9.36,7,4.25],[7.82,20,9.36,7,4.25],[-9.27,29,11.46,.46,2],[9.27,29,11.46,.46,2]]){
     hit(x,h/2,z,w,h,d,0,{wall:true});
   }
+  // The retaining wall sits between the two levels of the eastern climb.
+  // The controller ray must meet its masonry before it can select the summit door.
+  hit(24.2,2.6,-57.5625,12.6,3.75,.275,0,{wall:true});
   const teaMarks=[];
   for(const [id,[x,z,turn,w]]of Object.entries(entrances)){
     const y=height(x,z),yaw=turn*Math.PI*.5,dx=Math.sin(yaw),dz=Math.cos(yaw);
