@@ -1,0 +1,70 @@
+// Lighting evaluated in the display palette of the painted maquettes.
+export const surface=`vec3 paintSurface(vec3 base,vec3 normal,vec3 viewer,vec3 light,vec3 local,vec3 uvw,float kind){
+  vec3 n=normalize(normal),eye=normalize(viewer);
+  float sun=dot(n,light);
+  float incidence=max(0.0,dot(n,eye));
+  float lightness=clamp((sun+.60)*.72,0.0,1.0);
+  float sky=clamp(n.y*.5+.5,0.0,1.0);
+  vec3 shade=mix(vec3(.605,.572,.645),vec3(.898,.89,.975),sky);
+  vec3 illum=mix(shade,vec3(1.10,1.049,.986),lightness);
+  float edge=pow(1.-incidence,2.8);
+  vec3 h=normalize(eye+light);
+  float halfDot=clamp(dot(n,h),0.,1.);
+  vec3 col=base;
+  float m=kind;
+  float broad=0.,polish=.035;
+  vec3 f=local;
+  float dx=length(fwidth(f));
+  float spot=1.-smoothstep(.0015,.0075,dx);
+  float wave=sin(f.y*47.+sin(f.x*47.)+f.z*26.)*.8;
+  float s=uvw.z,w=uvw.x,v=uvw.y;
+  vec2 circle=normalize(vec2(w,s)+.0003);
+  float ribbon=atan(circle.x,circle.y);
+  float grain=sin(39.*ribbon+.95*sin(v*9.+ribbon*3.));
+  if(m>.5&&m<1.5){
+    // Combed grain follows each individual lock. Fade well before subpixel shimmer.
+    float stripe=sin(91.*ribbon+.85*sin(v*13.+ribbon*7.)+wave);
+    float soft=sin(16.*ribbon+v*2.+.6*sin(v*7.));
+    float coarse=sin(159.*f.y+.89*sin(f.z*39.)+f.x*41. + sin(ribbon*11.-v*23.));
+    float flow=length(fwidth(uvw.xz));
+    col*=1.+(.018*soft+.013*grain+.018*coarse)*(1.-smoothstep(.008,.066,flow))
+           +.015*stripe*(1.-smoothstep(.004,.021,flow));
+    broad=.027;polish=.006;
+  }else if(m>1.5&&m<2.5){
+    col*=1.+spot*(.017*sin(1528.*f.y+wave)+.013*sin(1250.*(f.x+f.z)));
+    broad=.016;polish=.026;
+  }else if(m>2.5&&m<3.5){
+    return col*(.95+.06*lightness)+vec3(.03,.049,.07)*edge+vec3(.205,.199,.17)*pow(halfDot,97.);
+  }else if(m>3.5&&m<4.5){
+    return col;
+  }else if(m>4.5&&m<5.5){
+    float band=.5+.5*n.y;
+    float glint=smoothstep(.18,.27,n.y)*(1.-smoothstep(.27,.54,n.y));
+    illum*=mix(vec3(.725,.67,.58),vec3(1.25,1.16,1.08),band)+.14*glint;
+    polish=.34;broad=.086;
+  }else if(m>5.5&&m<6.5){
+    col*=1.+spot*(.048*sin(360.*f.y+3.*sin(f.z*45.)+.6*sin(f.x*87.)));
+    polish=.09;
+  }else if(m>6.5&&m<7.5){
+    col*=1.+spot*(.045*sin(v*185.+.28*grain)+.02*grain);broad=.024;
+  }else if(m>7.5&&m<8.5){
+    broad=.057;polish=.21;
+  }else if(m>8.5&&m<9.5){
+    vec2 grid=sin(vec2((f.x+f.z)*134.+.42*sin(17.*f.y),f.y*149.));
+    float cloth=dot(smoothstep(vec2(-.095),vec2(.095),grid),vec2(.5));
+    col=mix(base,mix(base,vec3(1.,.98,.79),cloth),1.-smoothstep(.007,.03,dx));
+    polish=.009;
+  }else if(m>10.5){
+    float a=fract(v*12.6+.032*sin(ribbon*2.)+.008*cos(ribbon*6.+v*51.));
+    float blur=clamp(length(fwidth(v))*11.,.005,.10);
+    vec3 saddle=mix(vec3(.63,.347,.44),vec3(.895,.73,.545),smoothstep(.43-blur,.43+blur,a)*(1.-smoothstep(.95-blur,.95+blur,a)));
+    col=mix(saddle,vec3(.188,.123,.185),smoothstep(.56-blur,.56+blur,a)*(1.-smoothstep(.84-blur,.84+blur,a)));
+    col*=1.+.021*cos(13.*ribbon+sin(v*624.))*(1.-smoothstep(.0015,.006,dx));
+    broad=.032;polish=.054;
+  }else if(m>9.5){
+    return col;
+  }
+  vec3 shine=vec3(1.,.93,.75)*(polish*pow(halfDot,42.)+broad*pow(halfDot,8.));
+  vec3 rim=mix(vec3(.09,.097,.13),vec3(.23,.158,.085),lightness)*edge;
+  return clamp(col*illum+shine+rim,0.,1.);
+}`;
