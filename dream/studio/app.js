@@ -77,7 +77,8 @@ async function enterHall(rear=false){
     if(!outside||doorRequest)return;
     stopWalking();
     // The downloadable build is a detached model without a meeting client.
-    // A connected campus must see the current room on the real roster.
+    // A connected campus checks the current reservation. Guest access
+    // to the empty 3D hall never grants access to the Long Table channel.
     if(!embeddedCampus){
       const ctl=new AbortController();doorRequest=ctl;
       const timeout=setTimeout(()=>ctl.abort(),8000);let open=false;

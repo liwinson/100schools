@@ -231,3 +231,22 @@ test('a stale file fetch cannot restore another table’s preview after close',a
  await new Promise(done=>setImmediate(done));
  assert.equal(g.current,null);assert.equal(g.pages.length,0);assert.equal(indexCalls,1);
 });
+
+test('guest walkway honours reservations without acquiring a members table',async()=>{
+  const calls=[];
+  let roster={rooms:[patio],closedHall:false};
+  const model=createChatModel({online:true,fetcher:async(path,init)=>{
+    calls.push(path);
+    assert.equal(init.headers.Authorization,undefined);
+    return Response.json(roster);
+  }});
+  assert.equal(await model.hallOpen(),true);
+  assert.equal(model.state.room,null);
+  assert.deepEqual(model.state.rooms,[]);
+  for(const v of [{rooms:[patio],closedHall:true},{rooms:[hall,patio],closedHall:true},
+      {rooms:[],closedHall:false},{rooms:[patio]},
+      {rooms:[{...hall,phase:'closed'},patio],closedHall:false}]){
+    roster=v; assert.equal(await model.hallOpen(),false);
+  }
+  assert.deepEqual(calls,Array(6).fill('/chat-api/rooms'));
+});

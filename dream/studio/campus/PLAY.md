@@ -15,6 +15,6 @@ Drag to look. Tap clear ground to step or use W A S D, arrow keys and Q / E to t
 
 ### Staging boundary
 
-On the Dream site the campus opens at the regular address. The gate, grounds and hall are all part of the same page. A roster response from the existing meeting service is required on entry. A missing or closed hall leaves both bypasses open. Selecting a door never joins a meeting. Normal access, attendance and attachments remain server-controlled. The survey view is an orthographic development view. The ZIP is a self-contained offline copy.
+On the Dream site the campus opens at the regular address. The gate, grounds and hall are all part of the same page. Entry uses the existing service’s reservation flag. Guests can walk through the public model when open. The members’ Long Table is never added to the guest roster. A missing or closed hall leaves both bypasses open. Selecting a door never joins a meeting. Normal access, attendance and attachments remain server-controlled. The survey view is an orthographic development view. The ZIP is a self-contained offline copy.
 
 The separate preview branch pins the Tea House studio bake, unchanged v7 illustration, compiler and movement contracts. The new exterior meshes, labelled stops and ground paint are generated locally. See WORKFLOW.md for the retained service and original credits. Dimensions, route widths, materials and new building silhouettes are provisional.

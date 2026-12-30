@@ -95,7 +95,7 @@ with serve() as url,sync_playwright() as pw:
             report['requests'].append(route.request.method+' '+route.request.url.split('/chat-api/')[1])
             assert route.request.url.endswith('/rooms') and route.request.method=='POST'
             if mode[0]=='error':return route.fulfill(status=503,json={})
-            route.fulfill(json={'closedHall':mode[0]=='closed','rooms':[{'id':'hall','phase':'open','scope':'public','title':'Hall'}]})
+            route.fulfill(json={'closedHall':mode[0]=='closed','rooms':[{'id':'patio','phase':'open','scope':'public','title':'The Patio'}]})
         p.route('**/chat-api/**',roster)
         # From the south side at x=4, the hidden northern door is directly
         # in line. A level click must stop against the building.

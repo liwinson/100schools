@@ -23,7 +23,9 @@ with sync_playwright() as pw:
         with p.expect_response(lambda r:r.url==host+'chat-api/rooms') as response:
             p.click('#go-tea')
         roster=response.value.json()
-        permitted=roster['closedHall']==False and any(x['id']=='hall' and x['phase'] not in ['closed','archived'] for x in roster['rooms'])
+        assert any(x['id']=='patio' and x['scope']=='public' for x in roster['rooms'])
+        assert not any(x['id']=='hall' for x in roster['rooms']), 'Unexpected Long Table visibility'
+        permitted=roster['closedHall'] is False
         if permitted:
             p.wait_for_selector('#back-pond')
             p.locator('[data-place="table"]').click()

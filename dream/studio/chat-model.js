@@ -118,7 +118,11 @@ export function createChatModel({fetcher=fetch,online=location.protocol!=='file:
  function leave(){if(!state.room||!token)return back();cancel();return run(async(call,valid)=>{await call('rooms/'+state.room.id+'/attendance',{state:'left'});if(valid()){stash();state.room=null;state.entries=[];state.draft='';state.stage='rooms';state.status='Left the meeting.';}});}
  async function hallOpen(signal){
   const v=await api('rooms',{},token,signal);
-  return v.closedHall===false && availableRooms(v).some(r=>r.id==='hall');
+  // Roster visibility applies to conversations. Guests normally see Patio
+  // but never Long Table. The reservation flag is shared across both views.
+  if(v.closedHall!==false || !Array.isArray(v.rooms))return false;
+  const hasHall=v.rooms.some(r=>r.id==='hall');
+  return availableRooms(v).some(r=>hasHall?r.id==='hall':r.id==='patio'&&r.scope==='public');
  }
  return {hallOpen,state,touch:change,files,postVoice,toggle,close,setDraft,back,beginConnect,connect,disconnect,selectRoom,refresh,send,leave,listen(f){listeners.add(f);return()=>listeners.delete(f);}};
 }
