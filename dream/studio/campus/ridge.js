@@ -1,3 +1,4 @@
+import {trailEdge} from './trail-edge.js';
 import {climbHeight,climbLength} from './moon-climb.js';
 import {carving} from './graft.js';
 const dark=0x482917,plum=0x6c281d,beam=0x914028,glaze=0x273f4e,teal=0x315b57,gold=0xe2a654,light=0xffda82,brass=0xb17a39,marble=0xdfd0af,stone=0xa79471;
@@ -117,11 +118,7 @@ export function panorama(T,k,bench,lamp){
       spray(...at(x,base+high*.805,z),1.83,1.24,9,i*2.1,-.31,.14,1.11);
    }
  });
- // An open lantern pair at the turn and a quieter return along the high lip.
- for(const [x,z] of [[30.9,-57.04],[37.54,-57.05],[43.4,-56.89],
-                      [47.23,-56.84],[47.23,-58.27],[41.6,-58.17],[35,-58.11]]){
-   lamp(k,x,z,.85);k.glow(x,1.19,z,.68);
- }
+ trailEdge(k);
  // Two open-sided kiosks on small cuts in the slope.
  for(const [x,z,garden]of [[-41,-39.3,false],[-45,17.4,true]])pad(x,z,()=>{
     const at=(a,b,c)=>[x+a,b,z+c];

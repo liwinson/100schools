@@ -1,3 +1,4 @@
+import {groundGrid} from './ground-grid.js';
 import {asset} from '../academy/files.js';
 import {height} from './topography.js';
 // Materials batched into one shader. Original cedar, turf, flagstones and
@@ -57,22 +58,7 @@ function ground(T,tex,mask,atlas,light){
 // Sparse triangle grid over the flat court. Two samples per metre on the
 // hillside. The same grid drives the offline sun solver and ray picking.
 function cloth(T){
- const x=new Set([-64,64,-30,-20,0,4,16,20,21,38]),z=new Set([-74,54,-61,-49,-40,-36,-19,0,8,24,39]);
- for(let j=-64;j<=64;j++){
-   if(j<=-30||j>=4)x.add(j);
-   if(j>=-51&&j<-34||j>=8&&j<=14)x.add(j+.5);
-   if(j-10< -6||j%4===0)z.add(j-10);
-   if(j-10<-49&&j-10>=-63)z.add(j-9.5);
- }
- // The switchback folds back above itself beside the gate. Resolve both shelves
- // in the same picking mesh used for the baked ground and controller rays.
- for(let a=18;a<=30;a+=.25)x.add(a);
- for(let b=-60;b<=-55;b+=.125)z.add(b);
- // Keep the broad eastern hairpin smooth under the mesh as well as the camera.
- for(let a=47;a<=51;a+=.5)x.add(a);
- for(let b=-62;b<=-52;b+=.25)z.add(b);
- const X=Array.from(x).filter(a=>a<=64).sort((a,b)=>a-b);
- const Z=Array.from(z).sort((a,b)=>a-b);
+ const {X,Z}=groundGrid();
  const vv=[],uv=[],ii=[];
  for(let j=0;j<Z.length;j++)for(let i=0;i<X.length;i++){
    const a=X[i],b=Z[j],lo=vv.length/3,far=lo+X.length;
