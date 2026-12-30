@@ -1,6 +1,7 @@
 // The host stores a position for this visit only. Blood owns landing,
 // swept paths, anchored stops and the paired seated / rise positions.
 import {height} from './topography.js';
+import {closestClimb,climbLength} from './moon-climb.js';
 import {seating} from './portals.js';
 import {latchAt} from '../academy/threshold.js';
 import {tablet} from '../academy/tablets.js';
@@ -37,6 +38,14 @@ export function makeWalk(w){
     if(z>2460)return 'Front Gate';
     if(z<-4160&&x<-3600)return 'Mist trail';
     if(z<-2680&&x<-3600)return 'Hillside pavilion';
+    if(x>=1760&&x<=5180&&z<=-5100&&z>=-6300){
+      const climb=closestClimb(x/100,z/100);
+      if(climb.distance<1.65){
+        if(climb.metres>climbLength-2)return 'Observatory steps';
+        if(climb.metres>4.3)return 'Observatory climb';
+        return 'Moon Gate';
+      }
+    }
     if(x>2800&&z<-2300)return 'Philosophers’ Commune';
     if(x>=880&&x<=1180&&z>=-6080&&z<=-5550)return 'Moon-Catching Terrace';
     if(x>1260&&z<-5050)return 'Moon Gate';
