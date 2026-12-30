@@ -7,7 +7,14 @@ import bpy, bmesh, math, random, json, struct, gzip, hashlib, sys, os, colorsys
 from math import pi, sin, cos, sqrt, atan2, tau, exp
 from mathutils import Vector, Matrix, Euler
 from mathutils.bvhtree import BVHTree
-import numpy as np
+try:
+    import numpy as np
+except ModuleNotFoundError as err:
+    # Distro Blender uses an isolated sys.path even with python3-numpy installed.
+    if err.name != 'numpy' or not os.path.isdir('/usr/lib/python3/dist-packages'):
+        raise
+    sys.path.append('/usr/lib/python3/dist-packages')
+    import numpy as np
 
 # Pigments in artists' sRGB. Etched highlights have their own finish.
 SATIN, FUR, SILK, EYE, LIGHT, GOLD, WOOD, STRAW, TILE, CHECK, INK = range(11)
