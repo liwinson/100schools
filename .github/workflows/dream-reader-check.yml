@@ -18,6 +18,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 463679496412dcb47ce4406a06e18ddca9515873
+          path: fixture-source
+          sparse-checkout: dream/studio/campus
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -32,6 +38,10 @@ jobs:
         run: |
           set -eu
           tar -xf "$RUNNER_TEMP/built.tar" site campus/companions/wardrobe.js campus/companions/sundial.js
+          # This job covers reader and guest code using a complete matched 3D fixture.
+          # Every actual release uses the separate full, rebaked scene workflow.
+          cp -R "$GITHUB_WORKSPACE/fixture-source/dream/studio/campus/." campus/
+          tar -xf "$RUNNER_TEMP/built.tar" campus/companions/wardrobe.js campus/companions/sundial.js
           npm ci --no-audit --no-fund
           npm install --prefix qa/emulator --no-audit --no-fund --no-save miniflare@4.20260730.0 ws@8.18.3
           node build.mjs
