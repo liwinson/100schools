@@ -226,7 +226,9 @@ def main():
                         visitor.face([19, -63])
                         visitor.pitch_by(98)
                         visitor.photograph("Upper traverse uphill glance", distance)
-                        visitor.pitch_by(-98)
+                        visitor.pitch_by(59)
+                        visitor.photograph("Upper traverse bronze instrument", distance)
+                        visitor.pitch_by(-157)
             if abs(visitor.distance - length) > 3.5:
                 raise AssertionError(f"Walked {visitor.distance:.2f} m for a {length:.2f} m trail")
             before_entry = state(page)
