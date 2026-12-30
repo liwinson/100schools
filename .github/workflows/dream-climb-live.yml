@@ -1,0 +1,146 @@
+name: Verify the published Observatory
+on:
+  push:
+    branches: [dream/winding-observatory]
+    paths:
+      - dream/studio/campus/published-climb.json
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /dream/studio/campus/published-climb.json
+            /dream/studio/campus/manifest.txt
+            /dream/studio/tests/live-assets.py
+      - name: Read immutable source and evidence commits
+        id: receipt
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          receipt = json.loads(Path('dream/studio/campus/published-climb.json').read_text())
+          for key in ('source', 'evidence'):
+              if not re.fullmatch('[0-9a-f]{40}', receipt[key]):
+                  raise ValueError('Expected a full commit SHA for ' + key)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('evidence=' + receipt['evidence'], file=out)
+          print('Build', receipt['source'], 'evidence', receipt['evidence'])
+          PY
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.receipt.outputs.evidence }}
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /dream/studio/build/proof.json
+            /dream/studio/campus/manifest.txt
+            /dream/studio/site/
+      - name: Match the tested inventory and compare every live file
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, re, subprocess
+          from pathlib import Path
+          campus = Path('dream/studio/campus')
+          root = Path('evidence/dream/studio')
+          receipt = json.loads((campus / 'published-climb.json').read_text())
+          commits = subprocess.check_output(
+              ['git', '-C', 'evidence', 'rev-list', '--parents', '-1', 'HEAD'], text=True
+          ).split()
+          assert commits == [receipt['evidence'], receipt['source']], 'Unexpected preview parent'
+          proof = json.loads((root / 'build/proof.json').read_text())
+          assert proof['commit'] == proof['chromium']['source'] == receipt['source']
+          names = (campus / 'manifest.txt').read_text().splitlines()
+          assert names == sorted(set(names)) and 'index.html' in names
+          assert names == (root / 'campus/manifest.txt').read_text().splitlines()
+          assert sorted(proof['files']) == ['/' + n for n in names], 'Incomplete proof'
+          for name in names:
+              assert re.fullmatch(r'[a-z0-9][a-z0-9.-]+', name) and '..' not in name
+              file = root / 'site' / name
+              assert file.is_file() and not file.is_symlink(), name
+              entry = proof['files']['/' + name]
+              data = file.read_bytes()
+              sha = hashlib.sha256(data).hexdigest()
+              assert entry['sha'] == sha == proof['chromium']['sha256'][name], name
+              assert entry['size'] == len(data) and entry['hash'] == sha[:32], name
+          print('Verified', len(names), 'files against the tested preview')
+          PY
+          python3 -u dream/studio/tests/live-assets.py \
+            evidence/dream/studio/build/proof.json evidence/dream/studio/site/index.html
+      - name: Prepare a clean browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/smoke"
+          "$RUNNER_TEMP/smoke/bin/pip" -q install playwright
+          "$RUNNER_TEMP/smoke/bin/python" -m playwright install --with-deps chromium
+      - name: Visit Moon Gate and sit in the public Observatory
+        run: |
+          "$RUNNER_TEMP/smoke/bin/python" -u - <<'PY'
+          import json
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          host = 'https://dream.hundredschools.org/'
+          proof = json.loads(Path('evidence/dream/studio/build/proof.json').read_text())
+          assets = {host + name[1:] for name in proof['files']} | {host}
+          def public_only(route):
+              request = route.request
+              url = request.url.split('?', 1)[0]
+              if url == host + 'chat-api/rooms':
+                  return route.fulfill(json={'closedHall': True, 'rooms': []})
+              if request.method == 'GET' and url in assets:
+                  return route.continue_()
+              return route.abort()
+          with sync_playwright() as pw:
+              with pw.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader',
+                                           '--enable-unsafe-swiftshader', '--disable-dev-shm-usage']) as browser:
+                  page = browser.new_page(viewport={'width': 1440, 'height': 960},
+                                          reduced_motion='reduce', service_workers='block')
+                  page.set_default_timeout(120000)
+                  errors = []
+                  page.on('pageerror', lambda err: errors.append(str(err)))
+                  page.add_init_script("window.WebSocket=class{constructor(){throw Error('No live guests')}}")
+                  page.route('**/*', public_only)
+                  page.goto(host, wait_until='domcontentloaded')
+                  page.wait_for_function("document.body.dataset.artReady==='yes' && !document.querySelector('.dream-opening')")
+                  for name in ('app.js', 'room.css'):
+                      expected = './' + name + '?v=' + proof['files']['/' + name]['sha'][:12]
+                      assert expected in page.content(), expected
+                  def visit(key):
+                      page.click('#quick-map')
+                      page.locator('#atlas-links button[data-place="' + key + '"]').first.click()
+                  visit('40')
+                  page.wait_for_function("""() => {
+                      const p=JSON.parse(document.body.dataset.pose)
+                      return p.campus && p.x===19 && p.z===-51.2
+                  }""")
+                  print('Reached Moon Gate')
+                  visit('stars')
+                  page.wait_for_function("document.body.dataset.room==='stars'")
+                  seats = page.locator('#seat-choice')
+                  restore = page.locator('#focus-room[aria-pressed="true"]')
+                  if not seats.is_visible() and restore.is_visible():
+                      restore.click()
+                  seats.select_option('1')
+                  page.wait_for_function("""() => {
+                      const p=JSON.parse(document.body.dataset.pose)
+                      return p.room==='stars' && p.seat===1
+                  }""")
+                  page.locator('#view').screenshot(path='observatory-live.jpg', quality=86)
+                  assert page.url == host and not errors, errors
+                  print('Reached Observatory seat 1 by the destination menu')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Observatory-live
+          path: observatory-live.jpg
+          if-no-files-found: error
+          retention-days: 14
