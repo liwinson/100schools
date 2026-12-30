@@ -34,7 +34,9 @@ export async function setup(){
  social.garden.say=t=>{sent.push(t);return true};
  const desk=readingDesk({inVR:()=>true,notify:open=>{if(open)palm.open('reading')},stop(){},focus(){}});
  const chat={state:{open:false},toggle(){this.state.open=!this.state.open;social.pause(this.state.open)},close(){this.state.open=false;social.pause(false)}};
- palm=campusFolio(T,{desk,social,visit:id=>trip=id,atlas,session:()=>session,meeting:()=>chat.toggle()});
+ const directory=cast.slice().sort((a,b)=>a.name.localeCompare(b.name,'en')),found=[];
+ palm=campusFolio(T,{desk,social,visit:id=>trip=id,atlas,session:()=>session,meeting:()=>chat.toggle(),
+   directory,findCompanion:person=>found.push(person.id)});
  scene.add(palm.mesh,palm.icon);
  const canvas=palm.mesh.material.map.image,g=canvas.getContext('2d');
  const draw=g.fillText.bind(g);
@@ -43,7 +45,7 @@ export async function setup(){
  const xrChat={mesh:new T.Mesh(),hide(){},update(){this.mesh.visible=chat.state.open}};
  const worldTargets=[nearWall];let talk;
  const host=await setupXR({THREE:T,scene,rig,camera,renderer,button,chat,xrChat,palm,
-   targets:worldTargets,useTag:t=>!!(t.companion&&talk?.begin(t.companion)),snapshot:()=>({...location}),dispatch:()=>calls.push('room'),pourTea:()=>calls.push('pour')});
+   targets:worldTargets,useTag:t=>!!(t.companion&&talk?.begin(t.companion)),snapshot:()=>({...location}),dispatch:(op,n)=>calls.push(op===4?'turn:'+n:'room'),pourTea:()=>calls.push('pour')});
  button.click();await later();assert(button.textContent==='Exit VR','XR session');
  const origin=new T.Vector3(.35,1.61,-.12),head=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),.35);
  const controller=new T.Quaternion(),frame={session,getViewerPose:()=>({transform:{position:origin,orientation:head}}),
@@ -76,7 +78,30 @@ export async function setup(){
  session.dispatchEvent(Object.assign(new Event('squeeze'),{inputSource:inputs[0]}));
  inputs[0].gamepad.axes[2]=.92;tick();inputs[0].gamepad.axes[2]=0;tick();
  aim(10,207);assert(!calls.length,'trigger passed to furniture');
- tap('All destinations');pictures.list=picture();tap('Library'); // Room button in list.
+ // Enter from each map surface. In list mode the last area row used to
+ // overlap Characters and intercept its centre hit as a seating request.
+ tap('Characters');
+ assert(labels.some(l=>l.t==='Find a character'),'Illustrated character entry');
+ tap('‹ Map');tap('All destinations');pictures.list=picture();
+ tap('Characters');
+ assert(labels.some(l=>l.t==='Find a character'),'Characters shadowed by Take a seat');
+ const pages=Math.ceil(directory.length/8);
+ for(let i=0;i<pages;i++){
+   if(i)tap('Next ›');
+   const expected=directory.slice(i*8,i*8+8).map(p=>p.name);
+   const actual=labels.filter(l=>[249,367,485,603].includes(l.y)).map(l=>l.t);
+   assert(actual.join('|')===expected.join('|'),'Wrong character page '+(i+1)+': '+actual);
+   if(!i)pictures.characters=picture();
+ }
+ tap('Yield');
+ assert(!palm.visible&&found.join()==='yield'&&!trip,'Tail entry must select only Yield');
+ press();tap('Characters');
+ const nullPage=Math.floor(directory.findIndex(p=>p.id==='old-null')/8);
+ for(let i=pages-1;i>nullPage;i--)tap('‹ Prev');
+ tap('Old Null');
+ assert(!palm.visible&&found.join()==='yield,old-null'&&!trip&&!calls.length&&!sent.length,
+   'A directory visit may only request a viewpoint');
+ press();tap('Library'); // Room button in list.
  assert(trip==='library'&&!palm.visible,'direct travel');
  press();aim(420,52);pictures.racks=picture();tap('Edited essays');
  for(let i=0;i<200&&desk.state.busy;i++)await later();
@@ -115,8 +140,8 @@ export async function setup(){
  actorProbe.position.set(2,1.61,1.12);
  actorProbe.userData={companion:'isaac'};
  actorProbe.updateMatrixWorld();
- const encounters={roster:cast,attention(id){gaze.push(id)}};
- const gaze=[],served=[];
+ const gaze=[],served=[],gestures=[];
+ const encounters={roster:cast,attention(id){gaze.push(id)},respond(id,i){gestures.push(id+':'+i)}};
  worldTargets.push(actorProbe);
  wireCompanionHits(encounters,[actorProbe]);
  talk=conversation(T,{companions:()=>encounters,targets:()=>worldTargets,camera,palm,
@@ -137,16 +162,27 @@ export async function setup(){
  assert(palm.visible&&gaze.at(-1)===cat.id&&labels.some(l=>l.t===cat.name),'Quest talk');
  pictures.encounter=picture();
  const ask=person=>{
-   const first=person.topics[0],b=labels.findLast(l=>l.t===first.label);
-   assert(b,'Missing reply control '+person.id);
-   labels=[];aim(b.x,b.y);
-   const words=labels.filter(l=>l.y>=189&&l.y<509).map(l=>l.t).join('');
-   assert(words.replace(/\s/g,'')===first.reply.replace(/\s/g,''),'Wrong scripted answer '+person.id);
+   const count=gestures.length;
+   assert(person.topics.length===2&&person.topics[0].reply!==person.topics[1].reply,'Distinct answers');
+   for(const [i,topic] of person.topics.entries()){
+     const b=labels.findLast(l=>l.t===topic.label);
+     assert(b,'Missing reply control '+person.id+' '+i);
+     labels=[];aim(b.x,b.y);
+     // A late social repaint can draw the same folio twice in one tick.
+     const start=labels.findLastIndex(l=>l.t===person.name&&l.y===66);
+     const words=labels.slice(start+1).filter(l=>l.y>=189&&l.y<509).map(l=>l.t).join('');
+     assert(start>=0&&words.replace(/\s/g,'')===topic.reply.replace(/\s/g,''),'Wrong line '+person.id+' '+i);
+     assert(gestures.length===count+i+1&&gestures.at(-1)===person.id+':'+i,'Wrong gesture');
+   }
  };
  ask(cat);
  tap('Read the story');
  assert(gaze.at(-1)===null&&desk.state.detail?.key==='isaac','Pet folio');
  press(1,5);
+ const scholar=cast.find(p=>p.id==='tutor-qiao');
+ actorProbe.userData={companion:scholar.id,talkName:scholar.name};
+ aimActor();labels=[];select();tick();ask(scholar);tap('Goodbye');
+ assert(!palm.visible&&gaze.at(-1)===null&&!served.length&&!calls.length,'Goodbye leaked');
  const owner=cast.find(p=>p.id==='old-null');
  actorProbe.userData={companion:owner.id,talkName:owner.name};
  aimActor();labels=[];select();tick();ask(owner);
@@ -154,11 +190,17 @@ export async function setup(){
  press(1,5);
  assert(gaze.at(-1)===null&&!palm.visible&&!served.length,'B must end only the encounter');
  aimActor();select();tick();
- tap('Pour a cup');
+ // Keep a stick held while closing via an action. A turn is allowed only
+ // after a neutral frame and a new, deliberate deflection.
+ const axes=inputs[0].gamepad.axes;
+ axes[2]=.92;tick();
+ tap('Pour a cup');tick();
  assert(!palm.visible&&served.length===1&&gaze.at(-1)===null&&sent.length===1&&!calls.length,'Opt-in serving');
  actorProbe.visible=false;nearWall.userData={pourTea:true};
  aimActor();select();tick();
  assert(calls.length===1&&calls[0]==='pour','Manual ewer after conversation');
+ axes[2]=0;tick();axes[2]=.92;tick();tick();axes[2]=0;tick();
+ assert(calls.join()==='pour,turn:-1'&&served.length===1,'Input not rearmed cleanly');
  location={x:2,z:2.5,turn:0,eye:5.54,seat:3,room:'stars'};tick();
  assert(Math.abs(rig.localToWorld(origin.clone()).y-5.54)<1e-5,'room change at same coordinates');
  press();session.visibilityState='hidden';session.dispatchEvent(new Event('visibilitychange'));
