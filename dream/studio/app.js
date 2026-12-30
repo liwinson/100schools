@@ -42,7 +42,7 @@ let dragYaw = 0, pitch = -0.10, lastTime = 0, activeDrag;
 let remainderX = 0, remainderZ = 0;
 const embeddedCampus=get('campus-bytes');
 const params=new URLSearchParams(location.search);
-const campusEnabled=!!embeddedCampus||params.get('campus')==='1';
+const campusEnabled=!!embeddedCampus||location.protocol!=='file:';
 let outside=false,yard,grounds,overhead,doorRequest,meetingPanel,lastOutside=0;
 const viewer=new THREE.Vector3(),xrPointers=[];
 function currentTargets(){return outside?yard.targets:targets;}
@@ -123,7 +123,7 @@ async function startCampus(xrChat){
     get('back-campus').onclick=()=>travel(16);get('back-pond').onclick=()=>travel(17);
     get('atlas').onclick=()=>{stopWalking();get('illustration').showModal();};
     if(embeddedCampus){get('meeting-toggle').hidden=true;get('meeting-window').hidden=true;}
-    if(params.has('survey')&&!embeddedCampus){
+    if(params.has('survey')&&!embeddedCampus&&location.hostname==='127.0.0.1'){
       overhead=new THREE.OrthographicCamera(-74,74,51,-51,.1,200);
       overhead.position.set(0,98,-7);overhead.up.set(0,0,-1);overhead.lookAt(0,0,-7);yard.scene.fog=null;
     }
@@ -446,7 +446,8 @@ async function start() {
       }
     });
     indexRoom(targets);
-    if(campusEnabled)await startCampus(xrChat); pointerRay.firstHitOnly=true;
+    if(campusEnabled)await startCampus(xrChat);
+    pointerRay.firstHitOnly=true;
     resize(); new ResizeObserver(resize).observe(viewport);
     renderer.xr.addEventListener("sessionstart",()=>{stopWalking();chat.close();syncMeeting();});
     renderer.xr.addEventListener("sessionend",()=>{stopWalking();chat.close();syncMeeting();refresh();resize();});

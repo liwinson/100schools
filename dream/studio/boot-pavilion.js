@@ -26,7 +26,7 @@ export function installOpening(parent) {
   function showProgress(framesReady) {
     const value = framesReady ? meter.max : completed.size;
     const pending = Array.from(checkpoints).find(([key]) => !completed.has(key));
-    const message = framesReady ? 'The room is ready' : pending?.[1] || 'Rendering the room';
+    const message = framesReady ? 'Dream is ready' : pending?.[1] || 'Rendering the scene';
     meter.value = value;
     count.textContent = value + ' / ' + meter.max;
     if (stage.textContent !== message) stage.textContent = message;

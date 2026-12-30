@@ -1,8 +1,8 @@
-# Dream Campus · isolated South Walk preview
+# Dream Campus · South Walk
 
 [Play the preview](campus/PLAY.md) · [Outdoor movement source](campus/blood/grounds.blood) · [Route checks](campus/routes.mjs) · [Browser checks](campus/check.py)
 
-This branch is a preview. It does not update the public Dream release or change any meeting permissions. To rebuild, start with a clean checkout of `dream/campus-courtyard` on Ubuntu 24.04 with Node 22, Git, clang-19, lld-19 and Python 3 with venv. From `dream/studio`, run
+The web build opens on the campus at https://dream.hundredschools.org/ and keeps the Tea House in the same scene system. Building this branch does not deploy it or change any meeting permissions. To rebuild, start with a clean checkout of `dream/campus-courtyard` on Ubuntu 24.04 with Node 22, Git, clang-19, lld-19 and Python 3 with venv. From `dream/studio`, run
 
 ```bash
 export RUNNER_TEMP="$(mktemp -d)"

@@ -77,7 +77,7 @@ def make_sheet():
     im.save(out/'walk.jpg',quality=88)
 with serve() as url,sync_playwright() as pw:
     with pw.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as br:
-        p=open_page(br,url+'?campus=1','desktop')
+        p=open_page(br,url,'desktop')
         assert pose(p)['z']==35
         for i,name in [(0,'gate'),(1,'atrium'),(2,'signpost'),(3,'quad'),(4,'library'),(5,'commons'),(6,'house'),(7,'west'),(8,'east'),(9,'patio'),(20,'seated'),(10,'garden'),(11,'bridge'),(12,'bank'),(14,'yard'),(15,'map')]:
             choose(p,i);take(p,name)
@@ -147,7 +147,7 @@ with serve() as url,sync_playwright() as pw:
         before=pose(p);p.wait_for_timeout(240)
         assert pose(p)==before
         p.close()
-        p=open_page(br,url+'?campus=1&survey','survey',1520,1050)
+        p=open_page(br,url+'?survey','survey',1520,1050)
         take(p,'survey');p.close();annotate();make_sheet()
         p=open_page(br,(ROOT/'Dream-Campus.html').as_uri(),'detached')
         p.click('#go-tea');p.wait_for_selector('#back-pond')
@@ -155,13 +155,13 @@ with serve() as url,sync_playwright() as pw:
         p.click('#back-campus');assert pose(p)['z']==-12.9
         assert p.locator('#meeting-toggle').is_hidden()
         p.close()
-        p=open_page(br,url+'?campus=1','touch',393,852)
+        p=open_page(br,url,'touch',393,852)
         assert p.evaluate('()=>document.documentElement.scrollWidth<=innerWidth+1')
         p.tap('#go-pond');assert pose(p)['seat']==20
         take(p,'mobile')
         p.tap('#rise');assert pose(p)['seat']==0
         p.close()
-        p=open_page(br,url,'original')
+        p=open_page(br,(ROOT/'Tea-House.html').as_uri(),'original')
         assert pose(p)['z']==7.72 and not pose(p).get('campus')
         assert p.locator('#campus-nav').is_hidden()
         p.close()
