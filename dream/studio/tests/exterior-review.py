@@ -9,10 +9,8 @@ import json
 import math
 import os
 import runpy
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import subprocess
 from pathlib import Path
-from threading import Thread
 
 from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
@@ -20,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 WALK = runpy.run_path(str(ROOT / "tests" / "observatory-walk.py"))
-Visitor, state = WALK["Visitor"], WALK["state"]
+Visitor, state, serve = WALK["Visitor"], WALK["state"], WALK["serve"]
 VIEWS = (
     ("library", "Library east entrance", 4, -12.2, -3, -16, -1.25, 0.16),
     ("library-side", "Library south side", 4, -20.3, 12.5, -22, 10, 0.13),
@@ -56,7 +54,7 @@ VIEWS = (
     ("moon-gate", "Moon Gate lantern jamb", 40, 20.1, -51.8, 20.4, -55, 0.27),
 )
 HEROES = ("observatory", "commons", "library", "tea")
-PLANNER = r"""async () => {
+PLANNER = r"""async doors => {
   const inline = document.querySelector('#campus-bytes');
   const bytes = inline
     ? Uint8Array.from(atob(inline.textContent.trim()), c => c.charCodeAt(0))
@@ -66,9 +64,6 @@ PLANNER = r"""async () => {
   const floor = p => abi.campus_floor(cm(p[0]), cm(p[1])) === 1;
   // Exterior-only study. Keep swept moves away from automatic indoor thresholds,
   // even if a shortcut across a sill would be collision-free in the outdoor ABI.
-  const doors = [[-16,0],[16,0],[22,21],[-7.82,23.5],[5.48,23.5],[10.16,23.5],
-    [0,-14],[4,-26],[-19.53,24.95,2.65],[-24,-54.55],[-5,-54.775],
-    [19,-59.95],[35,-46],[-48,-55.2]];
   function clear(a, b) {
     if (!abi.campus_segment(cm(a[0]), cm(a[1]), cm(b[0]), cm(b[1]))) return false;
     const dx = b[0]-a[0], dz = b[1]-a[1], length2=dx*dx+dz*dz;
@@ -123,24 +118,14 @@ PLANNER = r"""async () => {
 }"""
 
 
-class QuietHost(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-
-@contextlib.contextmanager
-def local_site():
-    root = ROOT / "site"
-    if not (root / "campus.wasm").is_file():
-        raise RuntimeError("Build site/campus.wasm or provide --url")
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHost, directory=str(root))) as server:
-        thread = Thread(target=server.serve_forever, daemon=True)
-        thread.start()
-        try:
-            yield f"http://127.0.0.1:{server.server_port}/"
-        finally:
-            server.shutdown()
-            thread.join()
+def public_thresholds():
+    # Reuse the actual outdoor portal table. The shed triggers farther from its open wall.
+    source = """import {entrances} from './campus/portals.js';
+    console.log(JSON.stringify(Object.entries(entrances).map(([name,[x,z]]) =>
+        [x,z,name === 'shed' ? 2.65 : 1.06])));"""
+    result = subprocess.run(["node","--input-type=module","-e",source],cwd=ROOT,check=True,
+                            capture_output=True,text=True)
+    return json.loads(result.stdout)
 
 
 def actual_walk(visitor, target):
@@ -254,13 +239,13 @@ def main():
     if override:
         launch["executable_path"]=override
     errors=[]
-    with contextlib.nullcontext(args.url) if args.url else local_site() as url, sync_playwright() as playwright:
+    with contextlib.nullcontext(args.url) if args.url else serve() as url, sync_playwright() as playwright:
         with playwright.chromium.launch(**launch) as browser:
             page=browser.new_page(viewport={"width":960,"height":730},device_scale_factor=1,reduced_motion="reduce")
             page.on("pageerror", lambda err: errors.append(str(err)))
             page.goto(url,wait_until="domcontentloaded")
             page.wait_for_function("document.body.dataset.artReady==='yes' && !document.querySelector('.dream-opening')",timeout=120000)
-            page.evaluate(PLANNER)
+            page.evaluate(PLANNER,public_thresholds())
             visitor=Visitor(page)
             visitor.quality("2")
             checkpoint=args.out/"coverage.partial.json"
