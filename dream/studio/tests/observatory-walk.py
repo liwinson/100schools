@@ -165,7 +165,12 @@ def main():
             )
             # This is the only outdoor shortcut. Every subsequent route metre
             # and the doorway crossing come from pointer turns and the W key.
-            page.locator("#places").select_option("40")
+            destinations = page.locator("#places")
+            if destinations.is_visible():
+                destinations.select_option("40")
+            else:
+                page.locator("#quick-map").click()
+                page.locator('#atlas-links button[data-place="40"]').click()
             page.wait_for_function("JSON.parse(document.body.dataset.pose).z===-51.2")
             visitor = Visitor(page)
             for i, (distance, point, label) in enumerate(stops):
@@ -184,7 +189,11 @@ def main():
             before_entry = state(page)
             visitor.walk_to([19, -60.05], entering=True)
             visitor.photograph("Observatory entrance", length)
-            page.locator("#seat-choice").select_option("1")
+            seats = page.locator("#seat-choice")
+            restore = page.locator('#focus-room[aria-pressed="true"]')
+            if not seats.is_visible() and restore.is_visible():
+                restore.click()
+            seats.select_option("1")
             page.wait_for_function("JSON.parse(document.body.dataset.pose).seat===1")
             visitor.photograph("Observatory seat", length)
             assert not errors, errors
