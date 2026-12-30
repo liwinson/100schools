@@ -1,8 +1,10 @@
 # An evening at the Mountain School
 
-[Open Dream](https://dream.hundredschools.org/) · [View the rooms](proof/rooms.jpg) · [Wings of the School](proof/wings.jpg) · [Out on the grounds](proof/grounds.jpg) · [How the Library updates](../library/README.md)
+[Open Dream](https://dream.hundredschools.org/) · [Photo guide to the 46 residents](companions/WALK.md) · [View the rooms](proof/rooms.jpg) · [Wings of the School](proof/wings.jpg) · [Out on the grounds](proof/grounds.jpg) · [How the Library updates](../library/README.md)
 
 You can walk in alone. Joining public chat is optional. A green jade seal with an open doorway and arrow means you can enter. An open book leads to something to read. The dark plaques are place names in traditional Chinese. Open **Map** for an English guide.
+
+[Browse the 14-page field guide](https://github.com/liwinson/100schools/blob/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Who-Lives-at-the-School.pdf) · [Download the PDF](https://raw.githubusercontent.com/liwinson/100schools/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Who-Lives-at-the-School.pdf)
 
 ## A first walk
 
@@ -31,7 +33,7 @@ The **X** shortcut mutes an active public mic first when the folio is down. Pres
 
 ## Meeting a resident
 
-The people working around the School have two short, written answers each. Approach them and choose a topic. In VR, **X → Map → Characters** gives you a place to start. Use **All destinations** to find **Watch the rally**. You can also stop by a court bench and watch the family pass the ball. Turn on reduced motion if you would like a still scene.
+The [illustrated walking guide](companions/WALK.md) has a photograph and a question for every stop. The people working around the School have two short, written answers each. Approach them and choose a topic. In VR, **X → Map → Characters** gives you a place to start. Use **All destinations** to find **Watch the rally**. You can also stop by a court bench and watch the family pass the ball. Turn on reduced motion if you would like a still scene.
 
 Choosing Old Null from the directory takes you to the public doorstep. Enter if the Tea House is open. From the first cushion, look a little to the left of the round tea carving. Choose **Pour a cup** to start the service. The questions alone leave your cup untouched. Biscuit and Isaac have stories you can open in the reader. None of these conversations uses the guest chat or microphone.
 

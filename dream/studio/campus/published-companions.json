@@ -1,0 +1,13 @@
+{
+  "source": "33e25ab61c003edea60322bffa5a9264552cc2a1",
+  "evidence": "ec86ef755dfdcda1111c60a5e4dc8326099ee168",
+  "version": "153140c1-5352-44db-b17c-c4af9a0b92cc",
+  "deployment": "9ea7d8b3-6f9d-427c-a3bf-54ed2cf772c6",
+  "previous": "ffd385c8-e884-4f7d-a403-1a48a91ec5eb",
+  "url": "https://dream.hundredschools.org/",
+  "deviceMeasurement": null,
+  "created": "2026-12-30T11:08:53.367671Z",
+  "guestVersion": "cb167ae1-048a-4ca3-9780-1d8e9a5edcf4",
+  "blenderSHA256": "fd5f8c53b9bd2b22418c9e3fa22b57994602d55f002f7db3d888bc5407abe6b6",
+  "visitorGuideSHA256": "6fd82ff5286739e9e4555ddbed0281ddc88ce8b3ee98dd355bf78fc87f5709e9"
+}
