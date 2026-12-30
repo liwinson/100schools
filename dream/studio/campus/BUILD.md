@@ -2,6 +2,14 @@
 
 [Visit Dream](https://dream.hundredschools.org/) · [Player guide](PLAY.md) · [Room comparisons](proof/rooms.jpg) · [Library publishing](../library/README.md) · [Current release](published.json)
 
+## Close-up exterior materials
+
+The public facades share a 356 KB linear-data atlas, [facade-matter.webp](../site/facade-matter.webp). Its four quadrants contain limewash, cedar, fired glaze and mulberry paper. The red channel carries tone and the green and blue channels carry directional relief. The outdoor shader samples them in metres so a small window and a long wall show fibres of the same size. Keep the texture in linear color space and use mipmaps when changing scale.
+
+To regenerate the original atlas, install Pillow and NumPy in a local authoring environment and run `python3 tools/facade-matter.py` from `dream/studio`. To assign an existing finish, use the authoring palette in [facade-finishes.js](facade-finishes.js). [porch-life.js](porch-life.js) contains the location-specific objects that join the existing exterior batches. Keep them clear of the public approaches.
+
+For a visitor-eye comparison, run `python3 tests/exterior-review.py --pin "$GITHUB_SHA" --out build/exterior-review` against the assembled browser build. Pass `--baseline` with an earlier completed survey to pair the Observatory, Commons, Library and Tea House at matching positions, sizes and quality settings.
+
 ## First checkout
 
 Use the integrated branch. The original Long Table and South Walk workflows are historical. The current game keeps the Tea House, campus and public archive at one address. Never point a test build at a live member room.
