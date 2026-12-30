@@ -385,7 +385,7 @@ export function buildHalls(T, kit) {
     kit.shadow(x,z,a+1.3,b+1.4,.25);
     roots.push({kind,front:front.at(0,1.36,.05),yaw,...(kind==='tea'?{rear:back.at(-4,1.36,.05)}:{})});
   }
-  main(-23,0,east,20,14,5.06,'Library','READING ROOM','library');
+  main(-23,0,east,20,14,8.32,'Library','READING ROOM','library');
   main(26,0,west,24,20,5.34,'Teaching & Commons','GALLERY   ·   LECTURES   ·   DINING','commons');
   main(0,-20,0,13.2,12,4.24,'Tea House','LONG TABLE','tea');
   main(29,21,west,12,14,4.60,'Science Laboratory','MEASURING YARD','lab');

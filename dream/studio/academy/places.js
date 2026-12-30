@@ -12,7 +12,7 @@ import {bookcase} from './monographs.js';
 import {passage} from './passage.js';
 export const rooms={
  veranda:['Pond gallery','聽瀾廊',13.2,3.47,3.3,tea,passage],
- library:['Library','藏書閣',16.8,15.6,5.65,tea,library],
+ library:['Library','藏書閣',16.8,15.6,11.35,tea,library],
  foyer:['Teaching & Commons Hall','傳習堂',16.8,14.8,5.45,0x245953,foyer],
  ink:['Classroom I','問學齋',11.2,10.6,3.87,0x2f6155,classroom],
  fold:['Classroom II','折玉齋',12.2,10.8,4.27,0x27466a,classroom],
@@ -27,7 +27,7 @@ export const rooms={
  arrival:['Waiting Room','待問軒',9.75,9.68,4.378,0x684139,arrival],
  registrar:['Registrar','掌籍署',9.84,9.42,4.21,0x674134,registrar],
  sorting:['Sorting Office','分曹署',10.2,9.48,4.22,0x415650,sorting],
- stars:['Observatory','觀象臺',15.04,14.64,6.68,0x18364f,observatory],
+ stars:['Observatory','觀象臺',15.04,14.64,11.12,0x18364f,observatory],
  pavilion:['Field Pavilion','觀物亭',10.4,9.7,4.11,0x315a47,fieldPavilion],
  fog:['Fog Hut','棲雲廬',9.6,8.7,4.03,0x4a5158,fogHut],
  commune:['Philosophers’ Commune','諸子里',13.92,11.94,4.937,0x365052,commune],
@@ -47,11 +47,14 @@ function library(k,c,f){
  const {walls,wall,star,moon,column,curve,picture,lantern}=c;
  const {desk,mat,chair,shelves,stack,open,scroll,cup,vase,brush,rug,tree}=f;
  k.sun=[-.84,.53,-.32,1.75,1.28,.84];
- walls({2:[[0,2.76,'out','Quadrangle','EAST DOORS']]},[1,3],{floor:M.floor,floorColor:0xb48b64,plaster:0xf3dcc5});
+ walls({2:[[0,2.76,'out','Quadrangle','EAST DOORS']]},[1,3],{floor:M.floor,floorColor:0xb48b64,plaster:0xf3dcc5,pitch:.315});
  rug(0,1,2.35,11.82,0x1b4345);
  // A circular reading alcove. An orange paper bead marks the mapmaker's star.
  wall(0,()=>{
     moon(0,2.81,.314,2.013);
+    moon(0,7.52,.309,1.34);
+    b(0,5.566,.674,6.32,.293,.338,walnut);
+    b(0,5.438,.855,6.14,.028,.041,gold,M.brass);
     star(.57,3.59,.584,1.76);
     orb(.57,3.58,.665,.043,.043,.026,0xff7d26,M.lamp);
     for(const t of both){
@@ -63,7 +66,7 @@ function library(k,c,f){
       lantern(5.64*t,3.56,1.954,.294,true,1.24);
       at(1.34*t,0,1.37,0,()=>{
         mat(0,0,0,.99,.818,t>0?0x32565b:0x9e4825,M.silk);
-        seat(0,0,0,.934,'Mapmaker’s Window',0,.98,.15,.99,.82);
+        seat(0,0,t<0?9:3,.934,'Mapmaker’s Window',0,.98,.15,.99,.82);
         block(0,0,.92,.78,.15,false);
       });
     }
@@ -75,6 +78,24 @@ function library(k,c,f){
  // Open shelving under the side windows. Lower galleries face the central aisle.
  for(const t of both){
     wall(t<0?3:1,()=>{
+       // High paper lights share the spacing of the six windows below.
+       const sill=6.10,head=H-1.02,h=head-sill,y=(head+sill)/2,bay=D/3;
+       for(const level of [sill,head]){
+         b(0,level,.162,2*D,.167,.208,walnut);
+         b(0,level-.057,.273,2*D,.019,.026,bronze,M.brass);
+       }
+       for(let j=0;j<6;j++){
+         const u=(j-2.5)*bay,w=bay-.33;
+         at(u,y,.092,0,()=>{
+           k.plane(0,0,0,w,h,0xffdfae,M.shoji);
+           c.lattice(0,w,h,0,true);
+           for(const n of both){
+             b(n*(w/2+.052),0,.053,.108,h,.131,cedar);
+             b(0,n*h/6,.059,w,.074,.078,walnut);
+           }
+           light(0,0,.418,1.37,1.14,[1,.754,.484]);
+         });
+       }
        for(const n of both){
          shelves(n*4.941,.527,4.61,2.37,4);
          const [heading,shelf]=(t<0?(n<0?['Guidance','notes']:['Quadrangle stories','quad']):(n<0?['Annals','history']:['Experiments','experiments']));
@@ -132,7 +153,8 @@ function library(k,c,f){
    });
  }
  for(const t of both)tree(6.406*t,0,5.234,.596,2.397,t>0?0xf0c584:0xce857e);
- for(const z of [-3.57,1.072,5.25])lantern(0,4.144,z,.491,true,2.698);
+ b(0,H,4.92,10.86,.191,.23,walnut);
+ for(const t of both)lantern(t*2.14,5.26,4.92,.425,true,2.698);
 }
 
 function foyer(k,c,f){

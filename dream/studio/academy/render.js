@@ -60,9 +60,13 @@ vec3 garden(vec3 ray,bool night){
  vec3 far=skies(ray);
  if(vN.z>.85 && vP.z<0.){
    if(vistas.x<0.){
-     // The Mapmaker's Window is the painter's own imaginary valley.
-     vec2 q=vec2(.433+.091*vP.x+.128*ray.x,.579-.155*(vP.y-2.)-.166*ray.y);
-     far=texture2D(windowArt,clamp(q,vec2(.001),vec2(.999))).rgb;
+     if(vP.y>5.5){
+       far=outlook(4.,vec2(.245+.115*vP.x+.068*ray.x,.179-.102*(vP.y-7.52)-.038*ray.y));
+     }else{
+       // The Mapmaker's Window is the painter's own imaginary valley.
+       vec2 q=vec2(.433+.091*vP.x+.128*ray.x,.579-.155*(vP.y-2.)-.166*ray.y);
+       far=texture2D(windowArt,clamp(q,vec2(.001),vec2(.999))).rgb;
+     }
    }else{
      vec2 q=vistas.x==0.?
        vec2(.5+.049*vP.x+.129*ray.x,.536-.124*(vP.y-1.6)-.099*ray.y):

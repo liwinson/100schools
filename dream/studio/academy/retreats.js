@@ -34,7 +34,8 @@ export function observatory(k,c,f){
  const {walls,wall,moon,star,column,lantern,curve,plume}=c;
  const {chest,shelves,desk,chair,mat,stool,stack,scroll,open,cup,vase,brush}=f;
  k.ambient=[.209,.264,.49];k.sky=[.26,.381,.63];k.sun=[.68,.314,.24,.221,.38,.77];
- walls({2:[[0,2.754,'out','Moon Gate']]},[1,3],{night:true,plaster:0x29445c,floorColor:0x686466,roof:0x4d5362,dado:1.049,pitch:.251});
+ const ridge=13.99;
+ walls({2:[[0,2.754,'out','Moon Gate']]},[1,3],{night:true,plaster:0x29445c,floorColor:0x686466,roof:0x4d5362,dado:1.049,pitch:Math.atan((ridge-H)/W)});
  wall(0,()=>{
    b(0,3.174,.303,8.713,5.369,.12,0x102a43,M.lacquer);
    for(const t of sides){
@@ -73,21 +74,25 @@ export function observatory(k,c,f){
    });
  }
  for(const r of [1.474,3.565,4.997])ring(0,.011,0,r,.014,bronze,M.brass,half,0,TAU,80);
- at(0,4.688,-.157,0,()=>{
-   cyl(0,2.034,0,.039,3.652,bronze,M.brass,10);
-   for(const [i,r] of [1.149,1.386,1.674,1.949,2.313].entries())ring(0,0,0,r,.04,i%2?gold:bronze,M.brass,i*.48,i*.529,TAU,64);
-   ring(0,0,0,2.414,.026,0x68cab5,M.lamp,half,0,TAU,64);
-   orb(0,0,0,.496,.496,.496,0xffc365,M.lamp,22);
+ const axis=6.48,rim=3.23,scale=rim/2.414;
+ at(0,axis,-.157,0,()=>{
+   // The bronze ridge strip in walls() is 419 mm below the roof apex.
+   const drop=ridge-.419-axis;
+   cyl(0,drop/2,0,.048,drop,bronze,M.brass,10);
+   for(const t of sides)beam([0,0,t*rim],[0,drop,t*rim],.024,bronze,M.brass);
+   for(const [i,r] of [1.149,1.386,1.674,1.949,2.313].entries())ring(0,0,0,r*scale,.04*scale,i%2?gold:bronze,M.brass,i*.48,i*.529,TAU,64);
+   ring(0,0,0,rim,.026*scale,0x68cab5,M.lamp,half,0,TAU,64);
+   orb(0,0,0,.496*scale,.496*scale,.496*scale,0xffc365,M.lamp,22);
    for(let i=0;i<24;i++){
      const a=i*TAU/24;
      at(0,0,0,a,()=>{
-       b(0,0,2.376,.034,i%3?.185:.365,.038,gold,M.brass);
-       if(i%3===0)orb(0,0,2.375,.118,.118,.117,i%2?0x71cba6:0xd5864a,M.lamp,10)
+       b(0,0,2.376*scale,.034*scale,(i%3?.185:.365)*scale,.038*scale,gold,M.brass);
+       if(i%3===0)orb(0,0,2.375*scale,.118*scale,.118*scale,.117*scale,i%2?0x71cba6:0xd5864a,M.lamp,10)
      });
    }
-   light(0,-.38,0,5.138,.61);
-   k.decor.push({type:'aureole',pos:k.here(0,0,0),r:2.985,c:0xffc664});
-   exhibit(0,0,0,4.076,3.474,4.141,'sky');
+   light(0,-.38*scale,0,5.138,.61*scale);
+   k.decor.push({type:'aureole',pos:k.here(0,0,0),r:2.985*scale,c:0xffc664});
+   exhibit(0,0,0,4.076*scale,3.474*scale,4.141*scale,'sky');
  });
 }
 function scrollArt(k,x,y,z,w,h,kind,key){

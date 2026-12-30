@@ -38,7 +38,7 @@ export function makeWalk(w){
     if(z<-4160&&x<-3600)return 'Mist trail';
     if(z<-2680&&x<-3600)return 'Hillside pavilion';
     if(x>2800&&z<-2300)return 'Philosophers’ Commune';
-    if(x>1180&&z<-5590)return 'Moon-Catching Terrace';
+    if(x>=880&&x<=1180&&z>=-6080&&z<=-5550)return 'Moon-Catching Terrace';
     if(x>1260&&z<-5050)return 'Moon Gate';
     if(x<-1480&&z<-4870)return 'Scriptorium walk';
     if(z<-4950)return 'North bank';
