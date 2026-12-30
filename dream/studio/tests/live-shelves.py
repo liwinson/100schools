@@ -5,8 +5,10 @@ from urllib.error import HTTPError
 from pathlib import Path
 saved=json.loads(Path('site/registry.json').read_text())
 host='https://dream.hundredschools.org/library-api/'
+def school_request(key):
+    return Request(host+key,headers={'User-Agent':'HundredSchools-Dream/1.0 (+https://dream.hundredschools.org/)','Accept':'application/json'})
 def read(key):
-    q=Request(host+key,headers={'User-Agent':'HundredSchools-Dream/1.0 (+https://dream.hundredschools.org/)','Accept':'application/json'})
+    q=school_request(key)
     try:
         with urlopen(q,timeout=28) as r:
             assert r.status==200 and r.geturl()==q.full_url
@@ -56,11 +58,11 @@ assert confirm_entry('main',lambda v:v['url']=='https://hundredschools.org/text/
 assert confirm_entry('archives',lambda v:v['url'].endswith('/tree/main/text-archive/downloads'))>1
 assert confirm_entry('archives',lambda v:v['name'].startswith('Rev07 '))>16000
 for animal in ['biscuit','isaac']:
-    with urlopen(Request(host+'leaf/'+animal,headers={'Accept':'application/json'}),timeout=25) as r:
+    with urlopen(school_request('leaf/'+animal),timeout=25) as r:
         result=json.load(r)
         assert r.status==200 and set(result)=={'url','lines'} and len(result['lines'])>0
         print('PASS',animal,'public reading',len(result['lines']))
-with urlopen(Request(host+'journal',headers={'Accept':'application/json'}),timeout=25) as r:
+with urlopen(school_request('journal'),timeout=25) as r:
     assert r.geturl()==host+'journal' and r.headers.get('Cache-Control')=='no-store'
     result=json.load(r)
     assert set(result)=={'url','lines'} and result['url']=='https://tea.hundredschools.org/recaps'

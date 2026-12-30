@@ -144,6 +144,32 @@ jobs:
                   page.screenshot(path='aster-live.jpg', quality=90)
                   page.click('#talk-leave')
                   print('46 character choices, three sideline models and two Aster replies passed')
+                  for pet in ['biscuit', 'isaac']:
+                      places.select_option('companion:' + pet)
+                      ready(pet)
+                      page.click('#talk-near')
+                      assert page.locator('#talk-name').inner_text() == pet.title()
+                      page.click('#talk-story')
+                      leaf = page.locator('#book-window')
+                      assert leaf.locator('#book-title').inner_text() == pet.title()
+                      with page.expect_response(host + 'library-api/leaf/' + pet) as pending:
+                          leaf.get_by_role('button',name='Plain text',exact=True).click()
+                      response = pending.value
+                      assert response.status == 200, (pet, response.status)
+                      lines = response.json()['lines']
+                      assert lines and leaf.locator('article.book-plain p').first.inner_text() == lines[0]
+                      leaf.locator('.reader-close').click()
+                      print(pet, 'public story in the in-game reader', len(lines), 'paragraphs')
+                  journal = page.evaluate("""async () => {
+                    const r = await fetch('/library-api/journal',{credentials:'omit',referrerPolicy:'no-referrer'});
+                    if (!r.ok) return {status:r.status}
+                    const doc = await r.json()
+                    return {status:r.status,cache:r.headers.get('Cache-Control'),
+                      published:doc.url==='https://tea.hundredschools.org/recaps' &&
+                          doc.lines.length>1 && doc.lines[0]==='Published Tea House recaps'}
+                  }""")
+                  assert journal == {'status':200, 'cache':'no-store', 'published':True}, journal
+                  print('Public journal in a browser, no-store')
                   visit('library')
                   page.wait_for_function("document.body.dataset.room==='library'")
                   page.focus('#view')
