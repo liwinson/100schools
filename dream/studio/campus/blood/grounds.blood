@@ -1,9 +1,9 @@
 namespace room
-// Outdoor ABI 1. Right handed, +X east and -Z north, centimetres.
+// Outdoor ABI 2. Right handed, +X east and -Z north, centimetres.
 // Bounds include a walking clearance. Protected interiors have no outdoor cells.
 @export("campus_floor")
 pub fn legal(x: i32, z: i32) -> i32 {
-    if x < -4100 || x > 4100 || z < -5350 || z > 3890 { return 0 }
+    if x < -5600 || x > 5600 || z < -6900 || z > 3890 { return 0 }
     let u = x
     if u < 0 { u = -u }
     if z < -3150 && z > -4950 && u < 2050 { return 0 }
@@ -18,10 +18,102 @@ pub fn legal(x: i32, z: i32) -> i32 {
     if u < 1550 && u > 241 && z > 2800 && z < 3000 { return 0 }
     if x > -1550 && x < -850 && z > 3310 && z < 3690 { return 0 }
     if x > 530 && x < 870 && z > 3000 && z < 3110 { return 0 }
-    if z > -950 && z < 950 && u < 515 { return 0 }
+    if z > -44 && z < 44 && u < 532 { return 0 }
     if u > 922 && u < 1055 && ((z > 135 && z < 465) || (z > -465 && z < -135)) { return 0 }
-    if x >= -215 && x <= -105 && z >= 1220 && z <= 1340 { return 0 }
+    if x >= -229 && x <= -121 && z >= 1401 && z <= 1509 { return 0 }
     if ((x >= -3830 && x <= -2870) || (x >= -2530 && x <= -1670)) && ((z >= 1270 && z <= 1930) || (z >= 2270 && z <= 2930)) { return 0 }
+    // The northern shore and hills. All guest doors are outside the
+    // bounding slabs. A gated door is never a shortcut through a building.
+    if x > -2890 && x < -1910 && z > -6120 && z < -5415 { return 0 }
+    if x > -910 && x < -90 && z > -6060 && z < -5437 { return 0 }
+    if x > 1390 && x < 2410 && z > -6640 && z < -5955 { return 0 }
+    if z > -5560 && z < -5440 && ((x > 1190 && x < 1800) || (x > 2000 && x < 2610)) { return 0 }
+    if x > -5180 && x < -4420 && z > -6090 && z < -5480 { return 0 }
+    if x > 3050 && x < 3950 && z < -4560 && z > -5240 { return 0 }
+    if ((x > 2850 && x < 3550 && z > -3520 && z < -2880) || (x > 4040 && x < 4760 && z > -3720 && z < -3080) || (x > 4240 && x < 4960 && z > -5120 && z < -4480)) { return 0 }
+    if x > 4000 && x < 4710 && z > -2100 && z < -1470 { return 0 }
+    if x > 0 && x < 400 && z > -5670 && z < -5380 { return 0 }
+    if x > -4220 && x < -3980 && z > -4000 && z < -3860 { return 0 }
+    if x > 945 && x < 1155 && z > -5980 && z < -5880 { return 0 }
+    if x > -4610 && x < -4380 && z > 1675 && z < 1810 { return 0 }
+    // New court furniture, garden trunks, and the crags on the rising paths.
+    // Perimeter plantings lie outside the through-routes.
+    if x > -1566 && x < -1216 && z > 425 && z < 812 { return 0 }
+    if x > 1470 && x < 1618 && z > 466 && z < 874 { return 0 }
+    if x > 1470 && x < 1618 && z > -874 && z < -466 { return 0 }
+    if x > -425 && x < -197 && z > -1404 && z < -1280 { return 0 }
+    if x > 198 && x < 341 && z > -1398 && z < -1278 { return 0 }
+    if x > 424 && x < 549 && z > -1398 && z < -1273 { return 0 }
+    if x > -549 && x < -424 && z > -1398 && z < -1273 { return 0 }
+    if x > 1649 && x < 1751 && z > 2045 && z < 2155 { return 0 }
+    if x > -885 && x < -806 && z > 3645 && z < 3729 { return 0 }
+    if x > 2076 && x < 2202 && z > 1554 && z < 1851 { return 0 }
+    if x > 2076 && x < 2202 && z > 2349 && z < 2646 { return 0 }
+    if x > -634 && x < -522 && z > 3157 && z < 3269 { return 0 }
+    if x > 1140 && x < 1260 && z > 3169 && z < 3291 { return 0 }
+    if x > 422 && x < 522 && z > 2964 && z < 3066 { return 0 }
+    if x > -1324 && x < -1222 && z > 2966 && z < 3070 { return 0 }
+    if x > 1492 && x < 1610 && z > 3071 && z < 3189 { return 0 }
+    if x > -1876 && x < -1748 && z > 3100 && z < 3228 { return 0 }
+    if x > -2449 && x < -2301 && z > 3354 && z < 3502 { return 0 }
+    if x > 2183 && x < 2299 && z > 3074 && z < 3192 { return 0 }
+    if x > -4280 && x < -4164 && z > 999 && z < 1117 { return 0 }
+    if x > -3879 && x < -3691 && z > -835 && z < -645 { return 0 }
+    if x > -4657 && x < -4491 && z > -2355 && z < -2187 { return 0 }
+    if x > -3438 && x < -3322 && z > -2457 && z < -2341 { return 0 }
+    if x > -3550 && x < -3442 && z > -3821 && z < -3713 { return 0 }
+    if x > -4750 && x < -4620 && z > -3565 && z < -3435 { return 0 }
+    if x > -4758 && x < -4642 && z > -4346 && z < -4230 { return 0 }
+    if x > -3684 && x < -3554 && z > -4586 && z < -4456 { return 0 }
+    if x > -4466 && x < -4334 && z > -5652 && z < -5518 { return 0 }
+    if x > -5471 && x < -5329 && z > -5621 && z < -5479 { return 0 }
+    if x > -3056 && x < -2926 && z > -5741 && z < -5611 { return 0 }
+    if x > -1469 && x < -1349 && z > -5641 && z < -5519 { return 0 }
+    if x > -1179 && x < -1069 && z > -5333 && z < -5223 { return 0 }
+    if x > 625 && x < 743 && z > -5509 && z < -5389 { return 0 }
+    if x > 2684 && x < 2804 && z > -5618 && z < -5496 { return 0 }
+    if x > 2952 && x < 3073 && z > -4837 && z < -4716 { return 0 }
+    if x > 3937 && x < 4057 && z > -5012 && z < -4890 { return 0 }
+    if x > 3252 && x < 3358 && z > -3701 && z < -3594 { return 0 }
+    if x > 4802 && x < 4922 && z > -3826 && z < -3704 { return 0 }
+    if x > 4165 && x < 4274 && z > -3949 && z < -3839 { return 0 }
+    if x > 3937 && x < 4049 && z > -2784 && z < -2672 { return 0 }
+    if x > 2732 && x < 2868 && z > -2714 && z < -2576 { return 0 }
+    if x > 2509 && x < 2617 && z > -3801 && z < -3693 { return 0 }
+    if x > 2733 && x < 2841 && z > -1339 && z < -1231 { return 0 }
+    if x > 3630 && x < 3772 && z > 1052 && z < 1194 { return 0 }
+    if x > 3637 && x < 3763 && z > 2137 && z < 2263 { return 0 }
+    if x > 4531 && x < 4669 && z > 531 && z < 669 { return 0 }
+    if x > 933 && x < 1037 && z > -3165 && z < -3061 { return 0 }
+    if x > -1043 && x < -927 && z > -3172 && z < -3054 { return 0 }
+    if x > -1757 && x < -1643 && z > -3092 && z < -2978 { return 0 }
+    if x > 1607 && x < 1721 && z > -3088 && z < -2972 { return 0 }
+    if x > -1013 && x < -909 && z > -1140 && z < -1035 { return 0 }
+    if x > 907 && x < 1015 && z > -1142 && z < -1033 { return 0 }
+    if x > -3588 && x < -3372 && z > -3955 && z < -3785 { return 0 }
+    if x > -4027 && x < -3675 && z > -4206 && z < -3934 { return 0 }
+    if x > -4601 && x < -4199 && z > -3082 && z < -2774 { return 0 }
+    if x > -3583 && x < -3341 && z > -1729 && z < -1541 { return 0 }
+    if x > -5203 && x < -4712 && z > -4553 && z < -4176 { return 0 }
+    if x > -5400 && x < -4946 && z > -4926 && z < -4578 { return 0 }
+    if x > -4323 && x < -3877 && z > -5776 && z < -5434 { return 0 }
+    if x > -3584 && x < -3242 && z > -5580 && z < -5316 { return 0 }
+    if x > -1624 && x < -1198 && z > -5953 && z < -5625 { return 0 }
+    if x > -1988 && x < -1724 && z > -5960 && z < -5755 { return 0 }
+    if x > 772 && x < 968 && z > -5884 && z < -5730 { return 0 }
+    if x > 1335 && x < 1574 && z > -5438 && z < -5252 { return 0 }
+    if x > 2431 && x < 2593 && z > -5519 && z < -5391 { return 0 }
+    if x > 2500 && x < 2864 && z > -6019 && z < -5738 { return 0 }
+    if x > 2641 && x < 3035 && z > -6221 && z < -5918 { return 0 }
+    if x > 2546 && x < 2686 && z > -4221 && z < -4109 { return 0 }
+    if x > 4310 && x < 4536 && z > -4523 && z < -4346 { return 0 }
+    if x > 3897 && x < 4103 && z > -3117 && z < -2956 { return 0 }
+    if x > 3472 && x < 3728 && z > -2778 && z < -2579 { return 0 }
+    if x > 1932 && x < 2080 && z > -2539 && z < -2421 { return 0 }
+    if x > 3645 && x < 3865 && z > 1714 && z < 1886 { return 0 }
+    if x > -3736 && x < -3559 && z > 3020 && z < 3160 { return 0 }
+    if x > -4505 && x < -4299 && z > 2122 && z < 2283 { return 0 }
+    if x > -663 && x < -549 && z > 2945 && z < 3038 { return 0 }
     let v = z
     if v < 0 { v = -v }
     if u > 1170 && u < 1310 && v > 750 && v < 890 { return 0 }
@@ -33,7 +125,7 @@ pub fn legal(x: i32, z: i32) -> i32 {
 }
 
 fn pack(x: i32, z: i32, t: i32) -> i32 {
-    (x + 6400) | ((z + 6400) << 14) | (t << 28)
+    (x + 6400) | ((z + 8192) << 14) | (t << 28)
 }
 @export("campus_stop")
 pub fn stop(id: i32) -> i32 {
@@ -63,6 +155,27 @@ pub fn stop(id: i32) -> i32 {
     if id == 23 { return pack(700, 3050, 6) }
     if id == 24 { return pack(-990, 300, 9) }
     if id == 25 { return pack(990, 300, 3) }
+    if id == 26 { return pack(-1460, 0, 9) }
+    if id == 27 { return pack(1460, 0, 3) }
+    if id == 28 { return pack(2060, 2100, 3) }
+    if id == 29 { return pack(-782, 2485, 6) }
+    if id == 30 { return pack(548, 2485, 6) }
+    if id == 31 { return pack(1016, 2485, 6) }
+    if id == 32 { return pack(-1953, 2162, 0) }
+    if id == 33 { return pack(-2400, -5310, 6) }
+    if id == 34 { return pack(-500, -5333, 6) }
+    if id == 35 { return pack(1900, -5850, 6) }
+    if id == 36 { return pack(3500, -4440, 6) }
+    if id == 37 { return pack(-4800, -5370, 6) }
+    if id == 38 { return pack(200, -5230, 0) }
+    if id == 39 { return pack(-4100, -3730, 0) }
+    if id == 40 { return pack(1900, -5120, 0) }
+    if id == 41 { return pack(1120, -5750, 7) }
+    if id == 42 { return pack(-4500, 1930, 0) }
+    if id == 43 { return pack(200, -5430, 6) }
+    if id == 44 { return pack(-4100, -3930, 7) }
+    if id == 45 { return pack(1050, -5930, 7) }
+    if id == 46 { return pack(-4500, 1740, 6) }
     -1
 }
 // Reject a teleport that cuts through the hall, court or shoreline.
@@ -85,21 +198,26 @@ pub fn segment(x: i32, z: i32, a: i32, b: i32) -> i32 {
 }
 @export("campus_seat")
 pub fn seat(id: i32, rise: i32) -> i32 {
-    if id < 20 || id > 25 { return -1 }
+    if id < 20 || id > 46 || (id > 25 && id < 43) { return -1 }
     if rise == 0 { return stop(id) }
     if id == 20 { return pack(-260,-2900,0) }
     if id == 21 { return pack(260,-2900,0) }
     if id == 22 { return pack(-3000,2010,6) }
     if id == 23 { return pack(700,3180,6) }
     if id == 24 { return pack(-870,300,9) }
+    if id == 43 { return pack(200,-5290,6) }
+    if id == 44 { return pack(-4060,-3790,7) }
+    if id == 45 { return pack(1090,-5790,7) }
+    if id == 46 { return pack(-4500,1880,6) }
     pack(870,300,3)
 }
 @export("campus_abi")
 pub fn root(tag: i32) -> i32 {
     let _ = stop(tag)
     let _ = seat(tag,1)
+    let _ = barrier(tag,0,1,2,3,4,5,6)
     let _ = segment(0,0,tag,0)
-    1
+    2
 }
 test "public path around either side and safe water" {
     assert segment(-830,-1350,-830,-2850) == 1
@@ -110,6 +228,40 @@ test "public path around either side and safe water" {
     assert legal(-2400,-3800) == 1
     assert legal(-2600,-3800) == 0
     assert legal(0,0) == 0
-    assert segment(517,944,511,954) == 0
+    assert segment(533,40,527,46) == 0
+    assert segment(0,970,0,58) == 1
     assert seat(20,1) == pack(-260,-2900,0)
+}
+
+// Interior interactor. Feed rectangles from the same model used to bake
+// each hall. All coordinates already include clearance, in centimetres.
+// The range guard also makes the signed interpolation products safe.
+@export("campus_barrier")
+pub fn barrier(x:i32, z:i32, a:i32, b:i32, left:i32, right:i32, top:i32, bottom:i32) -> i32 {
+    if x < -1500 || x > 1500 || a < -1500 || a > 1500 { return 1 }
+    if z < -1500 || z > 1500 || b < -1500 || b > 1500 { return 1 }
+    if left > right || top > bottom { return 1 }
+    if (x < left && a < left) || (x > right && a > right) { return 0 }
+    if (z < top && b < top) || (z > bottom && b > bottom) { return 0 }
+    if x >= left && x <= right && z >= top && z <= bottom { return 1 }
+    if a >= left && a <= right && b >= top && b <= bottom { return 1 }
+    let dx = a - x
+    let dz = b - z
+    if dx < 0 { dx = -dx }
+    if dz < 0 { dz = -dz }
+    let steps = dx
+    if dz > steps { steps = dz }
+    let i = 1
+    while i < steps {
+        let u = x + (a - x) * i / steps
+        let v = z + (b - z) * i / steps
+        if u >= left && u <= right && v >= top && v <= bottom { return 1 }
+        i = i + 1
+    }
+    0
+}
+test "furniture is solid across a jump as well as on landing" {
+    assert barrier(-90, -20, 110, 20, -30, 30, -10, 10) == 1
+    assert barrier(0, -15, 110, -12, -30, 30, -10, 10) == 0
+    assert barrier(0, 0, 0, 0, -30, 30, -10, 10) == 1
 }

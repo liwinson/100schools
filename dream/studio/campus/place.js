@@ -1,42 +1,16 @@
+import {tablet,loadScript} from '../academy/tablets.js';
 import {buildHalls} from './halls.js';
 import {buildPond} from './pond.js';
 import {buildGardens} from './gardens.js';
 import {courtyardKit} from './kit.js';
 
-function horizon(T,scene){
-  const c=document.createElement('canvas');c.width=4096;c.height=1024;
-  const pen=c.getContext('2d'),sky=pen.createLinearGradient(0,0,0,760);
-  for(const [p,v] of [[0,'#518bb3'],[.56,'#8cc9d9'],[.86,'#e4edda'],[1,'#ffe5ad']])sky.addColorStop(p,v);
-  pen.fillStyle=sky;pen.fillRect(0,0,4096,1024);
-  let seed=56;
-  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-  for(let i=0;i<70;i++){
-    const x=rand()*4096,y=320+rand()*340,t=rand()*90+40;
-    pen.fillStyle='rgba(255,253,226,.13)';pen.beginPath();
-    for(let j=0;j<13;j++){
-      const X=x+rand()*t*2,Y=y+rand()*11,r=t*rand()*.38;pen.moveTo(X+r,Y);pen.ellipse(X,Y,r,r*.47,0,0,7);
-    }
-    pen.fill();
-  }
-  const light=pen.createRadialGradient(405,512,17,405,512,254);light.addColorStop(0,'#fff8d6');light.addColorStop(1,'rgba(255,236,184,0)');pen.fillStyle=light;pen.fillRect(0,0,4096,1024);
-  for(const [i,tint] of ['#a1bcc1','#719da2','#548080','#426854','#36533d'].entries()){
-    const layer=pen.createLinearGradient(0,526+i*51,0,812+i*21);
-    layer.addColorStop(0,tint);layer.addColorStop(1,i<3?'#e3ebce':tint);
-    pen.beginPath();pen.moveTo(0,1024);
-    for(let x=0;x<=4096;x++){
-      const a=x/4096*2*Math.PI;
-      const y=598+i*47-(44-6*i)*Math.sin(a*(7+i)+2*i)-23*Math.sin(15*a-i*2)-11*Math.cos(a*41)-7*Math.sin(a*93+i)-rand()*(i>2?15:4);
-      pen.lineTo(x,y);
-    }
-    pen.lineTo(4096,1024);pen.fillStyle=layer;pen.fill();
-  }
-  const texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;
-  const dome=new T.Mesh(new T.SphereGeometry(140,64,32).scale(-1,.50,1),new T.MeshBasicMaterial({map:texture,depthWrite:false,fog:false}));
-  texture.repeat.y=1.65;texture.offset.y=-.62;
-  texture.wrapT=T.ClampToEdgeWrapping;
-  dome.renderOrder=-10;scene.add(dome);scene.background=new T.Color(0xb7d4ce);scene.fog=new T.FogExp2(0xd1e1d7,.011);
-  return dome;
-}
+import {horizon} from './clouds.js';
+import {height} from './topography.js';
+import {entrances} from './portals.js';
+import {latchAt} from '../academy/threshold.js';
+import {canopyTexture} from '../academy/leaves.js';
+import {panorama,visitors} from './ridge.js';
+import {atriumBoard} from './board.js';
 function bench(k,x,z,yaw){
   const at=(u,v)=>[x+u*Math.cos(yaw)+v*Math.sin(yaw),z-u*Math.sin(yaw)+v*Math.cos(yaw)];
   const plank=(u,y,v,w,h,d,c)=>{const [a,b]=at(u,v);k.box(a,y,b,w,h,d,c,yaw);};
@@ -85,26 +59,29 @@ function games(T,k){
   for(let j=0;j<24;j++){const a=j*Math.PI/12;k.box(17+Math.sin(a),.072,21+Math.cos(a),.025,.014,j%3===0?.23:.13,0x664426,a);}
   k.box(17,.36,21,.055,.87,.052,0xb37231,0,-.65);
 }
-export async function campusView(T){
-  const scene=new T.Scene(),dome=horizon(T,scene),kit=courtyardKit(T,scene),targets=[];
+export async function campusView(T,options={}){
+  const scene=new T.Scene(),blank=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide});
+  const [dome,leaves,grain]=await Promise.all([horizon(T,scene),canopyTexture(),new T.TextureLoader().loadAsync('./surfaces.webp'),loadScript()]);
+  const kit=courtyardKit(T,scene,grain,leaves),targets=[];
   const roots=buildHalls(T,kit),water=buildPond(T,kit);
-  buildGardens(T,kit);games(T,kit);
-  const blank=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide});
+  buildGardens(T,kit);games(T,kit);panorama(T,kit,bench,light);visitors(T,kit,hit);
   function hit(x,y,z,w,h,d,yaw,userData){
     const o=new T.Mesh(new T.BoxGeometry(w,h,d),blank);
     o.position.set(x,y,z);o.rotation.y=yaw;o.userData=userData;o.updateMatrixWorld();targets.push(o);
   }
   const ink=0x543024,gold=0xf8be58;
-  const poleX=-1.6,post=12.8;
+  const poleX=-1.75,post=14.55;
   kit.pole(poleX,1.69,post,.107,3.38,ink,10);
   kit.pole(poleX,.119,post,.35,.238,0xb59260);
   kit.shadow(poleX,post,.75,.54,.64);
-  for(const [j,dir,name,id] of [[0,1,'Tea House  ↑',6],[1,-1,'‹  Library',4],[2,1,'Commons  ›',5],[3,-1,'‹  Garden',10],[4,1,'Pond patio  ›',9]]){
+  for(const [j,dir,name,id] of [[0,1,'Tea House  ↑',6],[1,-1,'‹  Library',4],[2,1,'Teaching & Commons',5],[3,-1,'‹  Garden',10],[4,1,'Pond patio  ›',9]]){
     const y=2.88-j*.39,x=poleX+dir*.69;
     kit.box(x,y,post+.09,1.76,.352,.105,j%2?ink:0x9e5129);
     kit.sign(x,y,post+.15,1.69,.313,0,name);
     kit.sign(x,y,post+.01,1.69,.313,Math.PI,name.replace(/[‹›↑]/g,''));
     kit.ball(x+.89*dir,y,post+.094,.085,.12,.066,gold);
+    // Tapered ends in bronze point to each wing without relying on labels.
+    for(const r of [-1,1])kit.box(x+.77*dir,y+.053*r,post+.169,.168,.034,.027,gold,0,-dir*r*.736);
     hit(x,y,post+.11,1.8,.38,.23,0,{destination:id});
   }
   kit.ball(poleX,3.52,post,.23,.28,.23,gold);
@@ -118,40 +95,35 @@ export async function campusView(T){
     [-7.82,20,9.36,7,4.25],[7.82,20,9.36,7,4.25],[-9.27,29,11.46,.46,2],[9.27,29,11.46,.46,2]]){
     hit(x,h/2,z,w,h,d,0,{wall:true});
   }
-  for(const root of roots){
-    hit(...root.front,root.kind==='tea'||root.kind==='lab'?2.66:3.48,2.83,.5,root.yaw,{portal:root.kind});
-    if(root.rear)hit(...root.rear,2.7,2.8,.5,Math.PI,{portal:'rear'});
+  const teaMarks=[];
+  for(const [id,[x,z,turn,w]]of Object.entries(entrances)){
+    const y=height(x,z),yaw=turn*Math.PI*.5,dx=Math.sin(yaw),dz=Math.cos(yaw);
+    const wide=id==='foyer'||id==='library';
+    const offset=id==='shed'?.18:.295;
+    const latch=latchAt(scene,x+dx*offset,y+1.775,z+dz*offset,yaw,wide?.472:.403);
+    if(id==='tea'||id==='rear')teaMarks.push(latch);
+    hit(x+dx*.18,y+1.727,z+dz*.18,w,3.453,.565,yaw,{portal:id});
+    // A smaller, separate hit slab follows the actual overdoor sign.
+    const a=wide||id==='lab'||id==='tea'?.886:.445;
+    hit(x+dx*a,y+(id==='shed'?2.37:3.502),z+dz*a,wide?3.38:2.64,id==='shed'?.5:.699,.211,yaw,{portal:id});
   }
-  for(const [i,x,z,w,d] of [[20,-2.6,-30.4,1.2,1.1],[21,2.6,-30.4,1.2,1.1],[22,-30,18.7,2.36,.89],[23,7,30.5,2.72,.82],[24,-9.9,3,.78,2.64],[25,9.9,3,.78,2.64]])hit(x,.47,z,w,.87,d,0,{seat:i});
-  // Reassemble the approved illustration without transcoding. Each half fits
-  // independently through the release transport; the offline PNG stays whole.
-  let art='./campus-v7.png';
-  if(location.protocol!=='file:'){
-    const parts=await Promise.all(['a','b'].map(async id=>{
-      const reply=await fetch('./campus-map-e48e7349-'+id+'.bin');
-      if(!reply.ok)throw Error('Campus illustration unavailable.');
-      return reply.arrayBuffer();
-    }));
-    art=URL.createObjectURL(new Blob(parts,{type:'image/png'}));
+  for(const [x,z,w,d,h]of [[-24,-57.7,9,6.3,4.6],[-5,-57.5,7.4,5.45,3.8],[19,-63,9.4,6.1,4.6],[-48,-57.85,6.71,5.3,4],[35,-49,8.2,6,4.4],[-19.53,26.75,3.45,3.6,2.66],[32,-32,6.25,5.4,4],[44,-34,6.25,5.4,4],[46,-48,6.25,5.4,4],[43.55,-17.85,6.15,5.4,4]]){
+    hit(x,height(x,z)+h/2,z,w,h,d,0,{wall:true});
   }
-  const map=await new T.TextureLoader().loadAsync(art);
-  document.querySelector('#illustration img').src=map.image.src;
-  map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
-  const board=kit.add(new T.Mesh(new T.PlaneGeometry(3.9,3.9*897/1753),new T.MeshBasicMaterial({map})));
-  board.rotation.y=Math.PI/2;board.position.set(-2.82,1.65,20);board.userData.destination=15;targets.push(board);
-  const {plane,metrics}=kit.finish();targets.push(plane);
+  for(const [i,x,z,w,d] of [[20,-2.6,-30.4,1.2,1.1],[21,2.6,-30.4,1.2,1.1],[22,-30,18.7,2.36,.89],[23,7,30.5,2.72,.82],[24,-9.9,3,.78,2.64],[25,9.9,3,.78,2.64],[43,2,-54.3,3.5,.85],[44,-41,-39.3,2.7,1],[45,10.5,-59.3,2.7,1],[46,-45,17.4,2.7,1]])hit(x,height(x,z)+.47,z,w,.87,d,0,{seat:i});
+  const board=atriumBoard(T,kit);
+  board.userData.map=true;targets.push(board);
+  const {plane,metrics,source}=await kit.finish(options);targets.push(plane);
   const paper=document.createElement('canvas');paper.width=768;paper.height=196;
   const ctx=paper.getContext('2d');
-  ctx.fillStyle='#69311f';ctx.fillRect(0,0,768,196);
-  ctx.fillStyle='#fff1c9';ctx.textAlign='center';ctx.font='bold 54px Georgia,serif';ctx.fillText('Hall unavailable',384,78);
-  ctx.font='39px sans-serif';ctx.fillText('←  Outside paths to the pond  →',384,147);
+  tablet(ctx,0,0,768,196,'Hall unavailable','#4a2118');
   const notice=new T.CanvasTexture(paper);notice.colorSpace=T.SRGBColorSpace;
   const barriers=[0,1].map(i=>{
     const door=kit.add(new T.Mesh(new T.PlaneGeometry(2.52,.643),new T.MeshBasicMaterial({map:notice})));
     door.position.set(i?4:0,1.68,i?-26.31:-13.69);door.rotation.y=i?Math.PI:0;door.visible=false;return door;
   });
-  function closure(value){for(const d of barriers)d.visible=value;}
-  return {scene,targets,roots,metrics,closure,frame(ms,cam,reduced){
+  function closure(value){for(const d of barriers)d.visible=value;for(const t of teaMarks)t.visible=!value;}
+  return {scene,targets,roots,metrics,source,closure,frame(ms,cam,reduced){
     dome.position.set(cam.x,cam.y,cam.z);
     water(reduced?0:ms);sparks.rotation.y=reduced?0:ms*.00045;
   }};

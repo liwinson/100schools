@@ -86,10 +86,9 @@ export function buildGardens(T,kit){
       branch(bend,twig,.05*S,.021*S,pick(grain),4);
       const R=S*(.89+.35*rand());
       const {x:X,y:Y,z:Z}=tip;
-      ball(X,Y-.31*R,Z,R,.55*R,R*.91,palette[i<3?0:1]);
-      ball(X,Y+.13*R,Z,.94*R,.78*R,.87*R,palette[i<3?2:3]);
-      ball(twig.x+.38*u.x*S,twig.y+.15*S,twig.z+.38*u.z*S,.73*R,.47*R,.66*R,palette[2]);
-      ball(X-R*.31,Y+R*.52,Z+R*.22,R*.76,R*.49,R*.64,palette[4]);
+      const cell=palette===plum||palette===pear?2:palette===scarlet||palette===gold?1:0;
+      for(let j=0;j<4;j++)kit.spray(X+.261*sn(t),Y+.16*R,Z+.27*cs(t),R*2.644,R*(j===0?2.28:2.42),cell,t+j*1.558,-.564+j*.423,.226*sn(t)-.169*j,1.163+(i>4?.341:0));
+      kit.spray(twig.x,twig.y+.14*S,twig.z,1.71*R,1.44*R,cell,t+.738,.19,-.18,1.24);
       for(let j=0;j<8;j++){
         const a=j*2.4+tilt,h=-.58+rand()*1.34;
         const d=Math.sqrt(1-h*h),w=R*(.12+rand()*.24);
@@ -99,7 +98,7 @@ export function buildGardens(T,kit){
         if(j%2===0)facet(center,center.clone().add(vec(-w*.56,w*.64,-w*.15)),center.clone().add(vec(w*.57,w*.71,w*.47)),palette[4]);
       }
       // Break up the silhouette with sunlit leaf tips and low blossom sprays.
-      for(let n=0;n<15;n++){
+      for(let n=0;n<4;n++){
         const a=n*2.4+tilt,h=.49*sn(i*.62+n*3.8),r=R*(.93+.08*cs(n*5.3));
         const p=vec(X+sn(a)*r,Y+h*R,Z+cs(a)*r);
         const base=p.clone().add(vec(-sn(a)*.22,.044,-cs(a)*.22));
@@ -138,13 +137,14 @@ export function buildGardens(T,kit){
   function border(x,z){
     const s=2.7+rand()*3.4, p=pick([greens,jade,jade,greens,pear]);
     pole(x,s*.35,z,.22,s*.7,grain[1],5);
-    ball(x,s*.74,z,s*.66,s*.46,s*.57,p[0]);
-    ball(x-.6,s*.99,z+.5,s*.56,s*.51,s*.54,p[2]);
-    ball(x+.32,s*1.24,z-.41,s*.38,s*.38,s*.4,p[3]);
-    ball(x+.3,s*.21,z,s*.45,s*.26,s*.41,p[1]);
+    kit.spray(x,s*.74,z,s*1.46,s*1.44,11,Math.atan2(-x,-13-z)-1.132,-.35,.03,.8);
+    kit.spray(x-.6,s*.965,z+.5,s*1.66,s*1.875,11,Math.atan2(-x,-13-z),-.134,-.18,1.167);
+    kit.spray(x+.32,s*1.17,z-.41,s*1.777,s*1.584,11,Math.atan2(-x,-13-z)+1.07,.106,.23,1.289);
+    kit.spray(x+.3,s*.21,z,s*1.36,s*.89,11,Math.atan2(-x,-13-z),-.21,0,.831);
+    kit.spray(x,s,z,s*1.76,s*1.63,11,Math.atan2(-x,-13-z),-.2,rand()*.42-.2,1.34);
   }
-  for(let z=-52;z<41;z+=3.45){border(-45,z);border(45,z+rand());}
-  for(let x=-43;x<44;x+=3.63)border(x,42);
+  for(let z=-69;z<41;z+=3.45){border(-59,z);border(59,z+rand());}
+  for(let x=-59;x<60;x+=3.63){border(x,42);border(x,-71);}
 
   // Four cultivated rooms, separated by the accessible path cross.
   // Planter rims are inset, so no pickable or solid prop narrows the paths.
@@ -183,6 +183,7 @@ export function buildGardens(T,kit){
     box(x,.45,18.425,.087,.90,.086,grain[0]);
     box(x,.182,18.88,.08,.365,.08,grain[1]);
   }
+  for(let i=-2;i<=2;i++)kit.spray(-30+i*.458,2.13+.214*cs(i),19.159,1.33,1.686,3,i*.29,-.097,i*.061,1.31);
   shadow(-30,18.6,1.45,.82,.41);
   kit.sign(-30,2.27,18.849,1.27,.35,0,'Wisteria seat');
   // Peonies, banks of iris-like flowers and low evergreen groundcover.

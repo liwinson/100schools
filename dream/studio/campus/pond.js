@@ -77,6 +77,7 @@ export function buildPond(T,kit){
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.computeVertexNormals();geo(g,c);
  }
  function lantern(x,y,z,k=1){
+   kit.glow(x,y,z,.96*k);
    pole(x,y,z,.195*k,.38*k,0xffc262,8);
    for(const dy of [-.21,.21])pole(x,y+dy*k,z,.16*k,.06*k,bark);
    pole(x,y-.34*k,z,.035*k,.2*k,0xb73c24,5);
@@ -175,9 +176,12 @@ export function buildPond(T,kit){
      const a=i*turn/6, t=(i%2===0?1.66:1.24)*k;
      const end=[x+t*cos(a),k*(3.55+.43*rand()),z+t*sin(a)];
      beam(c,end,.145*k,bark,.053*k);
-     ball(end[0],end[1],end[2],1.44*k,.78*k,1.4*k,colors[1]);
-     ball(end[0],end[1]+.45*k,end[2],1.07*k,.61*k,1.13*k,colors[2]);
-     for(let j=0;j<9;j++){
+     kit.spray(...end,2.66*k,2.82*k,10,-.3-a,.698,.112,1.083);
+     kit.spray(...end,3.16*k,2.88*k,11,1.57-a,-.67,.117,1.31);
+     for(const dx of [-1,1])kit.spray(end[0]+.94*k*cos(a),end[1]-.772*k,end[2]+.94*k*sin(a),
+       2.807*k,3.75*k,10,1.57-a+.51*dx,-.21,.08*dx,1.183);
+     kit.spray(end[0],end[1]+.45*k,end[2],2.93*k,2.334*k,11,.12-a,-1.221,.071,1.323);
+     for(let j=0;j<4;j++){
        const angle=a+.19*(j-4),span=k*(.8+rand()*.54),drop=k*(1.75+rand()*2),skew=k*(rand()-.5);
        const rib=[];
        let l,r;
@@ -249,83 +253,22 @@ export function buildPond(T,kit){
  roof(-24,2.98,-38.5,4.05,9.8,1.05);
  sign(-24,3.14,-33.57,2.19,.54,0,'Two Star Bridge');
  sign(-24,3.14,-43.43,2.19,.54,PI,'Two Star Bridge');
- function house(x,z,w,d,label,open=false){
-   box(x,.15,z,w,.30,d,0xa69882);
-   if(!open){
-     box(x,1.82,z,w-.44,3.23,d-.54,0xe6d1a3);
-     for(let i=-2;i<=2;i++){
-       const xx=x+i*w*.16;
-       box(xx,1.89,z+d*.5-.235,w*.13,1.94,.10,wood);
-       box(xx,1.89,z+d*.5-.173,w*.115,1.73,.05,0xffcf73);
-       box(xx,1.88,z+d*.5-.14,w*.115,.071,.046,wood);
-       box(xx,1.88,z+d*.5-.14,.063,1.73,.046,wood);
-     }
-   }
-   for(const u of [-1,1]){
-     for(const v of [-1,1])pole(x+u*(w/2-.22),1.84,z+v*(d/2-.10),.146,3.61,wood);
-     lantern(x+u*(w/2-.73),2.73,z+d/2+.12,1.38);
-   }
-   box(x,3.51,z,w+.42,.30,d+.4,wood);
-   roof(x,3.44,z,w+1.43,d+1.29,2.37);
-   sign(x,3.19,z+d/2+.28,3.45,.71,0,label);
- }
- house(-24,-57.7,9,6.3,'Scriptorium');
- house(-5,-57.5,7.4,5.45,'Field Pavilion',true);
- house(19,-63,9.4,6.1,'Observatory');
- // Paper stars in the Scriptorium windows.
- for(const s of [-1,1]){
-   const x=-24+s*2.88;
-   const fan=[];
-   for(let i=0;i<10;i++){
-     const star=j=>[x+(j%2?.178:.474)*sin(j*PI/5),1.89+(j%2?.178:.474)*cos(j*PI/5),-54.47];
-     fan.push(x,1.89,-54.47,...star(i+1),...star(i));
-   }
-   tri(fan,0xfffce1);
- }
- for(let i=0;i<3;i++){
-   const ring=new T.TorusGeometry(1.65,.089,6,36);
-   geo(ring.rotateY(i*PI/3).translate(19,7.19,-63),gold);
- }
- ball(19,7.19,-63,.54,.54,.54,0xe0a246);
- const moon=new T.TorusGeometry(2.4,.313,8,42);
- geo(moon.translate(19,1.69,-55),0xe4d8bb);
- for(const d of [-1,1]){
-   box(19+4.6*d,1.07,-55,4.51,2.14,.51,0xe4d8bb);
-   box(19+4.6*d,2.14,-55,4.58,.18,.71,ink);
-   lantern(19+2.97*d,2.54,-55,1.5);
- }
+ // The Scriptorium, Pavilion and Observatory use the main architectural kit.
  // Ginkgo on the Other Bank, with a long resting bench below.
  beam([2,0,-56],[1.37,3.82,-56.7],.45,bark,.28);
  for(let j=0;j<9;j++){
    const x=1.37+cos(j*2.4)*2.24,y=4.8+j*.36,z=-56.7+sin(j*2.4)*1.82;
    beam([1.37,3.73,-56.7],[x,y,z],.21,bark,.08);
-   ball(x,y,z,2.41,1.72,2.37,any([0xecaf2e,0xf4c54b,0xe8b536]));
-   ball(x,y+.79,z,1.86,1.22,1.71,0xf6d85b);
+   kit.spray(x,y+.52,z,5.77,4.27,12,1.57-j*2.4,-.63,.11,1.42);
+   kit.spray(x,y+.77,z,4.54,3.99,12,j*2.42,.27,-.2,1.29);
+   kit.spray(x,y+.69,z,4.84,4.68,12,.13+j*1.322,1.12,-.27,1.24);
    // Split the ginkgo canopy into loose scalloped fans on its lit edge.
-   for(let a=0;a<12;a++){
-     const m=a*2.4+.6*j,dr=1.84+.46*cos(9*m);
-     ball(x+dr*sin(m),y+.54+.77*sin(m*5),z+dr*cos(m),.75,.52,.64,[0xf6d45b,0xffdd7d,0xe9ae38][a%3]);
+   for(let a=0;a<5;a++){
+     const m=a*2.4+.6*j,dr=1.51+.32*cos(9*m);
+     kit.spray(x+dr*sin(m),y+.54+.77*sin(m*5),z+dr*cos(m),2.51,2.644,12,m,-.322,.23*sin(m),1.032);
    }
  }
  box(2,.46,-54.3,3.62,.12,.53,oak);
  for(const d of [-1,1])box(2+1.36*d,.22,-54.3,.24,.45,.48,wood);
- for(let i=0;i<39;i++){
-   const x=rand()*78-39, z=-63-rand()*6,h=4+rand()*5;
-   pole(x,h*.34,z,.18,h*.65,bark,5);
-   for(let l=0;l<3;l++){
-     // Ragged pine sprays on several tiers. Seeded profiles avoid an even
-     // line of perfect cones when seen looking over the water.
-     const a=[],b=[],m=i*.79+l*2.52,rad=3.13-.59*l;
-     const pt=(j,t,e)=>[x+sin(m+turn*j/13)*rad*t,h*(.18+.21*l+e),z+cos(m+turn*j/13)*rad*t];
-     for(let j=0;j<13;j++){
-       const peak=pt(j,.09,.58),left=pt(j,.79,.148),right=pt(j+1,.79,.148);
-       const fan=pt(j+.5,1+.15*sin(j*13.6+m),.065+.055*cos(j*2+m));
-       a.push(...left,...right,...peak,...left,...fan,...right);
-       b.push(...pt(j+.18,.47,.31),...fan,...pt(j+.82,.47,.31));
-     }
-     tri(a,any([0x376951,0x35604d,0x518461,0x4c8056]));
-     tri(b,l===2?0x698c67:0x43664f);
-   }
- }
  return jadeSurface(T,kit);
 }
