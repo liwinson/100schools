@@ -33,6 +33,7 @@ void main(){
 }`;
 const fragmentShader=`
 uniform sampler2D materials,linen,weather,displayArt,indirect,carving,relief,windowArt,ginkgo,windowSet;
+uniform vec2 artGrid;
 uniform vec3 vistas;
 uniform vec3 nightTone;
 uniform float strength;
@@ -156,8 +157,8 @@ void main(){
    surface=(k==21.?surface*1.42+vec3(.11,.09,.081):vec3(.96)) *pow(stitch,vec3(k==21.?1.024:1.97));
    bump=.00043*stitch.g;bevel=.012;polish=.073;
  }else if(k==16.||k==23.||k==24.){
-   vec2 cell=vec2(mod(floor(vD.z+.5),4.),floor((vD.z+.5)/4.));
-   vec3 art=k==16.?texture2D(displayArt,(cell+vec2(uv.x,1.-uv.y)*.996+.002)/vec2(4.,5.)).rgb:texture2D(carving,vec2(uv.x,1.-uv.y)).rgb;
+   vec2 cell=vec2(mod(floor(vD.z+.5),artGrid.x),floor((vD.z+.5)/artGrid.x));
+   vec3 art=k==16.?texture2D(displayArt,(cell+vec2(uv.x,1.-uv.y)*.992+.004)/artGrid).rgb:texture2D(carving,vec2(uv.x,1.-uv.y)).rgb;
    if(k==24.)art=texture2D(ginkgo,vec2(uv.x,1.-uv.y)).rgb;
    surface=pow(art,vec3(2.13));illumination=illumination*.437+.578;
    polish=.094;bevel=.0;
@@ -265,7 +266,7 @@ const views={
  stars:[7,11,3],pavilion:[8,7,3],fog:[6,2,-1],commune:[11,7,8],shed:[10,1,9]
 };
 export async function drawRoom(id,room=null){
- const images=Promise.all([common('rain-materials'),common('textiles-and-walnut-23f333e17a74'),common('rain-lake'),common('paintings-v837'),loadImage('lantern-'+id,true),common('lotus-lacquer'),common('studio-finishes'),common('garden-study'),common('ginkgo-inlay'),canopyTexture(),loadScript(),common('views')]);
+ const images=Promise.all([common('rain-materials'),common('textiles-and-walnut-23f333e17a74'),common('rain-lake'),common(id==='gallery'?'paintings-v837':'school-album'),loadImage('lantern-'+id,true),common('lotus-lacquer'),common('studio-finishes'),common('garden-study'),common('ginkgo-inlay'),canopyTexture(),loadScript(),common('views')]);
  const data=room||makeRoom(id);
  const tex=await images;
  if(data.atlas.width!==tex[4].image.width||data.atlas.height!==tex[4].image.height){
@@ -273,7 +274,7 @@ export async function drawRoom(id,room=null){
  }
  delete data.atlas.tile;
  const uniforms=Object.fromEntries(['materials','linen','weather','displayArt','indirect','carving','relief','windowArt','ginkgo'].map((v,i)=>[v,{value:tex[i]}]));
- Object.assign(uniforms,{windowSet:{value:tex[11]},vistas:{value:new T.Vector3(...views[id])},strength:{value:data.strength??1.27},nightTone:{value:new T.Color(1,1,1)}});
+ Object.assign(uniforms,{artGrid:{value:id==='gallery'?new T.Vector2(4,5):new T.Vector2(3,3)},windowSet:{value:tex[11]},vistas:{value:new T.Vector3(...views[id])},strength:{value:data.strength??1.27},nightTone:{value:new T.Color(1,1,1)}});
  const surface=new T.Mesh(data.geometry,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,toneMapped:false}));
  surface.name=id+' • receiver';const scene=new T.Scene();scene.name=data.name;
  scene.background=new T.Color(0x819091);

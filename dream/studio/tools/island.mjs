@@ -15,7 +15,7 @@ for(const [i,b]of [['a',map.subarray(0,cut)],['b',map.subarray(cut)]]){
 }
 const registry=JSON.parse(await readFile(site('registry.json'),'utf8'));
 const data={},all=await readdir('site');
-const webp='peaks shore views surfaces boughs herbarium invitation ridge-light ginkgo-inlay garden-study facade-matter paintings-v837 rain-materials rain-lake textiles-and-walnut-23f333e17a74 lotus-lacquer studio-finishes'.split(' ').map(n=>n+'.webp');
+const webp='peaks shore views surfaces boughs herbarium invitation ridge-light ginkgo-inlay garden-study facade-matter paintings-v837 school-album rain-materials rain-lake textiles-and-walnut-23f333e17a74 lotus-lacquer studio-finishes'.split(' ').map(n=>n+'.webp');
 const rooms=all.filter(p=>/^lantern-[a-z]+\.webp$/.test(p)).sort();
 assert.equal(rooms.length,21);
 for(const file of [...webp,...rooms,...Object.keys(pieces).map(n=>'song-'+n+'.mp3'),'dream-ink.woff2','ridge-shade.bin','campus-v7.png']){

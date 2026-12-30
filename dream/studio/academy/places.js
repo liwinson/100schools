@@ -385,7 +385,7 @@ function lecture(k,c,f){
     lantern(t*3.29,3.714,-5.631,.416,true,1.96);
     wall(2,()=>{
       picture(t*4.453,2.523,.286,3.29,1.729,t<0?3:5,'oracle');
-      tag(t*4.453,1.158,.42,2.24,.417,t<0?'The Night Reader':'A knock at the lab','VISIT THE GALLERY','#50312d',0,{to:'gallery'});
+      tag(t*4.453,1.158,.42,2.24,.417,t<0?'Plum in winter':'The timber bridge','VISIT THE GALLERY','#50312d',0,{to:'gallery'});
     });
  }
  b(.0,.548,-5.571,1.228,1.096,.763,cedar);block(0,-5.571,1.427,.861,1.152);

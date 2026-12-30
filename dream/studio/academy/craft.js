@@ -1,9 +1,11 @@
+import {hangingAt} from './album.js';
 // Components are built in a local front-facing frame. Wall normals point
 // toward the room. The same frame is used for the thresholds and ray targets.
 import {MAT as M,ink,smoke,walnut,cedar,amber,oak,gold,bronze,red,tea,jade,lapis,rice,cream,clay,rock,PI,TAU,half} from './joinery.js';
 const s=[-1,1];
 export function workshop(k){
  const {b,at,plane,orb,cyl,lathe,ring,beam,block,seat,hit,exhibit,art,tag,light,weight,pick,rand}=k;
+ let paintingOrdinal=0;
  const W=k.width/2,D=k.depth/2,H=k.height;
  const trim=k.trim||tea,rust=k.rust||cedar;
  // Tapered half arches suggested by a split willow bough. The branching
@@ -203,13 +205,14 @@ export function workshop(k){
   at(x,y,z,0,()=>{
     b(0,0,0,w+.26,h+.26,.088,smoke);
     b(0,0,.051,w+.17,h+.17,.03,0xf5dab0,M.paper);
-    art(0,0,.074,w,h,id);
+    const work=hangingAt(k.id,paintingOrdinal++,id);
+    art(0,0,.074,w,h,work.slot);
     for(const t of s){
       b(0,t*(h/2+.097),.065,w+.24,.026,.04,gold,M.brass);
       b(t*(w/2+.097),0,.065,.026,h+.19,.04,bronze,M.brass);
       for(const k of s)b(k*(w/2+.101),t*(h/2+.097),.091,.077,.077,.024,gold,M.brass,0,PI/4);
     }
-    if(folio)exhibit(0,0,.073,w,h,.066,folio);
+    if(work.folio||folio)exhibit(0,0,.095,w,h,.082,work.folio||folio);
   })
  }
  function star(x,y,z,r=1,c=0xffe6a9){

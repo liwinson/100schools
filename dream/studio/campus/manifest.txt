@@ -37,6 +37,7 @@ lantern-veranda.webp
 licenses.txt
 lotus-lacquer.webp
 paintings-v837.webp
+school-album.webp
 peaks.webp
 rain-lake.webp
 rain-materials.webp

@@ -1,9 +1,11 @@
+import {albumLeaves} from './album.js';
 // Short, original labels for the objects. The link targets are public pages
 // in a pinned, rendered archive. Clicking an object never fetches a meeting.
 const shelf='https://github.com/liwinson/100schools/blob/3768e10b67bc0b467aaf5aebea837fb9f37aacd5/text-archive/english/main-nav/';
 const story='quadrangle--the-oracle-and-the-night-reader',court='quadrangle--the-volleyball-tournament',
  stars='constellation',ideas='the-open-i',tales='quadrangle',people='philosophers',axi='axioms';
 export const readings={
+ ...Object.fromEntries(albumLeaves.map((entry,i)=>['album-'+i,entry])),
   translation:['Two circles','A word can belong to two different ways of arranging an idea. Read the School’s translation examples, then decide what you would carry across from one language to the other.','https://hundredschools.org/scriptorium/translation-reference/en/'],
   glossary:['The School’s glossary','The same word appears in a fable, an essay and an editorial note. Look it up before assuming it means the same thing in each.','https://hundredschools.org/scriptorium/glossary/en/'],
   api:['Ask. Probe. Iterate.','Follow one question from its first draft through an exchange of objections to a published essay.','https://hundredschools.org/api/en/'],
