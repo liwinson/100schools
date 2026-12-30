@@ -22,6 +22,7 @@ jobs:
             /dream/studio/campus/manifest.txt
             /dream/studio/tests/live-assets.py
             /dream/studio/tests/live-shelves.py
+            /dream/studio/tests/live-walk.py
       - name: Read immutable source and evidence commits
         id: receipt
         run: |
@@ -219,3 +220,15 @@ jobs:
       - name: Check each public shelf and every history page without member requests
         working-directory: evidence/dream/studio
         run: python3 -u "../../../dream/studio/tests/live-shelves.py" --all
+
+      - name: Try the illustrated entrances, shelves and phone controls
+        working-directory: evidence/dream/studio
+        run: |
+          "$RUNNER_TEMP/smoke/bin/python" -u ../../../dream/studio/tests/live-walk.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Dream-public-entrances
+          path: evidence/dream/studio/build/landmarks/*.jpg
+          if-no-files-found: warn
+          retention-days: 14
