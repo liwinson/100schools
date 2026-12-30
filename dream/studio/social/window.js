@@ -19,7 +19,19 @@ export function commonsChat({anchor,refresh,stop,isXR,available=true,focus,atlas
     onAudio:(...args)=>audio.received(...args),onLine:line=>audio.ring(line),onChange:change});
  const s=garden.state;
  const colors=[$('hue-core'),$('hue-left'),$('hue-right')];
- const scorebook=score(render);
+ const scorebook=score(render,storage,available||!!globalThis.DreamOffline);
+ // Start only after browser activation. Do not join a room or enable the
+ // microphone. A first press of the note is a mute, even on a touch screen.
+ const starts=['pointerdown','pointerup','keydown','click'];
+ function firstIntent(e){
+   if(!e.isTrusted||e.isComposing||e.metaKey||e.ctrlKey||e.altKey)return;
+   if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;
+   if(e.type==='keydown'&&['Shift','Alt','Control','Meta','Escape'].includes(e.key))return;
+   if(e.button>0||e.target?.closest?.('#music-switch'))return;
+   for(const type of starts)window.removeEventListener(type,firstIntent,true);
+   scorebook.unlock();
+ }
+ for(const type of starts)window.addEventListener(type,firstIntent,true);
  player=scorebook.state;
  audio=hearing(garden,{duck:scorebook.duck,paused:()=>paused||hidden,anchor,update:render});
  const h=audio.state;

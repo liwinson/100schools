@@ -627,7 +627,11 @@ function pointAt(e) {
         if(locate(x,z)) visit(2,x,z); else announce("Choose a clear patch of floor.");
     }
 }
+// A touch pointerup precedes the browser's compatibility mouse events.
+// Open a modal only on the final click so a tap cannot press or defocus it.
+let touchTap=null;
 view.onpointerdown=e=>{
+    touchTap=null;
     if(!world || !renderer || renderer.xr.isPresenting || e.button!==0 || !e.isPrimary) return;
     view.focus({preventScroll:true}); view.setPointerCapture(e.pointerId);
     if(!outside&&!wing&&studio&&!chat.state.open){
@@ -648,8 +652,20 @@ view.onpointermove=e=>{
         dragYaw=activeDrag.yaw-dx*.005; pitch=Math.max(-1.25,Math.min(1.25,activeDrag.pitch-dy*.005));refresh();
     }
 };
-view.onpointerup=e=>{if(desktopHold&&e.isPrimary){releaseGrip();return;}if(e.isPrimary && activeDrag && !activeDrag.moved)pointAt(e); if(e.isPrimary)activeDrag=null;};
-view.onpointercancel=()=>releaseGrip(false);
+view.onpointerup=e=>{
+    if(!e.isPrimary)return;
+    if(desktopHold){releaseGrip();return;}
+    const tap=activeDrag&&!activeDrag.moved;
+    activeDrag=null;
+    if(!tap)return;
+    if(e.pointerType==='touch')touchTap={clientX:e.clientX,clientY:e.clientY,at:e.timeStamp};
+    else pointAt(e);
+};
+view.addEventListener('click',e=>{
+    const p=touchTap;touchTap=null;
+    if(p&&e.timeStamp-p.at<750&&e.detail&&world&&renderer&&!renderer.xr.isPresenting)pointAt(p);
+});
+view.onpointercancel=()=>{touchTap=null;activeDrag=null;releaseGrip(false)};
 view.addEventListener('lostpointercapture',()=>{if(desktopHold)releaseGrip(false);});
 function visibleError(message) {
     opening.fail();

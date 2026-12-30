@@ -48,8 +48,9 @@ function paper(T,w,h,metres,name){
  tex.generateMipmaps=false;tex.minFilter=tex.magFilter=T.LinearFilter;
  tex.colorSpace=T.SRGBColorSpace;
  const mesh=new T.Mesh(new T.PlaneGeometry(metres,metres*h/w),
-    new T.MeshBasicMaterial({map:tex,depthTest:false,depthWrite:false,toneMapped:false}));
- mesh.name=name;mesh.visible=false;mesh.frustumCulled=false;mesh.renderOrder=5;
+    new T.MeshBasicMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false,toneMapped:false}));
+ mesh.name=name;mesh.visible=false;mesh.frustumCulled=false;// Composite after sky, cloud banks, wisps and petals, without writing scene depth.
+ mesh.renderOrder=10000;
  return {mesh,tex,ctx};
 }
 export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,meeting,talkOnly=false,directory=[],findCompanion}){
@@ -167,7 +168,7 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
    }
    const [,ids]=groups[group];
    status('Travel by destination',failed?'Illustration unavailable. Choose any destination.':'Select an area on the left, then a destination on the right.');
-   for(const [i,[name]] of groups.entries())button(28,211+i*82,365,71,name,()=>{group=i},group===i,25);
+   for(const [i,[name]] of groups.entries())button(28,211+i*71,365,62,name,()=>{group=i},group===i,25);
    ids.forEach((id,i)=>button(419+i%2*380,211+Math.floor(i/2)*96,367,84,titleOf(id),()=>tour(id),false,26));
    if(directory.length)button(28,716,365,73,'Characters',()=>{mode='characters'});
    button(420,716,367,73,'Illustrated map',mapArt?()=>{mapSheet=true}:null);

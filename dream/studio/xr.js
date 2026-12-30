@@ -38,8 +38,8 @@ export async function setupXR({
   // Two small world-space pointers. Both use the *same* nearest-hit test as
   // select, so furniture and the other side of a closed wall block the ray.
   const pointers = [0, 1].map(() => {
-    const beam = new THREE.Line(line, new THREE.LineBasicMaterial())
-    const dot = new THREE.Mesh(bead, new THREE.MeshBasicMaterial())
+    const beam = new THREE.Line(line, new THREE.LineBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false }))
+    const dot = new THREE.Mesh(bead, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false }))
     beam.visible = dot.visible = false
     pointersTo(beam, dot)
     return { beam, dot }
@@ -74,8 +74,8 @@ export async function setupXR({
       const { beam, dot } = pointer
       beam.visible = true
       beam.material.depthTest = dot.material.depthTest = !modal
-      beam.renderOrder = modal ? 6 : 0
-      dot.renderOrder = modal ? 7 : 0
+      beam.renderOrder = modal ? 10001 : 0
+      dot.renderOrder = modal ? 10002 : 0
       beam.position.copy(ray.ray.origin)
       beam.quaternion.copy(quat)
       beam.scale.z = hit ? hit.distance : 2

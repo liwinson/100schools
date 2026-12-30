@@ -192,7 +192,22 @@ with serve() as url,sync_playwright() as pw:
         p.close()
         p=open_page(br,url,'touch',393,852)
         assert p.evaluate('()=>document.documentElement.scrollWidth<=innerWidth+1')
+        note=p.locator('#music-switch')
+        assert note.get_attribute('aria-pressed')=='true'
+        p.evaluate("""()=>{
+            window.firstScoreClip=null;
+            const start=HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play=function(){
+                 if(this.src.includes('song-'))window.firstScoreClip=this;
+                 return start.call(this);
+            };
+        }""")
         p.tap('#go-pond');assert pose(p)['seat']==20
+        p.wait_for_function("()=>window.firstScoreClip && !firstScoreClip.paused && firstScoreClip.currentTime>0",timeout=18000)
+        assert note.get_attribute('aria-pressed')=='true'
+        note.tap()
+        assert note.get_attribute('aria-pressed')=='false'
+        assert p.evaluate("()=>localStorage.getItem('dream-music-v1')")== 'off'
         take(p,'mobile')
         pet_scene(p,touch=True)
         p.tap('#go-pond');assert pose(p)['seat']==20

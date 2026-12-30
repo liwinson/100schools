@@ -28,6 +28,7 @@ export const inscriptions={
   'Names':'名實','Tin':'錫','Hammer':'錘','Descendants':'後人','Neris':'辭章','Consciousness':'知覺','Display':'陳設',
   'Visitor shelf':'贈客','The garden':'百卉園','Steps to hill':'登高','The common room':'清談館','Hill terrace':'望遠臺','Village':'諸子里',
   'Water garden':'曲水','Moon path':'步月','Spade':'耕讀','Lacquer desk':'案牘','Gates':'山門','Gate court':'門庭',
+  'Plum in winter':'寒梅圖','The timber bridge':'木橋圖',
   'Sky room':'觀象臺','Lecture':'會講堂','Archive door':'典藏','Public tea':'清茗','Studio':'折玉齋','Chalk board':'問學齋',
 };
 const known=/^[\u3400-\u9fff]+$/u;

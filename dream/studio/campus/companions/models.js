@@ -44,7 +44,8 @@ export function makeCompanions(T,scene,cast,hit,ground){
     const {id,position:[x,z],heading}=row;
     const specs=wardrobe[id];
     if(!specs)throw Error('Unstaged resident '+id);
-    const y=ground(x,z)+(id==='isaac'?.405:0),h=specs.h;
+    // Sill, river stones and sloping turf rise slightly above the walk mesh.
+    const y=ground(x,z)+(id==='isaac'?.405:id==='reed'?.027:id==='neris'?.005:0),h=specs.h;
     const anchor=new T.Group();
     anchor.position.set(x,y,z);anchor.rotation.y=heading??0;anchor.name='companion:'+id;
     scene.add(anchor);

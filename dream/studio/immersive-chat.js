@@ -12,11 +12,11 @@ export function createXRChat(THREE, scene, model, tools = {}) {
   texture.minFilter = texture.magFilter = THREE.LinearFilter;
   const mesh = new THREE.Mesh(
     new THREE.PlaneGeometry(1.02, 1.02 * height / width),
-    new THREE.MeshBasicMaterial({ map: texture, toneMapped: false, depthTest: false, depthWrite: false })
+    new THREE.MeshBasicMaterial({ map: texture, transparent: true, toneMapped: false, depthTest: false, depthWrite: false })
   );
   mesh.name = 'Tea House meeting terminal';
   mesh.userData.xrChat = true;
-  mesh.renderOrder = 5;
+  mesh.renderOrder = 10000;
   mesh.visible = false;
   scene.add(mesh);
 

@@ -21,7 +21,8 @@ You can walk in alone. Joining public chat is optional. A green jade seal with a
 | Sit or rise | Choose a seat, then **Stand up** | Trigger a seat. Grip empty space to rise |
 | Visit another space | Tap the jade latch, walk up to an entry or use **Map** (M) | Trigger the latch or use **X → Map** |
 | Read | Choose an open book, **Browse shelves** or L | **X → Library**. Trigger an entry and turn pages |
-| Listen | Choose **♫**. Set the volume in **Controls** | **X → Sound → Play music** |
+| Meet a local | Choose a name under **Find a character**. Tap the character or press Enter. | **X → Map → Characters**. Choose a name, then trigger the character. |
+| Listen | Music starts on first interaction. **♫** remembers your choice on this device. Set the volume in **Controls** | **X → Sound** to pause or play |
 | Meet visitors | **Chat** (T) → **Join as a guest** | **X → Chat → Join as a guest** |
 | Tea House meetings | **Meeting** (C) | **A** |
 | Close a panel | Close button or Escape where supported | **B** or **Y** |

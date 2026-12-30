@@ -23,7 +23,7 @@ class Test(SimpleHTTPRequestHandler):
 with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Test,directory=str(root/'site'))) as http:
  threading.Thread(target=http.serve_forever,daemon=True).start()
  with sync_playwright() as pw:
-    with pw.chromium.launch(executable_path=os.environ.get('DREAM_CHROME')) as b:
+    with pw.chromium.launch(executable_path=os.environ.get('DREAM_CHROME'),args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']) as b:
         page=b.new_page()
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
@@ -32,7 +32,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Test,directory=str(ro
         results=page.evaluate('folio.setup()')
         assert not errors,errors
         for name,data in results.items():(out/(name+'.jpg')).write_bytes(base64.b64decode(data.split(',',1)[1]))
-        print("PASS Quest folio: controller rays, modal isolation, map, paged reader, trial, voice switch, colours, system keyboard, guest expiry and member isolation",len(results),'frames')
+        print("PASS Quest folio: sky control, controller rays, modal isolation, map, paged reader, trial, voice switch, colours, system keyboard, guest expiry and member isolation",len(results),'frames')
 
         result=page.evaluate('folio.review()')
         print("Rendered thresholds",result,flush=True)

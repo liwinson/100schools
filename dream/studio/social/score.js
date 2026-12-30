@@ -11,8 +11,11 @@ export const pieces={
  shed:'The potting wheel',axioms:'Under the stairs',atlas:'Mountain footpath',registrar:'First conversation',
  bus:'Dusk service',bank:'Old ginkgo',terrace:'Pines beneath the moon'
 };
-export function score(changed){
- const state={on:false,mix:.48,duck:false,piece:'gate',paused:false,note:''};
+export function score(changed,storage,enabled=true){
+ let ready=false,preferred=true;
+ const preference='dream-music-v1';
+ try{preferred=storage?.getItem(preference)!=='off'}catch{}
+ const state={on:enabled&&preferred,mix:.48,duck:false,piece:'gate',paused:false,note:''};
  let active,fade,last,token=0;
  const cues=new Set();
  function clear(cue){
@@ -40,7 +43,7 @@ export function score(changed){
  }
  function choose(){
    const id=++token;
-   if(state.paused||!state.on){
+   if(!ready||state.paused||!state.on){
      active=null;for(const cue of cues)clear(cue);return;
    }
    if(active?.key===state.piece&&!active.audio.paused){
@@ -61,17 +64,25 @@ export function score(changed){
      active=next;state.note='';transition();changed();
    },fail);
  }
+ function unlock(){
+   if(ready||!enabled)return;
+   ready=true;
+   if(state.on)choose();
+ }
  function toggle(){
-   state.on=!state.on;state.note='';choose();changed();
+   if(!enabled)return;
+   ready=true;state.on=!state.on;
+   try{storage?.setItem(preference,state.on?'on':'off')}catch{}
+   state.note='';choose();changed();
  }
  function place(key){
    if(!(key in pieces)||state.piece===key)return;
    state.piece=key;changed();
    clearTimeout(state.delay);
-   if(state.on)state.delay=setTimeout(choose,390);
+   if(ready&&state.on)state.delay=setTimeout(choose,390);
  }
  function pause(value){if(state.paused===value)return;state.paused=value;choose();changed();}
  function duck(value){state.duck=value;transition()}
  function volume(v){state.mix=Math.min(1,Math.max(0,v));transition()}
- return {state,toggle,place,pause,duck,volume};
+ return {state,unlock,toggle,place,pause,duck,volume};
 }

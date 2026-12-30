@@ -117,7 +117,7 @@ export const cast = [
   },
   {
     id: "checkpoint", name: "Checkpoint", aliases: [],
-    position: [21.2,-47.4], heading: 0.56, landmark: "Pond · north-east bank",
+    position: [20.91,-47.75], heading: 0.56, landmark: "Pond · north-east bank",
     occupation: "Beacon keeper", action: "polish",
     appearance: {species: "bird", description: "White brows, deep-blue feathers, a lightning-red crest, a red mantle and a little hanging lantern."},
     opening: "A storm is a dreadful time to wonder who last checked the lamp. I like to settle that while I can see the wick.",
@@ -377,7 +377,7 @@ export const cast = [
   },
   {
     id: "weaver", name: "The Weaver", aliases: ["Weaver"],
-    position: [-12.34,-13.2], heading: 1.07, landmark: "Tea House · west approach",
+    position: [-12.34,-13.2], heading: 1.43, landmark: "Tea House · west approach",
     occupation: "Cooperative mender", action: "weave",
     appearance: {species: "spider", description: "One ivory and black banded spider from the cooperative, laughing over long white threads in a red scarf."},
     opening: "Would you hold this thread while I turn the cloth? We can talk with our hands occupied.",
@@ -416,7 +416,7 @@ export const cast = [
   },
   {
     id: "boundary-hermit", name: "The Boundary Hermit", aliases: ["Boundary Hermit"],
-    position: [-45.45,-53.75], heading: -1.09, landmark: "Fog Hut · east approach",
+    position: [-45.45,-53.75], heading: -1.49, landmark: "Fog Hut · east approach",
     occupation: "Boundary auditor", action: "read",
     appearance: {species: "spider", description: "An angular dark spider with cream-tipped legs, an ochre hood and a closed book tied with red thread."},
     opening: "You say the bridge is part of our life together. How literally do you mean that?",
@@ -468,7 +468,7 @@ export const cast = [
   },
   {
     id: "neris", name: "Neris", aliases: ["Neris · Flood Historian"],
-    position: [21.24,-37.35], heading: 0.42, landmark: "Pond · east bank",
+    position: [21.14,-37.20], heading: 0.42, landmark: "Pond · east bank",
     occupation: "Historian of the Orun flood", action: "record",
     appearance: {species: "crocodile", description: "Ivory ceramic plates, blue-lit eyes and back spines, a long crocodile snout and a red emergency vest with a blue notebook."},
     opening: "I teach flood history first. Which feature of a neighbourhood would you miss if all you had was a map of the waterline?",
@@ -507,7 +507,7 @@ export const cast = [
   },
   {
     id: "biyi", name: "Biyi", aliases: [],
-    position: [5.2,-51.53], heading: -1.67, landmark: "North bank · near the ginkgo",
+    position: [3.63,-51.56], heading: -1.67, landmark: "North bank · near the ginkgo",
     occupation: "Partners in shared flight", action: "rest",
     appearance: {species: "bird", description: "Two birds, one rose and one slate. Each has one eye and one wing. A braided cord joins the pale folds of their wrap."},
     opening: "The rose bird votes for the harbour. The slate bird has found a quiet roof. Four minutes ago the two were in perfect agreement about flying.",
@@ -520,7 +520,7 @@ export const cast = [
   },
   {
     id: "nobody-home", name: "Nobody Home", aliases: [],
-    position: [-28.25,-43.75], heading: 1.97, landmark: "Two Star Bridge · west overlook",
+    position: [-28.25,-43.75], heading: 2.53, landmark: "Two Star Bridge · west overlook",
     occupation: "Former designer of comfort voices", action: "observe",
     appearance: {species: "dragon", description: "Pearly lilac clam-dragon with fine whiskers, curved horns, a scalloped shell collar and a mist-coloured robe."},
     opening: "A pause before saying “I missed you” changes the whole effect. I used to get paid to find exactly the right length.",
