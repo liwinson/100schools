@@ -52,7 +52,7 @@ function paper(T,w,h,metres,name){
  mesh.name=name;mesh.visible=false;mesh.frustumCulled=false;mesh.renderOrder=5;
  return {mesh,tex,ctx};
 }
-export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,meeting}){
+export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,meeting,talkOnly=false,directory=[],findCompanion}){
  const {mesh,tex,ctx:g}=paper(T,width,height,1.24,'Campus folio');
  const icon=paper(T,370,72,.327,'Guest microphone');
  const garden=social.garden,s=garden.state,a=social.audio,h=a.state,score=social.score,m=score.state;
@@ -64,15 +64,23 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
  let mode='',dirty=true,center=true,oldRev=-1,showIcon='',mapArt,failed=false,roster=0,part=0,leaf=0,group=0,mapSheet=true;
  let current,edition,lines,thread,chatIndex=0,sheet=0,editCaps=false,digits=false,slot=0,warn='';
  let actions=[];
+ let moment=null,cue='';
  function close(){
    if(!mode)return;
-   keyboard.release();model.state.draft='';model.state.open=false;
-   if(s.open)social.toggle(false);
-   if(desk.state.open)desk.close();
+   const done=moment;
+   moment=null;cue='';
+   if(!done){
+     keyboard.release();model.state.draft='';model.state.open=false;
+     if(s.open)social.toggle(false);
+     if(desk.state.open)desk.close();
+   }
    mode='';thread=null;edition=lines=current=null;warn='';actions=[];center=true;mesh.visible=false;
    g.fillStyle=ink;g.fillRect(0,0,width,height);tex.needsUpdate=true;
+   done?.close();
  }
  function open(next='map'){
+    if(talkOnly)return;
+    if(moment)close();
     const prior=mode;
     if(!mode){center=true;chatIndex=0;}
     if(next!=='write')keyboard.release();
@@ -131,6 +139,20 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
    button(989,716,179,73,'Next ›',b?next:null);
  }
  function tour(id){close();visit(id)}
+ let peoplePage=0;
+ function characters(){
+   status('Find a character','Visit a nearby public stop. Point at a character and press the trigger to talk.');
+   const pages=Math.ceil(directory.length/8);
+   directory.slice(peoplePage*8,peoplePage*8+8).forEach((p,i)=>{
+     const x=30+(i%2)*573,y=217+Math.floor(i/2)*118;
+     rect(x,y,560,105,'#1a413b','#46756b');
+     txt(p.name,x+18,y+32,28,cream,524,'left',true);
+     txt(p.landmark,x+18,y+75,24,quiet,524);
+     zone(x,y,560,105,()=>{close();findCompanion(p)});
+   });
+   button(30,716,234,73,'‹ Map',()=>open('map'));
+   pager(peoplePage>0,peoplePage+1<pages,()=>peoplePage--,()=>peoplePage++,(peoplePage+1)+' / '+pages);
+ }
  function map(){
    if(mapSheet&&mapArt){
      const factor=Math.min(1134/mapArt.naturalWidth,604/mapArt.naturalHeight);
@@ -139,13 +161,15 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
      g.drawImage(mapArt,u,v,w,d);
      for(const [id,x,y,b,c] of links)zone(u+(x-b*.5)*w/100,v+(y-c*.5)*d/100,b*w/100,c*d/100,()=>tour(id));
      button(27,720,325,68,'All destinations',()=>{mapSheet=false},true);
-     txt('Tap a building to visit or choose from the list.',377,754,27,quiet,790);
+     if(directory.length)button(828,720,337,68,'Characters',()=>{mode='characters'});
+     txt('Tap a building to visit.',380,754,27,quiet,435);
      return;
    }
    const [,ids]=groups[group];
    status('Travel by destination',failed?'Illustration unavailable. Choose any destination.':'Select an area on the left, then a destination on the right.');
    for(const [i,[name]] of groups.entries())button(28,211+i*82,365,71,name,()=>{group=i},group===i,25);
    ids.forEach((id,i)=>button(419+i%2*380,211+Math.floor(i/2)*96,367,84,titleOf(id),()=>tour(id),false,26));
+   if(directory.length)button(28,716,365,73,'Characters',()=>{mode='characters'});
    button(420,716,367,73,'Illustrated map',mapArt?()=>{mapSheet=true}:null);
    if(!offline)button(799,716,367,73,'Member meetings · A',()=>{close();meeting?.()});
  }
@@ -348,16 +372,40 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
    button(30,655,324,78,h.bell?'Chime on':'Chime off',a.bell,h.bell);
    button(372,655,357,78,'Stop reading',h.playing?()=>{a.read(false);a.hush()}:null);
  }
+ function talk(turn){
+   if(mode)return;
+   moment=turn;mode='talk';dirty=true;center=true;
+ }
+ function pointing(label){cue=label||''}
+ function character(){
+   const {person,text,selected,choose,story,serve}=moment;
+   txt(person.name,42,66,44,cream,832,'left',true,true);
+   txt([person.occupation,'Scripted character scene'].filter(Boolean).join('  ·  '),43,124,25,gold,1110);
+   button(909,30,245,78,'Goodbye',close);
+   let size=37,body=measure(text,1094,size,true);
+   while(size>27&&body.length>7)body=measure(text,1094,--size,true);
+   body.forEach((line,i)=>txt(line,46,189+i*45,size,cream,1106,'left',false,true));
+   person.topics.forEach(({label},i)=>{
+     const two=person.topics.length>2;
+     button(two?35+i%2*572:35,509+94*(two?Math.floor(i/2):i),two?555:1128,78,
+       label,()=>choose(i),selected===i,two?24:29);
+   });
+   if(serve)button(35,716,435,72,'Pour a cup',serve,true);
+   if(story)button(35,716,435,72,'Read the story',story);
+   txt('B or Y to leave',1151,754,25,quiet,470,'right');
+ }
  function paint(){
    actions=[];oldRev=social.revision;dirty=false;
    rect(0,0,width,height,'#0d2622',null,0);
    rect(6,6,width-12,height-12,'#102b27','#d1a86e',20);
+   if(moment){character();tex.needsUpdate=true;return}
    if(['write','line','roster'].includes(mode)&&!s.self){model.setDraft('');open('chat')}
    const tabs=[['map','Map'],['shelves','Library'],['chat','Chat'+(s.unread?' · '+s.unread:'')],['sound','Sound']];
    const shown=mode==='reading'?'shelves':['line','write','wisp','roster'].includes(mode)?'chat':mode;
    tabs.forEach(([id,label],i)=>button(26+i*262,24,248,66,label,offline&&id==='chat'?null:()=>open(id),shown===id));
    button(1078,24,93,66,'×',close,false,40);
    if(mode==='map')map();
+   else if(mode==='characters')characters();
    else if(mode==='shelves')shelves();
    else if(mode==='reading')reading();
    else if(mode==='sound')sound();
@@ -372,14 +420,14 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
    // Keep the folio anchored where the visitor opened it. Only the small
    // microphone light tracks the viewer, below the reading surface.
    const hot=h.mic!=='off'&&!offline;
-   icon.mesh.visible=hot;
-   if(hot){
-     const cue=h.mic==='pending'?'Mic requested':h.speaking?'Speaking':'Microphone on';
-     const key=cue+!!mode;
+   icon.mesh.visible=hot||(!mode&&!!cue);
+   if(icon.mesh.visible){
+     const title=hot?(h.mic==='pending'?'Mic requested':h.speaking?'Speaking':'Microphone on'):cue;
+     const key=title+hot+!!mode;
      if(showIcon!==key){
-       const c=icon.ctx;c.fillStyle=h.speaking?'#025847':'#63311f';c.fillRect(0,0,370,72);
+       const c=icon.ctx;c.fillStyle=(!hot||h.speaking)?'#025847':'#63311f';c.fillRect(0,0,370,72);
        c.fillStyle=cream;c.textBaseline='middle';c.font=font(22,true);c.textAlign='center';
-       c.fillText('● '+cue+' · X to mute',185,36);
+       c.fillText(hot?'● '+title+' · X to mute':'Talk to '+title,185,36,348);
        icon.tex.needsUpdate=true;showIcon=key;
      }
      right.set(-facing.z,0,facing.x);
@@ -411,6 +459,6 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
    if(h.mic!=='off'){a.off();icon.mesh.visible=false;dirty=true;return}
    if(mode)close();else open('map');
  }
- function suspend(){a.silence();icon.mesh.visible=false;close()}
- return {mesh,icon:icon.mesh,open,close,get visible(){return !!mode},toggle,update,activate,suspend,reset(){center=true}};
+ function suspend(){a.silence();cue='';icon.mesh.visible=false;close()}
+ return {mesh,icon:icon.mesh,open,close,talk,pointing,talkOnly,get visible(){return !!mode},toggle,update,activate,suspend,reset(){center=true}};
 }

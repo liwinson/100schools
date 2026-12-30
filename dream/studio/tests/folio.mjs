@@ -6,6 +6,8 @@ import {setupXR} from '../xr.js';
 import {readingDesk} from '../library/reader.js';
 import {campusFolio,foldLines} from '../academy/palm.js';
 import {commonsChat} from '../social/window.js';
+import {cast} from '../campus/cast.js';
+import {conversation,wireCompanionHits} from '../campus/companions/conversation.js';
 
 
 const assert=(ok,what)=>{if(!ok)throw Error(what)};
@@ -39,8 +41,9 @@ export async function setup(){
  let labels=[];
  g.fillText=(t,x,y)=>{if(t==='Map'&&y<100)labels=[];labels.push({t,x,y});draw(t,x,y)};
  const xrChat={mesh:new T.Mesh(),hide(){},update(){this.mesh.visible=chat.state.open}};
+ const worldTargets=[nearWall];let talk;
  const host=await setupXR({THREE:T,scene,rig,camera,renderer,button,chat,xrChat,palm,
-   targets:[nearWall],snapshot:()=>({...location}),dispatch:()=>calls.push('room'),pourTea:()=>calls.push('pour')});
+   targets:worldTargets,useTag:t=>!!(t.companion&&talk?.begin(t.companion)),snapshot:()=>({...location}),dispatch:()=>calls.push('room'),pourTea:()=>calls.push('pour')});
  button.click();await later();assert(button.textContent==='Exit VR','XR session');
  const origin=new T.Vector3(.35,1.61,-.12),head=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),.35);
  const controller=new T.Quaternion(),frame={session,getViewerPose:()=>({transform:{position:origin,orientation:head}}),
@@ -103,6 +106,59 @@ export async function setup(){
  press();press(1);assert(chat.state.open&&!palm.visible&&!guest.open,'members terminal exclusive');
  press(0,5);assert(!chat.state.open&&!palm.visible,'Y closes');
  assert(!calls.length,'no room movement from either panel');
+ // Run the same dialogue controller that the real pointer and Enter use,
+ // against a tracked ray. An opaque wall gets first refusal, even on a trigger.
+ const aimActor=()=>{
+   controller.copy(head);tick();tick();
+ };
+ const actorProbe=new T.Mesh(new T.BoxGeometry(.44,.45,.44));
+ actorProbe.position.set(2,1.61,1.12);
+ actorProbe.userData={companion:'isaac'};
+ actorProbe.updateMatrixWorld();
+ const encounters={roster:cast,attention(id){gaze.push(id)}};
+ const gaze=[],served=[];
+ worldTargets.push(actorProbe);
+ wireCompanionHits(encounters,[actorProbe]);
+ talk=conversation(T,{companions:()=>encounters,targets:()=>worldTargets,camera,palm,
+   stop(){},focus(){},immersive:()=>true,active:()=>true,redraw(){},
+   read:id=>desk.show(id),serve:()=>served.push('cup')});
+ nearWall.userData={wall:true};
+ aimActor();select();tick();
+ assert(!palm.visible&&!gaze.length,'Talk bypassed a nearer wall');
+ nearWall.position.z=-2;nearWall.updateMatrixWorld();
+ actorProbe.userData.companionUnavailable=true;
+ aimActor();select();tick();
+ assert(!palm.visible&&!gaze.length,'Hidden actor captured a ray');
+ actorProbe.userData.companionUnavailable=false;
+ const cat=cast.find(p=>p.id==='isaac');
+ aimActor();
+ assert(palm.icon.visible,'Tracked Talk hint');
+ labels=[];select();tick();
+ assert(palm.visible&&gaze.at(-1)===cat.id&&labels.some(l=>l.t===cat.name),'Quest talk');
+ pictures.encounter=picture();
+ const ask=person=>{
+   const first=person.topics[0],b=labels.findLast(l=>l.t===first.label);
+   assert(b,'Missing reply control '+person.id);
+   labels=[];aim(b.x,b.y);
+   const words=labels.filter(l=>l.y>=189&&l.y<509).map(l=>l.t).join('');
+   assert(words.replace(/\s/g,'')===first.reply.replace(/\s/g,''),'Wrong scripted answer '+person.id);
+ };
+ ask(cat);
+ tap('Read the story');
+ assert(gaze.at(-1)===null&&desk.state.detail?.key==='isaac','Pet folio');
+ press(1,5);
+ const owner=cast.find(p=>p.id==='old-null');
+ actorProbe.userData={companion:owner.id,talkName:owner.name};
+ aimActor();labels=[];select();tick();ask(owner);
+ assert(!served.length&&sent.length===1&&!guest.open&&!chat.state.open,'Unexpected serving or message');
+ press(1,5);
+ assert(gaze.at(-1)===null&&!palm.visible&&!served.length,'B must end only the encounter');
+ aimActor();select();tick();
+ tap('Pour a cup');
+ assert(!palm.visible&&served.length===1&&gaze.at(-1)===null&&sent.length===1&&!calls.length,'Opt-in serving');
+ actorProbe.visible=false;nearWall.userData={pourTea:true};
+ aimActor();select();tick();
+ assert(calls.length===1&&calls[0]==='pour','Manual ewer after conversation');
  location={x:2,z:2.5,turn:0,eye:5.54,seat:3,room:'stars'};tick();
  assert(Math.abs(rig.localToWorld(origin.clone()).y-5.54)<1e-5,'room change at same coordinates');
  press();session.visibilityState='hidden';session.dispatchEvent(new Event('visibilitychange'));

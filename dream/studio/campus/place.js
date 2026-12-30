@@ -13,6 +13,9 @@ import {latchAt} from '../academy/threshold.js';
 import {canopyTexture} from '../academy/leaves.js';
 import {panorama,visitors} from './ridge.js';
 import {atriumBoard} from './board.js';
+import {cast} from './cast.js';
+import {makeCompanions} from './companions/models.js';
+import {wireCompanionHits} from './companions/conversation.js';
 function bench(k,x,z,yaw){
   const at=(u,v)=>[x+u*Math.cos(yaw)+v*Math.sin(yaw),z-u*Math.sin(yaw)+v*Math.cos(yaw)];
   const plank=(u,y,v,w,h,d,c)=>{const [a,b]=at(u,v);k.box(a,y,b,w,h,d,c,yaw);};
@@ -69,7 +72,7 @@ export async function campusView(T,options={}){
   buildGardens(T,kit);games(T,kit);panorama(T,kit,bench,light);visitors(T,kit,hit);
   function hit(x,y,z,w,h,d,yaw,userData){
     const o=new T.Mesh(new T.BoxGeometry(w,h,d),blank);
-    o.position.set(x,y,z);o.rotation.y=yaw;o.userData=userData;o.updateMatrixWorld();targets.push(o);
+    o.position.set(x,y,z);o.rotation.y=yaw;o.userData=userData;o.updateMatrixWorld();targets.push(o);return o;
   }
   const ink=0x543024,gold=0xf8be58;
   const poleX=-1.75,post=14.55;
@@ -133,7 +136,12 @@ export async function campusView(T,options={}){
   });
   function closure(value){for(const d of barriers)d.visible=value;for(const t of teaMarks)t.visible=!value;}
   const limit=visibility(scene);
-  return {scene,targets,roots,metrics,source,closure,frame(ms,cam,reduced,detail=1){
+  // Living figures are never part of the static bake or window captures.
+  const companions=options.bake||options.reflectionBake?null:
+    makeCompanions(T,scene,cast.filter(p=>!p.space||p.space==='campus'),hit,height);
+  if(companions)wireCompanionHits(companions,targets);
+  return {scene,targets,roots,metrics,source,closure,companions,frame(ms,cam,reduced,detail=1){
+    companions?.update(ms,cam,reduced);
     limit(cam,detail);
     dome.position.set(cam.x,cam.y,cam.z);
     water.frame(reduced?0:ms);sparks.rotation.y=reduced?0:ms*.00045;

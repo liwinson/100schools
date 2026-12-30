@@ -5,6 +5,7 @@ from PIL import Image,ImageDraw,ImageFont,ImageStat
 from playwright.sync_api import sync_playwright
 sys.path.insert(0,'tests')
 from browser import ROOT,serve
+from companions import pet_scene,tea_scene
 out=ROOT/'build/walk'
 out.mkdir(parents=True,exist_ok=True)
 report={'source':os.getenv('GITHUB_SHA'),'pages':{},'views':{},'requests':[]}
@@ -120,6 +121,9 @@ with serve() as url,sync_playwright() as pw:
             if mode[0]=='error':return route.fulfill(status=503,json={})
             route.fulfill(json={'closedHall':mode[0]=='closed','rooms':[{'id':'patio','phase':'open','scope':'public','title':'The Patio'}]})
         p.route('**/chat-api/**',roster)
+        pet_scene(p)
+        choose(p, 'companion:old-null')
+        assert pose(p)['z']==-10.6 and not report['requests']  # front door only
         # From the south side at x=4, the hidden northern door is directly
         # in line. A level click must stop against the building.
         choose(p,6)
@@ -190,10 +194,13 @@ with serve() as url,sync_playwright() as pw:
         assert p.evaluate('()=>document.documentElement.scrollWidth<=innerWidth+1')
         p.tap('#go-pond');assert pose(p)['seat']==20
         take(p,'mobile')
+        pet_scene(p,touch=True)
+        p.tap('#go-pond');assert pose(p)['seat']==20
         p.tap('#rise');assert pose(p)['seat']==0
         p.close()
         p=open_page(br,(ROOT/'Tea-House.html').as_uri(),'original')
         assert pose(p)['z']==7.72 and not pose(p).get('campus')
+        tea_scene(p)
         assert p.locator('#campus-nav').is_hidden()
         p.close()
 assert report["sha256"]==hashes(), "Site changed during walkthrough"

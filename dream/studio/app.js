@@ -25,6 +25,10 @@ import {createChatModel} from "./chat-model.js";
 import {bindMeetingWindow} from "./chat-desktop.js";
 import {createXRChat} from "./immersive-chat.js";
 import {campusView} from './campus/place.js';
+import {cast} from './campus/cast.js';
+import {makeCompanions} from './campus/companions/models.js';
+import {conversation,wireCompanionHits} from './campus/companions/conversation.js';
+import {viewpoint} from './campus/companions/viewpoint.js';
 import {names,makeWalk,drawCampusPlan,doorMarkers} from './campus/walk.js';
 import {setupXR} from "./xr.js";
 
@@ -52,6 +56,7 @@ const embeddedCampus=get('campus-bytes');
 const params=new URLSearchParams(location.search);
 const campusEnabled=!!embeddedCampus||location.protocol!=='file:';
 let wing,desk,palm,social,outside=false,yard,grounds,overhead,doorRequest,meetingPanel,lastOutside=0;
+let proprietor,talk;
 const zone=()=>wing?.data.id||(outside?'grounds':'tea');
 const anchor=()=>{if(!world)return;const v=snapshot();return [zone(),v.x,v.eye,v.z];};
 function soundArea(s){
@@ -113,6 +118,7 @@ function redrawDoors(){
  if(rack)item('書','Browse shelves',()=>desk.shelf(rack));
 }
 function changeSpace(out,next=null){
+    talk?.close();
     const old=wing;
     stopWalking();releaseGrip(false);if(chat.state.open)chat.close();if(desk?.state.open)desk.close();
     outside=out;wing=next;
@@ -140,13 +146,14 @@ function changeSpace(out,next=null){
       for(let i=1;i<=(wing?wing.data.seats.length:16);i++)seatChoice.add(new Option(wing?i+' · '+seatName(i):seatName(i),String(i)));
       seatChoice.parentElement.hidden=seatChoice.length<2;
     }
-    view.setAttribute('aria-label',out?'Campus. Drag to look, select a path or a jade arrow.':wing?wing.data.name+'. Select a seat, display or jade door.':'Tea House. Tap cushions to sit or a doorway plaque to go outside.');
+    view.setAttribute('aria-label',out?'Campus. Select a path, jade arrow or character. Enter talks to a nearby character.':wing?wing.data.name+'. Select a seat, display or jade door.':'Tea House. Tap cushions to sit or a doorway plaque to go outside.');
     refresh();resize();social?.travel();focusView();
 }
 function cancelCrossing(){
  doorRequest?.abort();doorRequest=null;get('door-light').hidden=true;
 }
 function travel(id){
+    talk?.close();
     if(!grounds||!grounds.jump(id))return;
     cancelCrossing();
     stopWalking();
@@ -206,13 +213,56 @@ async function enterHall(rear=false){
     changeSpace(false);
     announce(rear?'The Quadrangle is straight ahead.':'Walk through the right end of the shelves to the pond gallery.');
 }
+const directory=cast.slice().sort((a,b)=>a.name.localeCompare(b.name,'en'));
+function findCompanion(person){
+  if(!grounds||!person)return;
+  const viewAt=viewpoint(THREE,grounds.w,person,yard.targets,grounds.snap().low);
+  travel(viewAt.stop);
+  const {a,b,yaw}=viewAt;
+  if(a!=null&&grounds.dispatch(2,a,b)){
+    const steps=Math.round(yaw/(Math.PI/6));
+    grounds.dispatch(4,steps-grounds.snap().turn);
+    dragYaw=yaw-steps*Math.PI/6;
+    pitch=viewAt.pitch;
+    refresh();social?.garden.anchor(true);
+  }
+  const guide=person.space==='tea'?'Use the Tea House door to check access.':
+    a==null?'Look for this landmark.':'Tap the character or press Enter when prompted.';
+  announce(person.name+' · '+person.landmark+'. '+guide);
+}
 function useTag(tag){
     if(tag.destination!=null){travel(tag.destination);return true;}
     if(tag.map){openMap();return true}
     if(tag.shelf){desk.shelf(tag.shelf);return true}
     if(tag.folio){desk.show(tag.folio);return true}
+    if(tag.companion)return !!talk?.begin(tag.companion);
     if(!tag.portal&&!tag.to)return false;
     go(tag.to||tag.portal);return true;
+}
+// The traditional Tea House edition has no travel folio. It still gets the
+// identical local greeting and reply surface, without adding rooms or services.
+function startConversations(){
+  const blank=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide});
+  function teaHit(x,y,z,w,h,d,yaw,data){
+    const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),blank);
+    o.position.set(x,y,z);o.rotation.y=yaw;o.userData=data;o.updateMatrixWorld();
+    targets.push(o);return o;
+  }
+  proprietor=makeCompanions(THREE,scene,cast.filter(p=>p.space==='tea'),teaHit,()=>0);
+  proprietor.indoor=true;
+  wireCompanionHits(proprietor,targets);
+  if(!palm){
+    palm=campusFolio(THREE,{social,session:()=>renderer.xr.getSession(),offline:true,talkOnly:true});
+    scene.add(palm.mesh,palm.icon);
+  }
+  talk=conversation(THREE,{
+    camera,palm,companions:()=>outside?yard.companions:proprietor,targets:currentTargets,
+    immersive:()=>renderer.xr.isPresenting,
+    active:()=>!wing&&!overhead&&!doorRequest&&!chat.state.open&&!desk?.state.open,
+    stop:()=>{stopWalking();releaseGrip(false)},focus:focusView,read:id=>desk?.show(id),redraw:()=>dirty=true,
+    serve:()=>{if(!wing&&!outside){proprietor.serve();pourTea()}}
+  });
+  talk.suggest();
 }
 async function startCampus(xrChat){
     const bytes=embeddedCampus?Uint8Array.from(atob(embeddedCampus.textContent.trim()),c=>c.charCodeAt(0)):await (await fetch(typeof __CAMPUS_WASM__==='string'?__CAMPUS_WASM__:'./campus.wasm')).arrayBuffer();
@@ -227,7 +277,7 @@ async function startCampus(xrChat){
     desk=readingDesk({inVR:()=>!!renderer?.xr.isPresenting,stop:()=>{stopWalking();releaseGrip(false)},
        focus:focusView,notify:visible=>{dirty=true;if(visible&&renderer?.xr.isPresenting)palm?.open('reading')}});
     const atlas=get('illustration');bindMap(atlas,go,id=>desk.shelf(id),focusView);
-    palm=campusFolio(THREE,{desk,social,atlas,visit:go,session:()=>renderer.xr.getSession(),offline:!!embeddedCampus,meeting:()=>chat.toggle()});
+    palm=campusFolio(THREE,{desk,social,atlas,visit:go,directory,findCompanion,session:()=>renderer.xr.getSession(),offline:!!embeddedCampus,meeting:()=>chat.toggle()});
     xrPointers.push(palm.mesh,palm.icon);
     const seen=new Set();
     for(const [name,ids] of groups){
@@ -238,7 +288,14 @@ async function startCampus(xrChat){
        }
        get('places').append(group);
     }
-    get('places').onchange=e=>{const v=e.target.value;if(v!=='')go(/^\d+$/.test(v)?Number(v):v);e.target.value='';};
+    const castList=document.createElement('optgroup');castList.label='Find a character';
+    for(const p of directory)castList.append(new Option(p.name+' · '+p.landmark,'companion:'+p.id));
+    get('places').append(castList);
+    get('places').onchange=e=>{
+      const v=e.target.value;e.target.value='';
+      if(v.startsWith('companion:'))findCompanion(directory.find(p=>p.id===v.slice(10)));
+      else if(v!=='')go(/^\d+$/.test(v)?Number(v):v);
+    };
     get('go-tea').onclick=()=>{travel(6);enterHall();};
     get('go-pond').onclick=()=>travel(20);
     get('back-campus').onclick=()=>travel(16);get('back-pond').onclick=()=>travel(17);
@@ -254,7 +311,7 @@ const chat=createChatModel(get('campus-bytes')?{online:false}:{});
 const voice=voiceNotes(chat);
 const gallery=createGallery(chat,voice),input=questInput(chat,()=>renderer?.xr.getSession());
 const syncMeeting=bindMeetingWindow(chat,()=>!!renderer?.xr.isPresenting,{gallery,voice});
-chat.listen(s=>{social?.pause(s.open);if(s.open){stopWalking();releaseGrip(false);cancelCrossing();palm?.close();}dirty=true;});
+chat.listen(s=>{social?.pause(s.open);if(s.open){talk?.close();stopWalking();releaseGrip(false);cancelCrossing();palm?.close();}dirty=true;});
 window.addEventListener("pagehide",()=>{chat.close();chat.disconnect();});
 const scene = new THREE.Scene();
 const loadedArt = new Set();
@@ -339,6 +396,7 @@ function refresh() {
         camera.position.set(0,s.eye,0); camera.rotation.set(pitch,0,0,"YXZ");
     }
     drawPlan(s);
+    talk?.suggest();
 }
 function dispatch(op,a=0,b=0) {
     if (!world || ![op,a,b].every(i=>Number.isInteger(i) && i>=-2147483648 && i<=2147483647)) return false;
@@ -415,6 +473,7 @@ function resize() {
         camera.updateProjectionMatrix();
     }
     if(world) drawPlan(snapshot());
+    talk?.suggest();
 }
 // Keep the toolbar and browser dialogs in the same fullscreen element as the canvas.
 {
@@ -500,6 +559,7 @@ view.addEventListener("keydown",event=>{
         return;
     }
     if(document.hidden || document.activeElement!==view || renderer?.xr.isPresenting) return;
+    if(code==="Enter"&&!repeat&&talk?.nearby()){event.preventDefault();return;}
     if(code==="KeyL"){event.preventDefault();if(!repeat)desk?.shelf(bookRooms[zone()]||'main');return;}
     if(code==="KeyT"||code==="KeyM"){event.preventDefault();if(!repeat){if(code==='KeyM')openMap();else social?.toggle()}return;}
     if(code==="KeyC"){event.preventDefault();if(!repeat&&!embeddedCampus)chat.toggle();return;}
@@ -566,7 +626,7 @@ function pointAt(e) {
     }
 }
 view.onpointerdown=e=>{
-    if(!world || !renderer || e.button!==0 || !e.isPrimary) return;
+    if(!world || !renderer || renderer.xr.isPresenting || e.button!==0 || !e.isPrimary) return;
     view.focus({preventScroll:true}); view.setPointerCapture(e.pointerId);
     if(!outside&&!wing&&studio&&!chat.state.open){
       const ray=handRay(e),hit=pointerRay.intersectObjects(targets,false)[0];
@@ -641,9 +701,11 @@ async function start() {
     social=commonsChat({anchor,refresh:()=>dirty=true,stop:stopWalking,isXR:()=>!!renderer?.xr.isPresenting,
        available:!embeddedCampus&&campusEnabled,focus:()=>view.focus({preventScroll:true}),atlas:openMap,announce});
     if(campusEnabled)await startCampus(xrChat);
+    startConversations();
     pointerRay.firstHitOnly=true;
     resize(); new ResizeObserver(resize).observe(viewport);
     renderer.xr.addEventListener("sessionstart",()=>{
+      talk?.close();talk?.suggest();
       stopWalking();chat.close();syncMeeting();social.audio.off();social.toggle(false);
       if(desk?.state.open)desk.close();
       const map=get('illustration');if(map?.open)map.close();
@@ -674,6 +736,7 @@ async function start() {
         if(grounds && social?.step(currentScene(),snapshot(),time,reduceMotion.matches))dirty=true;
         if(renderer.xr.isPresenting || dirty || timing.active()){
             if(outside)yard.frame(time,camera.getWorldPosition(viewer),reduceMotion.matches,overhead?15:fineEffects?(renderer.xr.isPresenting?.92:1):.65);
+            else if(!wing)proprietor?.update(time,camera.getWorldPosition(viewer),reduceMotion.matches);
             renderer.render(currentScene(),outside&&overhead&&!renderer.xr.isPresenting?overhead:camera);
             if(grounds&&!renderer.xr.isPresenting){
                 const {calls,triangles}=renderer.info.render;

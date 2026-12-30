@@ -79,13 +79,14 @@ export async function setupXR({
       beam.position.copy(ray.ray.origin)
       beam.quaternion.copy(quat)
       beam.scale.z = hit ? hit.distance : 2
-      beam.material.color.setHex(modal ? (hit ? 0xffd78e : 0xb8aca0) : tag?.portal || tag?.to || tag?.shelf || tag?.folio || tag?.map || tag?.destination!=null || tag?.art || tag?.drawer || tag?.pourTea ? 0x9bdec6 : seat ? 0xffc359 : floor ? 0x6cffe1 : 0xb8aca0)
+      beam.material.color.setHex(modal ? (hit ? 0xffd78e : 0xb8aca0) : tag?.companion || tag?.portal || tag?.to || tag?.shelf || tag?.folio || tag?.map || tag?.destination!=null || tag?.art || tag?.drawer || tag?.pourTea ? 0x9bdec6 : seat ? 0xffc359 : floor ? 0x6cffe1 : 0xb8aca0)
       dot.visible = !!hit
       if (hit) {
         dot.position.copy(hit.point)
         dot.scale.setScalar(Math.max(0.016, 0.005 * hit.distance))
         dot.material.color.copy(beam.material.color)
       }
+      return !modal && tag?.companion ? tag.talkName : undefined
     } else if (modal) {
       if (hit && hit.object===palm?.mesh) palm.activate(hit.uv)
       else if (hit && hit.object===scroll?.mesh) scroll.activate(hit.uv)
@@ -157,7 +158,7 @@ export async function setupXR({
       if (pad?.mapping !== 'xr-standard') continue
       const face = !!pad.buttons[4]?.pressed // Quest A or X
       if (face && faceButtons.get(source) === false) {
-        if (palm && (source.handedness==='left'||!xrChat)) folio=true
+        if (palm && (!palm.talkOnly||wasPalm) && (source.handedness==='left'||!xrChat)) folio=true
         else toggle=true
       }
       faceButtons.set(source, face)
@@ -191,11 +192,15 @@ export async function setupXR({
       xrChat?.update(point, dir)
       palm?.update(point,dir)
     }
-    let n = 0
+    let n = 0, cue
     for (const source of session.inputSources) {
       if(service?.holding(source)){const contact=gripPose(source,xrFrame);if(contact)service.move(source,contact.point,contact.rotation,time);else service.end(source,false);}
-      if (source.targetRayMode === 'tracked-pointer' && n < 2) aim(source, xrFrame, pointers[n++])
+      if (source.targetRayMode === 'tracked-pointer' && n < 2) {
+        const label=aim(source,xrFrame,pointers[n++])
+        cue??=label
+      }
     }
+    palm?.pointing?.(cue)
   }
 
   async function end() {

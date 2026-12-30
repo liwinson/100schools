@@ -348,56 +348,17 @@ function arboretum(T,k,arch,rnd,lamp){
 }
 
 // Familiar things on the walk. They lead only to publicly published tales.
-// Each companion is a tiny polychrome timber sculpture, visible from all sides.
+// The two animals are separate articulated characters in companions/models.js.
 export function visitors(T,k,hit){
  const {pole,ball,box,geo,spray,shadow,sign}=k,{arch}=carving(T,k);
  const spheres=[new T.SphereGeometry(1,8,5),new T.SphereGeometry(1,13,9)];
  function form(x,y,z,w,h,d,col,lean=0,big=0,yaw=0){
     geo(spheres[big],col,x,y,z,w,h,d,yaw,lean);
  }
- const fur=0xfff1d7,cream=0xf8ddb1,ear=0x773518,whisker=0x37201e,orange=0xe58837,lily=0xffaaa1;
+ const cream=0xf8ddb1;
+ // Keep Isaac’s chest and its original essay below the living cat.
  {
-   // Biscuit rests on his haunches with one heavy brown ear and a brass tag.
-   const x=-2.88,z=-13.252;
-   const f=(u,y,v,...a)=>form(x+u,y,z+v,...a);
-   const v=(a,b,c)=>[x+a,b,z+c];
-   shadow(x-.217,z,.991,.496,.75);
-   arch([v(-.646,.255,0),v(-.99,.147,.011),v(-1.122,.105,.167),v(-1,.083,.354),v(-.76,.122,.431)],[.093,.124,.11,.083,.021],cream,7);
-   f(-.33,.318,0,.69,.305,.322,cream,.088,1);
-   f(-.448,.421,-.032,.512,.217,.31,0xad5629,0,1);
-   f(-.787,.259,.105,.312,.231,.271,0xc57538,.052,1);
-   f(-.57,.113,.327,.266,.109,.141,fur,-.07,1);
-   f(.159,.484,.028,.369,.413,.332,fur,.21,1);
-   f(.207,.581,.047,.329,.321,.342,cream,-.16,1);
-   for(const d of side){
-      f(.198+.125*d,.219,.176,.142,.231,.174,cream,.047*d,1);
-      f(.276+.174*d,.116,.355,.152,.111,.229,fur,.083*d,1);
-      for(let i=-1;i<=1;i++)f(.289+.168*d+i*.07,.075,.534,.044,.051,.051,cream);
-   }
-   f(.187,.717,.065,.351,.102,.331,0x143d3b,.121,1);
-   f(.187,.677,.069,.361,.034,.331,brass,.107,1);
-   f(.226,.627,.382,.066,.073,.015,gold,0,1);
-   f(.233,.631,.399,.023,.024,.009,0xffe5a8);
-   f(.229,.915,.104,.364,.349,.324,fur,-.108,1);
-   for(const d of side){
-      f(.237+.321*d,.894,.073,.114,.237,.198,d===-1?ear:cream,.276*d,1);
-      f(.231+.31*d,1.047,.113,.112,.107,.139,d===-1?ear:cream,-.448*d,1);
-      f(.224+.146*d,.984,.359,.107,.113,.061,d===-1?0xb97348:0xe1b47d,.216*d,1);
-      f(.238+d*.134,.968,.413,.044,.043,.028,whisker,0,1);
-      f(.22+d*.134,.978,.441,.009,.011,.008,fur);
-   }
-   f(.244,.837,.387,.168,.123,.137,0x533122,0,1);
-   f(.249,.747,.465,.071,.074,.029,0xd87c71,.1,1);
-   for(const d of side)f(.25+d*.102,.856,.424,.123,.115,.127,fur,.184*d,1);
-   f(.25,.909,.517,.098,.059,.067,0x241c19,0,1);
-   f(.227,.935,.563,.033,.016,.009,0x856456);
-   hit(x-.244,.626,z+.1,1.923,1.254,.928,0,{folio:'biscuit'});
- }
- {
-   // Isaac on an old tea box. The tail curls back around the corner.
    const x=2.724,z=-13.345;
-   const f=(u,y,v,...a)=>form(x+u,y,z+v,...a);
-   const v=(a,b,c)=>[x+a,b,z+c];
    shadow(x,z,.821,.612,.61);
    box(x,.18,z,1.016,.343,.536,beam);
    for(const u of [-.443,0,.443]){
@@ -407,31 +368,7 @@ export function visitors(T,k,hit){
    for(const y of [.051,.304])box(x,y,z,1.041,.058,.579,dark);
    box(x,.369,z,1.063,.072,.601,0xc7703a);
    sign(x,.177,z+.299,.315,.147,0,'茶');
-   arch([v(.238,.532,0),v(.406,.469,.033),v(.523,.405,.15),v(.573,.239,.203),v(.62,.193,.329),v(.734,.21,.314),v(.766,.296,.241)],[.034,.052,.046,.041,.038,.031,.016],orange,9);
-   f(.115,.606,.015,.23,.219,.178,orange,.16,1);
-   f(-.035,.684,.036,.177,.283,.146,orange,.265,1);
-   f(-.102,.692,.116,.127,.228,.089,cream,.114,1);
-   for(const d of side){
-     f(-.065+.074*d,.558,.149,.051,.156,.058,orange,.16*d,1);
-     f(-.078+.079*d,.446,.191,.065,.048,.082,fur,0,1);
-     geo(new T.ConeGeometry(.103,.241,5),orange,x-.121+d*.13,1.084,z+.024,1,1,1,0,-.265*d);
-     geo(new T.ConeGeometry(.057,.145,5),lily,x-.123+d*.143,1.116,z+.069,1,1,1,0,-.291*d);
-   }
-   f(-.115,.957,.045,.214,.171,.169,orange,.008,1);
-   for(const d of side){
-     f(-.123+d*.088,.986,.189,.044,.034,.024,0x5c4a26,.164*d);
-     f(-.123+d*.087,.987,.206,.033,.026,.014,0xbacf61,.182*d);
-     f(-.125+d*.085,.982,.219,.012,.027,.008,whisker,.13*d);
-     f(-.121+d*.079,.993,.227,.006,.008,.004,fur);
-     f(-.122+d*.052,.917,.178,.072,.05,.052,cream,0,1);
-     for(const j of [-1,0,1])arch([v(-.124+d*.096,.931+.016*j,.212),v(-.127+d*.17,.93+.019*j,.249),v(-.132+d*.241,.92+.027*j,.265)],[.0028,.0013,.0006],fur,3);
-   }
-   f(-.12,.937,.233,.025,.018,.012,0x6a3122);
-   for(const i of [-1,0,1]){
-      f(-.115+i*.063,1.079,.146,.018,.061,.015,0x82401e,-.218*i,1);
-      f(.175+i*.059,.701,.153,.016,.073,.012,0xba5526,.272,1);
-   }
-   hit(x+.04,.642,z,.991,1.285,.666,0,{folio:'isaac'});
+   hit(x,.204,z,1.05,.399,.589,0,{folio:'isaac'});
  }
  // A bag, an abandoned cap, and the Latecomer's kettle.
  {
