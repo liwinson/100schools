@@ -32,7 +32,8 @@ export async function setup(){
  // Browser UI test only. The independent worker suite exercises real sockets.
  social.join=()=>{guest.mode='live';guest.self={id:'s',name:'Fern 123'};social.render()};
  social.garden.say=t=>{sent.push(t);return true};
- const desk=readingDesk({inVR:()=>true,notify:open=>{if(open)palm.open('reading')},stop(){},focus(){}});
+ let headset=true;
+ const desk=readingDesk({inVR:()=>headset,notify:open=>{if(headset&&open)palm.open('reading')},stop(){},focus(){}});
  const chat={state:{open:false},toggle(){this.state.open=!this.state.open;social.pause(this.state.open)},close(){this.state.open=false;social.pause(false)}};
  const directory=cast.slice().sort((a,b)=>a.name.localeCompare(b.name,'en')),found=[];
  palm=campusFolio(T,{desk,social,visit:id=>trip=id,atlas,session:()=>session,meeting:()=>chat.toggle(),
@@ -110,6 +111,17 @@ export async function setup(){
  tap('Read book');for(let i=0;i<200&&desk.state.busy;i++)await later();tick();
  pictures.read=picture();tap('Next ›');assert(labels.some(l=>l.t==='page twelve'),'continuous paging');
  tap('‹ Book');tap('‹ Shelf');assert(!desk.state.text&&!desk.state.detail,'return to original shelf');
+ // Same sectioned edition for Quest and desktop. Its 22,497 short paragraphs
+ // exercise the paragraph budget rather than the separate character budget.
+ await desk.shelf('archives');tick();aim(250,405);
+ assert(desk.canRead()&&desk.state.detail===desk.state.data.list[2],'Archive selection');
+ tap('Read book');for(let i=0;i<200&&desk.state.busy;i++)await later();tick();
+ assert(desk.state.text?.lines.length===80&&labels.some(l=>l.t==='Line 1'),'Bounded first section');
+ tap('Section ›');assert(labels.some(l=>l.t==='Line 81'),'Jump ahead one section');
+ tap('‹ Prev');assert(labels.some(l=>l.t==='Line 80'),'Back across a section boundary');
+ tap('Next ›');assert(labels.some(l=>l.t==='Line 81'),'Forward across a section boundary');
+ tap('First page');assert(labels.some(l=>l.t==='Line 1'),'First page of whole archive');
+ tap('‹ Book');tap('‹ Shelf');assert(!desk.state.text&&!desk.state.detail,'Leave archive');
  desk.show('sine');tick();assert(desk.state.trial?.value===90,'experiment');
  tap('+');assert(desk.state.trial.value===105,'measurement');pictures.trial=picture();
  tap('Chat');assert(guest.mode==='solo'&&!desk.state.open,'public confirmation');pictures.consent=picture();
@@ -206,5 +218,20 @@ export async function setup(){
  press();session.visibilityState='hidden';session.dispatchEvent(new Event('visibilitychange'));
  assert(!palm.visible&&!palm.icon.visible,'disarmed on hide');session.visibilityState='visible';tick();
  press(1,5);assert(button.textContent==='Enter VR','exit');
+ headset=false;
+ await desk.shelf('archives');desk.detail(desk.state.data.list[2]);await desk.read();
+ const book=document.querySelector('#book-window');
+ const paragraphs=()=>book.querySelectorAll('article.book-plain p');
+ assert(paragraphs().length===80&&paragraphs()[0].textContent==='Line 1','Desktop section budget');
+ const jump=book.querySelector('select[aria-label="Archive section"]');
+ jump.selectedIndex=jump.options.length-1;jump.dispatchEvent(new Event('change'));
+ assert(paragraphs()[paragraphs().length-1].textContent==='Line 22497','Last line of archive');
+ assert(book.querySelector('[aria-label="Next section"]').disabled,'End boundary');
+ book.querySelector('[aria-label="Previous section"]').click();
+ assert(paragraphs().length===80&&paragraphs()[79].textContent==='Line 22480','Previous section');
+ book.querySelector('[aria-label="Next section"]').click();
+ assert(paragraphs()[0].textContent==='Line 22481','Next section');
+ desk.back();assert(!desk.state.text&&desk.state.detail===desk.state.data.list[2],'Desktop book return');
+ desk.close();assert(!book.open,'Desk closed');
  return pictures;
 }

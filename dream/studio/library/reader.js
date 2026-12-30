@@ -1,4 +1,4 @@
-import {racks,publicLink,editionOf} from './catalog.mjs';
+import {racks,publicLink,editionOf,archiveVolume} from './catalog.mjs';
 import {leaf} from '../academy/leaves-of-reading.js';
 
 const cached=new Map();
@@ -43,6 +43,21 @@ function external(t,url){
  if(publicLink(url)){a.href=url;a.rel='noreferrer noopener';a.target='_blank'}
  return a;
 }
+// The eight complete archives run to tens of thousands of paragraphs.
+// Index the original strings once. Only one section becomes DOM nodes or
+// canvas-measured text at a time. Never split a paragraph or a code point.
+function sections(lines){
+ const parts=[];
+ let current=[],length=0;
+ for(const line of lines){
+   if(current.length&&(current.length>=80||length+line.length>8192)){
+     parts.push(current);current=[];length=0;
+   }
+   current.push(line);length+=line.length;
+ }
+ if(current.length)parts.push(current);
+ return parts;
+}
 export function readingDesk({inVR,notify,stop,focus}){
  const panel=el('dialog','reading-desk');panel.id='book-window';panel.setAttribute('aria-labelledby','book-title');document.body.append(panel);
  const head=el('div','book-head'),body=el('div','book-body'),bar=el('div','book-foot');
@@ -75,7 +90,18 @@ export function readingDesk({inVR,notify,stop,focus}){
    if(s.text){
       const page=el('article','book-plain');page.lang=s.text.english?'en':it.lang==='lzh'?'zh-Hant':'en';
       for(const t of s.text.lines)page.append(el('p','',t));
-      body.append(page);bar.append(btn('‹ Back',back),external('Open original',s.text.source));return;
+      body.append(page);bar.append(btn('‹ Back',back));
+      if(s.text.parts){
+        const {parts,section:i}=s.text, jump=el('select','shelf-list');
+        jump.setAttribute('aria-label','Archive section');
+        for(let j=0;j<parts.length;j++)jump.add(new Option((j+1)+' / '+parts.length,j));
+        jump.value=i;jump.onchange=()=>turnSection(Number(jump.value));
+        const prev=btn('‹',()=>turnSection(i-1)),next=btn('›',()=>turnSection(i+1));
+        prev.disabled=i===0;next.disabled=i+1===parts.length;
+        prev.setAttribute('aria-label','Previous section');next.setAttribute('aria-label','Next section');
+        bar.append(prev,jump,next);
+      }
+      bar.append(external('Open original',s.text.source));return;
    }
    if(f){
       const frame=el('iframe','source-frame');
@@ -170,8 +196,16 @@ export function readingDesk({inVR,notify,stop,focus}){
    }catch{}
    if(!s.open||seq!==serial)return;
    clearTimeout(timer);
-   s.text={english,source:target,lines:lines||['The text edition is unavailable or the shelf has changed. Reopen the shelf or use the original page in the browser.']};
+   const parts=lines&&d?.id==='archives'&&!english&&archiveVolume(target)?sections(lines):null;
+   s.text={english,source:target,parts,section:0,lines:parts?.[0]||lines||['The text edition is unavailable or the shelf has changed. Reopen the shelf or use the original page in the browser.']};
    s.busy=false;redraw();
+ }
+ function turnSection(i,fromEnd=false){
+   const t=s.text;
+   if(!Number.isInteger(i)||!t?.parts?.[i])return;
+   s.text={...t,section:i,lines:t.parts[i],fromEnd};
+   redraw();
+   if(!inVR())bar.querySelector('select')?.focus({preventScroll:true});
  }
  function back(){
    if(s.text)s.text=null;
@@ -198,5 +232,5 @@ export function readingDesk({inVR,notify,stop,focus}){
    clear();start();s.id=null;s.data=null;
    const a=leaf(id);detail({name:a.title,about:a.body,key:id,url:a.link,branch:trials[id]?'experiments':undefined});
  }
- return {shelf,show,detail,state:s,offset,back,close,redraw,frame,canRead,read};
+ return {shelf,show,detail,state:s,offset,back,close,redraw,frame,canRead,read,turnSection};
 }
