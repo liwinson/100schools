@@ -4,6 +4,8 @@
 
 To see a conversation quickly, open **Find a character**, choose Aster, and press **Enter**. Try both replies and look at her head and fan of tails. For a scene with several people choose **Watch the rally**. To test a room boundary choose Old Null. Finding him takes you to the *outside* of the Tea House. It takes a second action and a normal door check to enter.
 
+The [editable Blender lineup](https://raw.githubusercontent.com/liwinson/100schools/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Dream-Residents.blend) and [cast register](https://raw.githubusercontent.com/liwinson/100schools/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/cast-register.json) match this release.
+
 ## Start with the work the resident is doing
 
 The starting company contains 46 conversation entries. Forty correspond to the philosopher roster, including collective speakers. The others are Ash-Watcher, Mammothy, Lionel, Sunny, Biscuit and Isaac. Old Null is one of the forty. There are 45 outdoor encounters. A group like the Alien Council shares a single question panel.

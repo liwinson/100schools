@@ -35,7 +35,21 @@ The earlier pictures show [the first entrance survey](https://github.com/liwinso
 
 The [walking trace](https://github.com/liwinson/100schools/blob/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/climb-review/poses.json) starts at the Moon Gate. The route measures 72.84 m. The visitor took 72.82 m of forward steps. At 38.13 m you can see the instrument between the branches. The last outdoor stop is below the stairs. The visitor entered the Observatory and sat at the sky desk.
 
+## On the public campus
+
+[Public verification](https://github.com/liwinson/100schools/actions/runs/52737957607) checked all 147 public entries. In Chromium a visitor found 46 names, watched the family at the net, read both of Aster’s answers and opened both porch stories in the reader. The Library opened the last of 317 sections of Rev07. The visitor found the Moon Gate and used the map to reach the sky desk. The separate shelf check saw 269 distinct history entries at release. The index can grow. The checks used public information only. The browser simulated a closed meeting hall and disconnected guest chat.
+
+The [first visit](https://github.com/liwinson/100schools/actions/runs/52737475196) supplied these photographs. Its separate index check ended with HTTP 403 when requesting the first porch story with the Python default client. The later check identified all index requests consistently as the School checker and opened both stories inside the actual game as well. Neither the build nor the access rules changed between the checks.
+
+| On the sideline | At the sky desk |
+|---|---|
+| ![Three figures facing one another with a volleyball](live/rally.jpg) | ![A telescope looks out from the Observatory](live/observatory.jpg) |
+
+![The Red Chamber with Aster’s two conversation choices](live/aster.jpg)
+
 ## From the studio to the screen
+
+The [editable Blender lineup](https://raw.githubusercontent.com/liwinson/100schools/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Dream-Residents.blend) and [cast register](https://raw.githubusercontent.com/liwinson/100schools/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/cast-register.json) match this release. Use the [character workshop](RESTART.md) to work from the original sources.
 
 The [costume check](../../tests/verify-costumes.py) read the Blender 4.0 file and the costumes embedded in the detached tour. Each of the 46 named meshes has matching exported coordinates at 0.1 mm precision. The check compared all 754,741 vertex positions and surface labels, and 4,441,938 UV corners. All 45 outdoor figures have the same named control hierarchy in their near and walk versions. All 51 costume files in the detached tour match the verified inventory. No triangles collapsed in the packed rest geometry.
 
