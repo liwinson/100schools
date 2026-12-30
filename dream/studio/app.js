@@ -329,8 +329,17 @@ view.addEventListener("keydown",event=>{
     if(!movementKeys.has(code)) return;
     event.preventDefault();
     if(repeat && !keys.has(code)) return;
+    const first=!repeat&&keys.size===0;
     keys.add(code);
     walkDeadline=performance.now()+(repeat?repeatWait:firstRepeatWait);
+    // A quick tap can fall entirely between two expensive frames. Apply a
+    // single two-centimetre step on first contact only. Repeat events still
+    // need a held key, and only animation frames drive sustained movement.
+    if(first){
+        const side=code==="KeyD"||code==="ArrowRight"?1:code==="KeyA"||code==="ArrowLeft"?-1:0;
+        const forward=code==="KeyW"||code==="ArrowUp"?1:code==="KeyS"||code==="ArrowDown"?-1:0;
+        moveLocal(side,forward,.02);
+    }
 });
 window.addEventListener("keyup",event=>{
     if(!keys.delete(event.code)) return;

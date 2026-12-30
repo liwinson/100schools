@@ -68,7 +68,7 @@ def main():
             "--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream","--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"
         ]) as browser:
             print("Chromium", browser.version)
-            with browser.new_context(viewport={"width": 1280, "height": 800}) as context:
+            with browser.new_context(viewport={"width": 1280, "height": 800},reduced_motion='reduce') as context:
                 context.route("**/*", intercept)
                 page = context.new_page()
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -149,7 +149,7 @@ def main():
                 assert [data for action, data in actions if action.endswith("attendance")] == [{"state": "present"}]
                 assert len([data for action, data in actions if action.endswith("messages") and "text" in data]) == 1
                 print("PASS seated desktop reader, sign-in, attendance, send, refresh, preserved draft and pose")
-            with browser.new_context(offline=True) as context:
+            with browser.new_context(offline=True,reduced_motion='reduce') as context:
                 page = context.new_page()
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on("request", lambda req: outside.append(req.url) if req.url.startswith(("http://", "https://")) else None)

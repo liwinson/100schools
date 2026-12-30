@@ -137,8 +137,10 @@ with serve() as url,sync_playwright() as pw:
         # Verify that landing, releasing and tabbing away clear the last walk.
         choose(p,0)
         p.focus('#view')
+        assert p.evaluate("()=>document.activeElement===document.getElementById('view') && !document.hidden")
         p.keyboard.down('w')
         p.wait_for_function('()=>JSON.parse(document.body.dataset.pose).z<35')
+        print('Gate key step',pose(p))
         p.keyboard.up('w')
         before=pose(p);p.wait_for_timeout(240)
         assert pose(p)==before
@@ -146,6 +148,7 @@ with serve() as url,sync_playwright() as pw:
         p.focus('#places');p.keyboard.up('w')
         before=pose(p);p.wait_for_timeout(240)
         assert pose(p)==before
+        print('PASS initial W step, key release and focus loss')
         p.close()
         p=open_page(br,url+'?survey','survey',1520,1050)
         take(p,'survey');p.close();annotate();make_sheet()
