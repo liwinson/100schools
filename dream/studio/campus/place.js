@@ -129,7 +129,7 @@ export async function campusView(T,options={}){
   const sparks=kit.add(new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(flecks,3)),new T.PointsMaterial({size:.043,color:0xffdb87})));
   sparks.position.set(poleX,2.72,post);
   // Nearest-hit blockers prevent remote selection through a solid façade.
-  for(const [x,z,w,d,h] of [[0,-20,13.2,12,4.24],[-23,0,14,20,7.5],[26,0,20,24,8],[29,21,14,12,4.6],
+  for(const [x,z,w,d,h] of [[0,-20,13.2,12,4.24],[-23,0,14,20,9.16],[26,0,20,24,8.04],[29,21,14,12,4.6],
     [-7.82,20,9.36,7,4.25],[7.82,20,9.36,7,4.25],[-9.27,29,11.46,.46,2],[9.27,29,11.46,.46,2]]){
     hit(x,h/2,z,w,h,d,0,{wall:true});
   }

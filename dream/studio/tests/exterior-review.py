@@ -52,6 +52,9 @@ VIEWS = (
     ("bus", "Bus shelter and timetable", 13, -10.2, 37.9, -11.95, 34.75, 0.12),
     ("front-gate", "Hundred Schools roofed front gate", 0, 1.8, 32.7, 0.8, 29, 0.27),
     ("moon-gate", "Moon Gate lantern jamb", 40, 20.1, -51.8, 20.4, -55, 0.27),
+    ("library-loft", "The moon above the Library", 3, 7, 10.5, -19, 0, .27),
+    ("east-sun", "The eastern sun wheel", 4, -8.6, 0, 18, 0, .228),
+    ("kitchen-garden", "Trellises and furrows", 10, -30.29, 23.36, -34, 25.81, -.263),
 )
 HEROES = ("observatory", "commons", "library", "tea")
 PLANNER = r"""async doors => {
@@ -170,7 +173,7 @@ def frame(page, visitor, view, out):
     for waypoint in route:
         actual_walk(visitor,waypoint)
     visitor.face([tx,tz])
-    base_pitch = {15:0,6:.161,2:.157,0:.054,1:.054,4:.054,5:.054,14:.054}.get(stop,-.055)
+    base_pitch = {15:0,6:.161,2:.157,0:.054,1:.054,3:.131,4:.282,5:.282,14:.054}.get(stop,-.055)
     visitor.pitch_by(round((pitch-base_pitch)/.005))
     page.locator("#quality").evaluate("(s)=>{s.value='2';s.dispatchEvent(new Event('change',{bubbles:true}))}")
     page.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")

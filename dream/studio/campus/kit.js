@@ -76,7 +76,13 @@ export function courtyardKit(T,scene,grain,leaves) {
       ctx.fillStyle=gr;ctx.globalAlpha=Math.min(1,a);ctx.fillRect(-1,-1,2,2);ctx.restore();
     }
     const plane=await finishTerrain(T,add,land,pavingMask,grain,opts);
-    if(source){source.floor=plane.geometry.attributes.position.array;source.rows=plane.geometry.userData.width;}
+    if(source){
+      source.floor=plane.geometry.attributes.position.array;
+      source.rows=plane.geometry.userData.width;
+      // Capture the same folded leaf surfaces and alpha maps used by Three.
+      // This array exists only in the offline bake. It is not a new runtime mesh.
+      source.sprigs=[];
+    }
     const bunches=new Map();
     for(const b of boughs){
       const id=Math.floor(b.pos[0]/32)*20+Math.floor(b.pos[2]/32)+(b.index>=4?200:0);
@@ -87,6 +93,7 @@ export function courtyardKit(T,scene,grain,leaves) {
        const herb=id>99;
        if(herb)for(const t of b)t.index-=4;
        const mesh=add(sprays(b,herb?herbarium:leaves,true,herb?3:2));
+       if(source)source.sprigs.push(mesh);
        mesh.geometry.computeBoundingBox();mesh.userData.canopy=true;mesh.userData.tiny=herb&&b.every(leaf=>leaf.height<2.1);
     }
     const labels=document.createElement('canvas');labels.width=2048;labels.height=Math.ceil(signs.length/4)*144;

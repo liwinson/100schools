@@ -77,12 +77,26 @@ def pavement(seed=617823, side=1536):
     value=(.648+.071*tone+.047*spread+.038*fog+.019*quartz+.033*grit+.024*grit2+.036*speck
            +.009*salt()+.007*salt()+.027*np.cos(xx*28+yy*9.))
     value-=.017*chips+.147*crack
-    value*=.76+.24*polish
+    # Each stone has its own grain direction. Carry ochre mineral seams through
+    # dressed faces. Cluster small pits near them and catch lime on high spots.
+    cross=field(63)
+    vein=field(18)*.6+cross*.35+quartz*.34+grit*.12
+    vein+=.19*np.cos((xx*(23.+9.*tone)+yy*19.*split)*2.1)+grey*.52
+    thin=1.-smooth(.012,.086,np.abs(vein-.109))
+    rim=smooth(.15,.7,wear+.46*cross)
+    oxide_spot=smooth(.28,.83,quartz*.53+fog*.4+grit*.52+speck*.18)
+    buff=smooth(.28,.68,-.29*cross+.35*quartz-.61*grit+.19*speck)
+    pit=smooth(.44,.81,.51*grit+.29*grit2+.41*speck-.27*quartz)
+    value+=.049*cross+.036*quartz+.028*grit+.074*thin*rim
+    value-=.207*pit+.066*oxide_spot+.04*buff
+    value*=.73+.27*polish
     value+=np.clip(.38*slope,-.157,.205)
     value+=.067*smooth(.53,.86,field(210)*.48+grit*.48+speck*.32)
     alter=.026*grey+.013*fog+.008*grit+.019*field(5)
+    alter+=.016*cross+.065*oxide_spot-.032*buff
     stain=.014*np.sin(u*math.tau*5+v*math.tau*6+.34*fog)
     mortar=.241+.066*fog+.045*quartz+.079*speck+.032*grit
+    leaf=np.maximum(leaf,.62*smooth(.33,.71,.46*cross+.29*spread+.43*quartz+.37*grit)*(1.-smooth(.003,.041,edge)))
     moss=.265+.088*speck+.11*quartz+.09*grit
     rgb=[]
     for hue,oxide,lichen in [(value+.016+alter+stain,1.,.91),(value+.001,.94,1.18),(value-.013-alter*1.4-stain,.80,.57)]:

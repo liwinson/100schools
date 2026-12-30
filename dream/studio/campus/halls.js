@@ -2,6 +2,7 @@
 // Nothing in a foyer grants access to a meeting, an account or a document.
 import {legend} from '../academy/tablets.js';
 import {carving} from './graft.js';
+import {highGalleries} from './sky-halls.js';
 import {porchLife} from './porch-life.js';
 export function buildHalls(T, kit) {
   const {arch,bough,endcap}=carving(T,kit);
@@ -306,15 +307,28 @@ export function buildHalls(T, kit) {
      }
      // The sun wheel sits against the curved eave, all metal and openwork.
      if(!library){
-        const x=0,y=5.208,z=.567;
-        for(const [r,tone] of [[.799,cap],[.721,copper],[.414,brass]]){
+        const x=0,y=height-1.954,z=.588;
+        f.block(0,y,.19,3.44,2.819,.284,0x304551);
+        for(const i of sides){
+           f.block(1.67*i,y,.353,.093,2.79,.17,copper);
+           f.block(0,y+1.34*i,.355,3.38,.095,.173,copper);
+           for(const j of sides){
+             const p=(a,b)=>at(a*i,y+b*j,.44);
+             arch([p(.847,1.143),p(1.16,1.096),p(1.242,.861),p(1.46,.744),p(1.461,.326)],
+               [.014,.074,.053,.079,.017],turquoise,4);
+           }
+        }
+        kit.glow(...at(0,y,1.27),1.472);
+        for(const [r,tone] of [[1.093,cap],[.991,copper],[.574,brass]]){
            kit.geo(new T.TorusGeometry(r,r>.75?.085:.052,5,30),tone,...at(x,y,z),1,1,1,yaw);
         }
         for(let i=0;i<12;i++){
            const a=i*PI/6,p=(r,b=0)=>at(x+r*Math.cos(a+b),y+r*Math.sin(a+b),z-.046);
-           arch([p(.164,-.173),p(.366),p(.55,.142),p(.723,.14)],[.069,.042,.031,.058],i%2?brass:jade,4);
+           arch([p(.22,-.173),p(.507),p(.763,.142),p(.994,.14)],[.069,.042,.031,.058],i%2?brass:jade,4);
         }
-        f.dot(x,y,z,.207,brass);f.dot(x,y,z+.15,.098,jade);
+        f.pole(0,y,z,.281,.166,brass,12);
+        kit.geo(new T.SphereGeometry(1,18,10),brass,...at(x,y,z),.296,.296,.117,yaw);
+        kit.geo(new T.SphereGeometry(1,12,8),jade,...at(x,y,z+.109),.128,.128,.066,yaw);
      }else{
        for(const t of sides){
           const p=(a,b)=>at(t*a,4.35+b,1.516);
@@ -395,12 +409,15 @@ export function buildHalls(T, kit) {
       front.block(0,4.20,.41,pediment-.85,.064,1.28,copper);
       front.canopy(0,-.87,4.34,pediment,5.13,1.56,kind==='lab'?0x436760:0x35414d);
     }
-    if(double)crown(front,w,h,yaw,kind==='library');
+    if(double){
+      crown(front,w,h,yaw,kind==='library');
+      highGalleries(T,kit,front,w,d,h,yaw,kind==='library',arch,quad);
+    }
     kit.shadow(x,z,a+1.3,b+1.4,.25);
     roots.push({kind,front:front.at(0,1.36,.05),yaw,...(kind==='tea'?{rear:back.at(-4,1.36,.05)}:{})});
   }
-  main(-23,0,east,20,14,8.32,'Library','READING ROOM','library');
-  main(26,0,west,24,20,5.34,'Teaching & Commons','GALLERY   ·   LECTURES   ·   DINING','commons');
+  main(-23,0,east,20,14,9.16,'Library','READING ROOM','library');
+  main(26,0,west,24,20,8.04,'Teaching & Commons','GALLERY   ·   LECTURES   ·   DINING','commons');
   main(0,-20,0,13.2,12,4.24,'Tea House','LONG TABLE','tea');
   main(29,21,west,12,14,4.60,'Science Laboratory','MEASURING YARD','lab');
 

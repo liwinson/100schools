@@ -158,7 +158,7 @@ function travel(id){
     cancelCrossing();
     stopWalking();
     if(!outside)changeSpace(true);
-    dragYaw=0;pitch=seating(id)?-.12:id===15?0:id===6?.161:id===2?.157:[0,1,4,5,14].includes(id)?.054:-.055;
+    dragYaw=0;pitch=seating(id)?-.12:id===15?0:id===6?.161:id===2?.157:id===3?.131:(id===4||id===5)?.282:[0,1,14].includes(id)?.054:-.055;
     refresh();social?.garden.anchor(true);focusView();
     announce(names[id]+(seating(id)?' · seated.':id===6?' · Tap the door to enter.':''));
 }

@@ -44,7 +44,7 @@ jobs:
           bash campus/build-blood.sh
           bash campus/build.sh
           python tools/academy-bake.py library stars
-          python tools/courtyard.py
+          RAYS=40 SUN_SIZE=2560 THREADS=4 python tools/courtyard.py
           node build.mjs
           node tools/island.mjs
       - name: Offer the detached campus to the critic
@@ -58,7 +58,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Dream-Residents-studio
-          retention-days: 7
+          retention-days: 30
           compression-level: 1
           path: |
             dream/studio/build/Dream-Residents.blend
@@ -160,6 +160,12 @@ jobs:
         with:
           name: Built-campus
           path: ${{ runner.temp }}
+      - name: Retain the editable sculpture file with the successful evidence
+        if: needs.check.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: Dream-Residents-studio
+          path: dream/studio/build
       - name: Pin the photographs and only a fully tested public inventory
         run: |
           set -eu
@@ -168,6 +174,9 @@ jobs:
           git add -f build/
           ref="dream/looks-${GITHUB_SHA:0:12}"
           if [ "${{ needs.check.result }}" = success ]; then
+            test -s build/Dream-Residents.blend
+            sha256sum build/Dream-Residents.blend > build/Dream-Residents.sha256
+            git add -f build/Dream-Residents.sha256
             tar -xf "$RUNNER_TEMP/built.tar" site campus/companions/wardrobe.js campus/companions/sundial.js build/cast-register.json
             python3 campus/release.py
             while IFS= read -r f; do git add -f -- "site/$f"; done < campus/manifest.txt
