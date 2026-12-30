@@ -1,0 +1,29 @@
+name: Dream · three index checks
+on:
+  push:
+    branches: [dream/campus-companions]
+    paths: [dream/studio/tests/public-indexes.mjs]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /dream/studio/academy/album.js
+            /dream/studio/academy/leaves-of-reading.js
+            /dream/studio/library/catalog.mjs
+            /dream/studio/tests/public-indexes.mjs
+            /dream/studio/site/registry.json
+            /dream/studio/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm public index availability and content types
+        working-directory: dream/studio
+        run: node tests/public-indexes.mjs
