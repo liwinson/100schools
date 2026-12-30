@@ -81,8 +81,13 @@ export class GuestRoom {
    const data=new Uint8Array(FRAME+HEADER);
    data.set(new TextEncoder().encode(p.id));new DataView(data.buffer).setFloat64(36,now,true);
    data.set(new Uint8Array(raw),HEADER);
+   // Do not store any levels. A short visual cue is enough for a nearby
+   // guest who has opted out of sound. It doesn't travel through walls.
+   const pulse=now-(v.pulse||0)>=221;
+   if(pulse)v.pulse=now;
    for(const [peer,q] of this.people){
-     if(peer===socket||!q.listen||!audible(p.pos,q.pos)||peer.readyState!==1)continue;
+     if(peer===socket||!audible(p.pos,q.pos)||peer.readyState!==1)continue;
+     if(!q.listen){if(pulse)send(peer,{kind:'pulse',id:p.id});continue;}
      let v=this.air.get(peer);if(!v)this.air.set(peer,v={at:now,credits:5});
      const seen=v.speakers??=new Map();
      for(const [id,t] of seen)if(t<=now-420)seen.delete(id);

@@ -173,6 +173,7 @@ export function hearing(garden,env){
    p.nodes.add(ch);ch.start(start);p.next=start+b.duration;
  }
  function update(){
+   if(chatLine&&!garden.state.lines.includes(chatLine))chatLine=undefined;
    if(state.playing&&!garden.state.lines.some(l=>l.id===state.playing))hush();
    if(state.mic!=='off'&&!live())off();
    if(state.who&&quench<now()){state.who='';env.duck(false);show();}

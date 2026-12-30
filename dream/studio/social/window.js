@@ -57,10 +57,11 @@ export function commonsChat({anchor,refresh,stop,isXR,available=true,focus,atlas
    $('public-send').hidden=list.hidden=$('social-actions').hidden=!live;
    $('public-note').textContent=s.note||h.note||(waiting?'Connecting to Dream…':'');
    $('public-note').hidden=!$('public-note').textContent;
-   $('music-switch').hidden=!available;
+   $('music-switch').hidden=!available&&!globalThis.DreamOffline;
    $('music-switch').setAttribute('aria-pressed',String(player.on));
    $('music-switch').title=(player.on?'Pause':'Play')+' music · '+pieces[player.piece];
    $('music-switch').setAttribute('aria-label',$('music-switch').title);
+   $('score-volume').value=String(Math.round(player.mix*100));
    $('now-playing').textContent=player.note||pieces[player.piece]+(player.on?'':' · off');
    $('mic-shortcut').hidden=!together||!broadcast&&off;
    $('mic-shortcut').textContent=broadcast?(h.speaking?'● Speaking · mute':'● Mic on · mute'):'Cancel mic';

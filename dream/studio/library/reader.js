@@ -1,4 +1,4 @@
-import {racks,publicLink} from './catalog.mjs';
+import {racks,publicLink,editionOf} from './catalog.mjs';
 import {leaf} from '../academy/leaves-of-reading.js';
 
 const cached=new Map();
@@ -18,12 +18,12 @@ function backup(){
 function check(data,id,page){
  return data&&data.id===id&&data.page===page&&Number.isInteger(data.pages)&&data.pages>=page&&data.pages<=999&&
     publicLink(data.source)&&Array.isArray(data.list)&&data.list.length<=300&&data.list.every(e=>
-    typeof e.name==='string'&&typeof e.about==='string'&&publicLink(e.url)&&(!e.edition||publicLink(e.edition))&&(!e.branch||Object.hasOwn(racks,e.branch)));
+    typeof e.name==='string'&&typeof e.about==='string'&&publicLink(e.url)&&(!e.plain||editionOf(e.plain))&&(!e.edition||publicLink(e.edition))&&(!e.branch||Object.hasOwn(racks,e.branch)));
 }
 async function getIndex(id,page,signal){
  const key=id+(page>1?'/'+page:''),a=cached.get(key);
  if(a&&a.until>Date.now())return a.data;
- if(location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost'){
+ if(!globalThis.DreamOffline&&(location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost')){
    try{
      const res=await fetch('/library-api/'+key,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
      if(res.ok){
@@ -48,9 +48,9 @@ export function readingDesk({inVR,notify,stop,focus}){
  const head=el('div','book-head'),body=el('div','book-body'),bar=el('div','book-foot');
  panel.append(head,body,bar);
  let ctl,timer,serial=0;
- const s={open:false,id:null,data:null,detail:null,busy:false,frame:null,trial:null,stamp:0};
+ const s={text:null,open:false,id:null,data:null,detail:null,busy:false,frame:null,trial:null,stamp:0};
  function clear(){
-   ++serial;ctl?.abort();clearTimeout(timer);s.frame=null;s.trial=null;s.busy=false;
+   ++serial;ctl?.abort();clearTimeout(timer);s.text=null;s.frame=null;s.trial=null;s.busy=false;
    body.replaceChildren();head.replaceChildren();bar.replaceChildren();
  }
  function close(){
@@ -58,7 +58,7 @@ export function readingDesk({inVR,notify,stop,focus}){
    if(panel.open)panel.close();if(!inVR())focus();
    s.stamp++;notify(false);
  }
- panel.addEventListener('cancel',e=>{e.preventDefault();if(s.frame)back();else close()});
+ panel.addEventListener('cancel',e=>{e.preventDefault();if(s.frame||s.text)back();else close()});
  function start(){
    stop();s.open=true;
    if(!inVR()&&!panel.open)panel.showModal();
@@ -67,11 +67,16 @@ export function readingDesk({inVR,notify,stop,focus}){
    s.stamp++;notify(s.open);if(!s.open||inVR())return;
    head.replaceChildren();body.replaceChildren();bar.replaceChildren();body.scrollTop=0;
    const d=s.data,it=s.detail,f=s.frame;
-   const title=el('h2','',s.busy?racks[s.id][0]:it?.name||d?.title||'Library');title.id='book-title';
+   const title=el('h2','',it?.name||(s.busy?racks[s.id][0]:d?.title||'Library'));title.id='book-title';
    const main=el('div','book-heading');main.append(el('small','',f?'ORIGINAL EDITION':it?(d?.title||'SCHOOL OBJECT'):'LIBRARY  ·  藏書閣'),title);
    head.append(main,btn('Close ×',close,'reader-close'));
    panel.classList.toggle('reading-page',!!f);
    if(s.busy){body.append(el('p','book-empty','Fetching the latest public index…'));return}
+   if(s.text){
+      const page=el('article','book-plain');page.lang=s.text.english?'en':it.lang==='lzh'?'zh-Hant':'en';
+      for(const t of s.text.lines)page.append(el('p','',t));
+      body.append(page);bar.append(btn('‹ Back',back),external('Open original',s.text.source));return;
+   }
    if(f){
       const frame=el('iframe','source-frame');
       frame.title=it?.name||'School page';frame.referrerPolicy='no-referrer';
@@ -100,6 +105,8 @@ export function readingDesk({inVR,notify,stop,focus}){
         bar.append(external(it.url.endsWith('.md')&&!it.url.includes('github.com')?'Download Markdown':it.lang==='lzh'?'文言':'Open source',it.url));
       }
       if(it.edition)bar.append(external('English archive',it.edition));
+      if(canRead())bar.append(btn(it.edition?'Plain text 文言':'Plain text',()=>read(false)));
+      if(canRead(true))bar.append(btn('Read in English',()=>read(true),'reader-major'));
       return;
    }
    if(!d)return;
@@ -140,8 +147,35 @@ export function readingDesk({inVR,notify,stop,focus}){
  }
  function offset(n){const t=s.trial;if(!t)return;t.value=Math.min(t.max,Math.max(t.min,t.value+n*t.stride));s.stamp++;notify(true)}
  function frame(url){if(publicLink(url)){s.frame=url;redraw()}}
+ function canRead(english=false){
+   if(globalThis.DreamOffline||!s.detail)return false;
+   if(!s.data)return !!(!english&&s.detail.key&&editionOf(s.detail.url)&&leaf(s.detail.key).link===s.detail.url);
+   if(!s.data.list.includes(s.detail))return false;
+   return !!editionOf(english?s.detail.edition:s.detail.plain||s.detail.url);
+ }
+ async function read(english=false){
+   if(!canRead(english)||s.busy)return;
+   const work=s.detail,d=s.data;
+   const target=english?work.edition:work.plain||work.url;
+   clear();const seq=serial;
+   s.busy=true;redraw();ctl=new AbortController();timer=setTimeout(()=>ctl.abort(),14500);
+   const path=d?'read/'+[d.id,d.page,d.list.indexOf(work),english?'english':'original'].join('/'):'leaf/'+work.key;
+   let lines;
+   try{
+     const res=await fetch('/library-api/'+path,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+     if(res.ok){
+       const book=await res.json();
+       if(book.url===target&&Array.isArray(book.lines)&&book.lines.length&&book.lines.every(line=>typeof line==='string'))lines=book.lines;
+     }
+   }catch{}
+   if(!s.open||seq!==serial)return;
+   clearTimeout(timer);
+   s.text={english,source:target,lines:lines||['The text edition is unavailable or the shelf has changed. Reopen the shelf or use the original page in the browser.']};
+   s.busy=false;redraw();
+ }
  function back(){
-   if(s.frame)s.frame=null;
+   if(s.text)s.text=null;
+   else if(s.frame)s.frame=null;
    else if(s.detail&&s.data){s.detail=null;s.trial=null}
    else return close();
    redraw();
@@ -164,5 +198,5 @@ export function readingDesk({inVR,notify,stop,focus}){
    clear();start();s.id=null;s.data=null;
    const a=leaf(id);detail({name:a.title,about:a.body,key:id,url:a.link,branch:trials[id]?'experiments':undefined});
  }
- return {shelf,show,detail,state:s,offset,back,close,redraw,frame};
+ return {shelf,show,detail,state:s,offset,back,close,redraw,frame,canRead,read};
 }

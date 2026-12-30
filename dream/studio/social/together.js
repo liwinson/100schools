@@ -9,7 +9,7 @@ export function storedColours(store){
 }
 export function publicGarden({origin,createSocket=(url,protocol)=>new WebSocket(url,protocol),clock=globalThis,wall=()=>Date.now(),monotonic=()=>performance.now(),storage,onChange=()=>{},onMove=()=>{},onAudio=()=>{},onLine=()=>{},getAnchor=()=>null}){
  const state={mode:'solo',self:null,colours:storedColours(storage),people:new Map(),lines:[],muted:new Set(),note:'',unread:0,open:false,listen:false,mic:false};
- let socket=null,desired=false,suspended=false,deadline=null,retry=null,sendStyle=null,delay=1300,step=null,previous=null;
+ let socket=null,desired=false,suspended=false,deadline=null,retry=null,sendStyle=null,delay=1300,step=null,previous=null,lastAnchor=-Infinity,correction=null;
  let sampledServer=0,sampledWall=0,sampledMono=0;
  const now=()=>sampledServer+Math.max(0,wall()-sampledWall,monotonic()-sampledMono);
  function sync(t){
@@ -28,7 +28,8 @@ export function publicGarden({origin,createSocket=(url,protocol)=>new WebSocket(
  }
  function reset(mode){
     state.self=null;state.listen=false;state.mic=false;state.lines=[];state.note='';state.mode=mode;state.unread=0;state.people.clear();
-    sampledServer=0;previous=null;
+    sampledServer=0;previous=null;lastAnchor=-Infinity;
+    if(correction!=null)clock.clearTimeout(correction);correction=null;
     if(step!=null)clock.clearInterval(step);step=null;
     for(const id of [deadline,retry,sendStyle])if(id!=null)clock.clearTimeout(id);
     deadline=retry=sendStyle=null;notify();onMove(state);
@@ -38,7 +39,15 @@ export function publicGarden({origin,createSocket=(url,protocol)=>new WebSocket(
    const raw=getAnchor();if(!raw)return;
    const pos=[raw[0],...raw.slice(1).map(n=>Math.round(n*10)/10)];
    if(force||!previous||pos.some((v,i)=>v!==previous[i])){
-     if(send({kind:'move',pos}))previous=pos;
+     // A teleport between two points in one room can occur in the same
+     // interval as our last update. Coalesce it rather than leaving the
+     // receiver at the old voice position after the visitor stops moving.
+     const remaining=299-(monotonic()-lastAnchor);
+     if(remaining>0&&pos[0]===previous?.[0]){
+       if(correction==null)correction=clock.setTimeout(()=>{correction=null;anchor()},Math.ceil(remaining));
+       return;
+     }
+     if(send({kind:'move',pos})){previous=pos;lastAnchor=monotonic();}
    }
  }
  function ears(listen,mic=false){
@@ -72,6 +81,13 @@ export function publicGarden({origin,createSocket=(url,protocol)=>new WebSocket(
    }else if(m.kind==='mic'){
      const who=m.id===state.self?.id?state.self:state.people.get(m.id);if(!who)return;
      who.mic=!!m.mic;if(!who.mic)who.speaking=0;
+   }else if(m.kind==='pulse'){
+     // Visible speech energy, even for listeners with voice playback off.
+     const p=state.people.get(m.id);
+     if(p?.mic&&!state.muted.has(p.id)&&audible(getAnchor(),p.pos)){
+       p.speaking=monotonic()+360;p.level=.72;onMove(state);
+     }
+     return;
    }else if(m.kind==='position'){
      const p=state.people.get(m.id);if(p)p.pos=m.pos;
      onMove(state);return;

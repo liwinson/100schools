@@ -1,3 +1,4 @@
+import {asset} from '../academy/files.js';
 // Only the current cue and its fading predecessor are resident.
 // All 34 recordings are original to this campus.
 export const pieces={
@@ -47,7 +48,7 @@ export function score(changed){
      transition();return;
    }
    for(const cue of cues)if(cue!==active)clear(cue);
-   const audio=new Audio('./song-'+state.piece+'.mp3');
+   const audio=new Audio(asset('song-'+state.piece+'.mp3'));
    const next={audio,key:state.piece,gain:0};
    cues.add(next);audio.volume=0;audio.loop=true;
    const fail=()=>{

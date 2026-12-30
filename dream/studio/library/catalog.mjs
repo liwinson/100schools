@@ -1,6 +1,8 @@
-// One anonymous, public-only route for bibliographic metadata. No upstream
-// request is made to a URL supplied by a visitor or by a scraped page.
+// An anonymous, public catalogue. Browsing a rack fetches a fixed index.
+// Plain reading resolves an index number against that same source and a
+// separate path allowlist. A client cannot specify a URL or upstream headers.
 // See library/README.md for the publication contract.
+import {readings,leaf} from '../academy/leaves-of-reading.js';
 const house='https://hundredschools.org';
 const repo='https://github.com/liwinson/100schools/';
 const textbookFeed='https://raw.githubusercontent.com/liwinson/100schools/dream/mountain-school/dream/studio/library/textbooks.json';
@@ -38,8 +40,8 @@ const topics={
  '/scriptorium/drafts/en/':'drafts','/record-of-changes/en/':'history','/text-archives/en/':'archives'
 };
 const labels={amp:'&',quot:'"',lt:'<',gt:'>',apos:"'",nbsp:' ',rsquo:'’',lsquo:'‘',ndash:'–',mdash:'—',hellip:'…'};
-function plain(t='',limit=128){
- const clean=String(t).replace(/<[^>]+>/g,'').replace(/&(#x[\da-f]+|#\d+|\w+);/gi,(raw,key)=>{
+function plain(t='',limit=128,literal=false){
+ const clean=(literal?String(t):String(t).replace(/<[^>]+>/g,'')).replace(/&(#x[\da-f]+|#\d+|\w+);/gi,(raw,key)=>{
    if(!key.startsWith('#'))return Object.hasOwn(labels,key)?labels[key]:raw;
    let cp=key[1]==='x'?parseInt(key.slice(2),16):parseInt(key.slice(1),10);
    return cp>=32&&cp<=0x10ffff?String.fromCodePoint(cp):'';
@@ -74,7 +76,7 @@ const cardRoutes={
  portraits:/^\/philosophers\/[\w-]+\/en\/$/,history:/^\/record-of-changes\/[\w-]+\/en\/$/
 };
 const anchor=/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
-export function collect(id,html='',page=1){
+export function collect(id,html='',page=1,companion=''){
  if(!Object.hasOwn(racks,id)||!Number.isInteger(page)||page<1||page>999||page>1&&id!=='history')throw Error('Invalid shelf');
  let list=[],pages=1,total,title=racks[id][0],origin=racks[id][1];
  if(id==='history'&&page!==1)origin='/record-of-changes/all/'+page+'/en/';
@@ -84,7 +86,14 @@ export function collect(id,html='',page=1){
     list.push({name:plain(name),about:plain(blurb,325),url,...extras});
  };
  const main=html.split(/<main\b[^>]*>/i).at(-1).split(/<\/main>/i)[0];
- if(id==='main')for(const [name,path,desc,branch] of index)keep(path,name,desc,branch?{branch}:{});
+ if(id==='main'){
+    for(const [,path,part] of main.matchAll(anchor)){
+      if(!cardRoutes.essays.test(path)&&!/^\/quadrangle\/[\w-]+\/en\/$/.test(path))continue;
+      const name=first(part,/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/);
+      if(name)keep(path,name,first(part,/<p\b[^>]*>([\s\S]*?)<\/p>/));
+    }
+    for(const [name,path,desc,branch] of index)keep(path,name,desc,branch?{branch}:{});
+ }
  else if(id==='textbooks'){
     const books=JSON.parse(html);
     if(!Array.isArray(books))throw Error('No book catalogue');
@@ -106,9 +115,12 @@ export function collect(id,html='',page=1){
     }
     if(list.length!==+nums[2]-Number(nums[1])+1)throw Error('Incomplete history page');
  }else if(id==='notes'){
-   for(const m of main.matchAll(/<article>([\s\S]*?)<\/article>/gi)){
-     const path=first(m[1],/href="([^"]+)"/);
-     if(cardRoutes.notes.test(path))keep(path,first(m[1],/<h3>(.*?)<\/h3>/),first(m[1],/<p>(.*?)<\/p>/));
+   for(const m of main.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/gi)){
+     const links=Array.from(m[1].matchAll(anchor),a=>a[1]).filter(a=>cardRoutes.notes.test(a)&&publicLink(at(a)));
+     const path=links[0];
+     if(!path)continue;
+     const txt=links.find(p=>/\.html$/.test(path)&&p===path.slice(0,-5)+'.txt');
+     keep(path,first(m[1],/<h3\b[^>]*>([\s\S]*?)<\/h3>/i),first(m[1],/<p\b[^>]*>([\s\S]*?)<\/p>/i),txt?{plain:at(txt)}:{});
    }
  }else if(id==='archives'){
    keep('/text-archives/en/','Public reading editions','Read about the School’s downloadable editions in English, Literary Chinese and Egyptian.');
@@ -118,17 +130,22 @@ export function collect(id,html='',page=1){
      else keep(url,plain(decodeURIComponent(url.split('/').at(-1)).replace(/\.md$/i,'')),part);
    }
  }else{
-    for(const [,path,part] of main.matchAll(anchor)){
+    // The literary text index can have extra works, e.g. Ash-Watcher.
+    // Keep the illustrated catalogue first. Dedupe by the canonical public URL.
+    const extraText=id==='quad'?companion.split(/<main\b[^>]*>/i).at(-1).split(/<\/main>/i)[0]:'';
+    for(const [,path,part] of (main+'\n'+extraText).matchAll(anchor)){
       if(!cardRoutes[id].test(path))continue;
       const name=id==='portraits'?first(part,/<strong class="profile-name">([\s\S]*?)<\/strong>/,first(part,/<b>([^<]*)<\/b>/)).replace(/<span aria-hidden="true"[^>]*>.*?<\/span>/g,''):first(part,/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/);
-      if(!name)continue;
+      const slug=first(path,lang);
+      const nameForShelf=name||(slug&&(english[slug]||plain(part)));
+      if(!nameForShelf)continue;
       const desc=id==='portraits'?first(part,/<small class="stance">([\s\S]*?)<\/small>/,first(part,/<small class="being">([^<]*)<\/small>/)):first(part,/<p\b[^>]*>([\s\S]*?)<\/p>/);
-      const slug=first(path,lang),extra=topics[path]?{branch:topics[path]}:{};
+      const extra=topics[path]?{branch:topics[path]}:{};
       if(slug){
         extra.lang='lzh';
         if(Object.hasOwn(english,slug))extra.edition=repo+'blob/3768e10b67bc0b467aaf5aebea837fb9f37aacd5/text-archive/english/main-nav/quadrangle--'+slug+'.md';
       }
-      keep(path,name,desc,extra);
+      keep(path,nameForShelf,desc,extra);
     }
  }
  if(id!=='textbooks'&&!list.length)throw Error('No public entries');
@@ -154,12 +171,81 @@ async function loadPage(url,send){
    }
  }finally{clearTimeout(clock)}
 }
+async function indexAt(id,page,send){
+ const uri=id==='textbooks'?textbookFeed:at(page===1?racks[id][1]:'/record-of-changes/all/'+page+'/en/');
+ if(id==='quad'){
+    const [main,text]=await Promise.all([loadPage(uri,send),loadPage(at('/text/quadrangle/lzh/'),send).catch(()=>'')]);
+    return collect(id,main,1,text);
+ }
+ return collect(id,await loadPage(uri,send),page);
+}
+export function editionOf(url){
+ if(!publicLink(url))return null;
+ if(url.startsWith(house+'/')){
+   const path=url.slice(house.length);
+   if(/^\/(?:[a-z0-9_-]+\/){0,5}(?:en|lzh)\/$/i.test(path)||
+      /^\/notes\/(?:readers\/)?[\w.-]+\.(?:md|html|txt)$/.test(path)||
+      /^\/exchange\/[\w-]+\/$/.test(path))return url;
+ }
+ if(url.startsWith(repo+'blob/')){
+   const path=url.slice((repo+'blob/').length);
+   if(/^(?:main|[0-9a-f]{40})\/(?:text-archive|textbooks|courses)\/(?:[a-z0-9._/-]|%20)+\.(?:md|txt)$/i.test(path))
+      return 'https://raw.githubusercontent.com/liwinson/100schools/'+path;
+ }
+ return null;
+}
+// Text-only reading. Retain headings, paragraph boundaries and image
+// descriptions when supplied in public text. Never execute or return markup.
+export function paragraphs(source,url){
+ const md=/\.(md|txt)$/i.test(url);
+ let raw=source;
+ if(md){
+   if(/<!doctype html/i.test(raw.slice(0,200)))throw Error('Not a text edition');
+   raw=raw.replace(/<!--[\s\S]*?-->/g,'')
+      .replace(/^:{3,}[^\n]*$/gm,'')
+      .replace(/\[[^\]\n]{0,100}\]\{aria-hidden="true"\}/g,'')
+      .replace(/\{[.#][#.\w \-=":]*\}/g,'')
+      .replace(/\\([\[\]*_])/g,'$1')
+      .replace(/!\[([^\]]*)\]\([^)\n]*\)/g,'[$1]').replace(/\[([^\]]+)\]\([^)\n]*\)/g,'$1').replace(/^#{1,6}\s+/gm,'');
+ }else{
+   const m=/<main\b[^>]*>([\s\S]+?)<\/main>/i.exec(raw);
+   if(!m)throw Error('No main article');
+   raw=m[1];
+   if(/<(?:article)\b/i.test(raw))raw=raw.slice(raw.search(/<article\b/i));
+   raw=raw.replace(/<!--[\s\S]*?-->/g,'').replace(/<(script|style|template|button|noscript|nav|svg|canvas|iframe|audio|video|select|form|dialog)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
+          .replace(/<(span|p|div|label)\b[^>]*\baria-hidden="true"[^>]*>[\s\S]*?<\/\1>/gi,'')
+          .replace(/<\/(?:span|small|sup|sub|label)>[ \t]*(?=[A-Za-z0-9]|<)/gi,' ')
+          .replace(/<(?:h[1-6]|p|section|article|li)\b[^>]*>/ig,'\n')
+          .replace(/<(?:br|hr)\b[^>]*>|<\/(?:p|li|dt|dd|h[1-6]|div|section|article|tr|blockquote|pre|caption|figcaption|details|summary)>/ig,'\n')
+          .replace(/<\/(?:b|strong|small|header|q|td|th|time|summary|legend|aside|option|figure|picture)>/ig,' ').replace(/<[^>]*>/g,'');
+ }
+ const out=raw.split(/\r?\n+/).map(t=>plain(t,65536,true)).filter(Boolean);
+ if(out.length===0||out.length>12000||out.join('').length>680000)throw Error('Use the original edition');
+ return out;
+}
+async function read(request,send,m){
+ const [,id,pageText,which,kind]=m,page=Number(pageText);
+ if(!Object.hasOwn(racks,id)||page!==1&&id!=='history'||Number(which)>299)return json({error:'Unknown shelf.'},404);
+ const rack=await indexAt(id,page,send),item=rack.list[Number(which)];
+ const url=kind==='english'?item?.edition:item?.plain||item?.url;
+ const origin=editionOf(url);
+ if(!origin)return json({error:'Open the original edition.'},404);
+ const lines=paragraphs(await loadPage(origin,send),url);
+ return json({url,lines});
+}
 export async function catalogue(request,send=fetch){
  const u=new URL(request.url);
+ if(request.method!=='GET'||request.headers.has('Authorization')||u.search)return json({error:'Unknown shelf.'},404);
  const m=/^\/library-api\/([a-z]{1,16})(?:\/([1-9][0-9]{0,2}))?$/.exec(u.pathname);
- if(request.method!=='GET'||request.headers.has('Authorization')||u.search||!m||!Object.hasOwn(racks,m[1])||m[2]&&m[1]!=='history')return json({error:'Unknown shelf.'},404);
- const id=m[1],page=Number(m[2]||1);
- const uri=id==='textbooks'?textbookFeed:at(page===1?racks[id][1]:'/record-of-changes/all/'+page+'/en/');
- try{return json(collect(id,id==='main'?'':await loadPage(uri,send),page))}
- catch{return json({error:'Open the published index or use the saved shelf.'},503)}
+ const r=/^\/library-api\/read\/([a-z]{1,16})\/([1-9][0-9]{0,2})\/(0|[1-9][0-9]{0,2})\/(original|english)$/.exec(u.pathname);
+ try{
+  if(r)return await read(request,send,r);
+  const item=/^\/library-api\/leaf\/([a-z0-9]{1,24})$/.exec(u.pathname)?.[1];
+  if(item&&Object.hasOwn(readings,item)){
+     const url=leaf(item).link,origin=editionOf(url);
+     if(origin)return json({url,lines:paragraphs(await loadPage(origin,send),url)});
+  }
+  if(!m||!Object.hasOwn(racks,m[1])||m[2]&&m[1]!=='history')return json({error:'Unknown shelf.'},404);
+  return json(await indexAt(m[1],Number(m[2]||1),send));
+ }catch{return json({error:'Open the published index or use the saved shelf.'},503)}
 }
