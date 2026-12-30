@@ -16,11 +16,11 @@ def kettle_head(k,paint=RICE,tip=RICE,attitude=0,iris=0xab6b2f,cap=None):
     def pigment(u,v,p):
         x,y,z=p
         return paint(u,v,p) if callable(paint) else mix(paint,tip,min(1.,max(0.,.26-1.67*y+.6*z)))
-    k.oval((0,.021,-.054),(.261,.242,.252),pigment,SATIN,n=32,rows=22,
+    k.oval((0,.021,-.054),(.261,.242,.252),pigment,12 if attitude==2 else SATIN,n=32,rows=22,
            carve=lambda x,y,z,u,v:(x*(1.-.17*y),y,z),tag='brow and temples')
     k.oval((0,-.081,.112),(.235,.114,.199),ramp(stain(tip,.69),tip,tip),SATIN,n=26,rows=15,
            carve=lambda x,y,z,u,v:(x*(1-.21*z),y+.247*x*x,z),tag='tapered lower face')
-    k.oval((0,-.009,.114),(.218,.122,.207),pigment,SATIN,n=35,rows=17,
+    k.oval((0,-.009,.114),(.218,.122,.207),pigment,12 if attitude==2 else SATIN,n=35,rows=17,
            carve=lambda x,y,z,u,v:(x*(1-.203*z),y+.165*x*x-.22*z,z),tag='eyebridge')
     if attitude==0:
         k.oval((0,-.105,.31),(.054,.042,.011),0x52222a,INK,(.197,0,0),n=14,
@@ -104,18 +104,12 @@ def one_one(k):
     roll(k,(-.205,.636,.313),.91,(0,.257,.28),cord=RUSSET)
 
 def single_vote(k):
-    def sides(u,v,pos):
-        x,y,z=pos
-        shade=0xce3524 if x<0 else 0x201923
-        tri=sin(41*y-13*abs(x)+6*z+.55*sin(22*z)+.39*sin(21*abs(x)))
-        ed=S(38*(abs(x)-.005+.004*sin(24*y-5*z)))
-        return mix(0xffe4c1,shade,smooth((tri+.51)*3)*ed)
     robe(k,0x29212b,0xf5d9b6,trim=0x9b7144,build=.999,style=1,top=.983,skin=RICE,prop='ballot')
     k.profile([(.834,0,0),(.979,.151,.141), (1.223,.134,.119,-.027),(1.316,.186,.146,.023),
-               (1.45,.197,.17,.023),(1.46,0,0)],sides,SATIN,n=32,sub=7)
+               (1.45,.197,.17,.023),(1.46,0,0)],RICE,12,n=32,sub=6)
     k.bone('head',(0,1.211,.032),'hips')
     with k.frame((0,1.414,.04),1.289,(.032,-.04,.01)):
-        kettle_head(k,sides,RICE,2,iris=0x9b4319)
+        kettle_head(k,RICE,RICE,2,iris=0x9b4319)
         for s in [-1,1]:
             x=s*.103
             k.tuft([(x*.597,.17,.038,0),(x,.224,.048,.061,.054),(x*1.32,.238,.013,.04,.034),
@@ -140,12 +134,11 @@ def single_vote(k):
 def error_gardener(k):
     deep=0x291737; violet=0x9554b0;lilac=0xd596e6;lime=0xe5fa42
     k.bone('hips',(0,.274,.016))
-    def feathers(u,v,p):return mix(violet,deep,smooth(1.94*(sin(v*tau*6+cos(u*tau)*3)+.3)))
     # A feather-maned sceptic. One eye open, the other squeezed shut under the failed forecast.
     k.path([(-.673,.271,-.469,0),(-.497,.146,-.23,.128),(-.263,.157,.273,.122),
         (.213,.152,.274,.141),(.389,.202,-.031,.132),(.076,.288,-.214,.146),
         (-.188,.473,-.078,.171),(-.043,.696,.018,.139),(.149,.908,.023,.136),
-        (.184,1.112,-.018,.144),(.067,1.327,.037,.117),(.109,1.457,.022,0)],feathers,FUR,n=25,sub=8)
+        (.184,1.112,-.018,.144),(.067,1.327,.037,.117),(.109,1.457,.022,0)],0xffecd1,14,n=25,sub=5)
     for i in range(14 if k.fine else 9):
         t=i/(13 if k.fine else 8)
         y=.351+.923*t;x=-.154*cos(t*pi*1.24)
@@ -195,9 +188,6 @@ def error_gardener(k):
 
 def descendants(k):
     green=0x427356; rush=0xb94c28; straw=0xffe7be;dawn=0xe8b47e
-    def jade_silk(u,v,p):
-        a=.481*sin(v*tau*8+cos(tau*u)*5)+.211*cos(v*tau*2)
-        return mix(straw,rush if sin(v*tau*4.01)<-.248 else green,smooth((a+.13)*4.6))
     def crest(s,x,y,z,scale,color,orang):
         for j in range(5 if k.fine else 3):
             a=j/5+.03
@@ -208,7 +198,7 @@ def descendants(k):
     k.path([(-.718,.296,.024,0),(-.506,.142,.191,.11),(-.016,.167,.288,.15),(.396,.177,.089,.171),
             (.334,.203,-.224,.161),(-.141,.301,-.388,.201),(-.371,.479,-.28,.163),(-.194,.646,-.334,.186),
             (.282,.855,-.321,.172),(.393,1.179,-.247,.161),(.334,1.523,-.163,.142),(.068,1.638,-.126,.161),
-            (-.187,1.589,-.036,.158),(-.237,1.518,.058,0)],jade_silk,FUR,19,7,tag='outer coil')
+            (-.187,1.589,-.036,.158),(-.237,1.518,.058,0)],straw,13,19,7,tag='outer coil')
     for j in range(8):
         a=j/7
         plume(k,(.276+.111*sin(a*pi),.81+.807*a,-.261),
@@ -226,7 +216,7 @@ def descendants(k):
     k.pick('hips')
     k.path([(.344,.307,.155,0),(.042,.321,-.113,.119),(-.217,.283,.011,.126),(-.431,.436,.177,.141),
             (-.291,.649,.313,.153),(-.318,.889,.152,.131),(-.186,1.015,.098,.12),(-.094,1.071,.122,0)],
-           jade_silk,FUR,n=18,sub=6,tag='mother coil')
+           straw,13,n=18,sub=6,tag='mother coil')
     k.bone('head',(-.213,.961,.091),'hips')
     with k.frame((-.139,1.071,.151),.944,(-.049,.355,.055)):
         kettle_head(k,straw,RICE,3,iris=0x427253)
@@ -235,7 +225,7 @@ def descendants(k):
         sprig(k,(.056,.248,.114),1.068,-.464,0x73b135)
     k.pick('hips')
     k.path([(-.101,.377,.184,0),(.156,.384,.331,.123),(.365,.506,.211,.112),(.288,.667,.158,.114),
-            (.108,.655,.192,.091),(.098,.687,.267,0)],jade_silk,FUR,n=18,sub=6,tag='youngest coil')
+            (.108,.655,.192,.091),(.098,.687,.267,0)],straw,13,n=18,sub=6,tag='youngest coil')
     k.bone('headYoung',(.206,.59,.166),'hips')
     with k.frame((.097,.694,.262),.711,(.083,-.41,.167)):
         kettle_head(k,straw,RICE,-3)

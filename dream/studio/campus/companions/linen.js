@@ -54,6 +54,28 @@ export const surface=`vec3 paintSurface(vec3 base,vec3 normal,vec3 viewer,vec3 l
     float cloth=dot(smoothstep(vec2(-.095),vec2(.095),grid),vec2(.5));
     col=mix(base,mix(base,vec3(1.,.98,.79),cloth),1.-smoothstep(.007,.03,dx));
     polish=.009;
+  }else if(m>13.5){
+    float a=sin(v*37.699112+3.*circle.y);
+    float blur=clamp(fwidth(a)*.8,.035,.59);
+    vec3 ink=mix(vec3(.188,.087,.258),vec3(.585,.329,.69),smoothstep(.28-blur,.28+blur,a));
+    col=ink*min(1.,base.r*1.09);
+    broad=.027;polish=.006;
+  }else if(m>12.5){
+    float q=.481*sin(v*50.2655+circle.y*5.)+.211*cos(v*12.5664);
+    float blur=clamp(fwidth(q)*.8,.036,.21);
+    vec3 brush=mix(vec3(.725,.298,.158),vec3(.258,.451,.337),smoothstep(-.35,-.17,sin(v*25.195)));
+    col=mix(base,brush*min(1.,base.r*1.05),smoothstep(-.044-blur,-.044+blur,q));
+    col*=1.+.02*grain*(1.-smoothstep(.01,.067,length(fwidth(uvw.xz))));
+    broad=.027;polish=.017;
+  }else if(m>11.5){
+    vec3 p=f-vec3(0.,1.371,.046);
+    float x=abs(p.x);
+    float stripe=sin(34.*p.y-12.*x+5.*p.z+.62*sin(p.z*23.)+.41*sin(x*27.));
+    float blur=clamp(fwidth(stripe)*.78,.033,.375);
+    vec3 ink=mix(vec3(.722,.175,.107),vec3(.122,.086,.119),smoothstep(-.002,.002,p.x));
+    float gap=smoothstep(.006,.022,x+.004*sin(17.*p.y-4.*p.z));
+    col=mix(base,ink*min(1.,base.r*1.04),gap*smoothstep(-.227-blur,-.227+blur,stripe));
+    broad=.023;polish=.031;
   }else if(m>10.5){
     float a=fract(v*12.6+.032*sin(ribbon*2.)+.008*cos(ribbon*6.+v*51.));
     float blur=clamp(length(fwidth(v))*11.,.005,.10);
