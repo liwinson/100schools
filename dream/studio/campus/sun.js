@@ -1,3 +1,4 @@
+import {facadeShader} from './facade-finishes.js';
 import {groundGrid} from './ground-grid.js';
 import {asset} from '../academy/files.js';
 import {height} from './topography.js';
@@ -41,14 +42,16 @@ function limestoneField(T){
  t.needsUpdate=true;
  return t;
 }
-function architecture(T,t){
+function architecture(T,t,facade){
  const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
  const karst=limestoneField(T);
  mat.onBeforeCompile=s=>{
-   s.uniforms.matter={value:t};s.uniforms.karst={value:karst};
+   s.uniforms.matter={value:t};s.uniforms.karst={value:karst};s.uniforms.facadeMatter={value:facade};
    s.vertexShader='attribute vec3 timber;varying vec3 lineU;varying vec3 hillPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlineU=timber;hillPoint=position;');
-   s.fragmentShader='uniform sampler2D karst;varying vec3 lineU;varying vec3 hillPoint;\n'+sample+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-     if(lineU.z>3.5){
+   s.fragmentShader='uniform sampler2D karst;varying vec3 lineU;varying vec3 hillPoint;\n'+sample+facadeShader+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+     if(lineU.z>4.5){
+       diffuseColor.rgb*=4.*craftFinish(lineU.xy,lineU.z,hillPoint);
+     }else if(lineU.z>3.5){
        // Two oblique projections in world metres keep the bedding continuous
        // over crests, across facets and through the smaller broken stones.
        vec3 p=hillPoint;
@@ -80,7 +83,7 @@ function architecture(T,t){
      }
    `);
  };
- mat.customProgramCacheKey=()=>'valley-karst';
+ mat.customProgramCacheKey=()=>'valley-crafted-surfaces';
  return mat;
 }
 function ground(T,tex,mask,atlas,light){
@@ -139,8 +142,8 @@ async function shadowMap(n){
  if(a.length!==n*2)throw Error('Exterior light map mismatch');
  return a;
 }
-export async function finishChunks(T,add,chunks,grain,opts,lights){
- const material=architecture(T,grain);
+export async function finishChunks(T,add,chunks,grain,opts,lights,facade){
+ const material=architecture(T,grain,facade);
  let vertices=0;
  for(const c of chunks.values())vertices+=c.length;
  const source=opts.bake?{instances:new Float32Array(vertices*6),lights:new Float32Array(lights)}:null;
@@ -150,7 +153,7 @@ export async function finishChunks(T,add,chunks,grain,opts,lights){
    const sizes=c.offsets(),starts=Uint32Array.from([0,...sizes]);
    const g=new T.BufferGeometry(),xyz=new Float32Array(c.length*3),pat=new Float32Array(xyz.length),rgb=new Uint16Array(xyz.length);
    let todo=c.length;
-   for(const {data:block,levels,natural} of c.pages){
+   for(const {data:block,levels,finish} of c.pages){
     const count=Math.min(todo,block.length/9);todo-=count;
     for(let p=0;p<count;p++,u++){
      const i=3*starts[levels[Math.floor(p/3)]]++,a=9*p;
@@ -166,11 +169,11 @@ export async function finishChunks(T,add,chunks,grain,opts,lights){
      const timber=r>v*1.38&&r>b*1.96&&!warm;
      const slate=b>=r&&b>=v*.95&&v<.25&&ny>.29;
      const rock=!plant&&!warm&&!timber&&!slate&&v<.591&&Math.min(r,v,b)>.09;
-     const naturalFace=natural[Math.floor(p/3)];
-     const tier=naturalFace?4:timber?1:slate?2:rock?3:0;
+     const material=finish[Math.floor(p/3)],naturalFace=material===4;
+     const tier=material|| (timber?1:slate?2:rock?3:0);
      const X=Math.abs(nx),Y=Math.abs(ny),Z=Math.abs(nz),flat=Y>Math.max(X,Z);
      const horiz=X>Z?z:x;
-     const f=timber?.664:slate?.493:1/3;
+     const f=material>=5?1:timber?.664:slate?.493:1/3;
      pat[i]=naturalFace?ny:(flat?(slate?horiz:x):horiz)*f;
      pat[i+1]=(flat?(slate?(X>Z?x:z):z):y)*f;
      pat[i+2]=tier;

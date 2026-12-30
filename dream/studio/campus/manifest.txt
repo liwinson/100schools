@@ -5,6 +5,7 @@ campus-map-e48e7349-a.bin
 campus-map-e48e7349-b.bin
 campus.wasm
 dream-ink.woff2
+facade-matter.webp
 garden-ear.js
 garden-study.webp
 ginkgo-inlay.webp

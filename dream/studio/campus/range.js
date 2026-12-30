@@ -4,12 +4,12 @@
 const PAGE=3*768;
 export class Corners{
   pages=[];length=0;counts=new Uint32Array(6);
-  put(p,n,c,rank,naturalRock=false){
+  put(p,n,c,rank,finish=0){
     const i=this.length%PAGE;
-    if(i===0)this.pages.push({data:new Float32Array(PAGE*9),levels:new Uint8Array(PAGE/3),natural:new Uint8Array(PAGE/3)});
-    const {data:a,levels,natural}=this.pages[this.pages.length-1];
+    if(i===0)this.pages.push({data:new Float32Array(PAGE*9),levels:new Uint8Array(PAGE/3),finish:new Uint8Array(PAGE/3)});
+    const {data:a,levels,finish:materials}=this.pages[this.pages.length-1];
     // Keep every vertex of a weathered face on the same shader branch.
-    if(i%3===0){levels[i/3]=rank;natural[i/3]=naturalRock?1:0}
+    if(i%3===0){levels[i/3]=rank;materials[i/3]=finish}
     let j=9*i;
     a[j++]=p.x;a[j++]=p.y;a[j++]=p.z;
     a[j++]=n.x;a[j++]=n.y;a[j++]=n.z;

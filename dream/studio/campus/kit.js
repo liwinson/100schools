@@ -1,3 +1,4 @@
+import {exteriorFinish} from './facade-finishes.js';
 import {asset} from '../academy/files.js';
 // Static geometry batched into visibility cells. Rigid groups sit on the
 // same land as the walking controller. Sunlight is solved once at build time.
@@ -11,6 +12,7 @@ import {finishTerrain,finishChunks} from './sun.js';
 export function courtyardKit(T,scene,grain,leaves) {
   const chunks=new Map(), shapes=new Map(), shadows=[],signs=[],boughs=[],lights=[],faces=[];
   const cultivars=new T.TextureLoader().loadAsync(asset('herbarium.webp'));
+  const finishes=new T.TextureLoader().loadAsync(asset('facade-matter.webp'));
   let altitude=null;
   const at=(x,z)=>altitude??height(x,z);
   function pad(x,z,fn){
@@ -31,6 +33,7 @@ export function courtyardKit(T,scene,grain,leaves) {
     m.compose(pos.set(x,y,z),quat.setFromEuler(euler.set(0,yaw,tilt,'YXZ')),scale.set(w,h,d));
     n.getNormalMatrix(m);
     let group;const rank=level(g,w,h,d);
+    const finish=g.userData.naturalRock?4:exteriorFinish(c,w,h,d);
     for(let i=0;i<(k?k.count:a.count);i++){
       const j=k?k.getX(i):i;
       pt.fromBufferAttribute(a,j).applyMatrix4(m);
@@ -41,7 +44,7 @@ export function courtyardKit(T,scene,grain,leaves) {
         if(!chunks.has(id))chunks.set(id,new Corners());group=chunks.get(id);
       }
       if(b)norm.fromBufferAttribute(b,j).applyNormalMatrix(n);else norm.set(0,1,0);
-      group.put(pt,norm,tone,rank,g.userData.naturalRock);
+      group.put(pt,norm,tone,rank,finish);
     }
   }
   function box(x,y,z,w,h,d,c,yaw=0,tilt=0){batch(cube,c,x,y,z,w,h,d,yaw,tilt);}
@@ -59,12 +62,14 @@ export function courtyardKit(T,scene,grain,leaves) {
   }
   function add(o){scene.add(o);return o;}
   async function finish(opts){
-    const screens=paperScreens(T,add,faces);
+    const facade=await finishes;
+    facade.flipY=false;facade.colorSpace=T.NoColorSpace;facade.anisotropy=4;facade.needsUpdate=true;
+    const screens=paperScreens(T,add,faces,facade);
     const herbarium=await cultivars;herbarium.flipY=false;herbarium.anisotropy=2;herbarium.colorSpace=T.SRGBColorSpace;herbarium.needsUpdate=true;
     const {field:land,pavingMask}=earth(),ctx=land.getContext('2d');
     const batches=chunks.size;
     grain.flipY=false;grain.anisotropy=2;grain.needsUpdate=true;
-    const {triangles,source}=await finishChunks(T,add,chunks,grain,opts,lights);
+    const {triangles,source}=await finishChunks(T,add,chunks,grain,opts,lights,facade);
     for(const [x,z,u,v,a] of shadows){
       ctx.save();ctx.translate((x+64)*16,(z+74)*16);ctx.scale(u*16,v*16);
       const gr=ctx.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,'#221616');gr.addColorStop(1,'rgba(37,31,21,0)');
