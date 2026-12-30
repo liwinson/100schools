@@ -1,0 +1,66 @@
+name: Red Chamber webpage
+on:
+  push:
+    branches: [dream/red-chamber-page]
+    paths: [dream/studio/campus/page-request.json]
+permissions:
+  contents: write
+jobs:
+  page:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: dream/studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the public webpage on the current live campus
+        run: bash campus/build.sh
+      - name: Test the branded layout and keyboard fullscreen in Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/red-page"
+          source "$RUNNER_TEMP/red-page/bin/activate"
+          pip -q install playwright pillow
+          python -m playwright install --with-deps chromium
+          python -u tests/red-chamber-page.py
+      - name: Verify that only the three public webpage files changed
+        run: |
+          python - <<'PY'
+          import gzip, hashlib, json, os
+          from pathlib import Path
+          base=json.loads(Path('campus/proof/release.json').read_text())
+          files=base['files']
+          expected={'/app.js','/room.css','/index.html'}
+          assert len(files)==91
+          changed=set()
+          Path('build/transport').mkdir(parents=True,exist_ok=True)
+          for path, old in files.items():
+              data=(Path('site')/path[1:]).read_bytes()
+              sha=hashlib.sha256(data).hexdigest()
+              if sha==old['sha']:
+                  continue
+              assert path in expected, (path, old['sha'],sha)
+              changed.add(path)
+              compressed=gzip.compress(data,compresslevel=8,mtime=0)
+              files[path]={**old, 'hash':sha[:32], 'sha':sha, 'size':len(data), 'gzLength':len(compressed)}
+              (Path('build/transport')/(sha[:32]+'.gz')).write_bytes(compressed)
+          assert changed==expected,changed
+          pin=os.environ['GITHUB_SHA']
+          qa={'source':pin, 'method':'Chromium desktop and mobile Red Chamber page on the prior deployed campus',
+              'sha256':{path[1:]:row['sha'] for path,row in files.items()}}
+          Path('build/proof.json').write_text(json.dumps({'commit':pin,'chromium':qa,'deviceMeasurement':None,'files':files}, indent=2)+'\n')
+          print('Verified changed public files',sorted(changed))
+          PY
+      - name: Pin the verified page and evidence
+        run: |
+          git config user.name 'Dream campus previews'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          ref="dream/page-${GITHUB_SHA:0:12}"
+          git switch -c "$ref"
+          while IFS= read -r name; do git add -f -- "site/$name"; done < campus/manifest.txt
+          git add -f build/proof.json build/transport build/climb-review
+          git commit -m "Pin checked Red Chamber page and screenshots for $GITHUB_SHA"
+          git push origin "HEAD:refs/heads/$ref"
