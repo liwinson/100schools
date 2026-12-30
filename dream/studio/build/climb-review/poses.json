@@ -1,0 +1,227 @@
+{
+  "browser": "161.0.8219.4",
+  "walking_quality": "Light",
+  "photograph_quality": "Fine",
+  "trail_m": 72.84,
+  "walked_m": 72.82,
+  "outside_before_entry": {
+    "x": 19.04,
+    "z": -58.51,
+    "turn": 0,
+    "seat": 0,
+    "low": false,
+    "eye": 6.058167415354919,
+    "elevation": 4.478167415354919,
+    "campus": true
+  },
+  "page_errors": [],
+  "views": [
+    {
+      "file": "00-moon-gate.jpg",
+      "label": "Moon Gate",
+      "route_m": 0.0,
+      "walked_m": 0.0,
+      "pose": {
+        "x": 19,
+        "z": -51.2,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 2.08046,
+        "elevation": 0.50046,
+        "campus": true
+      },
+      "yaw_radians": 0.0,
+      "pitch_adjustment": 0.0,
+      "quality": "2"
+    },
+    {
+      "file": "01-first-turn.jpg",
+      "label": "First turn",
+      "route_m": 8.09,
+      "walked_m": 7.49,
+      "pose": {
+        "x": 21.91,
+        "z": -56.48,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 2.5176477750361372,
+        "elevation": 0.9376477750361372,
+        "campus": true
+      },
+      "yaw_radians": -1.505,
+      "pitch_adjustment": 0.0,
+      "quality": "2"
+    },
+    {
+      "file": "02-lower-traverse.jpg",
+      "label": "Lower traverse",
+      "route_m": 24.77,
+      "walked_m": 24.08,
+      "pose": {
+        "x": 38.41,
+        "z": -55.4,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 3.424391130916012,
+        "elevation": 1.8443911309160121,
+        "campus": true
+      },
+      "yaw_radians": -1.85,
+      "pitch_adjustment": 0.0,
+      "quality": "2"
+    },
+    {
+      "file": "03-outer-bend.jpg",
+      "label": "Outer bend",
+      "route_m": 38.89,
+      "walked_m": 38.13,
+      "pose": {
+        "x": 50.24,
+        "z": -57,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 4.197657298116525,
+        "elevation": 2.6176572981165247,
+        "campus": true
+      },
+      "yaw_radians": 0.22,
+      "pitch_adjustment": 0.0,
+      "quality": "2"
+    },
+    {
+      "file": "04-outer-bend-uphill-glance.jpg",
+      "label": "Outer bend uphill glance",
+      "route_m": 38.89,
+      "walked_m": 38.13,
+      "pose": {
+        "x": 50.24,
+        "z": -57,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 4.197657298116525,
+        "elevation": 2.6176572981165247,
+        "campus": true
+      },
+      "yaw_radians": 1.38,
+      "pitch_adjustment": 0.465,
+      "quality": "2"
+    },
+    {
+      "file": "05-upper-traverse.jpg",
+      "label": "Upper traverse",
+      "route_m": 58.64,
+      "walked_m": 57.87,
+      "pose": {
+        "x": 33.06,
+        "z": -60.43,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 5.281203180844143,
+        "elevation": 3.701203180844143,
+        "campus": true
+      },
+      "yaw_radians": 1.795,
+      "pitch_adjustment": 0.0,
+      "quality": "2"
+    },
+    {
+      "file": "06-upper-traverse-uphill-glance.jpg",
+      "label": "Upper traverse uphill glance",
+      "route_m": 58.64,
+      "walked_m": 57.87,
+      "pose": {
+        "x": 33.06,
+        "z": -60.43,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 5.281203180844143,
+        "elevation": 3.701203180844143,
+        "campus": true
+      },
+      "yaw_radians": 1.39,
+      "pitch_adjustment": 0.49,
+      "quality": "2"
+    },
+    {
+      "file": "07-upper-traverse-bronze-instrument.jpg",
+      "label": "Upper traverse bronze instrument",
+      "route_m": 58.64,
+      "walked_m": 57.87,
+      "pose": {
+        "x": 33.06,
+        "z": -60.43,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 5.281203180844143,
+        "elevation": 3.701203180844143,
+        "campus": true
+      },
+      "yaw_radians": 1.39,
+      "pitch_adjustment": 0.785,
+      "quality": "2"
+    },
+    {
+      "file": "08-observatory-steps.jpg",
+      "label": "Observatory steps",
+      "route_m": 72.84,
+      "walked_m": 72.08,
+      "pose": {
+        "x": 19.04,
+        "z": -58.51,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 6.058167415354919,
+        "elevation": 4.478167415354919,
+        "campus": true
+      },
+      "yaw_radians": 0.03,
+      "pitch_adjustment": -0.0,
+      "quality": "2"
+    },
+    {
+      "file": "09-observatory-entrance.jpg",
+      "label": "Observatory entrance",
+      "route_m": 72.84,
+      "walked_m": 72.82,
+      "pose": {
+        "x": 0,
+        "z": 6.12,
+        "seat": 0,
+        "turn": 0,
+        "low": false,
+        "eye": 1.58,
+        "room": "stars"
+      },
+      "yaw_radians": 0.0,
+      "pitch_adjustment": 0,
+      "quality": "2"
+    },
+    {
+      "file": "10-observatory-seat.jpg",
+      "label": "Observatory seat",
+      "route_m": 72.84,
+      "walked_m": 72.82,
+      "pose": {
+        "x": -3.76,
+        "z": 2.99,
+        "seat": 1,
+        "turn": 0,
+        "low": false,
+        "eye": 1.19,
+        "room": "stars"
+      },
+      "yaw_radians": 0.0,
+      "pitch_adjustment": 0,
+      "quality": "2"
+    }
+  ]
+}
