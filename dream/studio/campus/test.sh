@@ -11,8 +11,8 @@ node tests/pour.mjs
 node tests/academy-paths.mjs
 node tests/racks.mjs
 node tests/wisp-state.mjs
-node tests/garden-voice.mjs
 npm install --prefix qa/emulator --no-audit --no-fund --no-save miniflare@4.20260730.0 ws@8.18.3
+node tests/garden-voice.mjs
 node tests/wisp-runtime.mjs
 node tests/library-runtime.mjs
 python3 -m venv "$RUNNER_TEMP/walk"
