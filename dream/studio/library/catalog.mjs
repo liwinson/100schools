@@ -156,10 +156,11 @@ const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':stat
 async function loadPage(url,send){
  const c=new AbortController(),clock=setTimeout(()=>c.abort(),6500);
  try{
-   const r=await send(url,{method:'GET',redirect:'error',signal:c.signal,credentials:'omit',
+   // workerd implements manual and follow. Reject every 3xx without following it.
+   const r=await send(url,{method:'GET',redirect:'manual',signal:c.signal,credentials:'omit',
       headers:{Accept:'text/html, application/json, text/plain','User-Agent':'HundredSchools-Dream/1.0 (+https://dream.hundredschools.org/)'},
       cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':300,'400-599':0}}});
-   if(!r.ok||!r.body)throw Error('Offline');
+   if(r.status!==200||r.redirected||!r.body){await r.body?.cancel();throw Error('Offline')}
    const reader=r.body.getReader(),decoder=new TextDecoder();
    let bytes=0,raw='';
    for(;;){

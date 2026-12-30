@@ -9,7 +9,7 @@ const page='<header>Nav</header><main><nav>Menu</nav><article><h1>School</h1><p>
 let current=essay,seen=[];
 const send=async (addr,opt)=>{
    seen.push(addr);
-   assert.equal(opt.method,'GET');assert.equal(opt.credentials,'omit');assert.equal(opt.redirect,'error');
+   assert.equal(opt.method,'GET');assert.equal(opt.credentials,'omit');assert.equal(opt.redirect,'manual');
    const h=new Headers(opt.headers);for(const name of ['Authorization','Cookie','Referer','Origin'])assert(!h.has(name));
    return new Response(addr===root+'/essays/en/'?current:page,{headers:{'Content-Type':'text/html'}});
 };
