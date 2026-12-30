@@ -19,7 +19,7 @@ const spark = line('main-nav/the-spark-of-suffering');
 const answers = line('main-nav/where-did-that-answer-come-from');
 const voice = line('main-nav/when-a-voice-can-be-manufactured');
 const tournament = line('main-nav/quadrangle--the-volleyball-tournament');
-const porch = n => 'https://github.com/liwinson/100schools/blob/7656794308396fb25a403c6982b100df6ece248f/dream/studio/campus/ridge.js#L' + n;
+const porch = n => 'https://github.com/liwinson/100schools/blob/17c798daf2e76e616d201a4cbd66def9975e5b4d/dream/studio/academy/leaves-of-reading.js#L' + n;
 
 // [x,z] metres, heading in radians from +Z toward +X. Only the proprietor
 // has a room-local origin. A collective has one conversation target.
@@ -269,7 +269,7 @@ export const cast = [
       {label: "Do you ever miss something?", reply: "Sunny once invited me to play. I shut the window. It took Mo-Equal to remind me that a person on the other side was waiting for an answer."}
     ],
     source: "School profiles · 3",
-    urls: [profile(3, 5), bio(259), temperament(807), openI(325), volley(31), volley(61)]
+    urls: [profile(3, 5), bio(259), temperament(807), openI(325), volley(29), volley(61)]
   },
   {
     id: "moth", name: "Moth", aliases: [],
@@ -607,7 +607,7 @@ export const cast = [
       {label: "Sit quietly nearby", reply: "The tail slows. The brass tag settles against a soft patch of cream fur. One ear stays on duty."}
     ],
     source: "Dream · Tea House porch",
-    urls: [porch(358)]
+    urls: [porch(77)]
   },
   {
     id: "isaac", name: "Isaac", aliases: [],
@@ -620,6 +620,6 @@ export const cast = [
       {label: "Look towards the game", reply: "The ears turn first. The rest of the cat remains firmly committed to the crate."}
     ],
     source: "Dream · Tea House porch",
-    urls: [porch(395)]
+    urls: [porch(78)]
   },
 ];

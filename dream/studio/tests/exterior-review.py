@@ -181,7 +181,16 @@ def frame(page, visitor, view, out):
         actual_walk(visitor,waypoint)
     visitor.face([tx,tz])
     base_pitch = {15:0,6:.161,2:.157,0:.054,1:.054,3:.131,4:.282,5:.282,14:.054}.get(stop,-.055)
-    visitor.pitch_by(round((pitch-base_pitch)/.005))
+    # Pointer motion of five CSS pixels or less is a tap. A tiny drag
+    # centred on a latch can open a room. Aim through two genuine drags
+    # when needed, keeping the exact requested angle and the same picker.
+    pixels = round((pitch-base_pitch)/.005)
+    if pixels and abs(pixels) <= 6:
+        travel = 14 if pixels > 0 else -14
+        visitor.pitch_by(travel)
+        visitor.pitch_by(pixels-travel)
+    elif pixels:
+        visitor.pitch_by(pixels)
     page.locator("#quality").evaluate("(s)=>{s.value='2';s.dispatchEvent(new Event('change',{bubbles:true}))}")
     page.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
     pose = state(page)
