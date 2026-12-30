@@ -12,6 +12,7 @@ export function leaf(c,node,root,tip,width,color,bend=.04) {
 export function eyes(c,head,x,y,z,r,iris,opts={}) {
   const {egg,sweep}=c;
   for(const sign of [-1,1]) {
+    if(opts.onlySide&&opts.onlySide!==sign)continue;
     const dx=sign*x,rot=[0,sign*.30,-sign*.10];
     egg(head,[dx,y,z],[r*1.18,r*.9,r*.62],opts.rim??0x49333a,rot,18);
     egg(head,[dx,y+.004,z+r*.24],[r*.94,r*.72,r*.54],opts.white??0xf9e5c2,rot,18);

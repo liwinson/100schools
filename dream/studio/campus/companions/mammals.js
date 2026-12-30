@@ -1,3 +1,4 @@
+import {dress} from './regalia.js';
 import {eyes,whiskers,leaf,binding,painted,disc,midnight,ivory,brass} from './details.js';
 import {pigment} from './sculpt.js';
 function horn(c,node,sign,x,y,z,height,paint,antler=false){
@@ -101,5 +102,6 @@ export function mammal(c,p){
      i%2?0xef9bb1:0xd77198,[0,.2,.43-i*.91],14);
    if(i===0)disc(c,h,.22,.129,.026,.016,.016,0xeeb369);
  }
+ dress(c,p,body,h);
  return c.finish();
 }

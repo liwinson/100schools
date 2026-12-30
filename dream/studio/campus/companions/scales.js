@@ -1,15 +1,16 @@
+import {dress} from './regalia.js';
 import {eyes,whiskers,leaf,disc,binding,painted,ivory,midnight,brass} from './details.js';
 export function waterForm(c,p) {
  const {egg,sweep}=c,body=c.bone('body'),serp=['ouroboros','naga','hydra','wyrm','eastern-dragon','couatl','amphisbaena','makara'].includes(p.form),
    water=['axolotl','envoy','kappa'].includes(p.form),croc=p.form==='croc',turtle=p.form==='kappa';
- const coils=p.form==='hydra'?3:p.form==='amphisbaena'?2:1;
+ const coils=p.form==='hydra'?3:1;
  const shade=painted(c,p.base,p.light,(_,t,a)=>.16+.57*(.5+.5*Math.cos(a*2-.4))*.56+.085*Math.sin(t*46)**2);
  if(serp){
    if(p.form==='ouroboros'){
      // The head comes back to the lifted, narrowing tail in an open circle.
      sweep(body,[[-.095,.95,.152,.012],[-.205,.797,.13,.047],[-.37,.53,.112,.081],
        [-.35,.235,.052,.12],[-.204,.136,-.02,.134],[.091,.133,-.01,.135],[.303,.295,.004,.115],
-       [.336,.535,.006,.102],[.243,.755,.033,.079],[.093,.912,.083,.077],[.02,.938,.105,.063]],shade,30,40);
+       [.336,.535,.006,.102],[.243,.755,.033,.079],[.093,.912,.083,.077],[.02,.938,.105,.063]],painted(c,p.base,p.dark,(_,t)=>.78*Math.max(0,Math.cos(t*Math.PI*10))**1.5),30,40);
    }else{
      sweep(body,[[-.49,.17,.35,.004],[-.377,.107,.19,.052],[-.228,.11,.102,.093],[.033,.13,.19,.118],
        [.32,.145,.133,.142],[.394,.171,-.111,.146],[.177,.182,-.259,.141],[-.101,.193,-.22,.143],
@@ -36,7 +37,7 @@ export function waterForm(c,p) {
    const head=c.bone(i?'head'+i:'head',body,off,y,z);
    const hw=water?.154:.14, muzzle=croc?.314:p.form==='basilisk'?.252:water?.125:.203;
    sweep(head,[[0,.000,-.119,.012],[0,.049,-.049,hw*.92,.109],[0,.052,.031,hw,.108],
-     [0,.037,.108,hw*.89,.079],[0,.010,muzzle*.81,hw*.65,.051],[0,.018,muzzle,hw*.35,.033]],shade,32);
+     [0,.037,.108,hw*.89,.079],[0,.010,muzzle*.81,hw*.65,.051],[0,.018,muzzle,hw*.35,.033 ]],p.form==='amphisbaena'?((pt)=>pt[0]<0?0x574855:0xb86457):shade,32);
    binding(c,head,[[-hw*.79,.006,.099],[-hw*.54,-.008,muzzle*.83],[0,-.011,muzzle+.004],[hw*.54,-.008,muzzle*.83],[hw*.79,.006,.099]],p.dark,.004);
    eyes(c,head,hw*.67,.084,water?.085:.083,.030,p.eyes,{slit:!water,rim:p.dark});
    for(const s of [-1,1]){
@@ -61,11 +62,13 @@ export function waterForm(c,p) {
    if(p.form==='couatl'||p.form==='eastern-dragon')for(let j=-2;j<=2;j++)
      leaf(c,head,[j*.025,.12,-.045],[j*.062,.249,-.129],.024,j%2?p.accent:p.light);
  }
+ if(p.form==='naga')for(const side of [-1,1]){egg(c.bones.head,[side*.121,-.064,-.050],[.114,.201,.054],p.light,[0,side*.18,side*.26],25);}
  if(croc||p.form==='basilisk'||turtle){
    for(let j=0;j<10;j++)for(const s of [-1,1]){
      const z=-.364+j*.057,rr=.032+.025*Math.sin(j*.32);
      egg(body,[s*.079,.502+.062*Math.sin(j*.32),z],[rr,.035,.059],p.dark,[.18,s*.16,0],14);
    }
  }
+ dress(c,p,body,c.bones.head);
  return c.finish();
 }

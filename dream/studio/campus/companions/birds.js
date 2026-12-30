@@ -1,3 +1,4 @@
+import {dress} from './regalia.js';
 import {eyes,leaf,disc,binding,ivory,brass,midnight,painted} from './details.js';
 export function bird(c,p) {
  const {egg,sweep}=c,body=c.bone('body'), head=c.bone('head',body,0,p.form==='duck'?.60:1.13,.215);
@@ -9,14 +10,16 @@ export function bird(c,p) {
  sweep(head,[[0,duck?.020:.030,.117,duck?.063:.043,.036],[0,.012,.171,duck?.080:.042,.030],
    [0,.008,duck?.224:.25,duck?.069:.025,.022],[0,.008,duck?.259:.38,duck?.043:.001,.009]],duck?0xe6a23b:p.dark,21);
  if(duck)binding(c,head,[[-.059,.002,.21],[0,-.001,.252],[.059,.002,.21]],0x8f5b29,.004);
- eyes(c,head,duck?.086:.068,.066,duck?.135:.102,duck?.029:.024,p.eyes,{rim:p.dark});
+ eyes(c,head,duck?.086:.068,.066,duck?.135:.102,duck?.029:.024,p.eyes,{rim:p.dark,onlySide:p.id==='biyi'?(p.member===0?-1:1):0});
  for(const s of [-1,1]){
+   if(p.id!=='biyi'||s===(p.member===0?-1:1)){
    const wing=c.bone(s<0?'wingL':'wingR',body,s*.126,.551,.043);
    egg(wing,[s*.017,.009,-.047],[.074,.102,.19],p.base,[.09,s*.1,s*.17],25);
    for(let j=0;j<(duck?6:10);j++){
      const q=j/(duck?5:9),col=j%3===0?p.accent:j%3===1?p.base:p.dark;
      leaf(c,wing,[s*.051,.070-.10*q,.065-.10*q],[s*(.083+.029*Math.sin(q*3)),.002-.084*q,-.236-.126*q],
        duck?.030:.044,ash&&s===-1?0x57494a:col,.015);
+   }
    }
    const leg=c.bone(s<0?'foreL':'foreR',body,s*.09,.382,.035);
    sweep(leg,[[0,.032,.005,.029],[0,-.086,-.020,.023],[0,-.183,.00,.016],[0,-.273,.03,.016],[0,-.329,.054,.023]],duck?0xeab14b:p.dark,13);
@@ -46,5 +49,6 @@ export function bird(c,p) {
      leaf(c,body,[-.092,.646,.18],[-.178,.455,.149],.052,p.accent);
    }
  }
+ dress(c,p,body,head);
  return c.finish();
 }

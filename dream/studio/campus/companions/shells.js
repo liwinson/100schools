@@ -1,3 +1,4 @@
+import {dress} from './regalia.js';
 import {eyes,leaf,disc,binding,brass,ivory,midnight,painted} from './details.js';
 export function invertebrate(c,p){
  const {egg,sweep}=c,body=c.bone('body'),moth=p.form==='moth',beetle=p.form==='beetle',clam=p.form==='shell',bat=p.form==='bat';
@@ -61,6 +62,7 @@ export function invertebrate(c,p){
    egg(head,[0,.103,.109],[.029,.032,.021],brass,[0,0,.18],19);
    binding(c,head,[[-.016,.092,.128],[.014,.118,.128]],p.dark,.004);
  }
+ dress(c,p,body,head);
  return c.finish();
 }
 export function machine(c,p) {
@@ -79,5 +81,6 @@ export function machine(c,p) {
    disc(c,body,side*.115,.798,.091,.022,.021,brass);
  }
  binding(c,body,[[-.123,.873,.052],[0,.733,.131],[.124,.618,.074]],p.accent,.020);
+ dress(c,p,body,head);
  return c.finish();
 }
