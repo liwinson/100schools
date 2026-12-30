@@ -1,0 +1,591 @@
+{
+  "commit": "e5b1c917cf042f1614633a7f24d7ec7789bbb639",
+  "chromium": {
+    "source": "e5b1c917cf042f1614633a7f24d7ec7789bbb639",
+    "pages": {
+      "desktop": {
+        "startup_seconds_software": 3.36,
+        "baked": "19",
+        "geometry": "{\"triangles\":182179,\"batches\":42,\"labels\":37}"
+      },
+      "survey": {
+        "startup_seconds_software": 2.04,
+        "baked": "19",
+        "geometry": "{\"triangles\":182179,\"batches\":42,\"labels\":37}"
+      },
+      "detached": {
+        "startup_seconds_software": 1.95,
+        "baked": "19",
+        "geometry": "{\"triangles\":182179,\"batches\":42,\"labels\":37}"
+      },
+      "touch": {
+        "startup_seconds_software": 5.87,
+        "baked": "19",
+        "geometry": "{\"triangles\":182179,\"batches\":42,\"labels\":37}"
+      },
+      "original": {
+        "startup_seconds_software": 1.73,
+        "baked": "19",
+        "geometry": null
+      }
+    },
+    "views": {
+      "gate": {
+        "calls": 43,
+        "triangles": 178669,
+        "pose": {
+          "x": 0,
+          "z": 35,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "atrium": {
+        "calls": 38,
+        "triangles": 170745,
+        "pose": {
+          "x": 0,
+          "z": 21.7,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "signpost": {
+        "calls": 37,
+        "triangles": 170743,
+        "pose": {
+          "x": 0,
+          "z": 16,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "quad": {
+        "calls": 31,
+        "triangles": 149837,
+        "pose": {
+          "x": 7,
+          "z": 10.5,
+          "turn": 1,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "library": {
+        "calls": 17,
+        "triangles": 77118,
+        "pose": {
+          "x": -8.6,
+          "z": 0,
+          "turn": 3,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "commons": {
+        "calls": 17,
+        "triangles": 77181,
+        "pose": {
+          "x": 8.6,
+          "z": 0,
+          "turn": 9,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "house": {
+        "calls": 25,
+        "triangles": 113136,
+        "pose": {
+          "x": 0,
+          "z": -10.6,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "west": {
+        "calls": 23,
+        "triangles": 100448,
+        "pose": {
+          "x": -8.35,
+          "z": -16,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "east": {
+        "calls": 23,
+        "triangles": 98629,
+        "pose": {
+          "x": 8.35,
+          "z": -16,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "patio": {
+        "calls": 18,
+        "triangles": 80989,
+        "pose": {
+          "x": 0,
+          "z": -28,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "seated": {
+        "calls": 16,
+        "triangles": 69025,
+        "pose": {
+          "x": -2.6,
+          "z": -30.4,
+          "turn": 0,
+          "seat": 20,
+          "low": false,
+          "eye": 1.16,
+          "campus": true
+        }
+      },
+      "garden": {
+        "calls": 11,
+        "triangles": 43874,
+        "pose": {
+          "x": -27,
+          "z": 21,
+          "turn": 3,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "bridge": {
+        "calls": 16,
+        "triangles": 48889,
+        "pose": {
+          "x": -24,
+          "z": -32,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "bank": {
+        "calls": 39,
+        "triangles": 175251,
+        "pose": {
+          "x": 0,
+          "z": -52,
+          "turn": 6,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "yard": {
+        "calls": 14,
+        "triangles": 58992,
+        "pose": {
+          "x": 15.8,
+          "z": 21,
+          "turn": 9,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "map": {
+        "calls": 19,
+        "triangles": 93122,
+        "pose": {
+          "x": 0.4,
+          "z": 20,
+          "turn": 3,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "closed": {
+        "calls": 27,
+        "triangles": 113140,
+        "pose": {
+          "x": 0,
+          "z": -10.6,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "interior": {
+        "calls": 57,
+        "triangles": 288276,
+        "pose": {
+          "x": 0,
+          "z": 5.43,
+          "seat": 0,
+          "turn": 0,
+          "low": false,
+          "eye": 1.58
+        }
+      },
+      "survey": {
+        "calls": 48,
+        "triangles": 186799,
+        "pose": {
+          "x": 0,
+          "z": 35,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "campus": true
+        }
+      },
+      "mobile": {
+        "calls": 16,
+        "triangles": 80959,
+        "pose": {
+          "x": -2.6,
+          "z": -30.4,
+          "turn": 0,
+          "seat": 20,
+          "low": false,
+          "eye": 1.16,
+          "campus": true
+        }
+      }
+    },
+    "requests": [
+      "POST rooms",
+      "POST rooms",
+      "POST rooms",
+      "POST rooms"
+    ]
+  },
+  "deviceMeasurement": null,
+  "files": {
+    "/app.js": {
+      "hash": "f27862f248a32441b8632792eca1841e",
+      "sha": "f27862f248a32441b8632792eca1841e9d5cbb1988c5b898e843a9b0cf72fa21",
+      "size": 990763,
+      "gzLength": 290198,
+      "type": "text/javascript",
+      "parts": [
+        "f27862f248a32441b8632792eca1841e.000",
+        "f27862f248a32441b8632792eca1841e.001",
+        "f27862f248a32441b8632792eca1841e.002"
+      ]
+    },
+    "/caddy-labels.webp": {
+      "hash": "30e2b405245744ffcd9ee6bbf278b40c",
+      "sha": "30e2b405245744ffcd9ee6bbf278b40c95874ba720da05b4b44b1c69ebb0126b",
+      "size": 33864,
+      "gzLength": 33897,
+      "type": "image/webp",
+      "parts": [
+        "30e2b405245744ffcd9ee6bbf278b40c.000"
+      ]
+    },
+    "/campus-map-e48e7349-a.bin": {
+      "hash": "7ea2ddb3a19fd6001b5e4ef27c929f8f",
+      "sha": "7ea2ddb3a19fd6001b5e4ef27c929f8fed2bc8277efd42bd64a911f58744d9ce",
+      "size": 1916588,
+      "gzLength": 1867373,
+      "type": "application/octet-stream",
+      "parts": [
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.000",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.001",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.002",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.003",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.004",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.005",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.006",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.007",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.008",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.009",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.010",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.011",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.012",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.013",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.014",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.015",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.016",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.017",
+        "7ea2ddb3a19fd6001b5e4ef27c929f8f.018"
+      ]
+    },
+    "/campus-map-e48e7349-b.bin": {
+      "hash": "2fbb28067cdff6343cc0a14c30109117",
+      "sha": "2fbb28067cdff6343cc0a14c30109117920bd69ca69feab1a845489b26c4e2dd",
+      "size": 1916588,
+      "gzLength": 1890897,
+      "type": "application/octet-stream",
+      "parts": [
+        "2fbb28067cdff6343cc0a14c30109117.000",
+        "2fbb28067cdff6343cc0a14c30109117.001",
+        "2fbb28067cdff6343cc0a14c30109117.002",
+        "2fbb28067cdff6343cc0a14c30109117.003",
+        "2fbb28067cdff6343cc0a14c30109117.004",
+        "2fbb28067cdff6343cc0a14c30109117.005",
+        "2fbb28067cdff6343cc0a14c30109117.006",
+        "2fbb28067cdff6343cc0a14c30109117.007",
+        "2fbb28067cdff6343cc0a14c30109117.008",
+        "2fbb28067cdff6343cc0a14c30109117.009",
+        "2fbb28067cdff6343cc0a14c30109117.010",
+        "2fbb28067cdff6343cc0a14c30109117.011",
+        "2fbb28067cdff6343cc0a14c30109117.012",
+        "2fbb28067cdff6343cc0a14c30109117.013",
+        "2fbb28067cdff6343cc0a14c30109117.014",
+        "2fbb28067cdff6343cc0a14c30109117.015",
+        "2fbb28067cdff6343cc0a14c30109117.016",
+        "2fbb28067cdff6343cc0a14c30109117.017",
+        "2fbb28067cdff6343cc0a14c30109117.018",
+        "2fbb28067cdff6343cc0a14c30109117.019"
+      ]
+    },
+    "/campus.wasm": {
+      "hash": "88d591c0a05c64634fb901787b61ecb4",
+      "sha": "88d591c0a05c64634fb901787b61ecb4360a68f2d5c8e1943954bb2ad94b8314",
+      "size": 3386,
+      "gzLength": 1977,
+      "type": "application/wasm",
+      "parts": [
+        "88d591c0a05c64634fb901787b61ecb4.000"
+      ]
+    },
+    "/index.html": {
+      "hash": "055c9aef8230fff34cabad011408aadc",
+      "sha": "055c9aef8230fff34cabad011408aadc768137f240d3b847e764a3a049879d3e",
+      "size": 8750,
+      "gzLength": 3204,
+      "type": "text/html",
+      "parts": [
+        "055c9aef8230fff34cabad011408aadc.000"
+      ]
+    },
+    "/licenses.txt": {
+      "hash": "9db719fe5be4c1c123624b326fa31c21",
+      "sha": "9db719fe5be4c1c123624b326fa31c21ad4e3f64b91b91b68e50678c70aa5815",
+      "size": 14566,
+      "gzLength": 4526,
+      "type": "text/plain",
+      "parts": [
+        "9db719fe5be4c1c123624b326fa31c21.000"
+      ]
+    },
+    "/lotus-lacquer.webp": {
+      "hash": "fe287b6472421ff7d7daf201732dd056",
+      "sha": "fe287b6472421ff7d7daf201732dd056fc0f3abf262abd7e64695f5a47dcc35b",
+      "size": 453998,
+      "gzLength": 454156,
+      "type": "image/webp",
+      "parts": [
+        "fe287b6472421ff7d7daf201732dd056.000",
+        "fe287b6472421ff7d7daf201732dd056.001",
+        "fe287b6472421ff7d7daf201732dd056.002",
+        "fe287b6472421ff7d7daf201732dd056.003",
+        "fe287b6472421ff7d7daf201732dd056.004"
+      ]
+    },
+    "/rain-lake.webp": {
+      "hash": "cafa5e2bfc56470d516c37051d32e049",
+      "sha": "cafa5e2bfc56470d516c37051d32e049d1a908bd99819b1c197c5932a292525c",
+      "size": 293830,
+      "gzLength": 293938,
+      "type": "image/webp",
+      "parts": [
+        "cafa5e2bfc56470d516c37051d32e049.000",
+        "cafa5e2bfc56470d516c37051d32e049.001",
+        "cafa5e2bfc56470d516c37051d32e049.002"
+      ]
+    },
+    "/rain-materials.webp": {
+      "hash": "ba7a8b94f23cb6d8208484ad4e3ddbe8",
+      "sha": "ba7a8b94f23cb6d8208484ad4e3ddbe83e96a011f8e82a62aa98e0208e11e036",
+      "size": 375094,
+      "gzLength": 375227,
+      "type": "image/webp",
+      "parts": [
+        "ba7a8b94f23cb6d8208484ad4e3ddbe8.000",
+        "ba7a8b94f23cb6d8208484ad4e3ddbe8.001",
+        "ba7a8b94f23cb6d8208484ad4e3ddbe8.002",
+        "ba7a8b94f23cb6d8208484ad4e3ddbe8.003"
+      ]
+    },
+    "/room.css": {
+      "hash": "ce0214a302e041bc412b72599c106a7b",
+      "sha": "ce0214a302e041bc412b72599c106a7b48847b78aa4350877d4d5f02c29e3da3",
+      "size": 13495,
+      "gzLength": 4437,
+      "type": "text/css",
+      "parts": [
+        "ce0214a302e041bc412b72599c106a7b.000"
+      ]
+    },
+    "/studio-counter.webp": {
+      "hash": "88cd31742f82c0fa5b580827d0f36eda",
+      "sha": "88cd31742f82c0fa5b580827d0f36edabd8f12158458931f94a1a595d54891e0",
+      "size": 62734,
+      "gzLength": 62772,
+      "type": "image/webp",
+      "parts": [
+        "88cd31742f82c0fa5b580827d0f36eda.000"
+      ]
+    },
+    "/studio-finishes.webp": {
+      "hash": "2c23d0ab4a1b32635068f385b0067917",
+      "sha": "2c23d0ab4a1b32635068f385b00679170003b8bf3cb210883cc9f34aa54e184a",
+      "size": 501876,
+      "gzLength": 502049,
+      "type": "image/webp",
+      "parts": [
+        "2c23d0ab4a1b32635068f385b0067917.000",
+        "2c23d0ab4a1b32635068f385b0067917.001",
+        "2c23d0ab4a1b32635068f385b0067917.002",
+        "2c23d0ab4a1b32635068f385b0067917.003",
+        "2c23d0ab4a1b32635068f385b0067917.004",
+        "2c23d0ab4a1b32635068f385b0067917.005"
+      ]
+    },
+    "/studio-light.webp": {
+      "hash": "ccb3dc1c0ac685644694607eecfcb028",
+      "sha": "ccb3dc1c0ac685644694607eecfcb0284163a930d29fdc924c9fe196a1593887",
+      "size": 542300,
+      "gzLength": 542041,
+      "type": "image/webp",
+      "parts": [
+        "ccb3dc1c0ac685644694607eecfcb028.000",
+        "ccb3dc1c0ac685644694607eecfcb028.001",
+        "ccb3dc1c0ac685644694607eecfcb028.002",
+        "ccb3dc1c0ac685644694607eecfcb028.003",
+        "ccb3dc1c0ac685644694607eecfcb028.004",
+        "ccb3dc1c0ac685644694607eecfcb028.005"
+      ]
+    },
+    "/studio-rapier.js": {
+      "hash": "db4b8a5a01dea2b435eefb47c2a631b2",
+      "sha": "db4b8a5a01dea2b435eefb47c2a631b277226edbf703266205f9fe4e5a58c1ea",
+      "size": 2405775,
+      "gzLength": 895207,
+      "type": "text/javascript",
+      "parts": [
+        "db4b8a5a01dea2b435eefb47c2a631b2.000",
+        "db4b8a5a01dea2b435eefb47c2a631b2.001",
+        "db4b8a5a01dea2b435eefb47c2a631b2.002",
+        "db4b8a5a01dea2b435eefb47c2a631b2.003",
+        "db4b8a5a01dea2b435eefb47c2a631b2.004",
+        "db4b8a5a01dea2b435eefb47c2a631b2.005",
+        "db4b8a5a01dea2b435eefb47c2a631b2.006",
+        "db4b8a5a01dea2b435eefb47c2a631b2.007",
+        "db4b8a5a01dea2b435eefb47c2a631b2.008",
+        "db4b8a5a01dea2b435eefb47c2a631b2.009"
+      ]
+    },
+    "/studio-table.webp": {
+      "hash": "3a9993585075c1d7b4a60c42df5eb532",
+      "sha": "3a9993585075c1d7b4a60c42df5eb53248f1a2f45f930dad297cb3609ecacf9d",
+      "size": 107098,
+      "gzLength": 107151,
+      "type": "image/webp",
+      "parts": [
+        "3a9993585075c1d7b4a60c42df5eb532.000",
+        "3a9993585075c1d7b4a60c42df5eb532.001"
+      ]
+    },
+    "/studio-uv.gz": {
+      "hash": "597d30f2cc70af7acc60e8f94629ed78",
+      "sha": "597d30f2cc70af7acc60e8f94629ed78b3a70ccfd633e4a104a43f3b3ca0902e",
+      "size": 608336,
+      "gzLength": 551856,
+      "type": "application/octet-stream",
+      "parts": [
+        "597d30f2cc70af7acc60e8f94629ed78.000",
+        "597d30f2cc70af7acc60e8f94629ed78.001",
+        "597d30f2cc70af7acc60e8f94629ed78.002",
+        "597d30f2cc70af7acc60e8f94629ed78.003",
+        "597d30f2cc70af7acc60e8f94629ed78.004",
+        "597d30f2cc70af7acc60e8f94629ed78.005"
+      ]
+    },
+    "/tea-service.glb": {
+      "hash": "f1cbf080492990e02b041607c84fb4af",
+      "sha": "f1cbf080492990e02b041607c84fb4af9092fe3c0d921be1b4642bdb9feb64ff",
+      "size": 1781248,
+      "gzLength": 1254985,
+      "type": "model/gltf-binary",
+      "parts": [
+        "f1cbf080492990e02b041607c84fb4af.000",
+        "f1cbf080492990e02b041607c84fb4af.001",
+        "f1cbf080492990e02b041607c84fb4af.002",
+        "f1cbf080492990e02b041607c84fb4af.003",
+        "f1cbf080492990e02b041607c84fb4af.004",
+        "f1cbf080492990e02b041607c84fb4af.005",
+        "f1cbf080492990e02b041607c84fb4af.006",
+        "f1cbf080492990e02b041607c84fb4af.007",
+        "f1cbf080492990e02b041607c84fb4af.008",
+        "f1cbf080492990e02b041607c84fb4af.009",
+        "f1cbf080492990e02b041607c84fb4af.010",
+        "f1cbf080492990e02b041607c84fb4af.011",
+        "f1cbf080492990e02b041607c84fb4af.012"
+      ]
+    },
+    "/textiles-and-walnut-23f333e17a74.webp": {
+      "hash": "23f333e17a7460ce3e873cc56989cdb8",
+      "sha": "23f333e17a7460ce3e873cc56989cdb8dee6b913d531df25c51153cf5dbbc487",
+      "size": 323926,
+      "gzLength": 324044,
+      "type": "image/webp",
+      "parts": [
+        "23f333e17a7460ce3e873cc56989cdb8.000",
+        "23f333e17a7460ce3e873cc56989cdb8.001",
+        "23f333e17a7460ce3e873cc56989cdb8.002",
+        "23f333e17a7460ce3e873cc56989cdb8.003"
+      ]
+    },
+    "/world.wasm": {
+      "hash": "7e191e0eaa117655680085a7ce251e13",
+      "sha": "7e191e0eaa117655680085a7ce251e1314ad41d43756275f54460d8cc08176cf",
+      "size": 2987,
+      "gzLength": 1674,
+      "type": "application/wasm",
+      "parts": [
+        "7e191e0eaa117655680085a7ce251e13.000"
+      ]
+    }
+  }
+}
