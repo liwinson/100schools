@@ -8,7 +8,6 @@ import json
 import math
 import os
 import subprocess
-import time
 from bisect import bisect_right
 from pathlib import Path
 
@@ -19,6 +18,9 @@ from browser import ROOT, serve
 
 
 OUTPUT = ROOT / "build" / "climb-review"
+WALK_VIEWPORT = {"width": 880, "height": 560}
+PHOTO_VIEWPORT = {"width": 1060, "height": 790}
+
 STOPS = [
     (0, "Moon Gate"),
     (3, "First turn"),
@@ -62,18 +64,20 @@ class Visitor:
         self.page = page
         self.canvas = page.locator("#view")
         self.canvas.focus()
-        self.bounds = self.canvas.bounding_box()
+        self.forward = page.locator("#forward")
         self.yaw = state(page)["turn"] * math.pi / 6
         self.distance = 0.0
+        self.pitch_shift = 0.0
         self.views = []
 
     def aim(self, angle):
         # The desktop host turns .005 radians per CSS pixel. Split a large
         # drag so its pointer never leaves the canvas. Tiny drags are clicks.
         error = math.remainder(angle - self.yaw, 2 * math.pi)
-        x = self.bounds["x"] + self.bounds["width"] / 2
-        y = self.bounds["y"] + self.bounds["height"] / 2
-        limit = int(self.bounds["width"] * .38)
+        bounds = self.canvas.bounding_box()
+        x = bounds["x"] + bounds["width"] / 2
+        y = bounds["y"] + bounds["height"] / 2
+        limit = int(bounds["width"] * .38)
         while abs(error) >= .031:
             dx = max(-limit, min(limit, round(-error / .005)))
             self.page.mouse.move(x, y)
@@ -87,25 +91,48 @@ class Visitor:
         current = state(self.page)
         self.aim(math.atan2(current["x"] - xy[0], current["z"] - xy[1]))
 
+    def pitch_by(self, pixels_up):
+        bounds = self.canvas.bounding_box()
+        x = bounds["x"] + bounds["width"] / 2
+        y = bounds["y"] + bounds["height"] / 2
+        self.page.mouse.move(x, y)
+        self.page.mouse.down()
+        self.page.mouse.move(x, y - pixels_up, steps=4)
+        self.page.mouse.up()
+        self.pitch_shift += pixels_up * .005
+
+    def quality(self, value):
+        picker = self.page.locator("#quality")
+        if picker.input_value() == value:
+            return
+        settings = self.page.locator("#settings")
+        opened = not picker.is_visible()
+        if opened:
+            settings.click()
+        picker.select_option(value)
+        if opened:
+            settings.click()
+        self.canvas.focus()
+
     def walk_to(self, target, entering=False):
         current = state(self.page)
         old = [current["x"], current["z"]]
-        deadline = time.monotonic() + 70
-        last_progress = time.monotonic()
-        best = math.dist(old, target)
+        nonadvancing = 0
         while entering or math.dist(old, target) > .27:
-            if entering and current.get("room") == "stars":
-                return
             if not current.get("campus"):
                 raise AssertionError(f"Unexpected room before public doorway: {current}")
-            if time.monotonic() > deadline or time.monotonic() - last_progress > 20:
-                raise AssertionError(f"Walking stalled at {current}, target {target}")
             self.face(target)
-            # Restart the physical key at short intervals, as the host stops
-            # a held key when no hardware repeat arrives. No pose is written.
-            self.page.keyboard.down("w")
-            self.page.wait_for_timeout(220)
-            self.page.keyboard.up("w")
+            remaining = math.dist(old, target)
+            # Activate the ordinary Step forward toolbar button with Enter.
+            # Each activation invokes the host's camera-relative 0.15 m step
+            # and the same swept collision/threshold path as walking with W.
+            # This is independent of the software renderer's frame rate.
+            steps = 1 if entering else max(1, min(5, int(remaining / .15)))
+            self.forward.focus()
+            for _ in range(steps):
+                self.page.keyboard.press("Enter")
+            if entering and self.page.locator("#door-light").is_visible():
+                self.page.wait_for_function("document.body.dataset.room==='stars'", timeout=120000)
             current = state(self.page)
             if not current.get("campus"):
                 if entering and current.get("room") == "stars":
@@ -113,16 +140,21 @@ class Visitor:
                 raise AssertionError(f"Unexpected threshold: {current}")
             new = [current["x"], current["z"]]
             delta = math.dist(old, new)
-            if delta > .95:
+            if delta > steps * .15 + .035:
                 raise AssertionError(f"Travel discontinuity {delta:.2f} m at {new}")
             self.distance += delta
-            remaining = math.dist(new, target)
-            if remaining < best - .015:
-                best = remaining
-                last_progress = time.monotonic()
+            if remaining - math.dist(new, target) > .035:
+                nonadvancing = 0
+            else:
+                nonadvancing += 1
+            if nonadvancing >= 5:
+                raise AssertionError(f"Five forward batches did not advance: {current}, target {target}")
             old = new
 
     def photograph(self, label, chainage):
+        self.page.set_viewport_size(PHOTO_VIEWPORT)
+        self.quality("2")
+        self.page.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
         pose = state(self.page)
         clip = self.canvas.bounding_box()
         data = self.page.screenshot(type="jpeg", quality=82, clip=clip, timeout=90000)
@@ -130,8 +162,11 @@ class Visitor:
         (OUTPUT / name).write_bytes(data)
         self.views.append({"file": name, "label": label, "route_m": round(chainage, 2),
                            "walked_m": round(self.distance, 2), "pose": pose,
-                           "yaw_radians": round(self.yaw, 3)})
+                           "yaw_radians": round(self.yaw, 3), "pitch_adjustment": round(self.pitch_shift, 3),
+                           "quality": self.page.locator("#quality").input_value()})
         print(label, pose, flush=True)
+        self.page.set_viewport_size(WALK_VIEWPORT)
+        self.quality("0.85")
 
     def sheet(self):
         sheet = Image.new("RGB", (840, 242 * math.ceil(len(self.views) / 2)), "#172329")
@@ -155,7 +190,7 @@ def main():
             executable_path=os.environ.get("CHROMIUM_EXECUTABLE"),
             args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
         ) as browser:
-            page = browser.new_page(viewport={"width": 980, "height": 720}, reduced_motion="reduce")
+            page = browser.new_page(viewport=WALK_VIEWPORT, device_scale_factor=1.25, reduced_motion="reduce")
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(url, wait_until="domcontentloaded")
@@ -164,7 +199,7 @@ def main():
                 timeout=120000,
             )
             # This is the only outdoor shortcut. Every subsequent route metre
-            # and the doorway crossing come from pointer turns and the W key.
+            # and the doorway crossing come from pointer turns and native forward steps.
             destinations = page.locator("#places")
             if destinations.is_visible():
                 destinations.select_option("40")
@@ -173,6 +208,7 @@ def main():
                 page.locator('#atlas-links button[data-place="40"]').click()
             page.wait_for_function("JSON.parse(document.body.dataset.pose).z===-51.2")
             visitor = Visitor(page)
+            visitor.quality("0.85")
             for i, (distance, point, label) in enumerate(stops):
                 visitor.walk_to(point)
                 if label:
@@ -183,11 +219,20 @@ def main():
                     visitor.photograph(label, distance)
                     if label == "Outer bend":
                         visitor.face([19, -63])
+                        visitor.pitch_by(93)
                         visitor.photograph("Outer bend uphill glance", distance)
+                        visitor.pitch_by(-93)
+                    elif label == "Upper traverse":
+                        visitor.face([19, -63])
+                        visitor.pitch_by(98)
+                        visitor.photograph("Upper traverse uphill glance", distance)
+                        visitor.pitch_by(-98)
             if abs(visitor.distance - length) > 3.5:
                 raise AssertionError(f"Walked {visitor.distance:.2f} m for a {length:.2f} m trail")
             before_entry = state(page)
             visitor.walk_to([19, -60.05], entering=True)
+            visitor.yaw = state(page)["turn"] * math.pi / 6
+            visitor.pitch_shift = 0
             visitor.photograph("Observatory entrance", length)
             seats = page.locator("#seat-choice")
             restore = page.locator('#focus-room[aria-pressed="true"]')
@@ -195,10 +240,11 @@ def main():
                 restore.click()
             seats.select_option("1")
             page.wait_for_function("JSON.parse(document.body.dataset.pose).seat===1")
+            visitor.yaw = state(page)["turn"] * math.pi / 6
             visitor.photograph("Observatory seat", length)
             assert not errors, errors
             visitor.sheet()
-            summary = {"browser": browser.version, "quality": page.locator("#quality").input_value(),
+            summary = {"browser": browser.version, "walking_quality": "Light", "photograph_quality": "Fine",
                        "trail_m": round(length, 2), "walked_m": round(visitor.distance, 2),
                        "outside_before_entry": before_entry, "page_errors": errors, "views": visitor.views}
             (OUTPUT / "poses.json").write_text(json.dumps(summary, indent=2) + "\n")
