@@ -126,7 +126,7 @@ function changeSpace(out,next=null){
     const label=(q,t)=>{document.querySelector(q).textContent=t;};
     label('.edition',out?'THE HUNDRED SCHOOLS':wing?'DREAM CAMPUS':'RAIN PAVILION');
     const h=document.querySelector('h1'),em=document.createElement('em');em.lang='zh-Hant';
-    h.textContent=out?'Dream Campus':wing?wing.data.name:'Tea House';em.textContent=out?'百家學苑':wing?wing.data.han:'茶館';h.append(em);
+    h.textContent=out?'The Red Chamber':wing?wing.data.name:'Tea House';em.textContent=out?'紅樓':wing?wing.data.han:'茶館';h.append(em);
     label('.intro',out?'Choose a path at the Signpost. Look for a jade door with an arrow to enter.':wing?descriptions[zone()]||'Choose a seat or open a book. The jade marks lead to other rooms.':'The Quadrangle is south. Follow the east aisle behind the shelves to the pond.');
     label('.plan small',out?'Campus · north up':wing?'Room · entry below':'Hall · north up');
     label('.foot span:last-child',embeddedCampus?'Offline preview':'Dream');
@@ -220,7 +220,7 @@ async function startCampus(xrChat){
     grounds=makeWalk(instance.exports);
     yard=await campusView(THREE);meetingPanel=xrChat.mesh;
     document.body.dataset.campusGeometry=JSON.stringify(yard.metrics);
-    document.title='Dream Campus · Hundred Schools';
+    document.title='The Red Chamber · Hundred Schools';
     const rear=await drawRoom('veranda');
     scene.add(...rear.scene.children.slice());targets.push(...rear.targets);
     doorMarkers(THREE,scene,targets);
