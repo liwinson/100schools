@@ -21,6 +21,7 @@ pip -q install pillow playwright
 python -m playwright install --with-deps chromium
 python -u campus/check.py
 python -u tests/meeting_picking.py
+python -u tests/contrast.py
 python -u tests/folio.py
 python -u tests/island.py
 python -u tests/browser.py

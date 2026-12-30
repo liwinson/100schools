@@ -12,3 +12,5 @@ export BLOOD_CC="$(command -v clang)" BLOOD_WASM_LD="$(command -v wasm-ld)"
 blood --version | grep -F 'blood 0.0.26 '
 blood build room.root --emit cdylib --target wasm32-unknown-unknown --opt z -o ../../site/campus.wasm
 blood test --engine native --offline
+# Build the indoor floor with the same verified compiler.
+bash ../../blood/build.sh

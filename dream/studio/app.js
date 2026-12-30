@@ -215,7 +215,7 @@ function useTag(tag){
     go(tag.to||tag.portal);return true;
 }
 async function startCampus(xrChat){
-    const bytes=embeddedCampus?Uint8Array.from(atob(embeddedCampus.textContent.trim()),c=>c.charCodeAt(0)):await (await fetch('./campus.wasm')).arrayBuffer();
+    const bytes=embeddedCampus?Uint8Array.from(atob(embeddedCampus.textContent.trim()),c=>c.charCodeAt(0)):await (await fetch(typeof __CAMPUS_WASM__==='string'?__CAMPUS_WASM__:'./campus.wasm')).arrayBuffer();
     const {instance}=await WebAssembly.instantiate(bytes,{});
     grounds=makeWalk(instance.exports);
     yard=await campusView(THREE);meetingPanel=xrChat.mesh;
@@ -549,7 +549,7 @@ function visibleError(message) {
 }
 async function start() {
     const inline=document.getElementById("world-bytes");
-    const bytes=inline ? Uint8Array.from(atob(inline.textContent.trim()),c=>c.charCodeAt(0)) : await (await fetch("./world.wasm")).arrayBuffer();
+    const bytes=inline ? Uint8Array.from(atob(inline.textContent.trim()),c=>c.charCodeAt(0)) : await (await fetch(typeof __ROOM_WASM__==='string'?__ROOM_WASM__:'./world.wasm')).arrayBuffer();
     const {instance}=await WebAssembly.instantiate(bytes,{});
     world=instance.exports;
     if(world.room_abi(0)!==2)throw new Error("This room needs version 2 of its world module.");
