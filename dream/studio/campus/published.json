@@ -1,4 +1,8 @@
 {
-  "source": "4b39e3d5200880f98bb7ca9c7808885faba63a00",
-  "phase": "browser-preflight"
+  "source": "e5b1c917cf042f1614633a7f24d7ec7789bbb639",
+  "artifacts": "6933ce55fb09bca400dda7ce7c0d76477878a53c",
+  "version": "34eeb59d-4eb0-4f5b-a3f4-f00043ee5650",
+  "deployment": "f00f54a6-9207-48ca-ad69-e6aff6c2f49d",
+  "previous": "4bb6821a-5739-4e4a-9bab-b33ab401d027",
+  "check": 1
 }
