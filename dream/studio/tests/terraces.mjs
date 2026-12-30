@@ -3,6 +3,7 @@
 import * as T from 'three';
 import {campusView} from '../campus/place.js';
 import {entrances,groups,approaching} from '../campus/portals.js';
+import {closestClimb} from '../campus/moon-climb.js';
 import {height} from '../campus/topography.js';
 import {makeWalk} from '../campus/walk.js';
 import {rooms,makeRoom} from '../academy/places.js';
@@ -23,7 +24,7 @@ export async function review(){
  const walk=makeWalk(world),campus=await campusView(T);
  const marks=campus.scene.children.filter(m=>m.name==='Open threshold');
  const targets=campus.targets;
- let roomCount=0,interior=0,exterior=0,above=0;
+ let roomCount=0,interior=0,exterior=0,above=0,blocked=0;
  check(marks.length===Object.keys(entrances).length,'Exterior threshold count');
  for(const [id,[x,z,n,w,returnTo]] of Object.entries(entrances)){
    check(walk.jump(returnTo),id+' return');
@@ -31,16 +32,40 @@ export async function review(){
    const mark=marks.find(m=>m.position.distanceTo(center)<.64);
    if(!mark){failures.push(id+' missing door');continue}
    const a=n*PI/2,dx=sin(a),dz=cos(a);
+   const plaque=targets.find(o=>o.userData.portal===id&&o.geometry.parameters.height<1);
+   // The upper approach follows the ledge from the east. Keep the
+   // original horizontal ranges. From the old straight approach the
+   // same gestures must hit the retaining wall, even at standing height.
+   function eyeAt(d,rise,target){
+     const point=(u,v)=>new T.Vector3(u,height(u,v)+rise,v);
+     const straight=point(x+dx*d,z+dz*d);
+     if(id!=='stars'||d===1.36)return straight;
+     const foot=(p)=>[Math.round(p.x*100),Math.round(p.z*100)];
+     check(world.campus_floor(...foot(straight)),id+' lower floor at '+d);
+     if(target){
+       const h=hit(straight,target,targets);
+       check(h.wall===true&&!h.portal,id+' lower wall at '+d+'m '+JSON.stringify(h));
+       blocked++;
+     }
+     // Surveyed public return leg, within 5 cm of the marked centreline.
+     const ledgeZ=-58.62;
+     const upper=point(x+Math.sqrt(d*d-(ledgeZ-z)**2),ledgeZ);
+     check(closestClimb(upper.x,upper.z).distance<.05,id+' off trail at '+d);
+     check(walk.clear(...foot(upper)),id+' unreachable from steps at '+d);
+     return upper;
+   }
    for(const d of [1.36,2.82,5.13]){
-     const eye=new T.Vector3(x+dx*d,height(x+dx*d,z+dz*d)+1.58,z+dz*d);
-     if(!world.campus_floor(Math.round(eye.x*100),Math.round(eye.z*100)))continue;
+     const eye=eyeAt(d,1.58,mark.position);
+     if(!world.campus_floor(Math.round(eye.x*100),Math.round(eye.z*100))){
+       check(id!=='stars',id+' illegal latch position at '+d);continue;
+     }
      const h=hit(eye,mark.position,targets);
      check(h.portal===id,id+' latch at '+d+'m '+JSON.stringify(h));
      exterior++;
    }
-   const plaque=targets.find(o=>o.userData.portal===id&&o.geometry.parameters.height<1);
-   const eye=new T.Vector3(x+dx*3.76,height(x+dx*3.76,z+dz*3.76)+1.21,z+dz*3.76);
-   check(plaque&&hit(eye,plaque.position,targets).portal===id,id+' plaque');above++;
+   const eye=eyeAt(3.76,1.21,plaque?.position);
+   const sign=plaque&&hit(eye,plaque.position,targets);
+   check(sign?.portal===id&&(id!=='stars'||sign===plaque.userData),id+' plaque');above++;
    const d=id==='shed'?2.4:.535;
    const near={x:x+d*dx,z:z+d*dz,seat:0};
    check(approaching(near,-dx,-dz)===id,id+' approach');
@@ -62,6 +87,7 @@ export async function review(){
  }
  check(interior===33,'Interior count '+interior);
  check(exterior>=14*2,'Exterior angles '+exterior);
+ check(blocked===3,'Summit wall checks '+blocked);
  check(above===14,'Exterior plaque count '+above);
  check(guestZones.slice().sort().join()===['tea','grounds',...Object.keys(rooms).filter(x=>x!=='veranda')].sort().join(),'Public room separation');
  for(const [,items] of groups)check(items.length<=10,'Folio grid overflow');
@@ -69,5 +95,5 @@ export async function review(){
     check(typeof id==='number'?walk.jump(id):guestZones.includes(id),'Travel list '+id);
  }
  check(!links.some(([n])=>['sealed','cellar','home'].includes(n)),'Private room link');
- return {exterior,above,interior,roomCount,failures};
+ return {exterior,above,blocked,interior,roomCount,failures};
 }
