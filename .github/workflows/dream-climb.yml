@@ -67,6 +67,8 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           ref="dream/views-${GITHUB_SHA:0:12}"
           git switch -c "$ref"
-          git add -f site build/climb-review build/proof.json build/transport
+          # Public runtime only. The release packager already checked every digest and type.
+          while IFS= read -r f; do git add -f -- "site/$f"; done < campus/manifest.txt
+          git add -f -- build/climb-review build/proof.json build/transport
           git commit -m "Pin tested Observatory climb and walking evidence for $GITHUB_SHA"
           git push origin "HEAD:refs/heads/$ref"
