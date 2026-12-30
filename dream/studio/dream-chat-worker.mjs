@@ -1,3 +1,4 @@
+import {catalogue} from './library/catalog.mjs';
 const ROOT='https://tea.hundredschools.org/api/v1';
 const routes=/^\/chat-api\/rooms\/([a-z0-9-]{1,96})\/(messages|attendance|files|voice)$/;
 const headers={'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'};
@@ -107,4 +108,21 @@ export async function handleChat(request,fetchTea=fetch){
   return response(project(p,await readJSON(r.body,p.action==='index'?8388608:1048576,true)));
  }catch(e){return e instanceof Refusal?response({error:e.message},e.status):response({error:'The Tea House is unreachable.'},502);}
 }
-export default {fetch(request,env){const p=new URL(request.url).pathname;return p.startsWith('/chat-api/')||p==='/chat-api'?handleChat(request):env.ASSETS.fetch(request);}};
+// Public guests never join a Tea House meeting, even on a signed-in browser.
+export async function together(request,env){
+ const url=new URL(request.url),h=request.headers;
+ if(request.method!=='GET'||url.search||url.pathname!=='/chat-api/campus'||h.get('Upgrade')?.toLowerCase()!=='websocket'||
+    h.get('Sec-WebSocket-Protocol')!=='dream.guest.v1'||h.get('Origin')!==url.origin||h.has('Authorization')||
+    (h.has('Sec-Fetch-Site')&&h.get('Sec-Fetch-Site')!=='same-origin'))return response({error:'Open public chat in Dream.'},403);
+ if(!env.WISPS)return response({error:'Public chat unavailable.'},503);
+ try{
+    const room=env.WISPS.get(env.WISPS.idFromName('dream-common-v1'));
+    return await room.fetch(new Request('https://garden.internal/together',{headers:{Upgrade:'websocket','Sec-WebSocket-Protocol':'dream.guest.v1'}}));
+ }catch{return response({error:'Public chat unavailable.'},503)}
+}
+export default {fetch(request,env){
+ const p=new URL(request.url).pathname;
+ if(p.startsWith('/library-api/'))return catalogue(request);
+ if(p==='/chat-api/campus')return together(request,env);
+ return p.startsWith('/chat-api/')||p==='/chat-api'?handleChat(request):env.ASSETS.fetch(request);
+}};
