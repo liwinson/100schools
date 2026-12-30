@@ -4,6 +4,7 @@ import {asset} from '../academy/files.js';
 // of its four pre-rendered faces, avoiding a mirror pass for each VR eye.
 import {underwater} from './fish.js';
 import {understory} from './understory.js';
+import {fieldstone} from './fieldstone.js';
 function jadeSurface(T,kit,baking){
  const clock={value:0};
  if(baking)return {ready:Promise.resolve(),frame(){}};
@@ -153,10 +154,10 @@ export function buildPond(T,kit,baking=false){
  }
  // Broken granite lip, wet reed blades and a soft grassy inner rim.
  function bank(x,z,u,v,length){
-   const colors=[0x869176,0xb7baa8,0x8f9482,0xaba894,0xc8c2a8,0x767e76];
+   const colors=[0x879081,0xa5a99a,0x898b83,0xa69e89,0xb5ae99,0x707973];
    for(let s=.22;s<length;s+=.54+rand()*.55){
      const t=rand()*.56-.28,px=x+u*s+v*t,pz=z+v*s-u*t, h=.19+.43*rand();
-     ball(px,.02,pz,.4+Math.abs(u)*.29,h,.4+Math.abs(v)*.29,any(colors));
+     fieldstone(T,geo,'bank',px,.02,pz,.4+Math.abs(u)*.29,h,.4+Math.abs(v)*.29,any(colors));
      if(rand()<.35)moss(px,h*.67,pz,any([0x8aab4c,0x81964f,0x788d41]));
      if(rand()<.37){
        const b=[];
@@ -208,8 +209,9 @@ export function buildPond(T,kit,baking=false){
  for(const args of [[-11.9,-32.25,1.23],[13.7,-32.36,1.17],[-14.1,-47.53,1.26],[11,-48.19,1.08],[-17.59,-43.7,1.03]])willow(...args);
  // Small shoreline islets anchor the roots, with low azalea clusters on the two banks.
  for(const [x,z,k] of [[-14.1,-47.53,1.26],[11,-48.19,1.08],[-17.59,-43.7,1.03]]){
-   ball(x,0,z,1.67*k,.46,1.81*k,0x777e66);
-   for(let i=0;i<9;i++)ball(x+k*1.26*cos(i*turn/9),.12,z+k*1.2*sin(i*turn/9),rand()*.41+.41,.36+rand()*.5,.62,any([0xa6aa92,0x91a655,0xd3c5a4]));
+   fieldstone(T,geo,'bank',x,0,z,1.67*k,.46,1.81*k,0x777e66);
+   for(let i=0;i<9;i++)fieldstone(T,geo,'bank',x+k*1.26*cos(i*turn/9),.12,z+k*1.2*sin(i*turn/9),
+        rand()*.41+.41,.36+rand()*.5,.62,any([0xa6aa92,0x848b6e,0xb2a58f]));
  }
  for(const x of [-13.7,-10.5,10.2,12.6,4,-1.2,-8.6]){
    const z=Math.abs(x)>9?-32.23:-49.2;

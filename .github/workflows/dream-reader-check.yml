@@ -1,0 +1,47 @@
+name: Check Dream reading and guest controls
+on:
+  push:
+    branches: [dream/campus-companions]
+    paths:
+      - dream/studio/tests/desk-check.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: dream/studio
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reuse only the local illustration and character fixtures
+        uses: actions/download-artifact@v4
+        with:
+          name: Built-campus
+          run-id: 52719250216
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}
+      - name: Reader registry and Worker boundaries
+        run: |
+          set -eu
+          tar -xf "$RUNNER_TEMP/built.tar" site campus/companions/wardrobe.js campus/companions/sundial.js
+          npm ci --no-audit --no-fund
+          npm install --prefix qa/emulator --no-audit --no-fund --no-save miniflare@4.20260730.0 ws@8.18.3
+          node build.mjs
+          node tests/racks.mjs
+          node tests/library-runtime.mjs
+      - name: Run the real browser with a guest server on loopback
+        run: |
+          python3 -m venv "$RUNNER_TEMP/t"
+          source "$RUNNER_TEMP/t/bin/activate"
+          pip -q install pillow playwright
+          python -m playwright install --with-deps chromium
+          python -u tests/folio.py
+          python -u tests/guest-browser.py

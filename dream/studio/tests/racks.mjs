@@ -103,3 +103,34 @@ for(const link of [source.replace(/Rev0\d/,'Rev08'), source.replace(/blob\/[0-9a
 assert.throws(()=>paragraphs('a\n'.repeat(12001),source));
 assert.throws(()=>paragraphs(('b'.repeat(100)+'\n').repeat(6801),source));
 console.log('PASS eight exact archive URLs, larger published volume, unchanged ordinary limits');
+
+const indexUrl='https://github.com/liwinson/100schools/tree/main/text-archive/downloads';
+assert.equal(editionOf(indexUrl),'https://raw.githubusercontent.com/liwinson/100schools/3768e10b67bc0b467aaf5aebea837fb9f37aacd5/text-archive/downloads/README.md');
+assert.equal(editionOf(root+'/text/'),root+'/text/');
+assert.equal(editionOf(indexUrl+'/elsewhere'),null);
+assert.equal(editionOf('https://tea.hundredschools.org/recaps'),null);
+let journalHits=0;
+async function journal(path,source,opts={}){
+ return catalogue(new Request(base+path,opts),async (addr,ok)=>{
+   journalHits++;assert.equal(addr,'https://tea.hundredschools.org/api/v1/recaps');
+   assert.equal(ok.method,'GET');assert.equal(ok.credentials,'omit');assert.equal(ok.cache,'no-store');assert.equal(ok.redirect,'manual');
+   assert.deepEqual(Object.keys(ok.headers),['Accept']);
+   return source instanceof Response?source:Response.json(source);
+ });
+}
+const journalBody={recaps:[{title:'Water',body:'The table\nsettles.',id:'ignored',author:'ignored',other:'ignored'}],other:'ignored'};
+const safeJournal=await journal('journal',journalBody,{headers:{cookie:'visitor=unused'}});
+assert.equal(safeJournal.headers.get('Cache-Control'),'no-store');
+assert.deepEqual(await safeJournal.json(),{url:'https://tea.hundredschools.org/recaps',lines:['Published Tea House recaps','Water','The table','settles.']});
+for(const endpoint of ['journal/1','journal?room=someone','journal/private','leaf/bench'])assert.equal((await journal(endpoint,journalBody)).status,404);
+for(const opts of [{method:'POST'},{headers:{Authorization:'not accepted'}}])assert.equal((await journal('journal',journalBody,opts)).status,404);
+assert.equal(journalHits,1);
+for(const invalid of [
+  {recaps:[{title:'Draft',body:'Not for the journal',published:false}]},
+  {body:'No list'}, {recaps:[{title:'Only a title'}]},
+  new Response('',{status:302,headers:{location:'https://tea.hundredschools.org/m/private'}}),
+  new Response('<h1>Not JSON</h1>')]){
+   const failed=await journal('journal',invalid);
+   assert.equal(failed.status,503);assert(!JSON.stringify(await failed.json()).includes('Draft'));
+}
+console.log('PASS anonymous journal, two indexes, no Tea House URL input or caching.');

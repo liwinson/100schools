@@ -185,8 +185,14 @@ async function indexAt(id,page,send){
  }
  return collect(id,await loadPage(uri,send),page);
 }
+const archiveIndex=repo+'tree/main/text-archive/downloads';
+export const recapPage='https://tea.hundredschools.org/recaps';
+// The web address of a directory is not a readable work. This is the
+// publisher's own inventory of the ten public files on this shelf.
 export function editionOf(url){
  if(!publicLink(url))return null;
+ if(url===archiveIndex)return 'https://raw.githubusercontent.com/liwinson/100schools/3768e10b67bc0b467aaf5aebea837fb9f37aacd5/text-archive/downloads/README.md';
+ if(url===house+'/text/')return url;
  if(url.startsWith(house+'/')){
    const path=url.slice(house.length);
    if(/^\/(?:[a-z0-9_-]+\/){0,5}(?:en|lzh)\/$/i.test(path)||
@@ -203,7 +209,7 @@ export function editionOf(url){
 // Text-only reading. Retain headings, paragraph boundaries and image
 // descriptions when supplied in public text. Never execute or return markup.
 export function paragraphs(source,url,volume=false){
- const md=/\.(md|txt)$/i.test(url);
+ const md=url===archiveIndex||/\.(md|txt)$/i.test(url);
  let raw=source;
  if(md){
    if(/<!doctype html/i.test(raw.slice(0,200)))throw Error('Not a text edition');
@@ -242,6 +248,41 @@ async function read(request,send,m){
  const lines=paragraphs(await loadPage(origin,send,volume?2750000:undefined),url,volume);
  return json({url,lines});
 }
+// A separate, fixed catalogue action, never a general Tea House URL.
+// Only the published journal is public. Do not poll, pass credentials,
+// follow links or cache an edition that the host can unpublish.
+async function publishedJournal(send){
+ const r=await send('https://tea.hundredschools.org/api/v1/recaps',{
+  method:'GET',credentials:'omit',redirect:'manual',cache:'no-store',
+  headers:{Accept:'application/json'},signal:AbortSignal.timeout(6500)});
+ if(r.status!==200||r.redirected||!r.body||!/^application\/json(?:\s*;|$)/i.test(r.headers.get('Content-Type')||'')){
+    await r.body?.cancel();throw Error('No public journal');
+ }
+ const reader=r.body.getReader(),decoder=new TextDecoder();
+ let bytes=0,src='';
+ for(;;){
+   const {done,value}=await reader.read();
+   if(done)break;
+   bytes+=value.byteLength;
+   if(bytes>1350000){await reader.cancel();throw Error('Journal too large')}
+   src+=decoder.decode(value,{stream:true});
+ }
+ const {recaps}=JSON.parse(src+decoder.decode());
+ if(!Array.isArray(recaps)||recaps.length>200)throw Error('Unexpected journal');
+ const lines=['Published Tea House recaps'];
+ if(!recaps.length)lines.push('There are no published recaps yet.');
+ for(const entry of recaps){
+    if(typeof entry?.title!=='string'||typeof entry.body!=='string'||entry.published===false||entry.published===0)throw Error('Unexpected journal entry');
+    lines.push(plain(entry.title,400,true));
+    for(const line of entry.body.split(/\r?\n+/)){
+      if(line.trim())lines.push(plain(line,65536,true));
+    }
+ }
+ if(lines.length>12000||lines.reduce((sum,t)=>sum+t.length,0)>680000)throw Error('Use the public journal');
+ const result=json({url:recapPage,lines});
+ result.headers.set('Cache-Control','no-store');
+ return result;
+}
 export async function catalogue(request,send=fetch){
  const u=new URL(request.url);
  if(request.method!=='GET'||request.headers.has('Authorization')||u.search)return json({error:'Unknown shelf.'},404);
@@ -249,6 +290,8 @@ export async function catalogue(request,send=fetch){
  const r=/^\/library-api\/read\/([a-z]{1,16})\/([1-9][0-9]{0,2})\/(0|[1-9][0-9]{0,2})\/(original|english)$/.exec(u.pathname);
  try{
   if(r)return await read(request,send,r);
+  if(u.pathname==='/library-api/journal'&&leaf('bench').link===recapPage)
+     return await publishedJournal(send);
   const item=/^\/library-api\/leaf\/([a-z0-9]{1,24})$/.exec(u.pathname)?.[1];
   if(item&&Object.hasOwn(readings,item)){
      const url=leaf(item).link,origin=editionOf(url);

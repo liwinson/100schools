@@ -222,7 +222,7 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
      }
      button(31,716,249,73,d?'‹ Shelf':'‹ Library',d?desk.back:()=>open('shelves'));
      if(t.branch)button(298,716,252,73,'Browse',()=>desk.shelf(t.branch),true);
-     if(desk.canRead())button(567,716,277,73,t.edition?'Read 文言':'Read book',()=>desk.read(),true);
+     if(desk.canRead())button(567,716,277,73,t.key==='bench'?'Read recaps':t.edition?'Read 文言':'Read book',()=>desk.read(),true);
      if(desk.canRead(true))button(857,716,312,73,'Read in English',()=>desk.read(true),true);
      if(t.url&&!desk.canRead()&&!trial)txt('Full edition in browser',855,752,26,quiet,556,'center');
      return;

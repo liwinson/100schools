@@ -160,6 +160,10 @@ export async function setup(){
  tap('Next ›');assert(labels.some(l=>l.t==='Line 81'),'Forward across a section boundary');
  tap('First page');assert(labels.some(l=>l.t==='Line 1'),'First page of whole archive');
  tap('‹ Book');tap('‹ Shelf');assert(!desk.state.text&&!desk.state.detail,'Leave archive');
+ desk.show('bench');tick();tap('Read recaps');
+ for(let i=0;i<200&&desk.state.busy;i++)await later();tick();
+ assert(labels.some(l=>l.t==='A pair of tea cups.'),'Published journal in folio');
+ tap('‹ Book');assert(!desk.state.text&&desk.state.detail.key==='bench','Return to bench');
  desk.show('sine');tick();assert(desk.state.trial?.value===90,'experiment');
  tap('+');assert(desk.state.trial.value===105,'measurement');pictures.trial=picture();
  tap('Chat');assert(guest.mode==='solo'&&!desk.state.open,'public confirmation');pictures.consent=picture();
@@ -271,5 +275,17 @@ export async function setup(){
  assert(paragraphs()[0].textContent==='Line 22481','Next section');
  desk.back();assert(!desk.state.text&&desk.state.detail===desk.state.data.list[2],'Desktop book return');
  desk.close();assert(!book.open,'Desk closed');
+ await desk.shelf('essays');desk.detail(desk.state.data.list[0]);
+ const clickNamed=t=>{const node=[...book.querySelectorAll('button')].find(b=>b.textContent===t);assert(node,'Missing '+t);node.click()};
+ clickNamed('Read here');
+ assert(book.querySelector('iframe.source-frame')&&desk.state.frame,'Illustrated edition');
+ clickNamed('Plain text');
+ for(let i=0;i<200&&desk.state.busy;i++)await later();
+ assert(paragraphs()[0]?.textContent==='A public reading.'&&!desk.state.frame,'Safe reading route from a blocked frame');
+ desk.close();
+ desk.show('bench');clickNamed('Published recaps');
+ for(let i=0;i<200&&desk.state.busy;i++)await later();
+ assert(paragraphs()[0]?.textContent==='Public journal fixture','Public journal on desktop');
+ desk.close();
  return pictures;
 }

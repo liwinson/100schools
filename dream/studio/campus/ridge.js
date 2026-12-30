@@ -1,4 +1,5 @@
 import {trailEdge} from './trail-edge.js';
+import {fieldstone} from './fieldstone.js';
 import {porchLife} from './porch-life.js';
 import {climbHeight,climbLength} from './moon-climb.js';
 import {carving} from './graft.js';
@@ -229,10 +230,10 @@ export function panorama(T,k,bench,lamp){
  arboretum(T,k,arch,rnd,lamp);
 }
 function arboretum(T,k,arch,rnd,lamp){
- const {pole,ball,box,pad,geo,sign,spray,shadow}=k;
+ const {pad,geo,spray,shadow}=k;
  // Low masses alternate with individual, modeled trees. A tree's branches
  // meet at common points even when its roots are on steep ground.
- const stones=[0x697666,0x706859,0xa59674,0x747459,0x9e9f8b];
+ const stones=[0x7d8176,0x7d7167,0xa59781,0x938874,0x9d9a8a];
  function fan(x,z,cell,r=.81,base=0,n=3){
     const a=tau*rnd();
     for(let j=0;j<n;j++){
@@ -250,10 +251,11 @@ function arboretum(T,k,arch,rnd,lamp){
        const buried=.38+.26*top;
        limestone(T,geo,x,-buried,z,rx,top+buried,rz,a);
     }else{
-       geo(new T.IcosahedronGeometry(1,1),tone,x,h*.242-.191,z,w,h*.738,d,a,tilt);
+       fieldstone(T,geo,'hill',x,h*.242-.191,z,w,h*.738,d,tone,a,tilt);
        for(let j=0;j<3;j++){
           const m=tau*j/3+a;
-          ball(x+.626*w*sin(m),.149*h-.07,z+.618*d*cos(m),w*.39,h*.319,d*.474,stones[j]);
+          fieldstone(T,geo,'toe',x+.626*w*sin(m),.149*h-.07,z+.618*d*cos(m),
+                     w*.39,h*.319,d*.474,stones[j]);
        }
     }
     if(w<1.84)fan(x+.525*w,z-.19*d,9,Math.max(.617,w*.79));

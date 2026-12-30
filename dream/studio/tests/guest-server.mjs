@@ -10,7 +10,7 @@ const api=readFileSync('dream-chat-worker.mjs','utf8').replace('return p.startsW
    return p.startsWith('/chat-api/')`);
 const base={compatibilityDate:'2025-09-01',modules:true,modulesRules:[{type:'ESModule',include:['**/*.js','**/*.mjs'],fallthrough:true}]};
 const mf=new Miniflare({host:'127.0.0.1',port:0,workers:[
- {...base,name:'app',modules:[{type:'ESModule',path:'dream-chat-worker.mjs',contents:api},{type:'ESModule',path:'library/catalog.mjs',contents:readFileSync('library/catalog.mjs','utf8')},{type:'ESModule',path:'academy/leaves-of-reading.js',contents:readFileSync('academy/leaves-of-reading.js','utf8')}],durableObjects:{WISPS:{className:'FireflyGarden',scriptName:'air',useSQLite:true}},
+ {...base,name:'app',modules:[{type:'ESModule',path:'dream-chat-worker.mjs',contents:api},{type:'ESModule',path:'library/catalog.mjs',contents:readFileSync('library/catalog.mjs','utf8')},...['academy/leaves-of-reading.js','academy/album.js'].map(path=>({type:'ESModule',path,contents:readFileSync(path,'utf8')}))],durableObjects:{WISPS:{className:'FireflyGarden',scriptName:'air',useSQLite:true}},
    serviceBindings:{ASSETS:async req=>{
      const u=new URL(req.url);
      const key=u.pathname==='/'?'index.html':u.pathname.slice(1);

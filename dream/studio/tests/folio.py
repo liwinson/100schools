@@ -21,6 +21,7 @@ class Test(SimpleHTTPRequestHandler):
     elif self.path=='/test.js':data,mime=script,'text/javascript'
     elif self.path=='/library-api/essays':data,mime=json.dumps(essays).encode(),'application/json'
     elif self.path=='/library-api/read/essays/1/0/original':data,mime=article,'application/json'
+    elif self.path=='/library-api/journal':data,mime=json.dumps(dict(url='https://tea.hundredschools.org/recaps',lines=['Public journal fixture','A pair of tea cups.'])).encode(),'application/json'
     elif self.path=='/library-api/archives':data,mime=json.dumps(archives).encode(),'application/json'
     elif self.path=='/library-api/read/archives/1/2/original':data,mime=volume,'application/json'
     else:return super().do_GET()

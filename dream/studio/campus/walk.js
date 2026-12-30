@@ -61,6 +61,7 @@ export function makeWalk(w){
     if(z>1100)return 'Enchanted Signpost';
     if(z<-960&&Math.abs(x)<630)return 'Tea House doorstep';
     if(x<=-830&&Math.abs(z)<310)return 'Library walk';
+    if(x>=905&&x<=1260&&z>=-252&&z<=156)return 'Court sideline';
     if(x>=830&&Math.abs(z)<310)return 'Commons walk';
     return 'Quadrangle';
   }

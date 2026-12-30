@@ -1,4 +1,4 @@
-import {racks,publicLink,editionOf,archiveVolume} from './catalog.mjs';
+import {racks,publicLink,editionOf,archiveVolume,recapPage} from './catalog.mjs';
 import {leaf} from '../academy/leaves-of-reading.js';
 
 const cached=new Map();
@@ -86,9 +86,9 @@ export function readingDesk({inVR,notify,stop,focus}){
    const main=el('div','book-heading');main.append(el('small','',f?'ORIGINAL EDITION':it?(d?.title||'SCHOOL OBJECT'):'LIBRARY  ·  藏書閣'),title);
    head.append(main,btn('Close ×',close,'reader-close'));
    panel.classList.toggle('reading-page',!!f);
-   if(s.busy){body.append(el('p','book-empty','Fetching the latest public index…'));return}
+   if(s.busy){body.append(el('p','book-empty',it?'Opening the public edition…':'Fetching the latest public index…'));return}
    if(s.text){
-      const page=el('article','book-plain');page.lang=s.text.english?'en':it.lang==='lzh'?'zh-Hant':'en';
+      const page=el('article','book-plain');page.lang=s.text.english?'en':it.lang==='lzh'||it.url==='https://hundredschools.org/text/'?'lzh':'en';
       for(const t of s.text.lines)page.append(el('p','',t));
       body.append(page);bar.append(btn('‹ Back',back));
       if(s.text.parts){
@@ -109,7 +109,11 @@ export function readingDesk({inVR,notify,stop,focus}){
       frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-downloads');
       frame.setAttribute('credentialless','');frame.src=f;
       body.append(frame);
-      bar.append(btn('‹ Back',back),external('Open original in tab',f));
+      bar.append(btn('‹ Back',back));
+      // Some published pages deliberately prevent embedding. Keep a native
+      // reading route alongside every frame, even if the iframe never loads.
+      if(canRead())bar.append(btn('Plain text',()=>read(false),'reader-major'));
+      bar.append(external('Open original in tab',f));
       return;
    }
    if(it){
@@ -131,7 +135,8 @@ export function readingDesk({inVR,notify,stop,focus}){
         bar.append(external(it.url.endsWith('.md')&&!it.url.includes('github.com')?'Download Markdown':it.lang==='lzh'?'文言':'Open source',it.url));
       }
       if(it.edition)bar.append(external('English archive',it.edition));
-      if(canRead())bar.append(btn(it.edition?'Plain text 文言':'Plain text',()=>read(false)));
+      if(canRead())bar.append(btn(it.key==='bench'?'Published recaps':it.edition?'Plain text 文言':'Plain text',()=>read(false),
+          it.key==='bench'||it.url?.includes('github.com/')?'reader-major':''));
       if(canRead(true))bar.append(btn('Read in English',()=>read(true),'reader-major'));
       return;
    }
@@ -175,6 +180,7 @@ export function readingDesk({inVR,notify,stop,focus}){
  function frame(url){if(publicLink(url)){s.frame=url;redraw()}}
  function canRead(english=false){
    if(globalThis.DreamOffline||!s.detail)return false;
+   if(!s.data&&s.detail.key==='bench'&&s.detail.url===recapPage)return !english;
    if(!s.data)return !!(!english&&s.detail.key&&editionOf(s.detail.url)&&leaf(s.detail.key).link===s.detail.url);
    if(!s.data.list.includes(s.detail))return false;
    return !!editionOf(english?s.detail.edition:s.detail.plain||s.detail.url);
@@ -185,7 +191,7 @@ export function readingDesk({inVR,notify,stop,focus}){
    const target=english?work.edition:work.plain||work.url;
    clear();const seq=serial;
    s.busy=true;redraw();ctl=new AbortController();timer=setTimeout(()=>ctl.abort(),14500);
-   const path=d?'read/'+[d.id,d.page,d.list.indexOf(work),english?'english':'original'].join('/'):'leaf/'+work.key;
+   const path=d?'read/'+[d.id,d.page,d.list.indexOf(work),english?'english':'original'].join('/'):work.key==='bench'?'journal':'leaf/'+work.key;
    let lines;
    try{
      const res=await fetch('/library-api/'+path,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
@@ -196,7 +202,7 @@ export function readingDesk({inVR,notify,stop,focus}){
    }catch{}
    if(!s.open||seq!==serial)return;
    clearTimeout(timer);
-   const parts=lines&&d?.id==='archives'&&!english&&archiveVolume(target)?sections(lines):null;
+   const parts=lines&&((d?.id==='archives'&&!english&&archiveVolume(target))||lines.length>160||lines.reduce((n,s)=>n+s.length,0)>24576)?sections(lines):null;
    s.text={english,source:target,parts,section:0,lines:parts?.[0]||lines||['The text edition is unavailable or the shelf has changed. Reopen the shelf or use the original page in the browser.']};
    s.busy=false;redraw();
  }
