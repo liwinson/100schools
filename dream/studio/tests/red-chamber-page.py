@@ -18,7 +18,7 @@ def main():
             page.wait_for_function("document.body.dataset.artReady==='yes' && !document.querySelector('.dream-opening')",
                                    timeout=120000)
             assert "The Red Chamber" in page.title(), page.title()
-            home = page.locator("body > header a").first
+            home = page.get_by_role("link", name="The Hundred Schools home", exact=True)
             address = urlparse(home.evaluate("a => a.href"))
             assert address.scheme == "https" and address.hostname in ("hundredschools.org", "www.hundredschools.org")
             assert address.path in ("", "/") and not address.query and not address.fragment

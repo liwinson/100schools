@@ -112,7 +112,7 @@ jobs:
                   page.goto(host, wait_until='domcontentloaded')
                   page.wait_for_function("document.body.dataset.artReady==='yes' && !document.querySelector('.dream-opening')")
                   assert "The Red Chamber" in page.title()
-                  assert page.locator("body > header a").first.get_attribute("href") == "https://hundredschools.org/"
+                  assert page.get_by_role("link", name="The Hundred Schools home", exact=True).get_attribute("href") == "https://hundredschools.org/"
                   assert page.locator("#focus-room svg").count() == 1
                   for name in ('app.js', 'room.css'):
                       expected = './' + name + '?v=' + proof['files']['/' + name]['sha'][:12]
