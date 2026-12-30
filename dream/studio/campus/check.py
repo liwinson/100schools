@@ -1,5 +1,5 @@
 """Local test only. No production URL, cookies, attendance or message writes."""
-import io,sys,os,time,json,math
+import io,sys,os,time,json,math,hashlib
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageStat
 from playwright.sync_api import sync_playwright
@@ -8,6 +8,10 @@ from browser import ROOT,serve
 out=ROOT/'build/walk'
 out.mkdir(parents=True,exist_ok=True)
 report={'source':os.getenv('GITHUB_SHA'),'pages':{},'views':{},'requests':[]}
+def hashes():
+    return {name:hashlib.sha256((ROOT/'site'/name).read_bytes()).hexdigest()
+            for name in (ROOT/'campus/manifest.txt').read_text().splitlines()}
+report['sha256']=hashes()
 errors=[]
 def pose(p):
     return json.loads(p.locator('body').get_attribute('data-pose'))
@@ -100,7 +104,6 @@ with serve() as url,sync_playwright() as pw:
         assert pose(p)['z']==-10.6 and pose(p)['x']==0,'Signpost arm did not land at the entrance'
         p.click('#atlas')
         p.wait_for_function("()=>document.querySelector('#illustration img').naturalWidth>1000")
-        import hashlib
         original=(ROOT/'site/campus-v7.png').read_bytes()
         digest=p.locator('#illustration img').evaluate("""async img=>{
            const body=await (await fetch(img.src)).arrayBuffer();
@@ -193,6 +196,7 @@ with serve() as url,sync_playwright() as pw:
         assert pose(p)['z']==7.72 and not pose(p).get('campus')
         assert p.locator('#campus-nav').is_hidden()
         p.close()
+assert report["sha256"]==hashes(), "Site changed during walkthrough"
 assert not errors,errors
 (out/'report.json').write_text(json.dumps(report,indent=2))
 print('PASS campus captures, offline + connected gate, touch, Tea House regression')

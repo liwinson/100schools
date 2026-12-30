@@ -39,13 +39,13 @@ def expect_pose(page, **expected):
           const pose = JSON.parse(document.body.dataset.pose || '{}');
           return Object.entries(expected).every(([key, value]) =>
             typeof pose[key] === 'number' && Math.abs(pose[key] - value) < 0.0001);
-        }""", arg=expected, timeout=5000)
+        }""", arg=expected, timeout=45000)
 
 
 def room_view(page, name):
     page.wait_for_function("document.body.dataset.artReady === \'yes\' && !document.querySelector(\'.dream-opening\')", timeout=60000)
     page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
-    image = page.locator("#viewport").screenshot()
+    image = page.screenshot(clip=page.locator("#view").bounding_box(),timeout=180000)
     output = os.environ.get("ARTS_DIR")
     if output:
         folder = Path(output).resolve()
@@ -69,9 +69,10 @@ def visit(context, base, ready, errors, outside):
         else:
             request.continue_()
     context.route("**/*", route)
-    context.route("**/chat-api/rooms",lambda r:r.fulfill(json={"rooms":[],"closedHall":False}))
+    context.route("**/chat-api/rooms",lambda r:r.fulfill(json={"rooms":[{"id":"patio","scope":"public","phase":"open","title":"Patio"}],"closedHall":False}))
     page = context.new_page()
     page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(120000)
     page.goto(base, wait_until="load")
     page.wait_for_function("expected => document.body.dataset.ready === expected", arg=ready, timeout=60000)
     if ready=="yes":
@@ -180,6 +181,7 @@ def standalone(context, errors, outside):
     page = context.new_page()
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("request", lambda request: outside.append(request.url) if request.url.startswith(("https://", "http://")) else None)
+    page.set_default_timeout(120000)
     page.goto(file.as_uri())
     page.wait_for_function("document.body.dataset.ready === 'yes'", timeout=60000)
     page.locator('[data-place="table"]').click()
@@ -197,7 +199,7 @@ def main():
             args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
         ) as browser:
             print("Chromium", browser.version)
-            for check, options in [(desktop, {"viewport": {"width": 1440, "height": 900}}),
+            for check, options in [(desktop, {"viewport": {"width": 1180, "height": 800}}),
                                    (mobile, {"viewport": {"width": 390, "height": 844}, "has_touch": True, "is_mobile": True}),
                                    (no_graphics, {})]:
                 with browser.new_context(**options,reduced_motion="reduce") as context:

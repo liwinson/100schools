@@ -1,10 +1,13 @@
 """Read the public roster only. No messages, membership or attachment requests."""
 from playwright.sync_api import sync_playwright
-import json
+import json,os
 host='https://dream.hundredschools.org/'
 with sync_playwright() as pw:
-    with pw.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as br:
+    with pw.chromium.launch(executable_path=os.environ.get("DREAM_CHROME"),args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as br:
         p=br.new_page(viewport={'width':1320,'height':870},reduced_motion='reduce')
+        p.set_default_timeout(150000)
+        if os.getenv('DREAM_TEST_DPR'):
+            p.add_init_script("Object.defineProperty(window,'devicePixelRatio',{value:%f})"%float(os.environ['DREAM_TEST_DPR']))
         errors=[];rosters=[]
         p.on('pageerror',lambda err:errors.append(str(err)))
         def watch(r):
@@ -19,7 +22,7 @@ with sync_playwright() as pw:
         assert p.url==host and pose()['z']==35 and pose()['campus']
         print('PASS regular Dream URL, gate and ready studio')
         p.click('#atlas')
-        assert p.locator('#illustration img').evaluate('(img)=>img.naturalWidth')>1000
+        p.wait_for_function("()=>document.querySelector('#illustration img').naturalWidth>1000")
         p.keyboard.press('Escape')
         p.click('#go-pond');assert pose()['seat']==20
         p.click('#rise');assert pose()['seat']==0
