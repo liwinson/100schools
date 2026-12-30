@@ -1,0 +1,141 @@
+{
+  "pin": "31c8700b40a96b780497a1d55995909d5cf5f009",
+  "browser": "161.0.8219.4",
+  "viewport_css": [
+    960,
+    730
+  ],
+  "device_scale_factor": 1,
+  "quality": "Fine",
+  "views": [
+    {
+      "key": "library",
+      "name": "Library east entrance",
+      "file": "library.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 4,
+      "planned_xz": [
+        -12.2,
+        -3
+      ],
+      "aim_xz": [
+        -16,
+        -1.25
+      ],
+      "pitch_rad": 0.16,
+      "yaw_rad": 2.0008,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -12.2,
+        "z": -3,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "commons",
+      "name": "Teaching & Commons west entrance",
+      "file": "commons.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 5,
+      "planned_xz": [
+        12.4,
+        3.7
+      ],
+      "aim_xz": [
+        16,
+        1.35
+      ],
+      "pitch_rad": 0.16,
+      "yaw_rad": 5.2724,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 12.36,
+        "z": 3.62,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "tea",
+      "name": "Tea House south frontage",
+      "file": "tea.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 6,
+      "planned_xz": [
+        3.8,
+        -10.9
+      ],
+      "aim_xz": [
+        1.5,
+        -14
+      ],
+      "pitch_rad": 0.16,
+      "yaw_rad": 0.62,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 3.73,
+        "z": -10.89,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "observatory",
+      "name": "Observatory landing frontage",
+      "file": "observatory.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 41,
+      "planned_xz": [
+        22.3,
+        -58.45
+      ],
+      "aim_xz": [
+        20,
+        -59.95
+      ],
+      "pitch_rad": 0.25,
+      "yaw_rad": 7.2652,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 22.25,
+        "z": -58.45,
+        "turn": 7,
+        "seat": 0,
+        "low": false,
+        "eye": 5.882542009867953,
+        "elevation": 4.3025420098679525,
+        "campus": true
+      },
+      "quality": "2"
+    }
+  ],
+  "errors": []
+}
