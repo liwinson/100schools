@@ -24,13 +24,42 @@ function bench(k,x,z,yaw){
     plank(0,.406,side*.15,2.65,.092,.28,0xbc7542);
     plank(.98*side,.91,-.29,.154,.04,.144,0xf8be65);
   }
-  plank(0,.797,-.29,2.58,.186,.06,0x985734);k.shadow(x,z,1.54,1.27,.43);
+  // A through-tenon under each seat, a fine split rim and paired ingot
+  // braces. Only the existing seat target is interactive.
+  plank(0,.797,-.29,2.58,.186,.06,0x985734);
+  plank(0,.281,-.039,2.144,.088,.078,0x734d36);
+  for(const side of [-1,1]){
+    plank(0,.412,.295*side,2.658,.052,.023,0x8c5735);
+    plank(0,.797+side*.077,-.29,2.586,.017,.072,0xc4915b);
+    const [a,b]=at(side*.833,-.039);
+    k.box(a,.29,b,.32,.039,.084,0x875238,yaw,-side*.434);
+    plank(.98*side,.091,0,.233,.08,.501,0x3e2826);
+    plank(.98*side,.344,.239,.195,.052,.068,0x684839);
+    plank(.98*side,.964,-.29,.168,.039,.159,0x5e392b);
+    plank(.98*side,.994,-.29,.129,.024,.124,0xb17a39);
+    for(const face of [-1,1]){
+      const [u,v]=at(1.165*side,-.29+.036*face);
+      k.ball(u,.792,v,.027,.021,.027,0xd49445);
+      const [q,r]=at(.061*side,-.29+.038*face);
+      k.box(q,.803,r,.127,.019,.014,0xb17a39,yaw,side*.617);
+    }
+    for(const j of [-1,1])plank(side*1.19,.452,.155*j,.041,.004,.041,0x543d31);
+  }
+  k.shadow(x,z,1.54,1.27,.43);
 }
 function light(k,x,z,h=1.12){
   k.pole(x,.08,z,.22,.16,0x8e7c64);
   k.pole(x,h/2,z,.084,h,0x82492e);k.pole(x,h,z,.22,.10,0x4c3429);
   k.pole(x,h+.22,z,.169,.36,0xffdb77);k.pole(x,h+.43,z,.23,.079,0x303e41);
   k.pole(x,h+.50,z,.14,.08,0x526670);k.ball(x,h+.59,z,.05,.10,.05,0xe7ad50);
+  for(let i=0;i<6;i++){
+    const a=(i+.5)*Math.PI/3;
+    k.box(x+.171*Math.sin(a),h+.218,z+.171*Math.cos(a),.023,.366,.022,0x543d31,a);
+  }
+  k.pole(x,h+.386,z,.187,.034,0xd49445);
+  k.pole(x,h+.075,z,.189,.021,0xd49445);
+  k.pole(x,.179,z,.151,.057,0x543d31);
+  k.pole(x,h-.075,z,.127,.064,0xb17a39);
   k.shadow(x,z,.46,.38,.56);
 }
 function games(T,k){

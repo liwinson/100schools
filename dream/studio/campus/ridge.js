@@ -214,7 +214,7 @@ export function panorama(T,k,bench,lamp){
       for(const n of side)for(const m of side)arch([at(0,y+j,0),at(r*.59*n,y+j*.181,r*.59*m),at(r*.719*n,y+.105,r*.719*m)],[.063,.073,.033],brass,5);
     }
     pole(x,5.653,z,.083,.626,teal);ball(x,5.914,z,.075,.15,.075,gold);
-    sign(x,2.879,z+1.662,1.952,.434,0,garden?'葳蕤亭':'聽松亭');
+    sign(x,2.879,z+1.662,1.952,.434,0,garden?'木欣亭':'聽松亭');
     for(const n of side)for(let i=0;i<5;i++)spray(x+n*1.956,3.026+.197*sin(i),z-1.58+i*.72,1.974,1.953,garden?3:0,half*n+i*.389,-.177,0,1.14);
     shadow(x,z,2.84,2.64,.35);
  });

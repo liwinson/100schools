@@ -65,7 +65,7 @@ jobs:
             dream/studio/build/cast-register.json
       - name: Share one immutable build with the independent browser checks
         run: |
-          tar -cf "$RUNNER_TEMP/built.tar" site campus/companions/wardrobe.js build/cast-register.json Tea-House.html Dream-Campus.html
+          tar -cf "$RUNNER_TEMP/built.tar" site campus/companions/wardrobe.js campus/companions/sundial.js build/cast-register.json Tea-House.html Dream-Campus.html
       - uses: actions/upload-artifact@v4
         with:
           name: Built-campus
@@ -82,7 +82,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        pass: [cast, route, art, regression, walls]
+        pass: [regression, cast, walls, route, art]
     defaults:
       run:
         working-directory: dream/studio
@@ -168,10 +168,10 @@ jobs:
           git add -f build/
           ref="dream/looks-${GITHUB_SHA:0:12}"
           if [ "${{ needs.check.result }}" = success ]; then
-            tar -xf "$RUNNER_TEMP/built.tar" site campus/companions/wardrobe.js build/cast-register.json
+            tar -xf "$RUNNER_TEMP/built.tar" site campus/companions/wardrobe.js campus/companions/sundial.js build/cast-register.json
             python3 campus/release.py
             while IFS= read -r f; do git add -f -- "site/$f"; done < campus/manifest.txt
-            git add -f build/proof.json build/transport build/cast-register.json campus/companions/wardrobe.js
+            git add -f build/proof.json build/transport build/cast-register.json campus/companions/wardrobe.js campus/companions/sundial.js
             ref="dream/views-${GITHUB_SHA:0:12}"
           fi
           git commit -m "Pin public visitor evidence for $GITHUB_SHA"

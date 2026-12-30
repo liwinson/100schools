@@ -318,6 +318,14 @@ def exercise(browser, base, mode, report):
         expect(page.locator("#viewport-error")).to_be_hidden()
         settle(page)
         if mode != "art":
+            if mode in ('all','cast'):
+                directory(page,'rally')
+                for actor in ('sunny','mammothy','lionel'):
+                    settle(page,actor)
+                here = pose(page)
+                assert (here['x'],here['z']) == (10.20,1.15),here
+                expect(page.locator('#campus-talk')).to_be_hidden()
+                capture(page,'afternoon-cup',report)
             cast = roster()
             ids = PEOPLE if mode != "tea" else ()
             if mode != "cast":

@@ -153,7 +153,12 @@ export function collect(id,html='',page=1,companion=''){
 }
 
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':status===200?'public, max-age=120, stale-if-error=1800':'no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Referrer-Policy':'no-referrer'}});
-async function loadPage(url,send){
+// These exact eight immutable public editions were verified at publication.
+// Keep the ordinary budget for every other shelf, index, revision and path.
+export function archiveVolume(url){
+ return typeof url==='string'&&/^https:\/\/github\.com\/liwinson\/100schools\/blob\/bbf52122b10b4904cd331187e75bd2a1cdc371d2\/text-archive\/downloads\/Rev0[0-7]%20Hundred%20Schools%20Archive\.md$/.test(url);
+}
+async function loadPage(url,send,maxBytes=1350000){
  const c=new AbortController(),clock=setTimeout(()=>c.abort(),6500);
  try{
    // workerd implements manual and follow. Reject every 3xx without following it.
@@ -167,7 +172,7 @@ async function loadPage(url,send){
      const {done,value}=await reader.read();
      if(done)return raw+decoder.decode();
      bytes+=value.byteLength;
-     if(bytes>1350000){await reader.cancel();throw Error('Source too large')}
+     if(bytes>maxBytes){await reader.cancel();throw Error('Source too large')}
      raw+=decoder.decode(value,{stream:true});
    }
  }finally{clearTimeout(clock)}
@@ -197,7 +202,7 @@ export function editionOf(url){
 }
 // Text-only reading. Retain headings, paragraph boundaries and image
 // descriptions when supplied in public text. Never execute or return markup.
-export function paragraphs(source,url){
+export function paragraphs(source,url,volume=false){
  const md=/\.(md|txt)$/i.test(url);
  let raw=source;
  if(md){
@@ -221,7 +226,7 @@ export function paragraphs(source,url){
           .replace(/<\/(?:b|strong|small|header|q|td|th|time|summary|legend|aside|option|figure|picture)>/ig,' ').replace(/<[^>]*>/g,'');
  }
  const out=raw.split(/\r?\n+/).map(t=>plain(t,65536,true)).filter(Boolean);
- if(out.length===0||out.length>12000||out.join('').length>680000)throw Error('Use the original edition');
+ if(out.length===0||out.length>(volume?24000:12000)||out.reduce((n,s)=>n+s.length,0)>(volume?2400000:680000))throw Error('Use the original edition');
  return out;
 }
 async function read(request,send,m){
@@ -231,7 +236,10 @@ async function read(request,send,m){
  const url=kind==='english'?item?.edition:item?.plain||item?.url;
  const origin=editionOf(url);
  if(!origin)return json({error:'Open the original edition.'},404);
- const lines=paragraphs(await loadPage(origin,send),url);
+ // No user-supplied paths or switches. The catalogue and edition check
+ // above must both resolve the exact original version before raising a cap.
+ const volume=id==='archives'&&kind==='original'&&archiveVolume(url);
+ const lines=paragraphs(await loadPage(origin,send,volume?2750000:undefined),url,volume);
  return json({url,lines});
 }
 export async function catalogue(request,send=fetch){

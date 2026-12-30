@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {catalogue,collect,editionOf,paragraphs,publicLink} from '../library/catalog.mjs';
+import {archiveVolume,catalogue,collect,editionOf,paragraphs,publicLink} from '../library/catalog.mjs';
 import service from '../dream-chat-worker.mjs';
 import {readFileSync} from 'node:fs';
 const root='https://hundredschools.org',base='https://dream.hundredschools.org/library-api/';
@@ -70,3 +70,36 @@ for(let j=1;j<=master.history.pages;j++){
 assert.equal(history.length,master.history.total);
 assert.equal(new Set(history).size,master.history.total);
 console.log('PASS Live insert, plain reader, anonymous routing, textbook opt-in, saved links and '+history.length+' public changes');
+
+// Known volumes exceed the ordinary byte, line and character limits. Replay
+// their saved links anonymously, and prove no neighbouring path gets the cap.
+const volumes=master.archives.list.filter(item=>archiveVolume(item.url));
+assert.equal(volumes.length,8);
+const source=volumes[0].url;
+const long=('water '.repeat(19)+'\n').repeat(14000);
+const asArchive=async (url,text,shelf='archives')=>{
+  const idx=shelf==='archives'?'<main><a href="'+url+'">Original</a></main>':
+      JSON.stringify([{published:true,url,title:'Other shelf'}]);
+  const position=shelf==='archives'?1:0;
+  const path='read/'+shelf+'/1/'+position+'/original';
+  return catalogue(new Request(base+path), async (addr,opt)=>{
+     assert.equal(opt.credentials,'omit');assert.equal(opt.redirect,'manual');
+     return new Response(addr===editionOf(url)?text:idx);
+  });
+};
+const volume=await (await asArchive(source,long)).json();
+assert.equal(volume.url,source);assert.equal(volume.lines.length,14000);
+assert.equal(volume.lines.at(-1),long.split('\n')[0].trim());
+assert.equal((await asArchive(source,'水'.repeat(917000))).status,503); // over 2.75 MB
+assert.equal((await asArchive(source,'a\n'.repeat(24001))).status,503);
+assert.equal((await asArchive(source,('a'.repeat(201)+'\n').repeat(12000))).status,503);
+assert.equal((await asArchive(source,long,'textbooks')).status,503);
+for(const link of [source.replace(/Rev0\d/,'Rev08'), source.replace(/blob\/[0-9a-f]+/,'blob/main'),
+                   source.replace('Archive.md','Draft.md')]){
+   assert(!archiveVolume(link));
+   assert.equal((await asArchive(link,('水'.repeat(200)+'\n').repeat(2300))).status,503); // bytes alone
+   assert.equal((await asArchive(link,long)).status,503);
+}
+assert.throws(()=>paragraphs('a\n'.repeat(12001),source));
+assert.throws(()=>paragraphs(('b'.repeat(100)+'\n').repeat(6801),source));
+console.log('PASS eight exact archive URLs, larger published volume, unchanged ordinary limits');

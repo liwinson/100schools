@@ -162,7 +162,25 @@ function travel(id){
     refresh();social?.garden.anchor(true);focusView();
     announce(names[id]+(seating(id)?' · seated.':id===6?' · Tap the door to enter.':''));
 }
+// The sightline runs between the east benches. On a narrow display step
+// back before composing the group. Never move someone who has already
+// started watching, even if the window is resized or they enter XR.
+function watchRally(){
+  if(!grounds)return;
+  const span=renderer.xr.isPresenting?1:camera.aspect*Math.tan(camera.fov*Math.PI/360);
+  const [a,b,yaw,down]=span>=.65?[1020,115,2.1785,-.158]:
+                       span>=.455?[1113,-32,2.283,-.114]:[1253,-242,2.3645,-.077];
+  travel(5);
+  if(!grounds.dispatch(2,a,b))return;
+  const turn=Math.round(yaw/(Math.PI/6));
+  grounds.dispatch(4,turn-grounds.snap().turn);
+  dragYaw=yaw-turn*Math.PI/6;
+  pitch=grounds.snap().low?-.045:down;
+  refresh();social?.garden.anchor(true);
+  announce('Afternoon Cup · Watch Sunny and his parents play.');
+}
 async function go(id){
+ if(id==='rally')return watchRally();
  if(typeof id==='number')return travel(id);
  if(id==='out')return travel(entrances[zone()]?.[4]??3);
  if(id==='terrace')return travel(17);

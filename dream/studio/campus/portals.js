@@ -10,12 +10,12 @@ export const entrances={
  stars:[19,-59.95,0,2.59,35],commune:[35,-46,0,2.55,36],fog:[-48,-55.2,0,2.46,37]
 };
 export const groups=[
- ['The Quadrangle',[3,'library','foyer','tea',9,7,8,2,4,5]],
+ ['The Quadrangle',[3,'library','foyer','tea',9,'rally',7,8,4,5]],
  ['Teaching & Commons',['ink','fold','lecture','gallery','commons']],
  ['The study of nature',['lab',14,10,'shed',42,22]],
  ['Ink and paper',['script','press','lexicon','axioms',11]],
  ['Hills and water',[12,38,'pavilion',39,'fog',40,'stars',41,'commune']],
- ['Arrival',[0,13,23,1,'registrar','arrival','sorting',15,6,17]],
+ ['Arrival',[0,13,1,2,'registrar','arrival','sorting',15,6,17]],
  ['Take a seat',[20,21,22,23,24,25,43,44,45,46]]
 ];
 export const neighbors={ink:'foyer',fold:'foyer',lecture:'foyer',gallery:'foyer',commons:'foyer',press:'script',lexicon:'script',axioms:'script'};

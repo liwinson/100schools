@@ -12,6 +12,7 @@ test "$(git hash-object site/campus-v7.png)" = e48e7349af2969fee7d567d091dedd486
 # Build the painted cast with Blender, without starting a graphical desktop.
 # This runs in a clean checkout and intentionally refreshes both detail levels.
 blender --background --factory-startup -t 4 --python-exit-code 1 --python tools/cast/build.py
+python3 tools/cast/sundial.py
 node tests/cast-contract.mjs
 node build.mjs
 node tools/island.mjs

@@ -1,3 +1,4 @@
+import {em,across,lines} from './seal-lines.js';
 import {asset} from './files.js';
 // The archive and the travel sheet retain English names. In-world marks
 // are concise inscriptions, read from the right or vertically downwards.
@@ -39,14 +40,51 @@ export function words(title){
  if(!s)throw new Error('Unknown inscription '+JSON.stringify(key));
  return s;
 }
-let ready;
+let ready,page,inkwell;
 export async function loadScript(){
- if(typeof document==='undefined'||!globalThis.FontFace)return;
+ if(typeof document==='undefined')return;
  if(!ready)ready=(async()=>{
-   const f=await new FontFace('DreamInk','url("'+asset('dream-ink.woff2')+'")',{style:'normal',weight:'400'}).load();
-   document.fonts.add(f);
+   try{
+     const sheet=new Image();sheet.src=asset('seal-inscriptions.webp');
+     await sheet.decode();
+     if(sheet.naturalWidth!==em*across||sheet.naturalHeight%em)throw Error('Sign image out of date');
+     const c=document.createElement('canvas');c.width=em;c.height=em;
+     inkwell=c.getContext('2d');page=sheet;document.body.dataset.lettering='seal';
+   }catch{
+     document.body.dataset.lettering='ink';
+     if(!globalThis.FontFace)return;
+     try{
+       const f=await new FontFace('DreamInk','url("'+asset('dream-ink.woff2')+'")',{style:'normal',weight:'400'}).load();
+       document.fonts.add(f);
+     }catch{} // Keep doors operational even when local fonts are blocked.
+   }
  })();
  return ready;
+}
+// One small reusable stamp. No glyph geometry or extra WebGL draws.
+// The source image keeps complete inscriptions in their reading order.
+function impress(ctx,text,index,size,x,y,ink){
+ if(!page||lines[text]===undefined)return false;
+ const at=lines[text]+index,g=inkwell;
+ g.globalCompositeOperation='copy';
+ g.drawImage(page,(at%across)*em,Math.floor(at/across)*em,em,em,0,0,em,em);
+ g.globalCompositeOperation='source-in';
+ if(Array.isArray(ink)){
+   const tint=g.createLinearGradient(0,0,0,em);
+   tint.addColorStop(0,ink[0]);tint.addColorStop(.55,ink[1]);tint.addColorStop(1,ink[2]);
+   g.fillStyle=tint;
+ }else g.fillStyle=ink;
+ g.fillRect(0,0,em,em);
+ ctx.drawImage(g.canvas,x-size*.5,y-size*.5,size,size);
+ return true;
+}
+export function legend(g,text,x,y,size,colour,rtl=true){
+ g.save();g.textAlign='center';g.textBaseline='middle';g.font=penFont(size);g.fillStyle=colour;
+ for(let i=0;i<text.length;i++){
+   const u=x+(i-(text.length-1)/2)*size*(rtl?-1:1);
+   if(!impress(g,text,i,size,u,y,colour))g.fillText(text[i],u,y);
+ }
+ g.restore();
 }
 export const penFont=(size)=>size+'px DreamInk, "Kaiti TC", KaiTi, "Noto Serif CJK TC", serif';
 function seed(n){return Math.sin(n*3442.145+4.7)*.5+.5}
@@ -105,6 +143,10 @@ export function tablet(p,x,y,w,h,title,colour='#1e302d',kind=''){
    p.translate(l*.5+offset*(vertical?1:-1)+(vertical?-.103:.093)*s,d*.507);
    if(vertical)p.rotate(-Math.PI/2);
    p.rotate(.018*(seed(36*i)-.5));
+   const raised=black?'#f4e9cd':roll?['#37241a','#1b231c','#633f2a']:['#fff1be','#f3ca87','#d8944f'];
+   if(impress(p,text,i,s*1.047,0,s*.043,roll?'rgba(245,225,191,.49)':'#090c0c')){
+     impress(p,text,i,s*1.047,0,s*.01,raised);p.restore();continue;
+   }
    const ink=p.createLinearGradient(0,-s*.48,0,s*.48);
    ink.addColorStop(0,roll?'#37241a':'#ffedb6');ink.addColorStop(.55,roll?'#1b231c':'#f0c37c');ink.addColorStop(1,roll?'#633f2a':'#c98d46');
    const glyph=text[i];p.lineJoin='round';
@@ -118,7 +160,7 @@ export function tablet(p,x,y,w,h,title,colour='#1e302d',kind=''){
    p.translate(l*.5+(vertical?1:-1)*(gap*(n-1)*.5+s*.669),d*.661);
    if(vertical)p.rotate(-Math.PI/2);
    p.fillStyle='#a32e1e';p.fillRect(-r,-r,r*2,r*2);p.strokeStyle='#efa66e';p.lineWidth=.9;p.strokeRect(-r*.842,-r*.842,r*1.684,r*1.684);
-   p.font=penFont(r*1.58);p.fillStyle='#ffcb90';p.fillText('百',0,0);p.restore();
+   legend(p,'百',0,0,r*1.58,'#ffcb90');p.restore();
  }
  p.restore();
 }

@@ -40,7 +40,7 @@ inline float seed(uint32_t& state){
 
 struct Fixture{V p;float v;};
 static vector<Fixture> bulbs;
-static const V sun=V{-.51f,.752f,.412f}.unit();
+static const V sun=V{-.772f,.393f,.499f}.unit();
 const float circle=6.2831853f;
 struct Shade{float occ,lit,fire;};
 float lamp(V p,V n){
@@ -61,7 +61,7 @@ Shade solve(V p,V n,int quality,unsigned id,bool floor){
  const V u=sun.cross({0,1,0}).unit(),v=sun.cross(u);
  float avg=0,lit=0;
  const float random=seed(id)*circle;
- const int k=max(2,quality/2);
+ const int k=max(6,(quality*3)/4);
  for(int j=0;j<quality;j++){
     const float f=(j+seed(id))/quality,a=random+j*2.39996323f;
     const V dir=x*cosf(a)+y*sinf(a);
@@ -72,7 +72,7 @@ Shade solve(V p,V n,int quality,unsigned id,bool floor){
     avg+=rh.hit.geomID==RTC_INVALID_GEOMETRY_ID?1.f:.625f*t/(t+.94f);
  }
  if(sun.dot(n)>0)for(int j=0;j<k;j++){
-    const float a=random+j*2.39996323f,t=.037f*sqrtf((j+.4f)/k);
+    const float a=random+j*2.39996323f,t=.085f*sqrtf((j+.4f)/k);
     lit+=ray(p,sun+(u*cosf(a)+v*sinf(a))*t,51.f);
  }
  return {avg/quality,lit/k,lamp(p,n)};
@@ -132,10 +132,10 @@ int main(int argc,char** argv){
        if(u+v<=1){p=a+(c-a)*u+(b-a)*v;n=(b-a).cross(c-a).unit();}
        else{p=d+(b-d)*(1-u)+(c-d)*(1-v);n=(c-d).cross(b-d).unit();}
        const auto s=solve(p,n,quality,idx+905,true);
-       const float tilt=max(.0f,n.dot(sun)),open=.117f+s.occ*.398f,burn=s.lit*tilt;
-       result[3*idx]=clamp8((open+.978f*burn+1.77f*s.fire)*127.5f);
-       result[3*idx+1]=clamp8((open*1.088f+.781f*burn+1.02f*s.fire)*127.5f);
-       result[3*idx+2]=clamp8((open*1.33f+.48f*burn+.45f*s.fire)*127.5f);
+       const float tilt=max(.0f,n.dot(sun)),open=.175f+s.occ*.442f,burn=s.lit*tilt;
+       result[3*idx]=clamp8((open+1.25f*burn+1.77f*s.fire)*127.5f);
+       result[3*idx+1]=clamp8((open*1.041f+.858f*burn+1.02f*s.fire)*127.5f);
+       result[3*idx+2]=clamp8((open*1.19f+.442f*burn+.45f*s.fire)*127.5f);
     }
  }
  rtcReleaseScene(scene);rtcReleaseDevice(dev);

@@ -77,26 +77,31 @@ const vertexShader=`
 attribute vec3 pigment,weave;
 attribute vec2 labels;
 uniform mat4 poses[32];
+uniform float indoors;
 varying vec3 shadeNormal,localPoint,veins,viewDir,baseColor,sun;
 flat varying float glaze;
+varying float elevation;
 void main() {
  mat4 pose=poses[int(labels.x+.5)];
  vec4 point=modelViewMatrix*pose*vec4(position,1.);
  viewDir=-point.xyz;
- shadeNormal=normalMatrix*mat3(pose)*normal;
+ vec3 bindNormal=mat3(pose)*normal;
+ shadeNormal=normalMatrix*bindNormal;
+ elevation=normalize(mat3(modelMatrix)*bindNormal).y;
  localPoint=position;
  veins=weave;baseColor=pigment;glaze=labels.y;
- sun=mat3(viewMatrix)*normalize(vec3(-.53,.70,.48));
+ sun=mat3(viewMatrix)*normalize(mix(vec3(-.772,.393,.499),vec3(-.53,.70,.48),indoors));
  gl_Position=projectionMatrix*point;
 }`;
 // In WebGL 2 the framework translates "varying" and preserves flat qualifiers.
 const fragmentShader=`
 varying vec3 shadeNormal,localPoint,veins,viewDir,baseColor,sun;
 flat varying float glaze;
+varying float elevation;
 uniform float indoors;
 ${surface}
 void main(){
- vec3 lit=paintSurface(baseColor,shadeNormal,viewDir,sun,localPoint,veins,glaze);
+ vec3 lit=paintSurface(baseColor,shadeNormal,viewDir,sun,localPoint,veins,glaze,elevation);
  lit*=mix(vec3(1.),vec3(.99,.94,.89),indoors);
  gl_FragColor=sRGBTransferEOTF(vec4(lit,1.));
  #include <colorspace_fragment>

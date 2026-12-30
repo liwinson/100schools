@@ -5,6 +5,8 @@ import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import * as T from 'three';
 import {wardrobe} from '../campus/companions/wardrobe.js';
+import {tiles} from '../campus/companions/sundial.js';
+import {surfaceSampler} from '../campus/ground-grid.js';
 import {unpack,dress} from '../campus/companions/costume.js';
 import {act} from '../campus/companions/acting.js';
 import {dialogue} from '../campus/companions/conversation.js';
@@ -80,5 +82,15 @@ for(const [i,person] of cast.entries()){
  assert.equal(closes,1);assert.deepEqual(react,[0,1]);
 }
 console.log('PASS',cast.length,'near poses,',walk.size,'walk poses,',actions.size,'actions,',cast.length*2,'authored choices.');
+const earth=surfaceSampler();
+const allTiles=new Set();
+for(const {id,position:[x,z]} of cast){
+ if(id==='old-null'){assert(!tiles[id]);continue;}
+ const [t,l,m,w,d]=tiles[id];
+ assert(Number.isInteger(t)&&t>=0&&t<45&&!allTiles.has(t));allTiles.add(t);
+ for(const a of [0,.5,1])for(const b of [0,.5,1])assert(Number.isFinite(earth(x+l+w*a,z+m+d*b)));
+}
+assert.equal(allTiles.size,45);
+console.log('PASS',allTiles.size,'silhouettes contained within sampled ground');
 console.log('Largest costume',costs.sort((a,b)=>b.triangles-a.triangles)[0]);
 console.log('Walk packs',report.walkBytes,'bytes. Independent close-ups',report.closeBytes,'bytes total.');

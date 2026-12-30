@@ -42,6 +42,7 @@ def open_page(br,url,label,w=1520,h=940):
     assert p.locator('#viewport-error').is_hidden(),p.locator('#viewport-error').text_content()
     d=p.evaluate('()=>({...document.body.dataset})')
     assert d['studio']=='ready' and d['artReady']=='yes',(label,d)
+    if label!='original':assert d.get('lettering')=='seal',(label,d)
     report['pages'][label]={'startup_seconds_software':round(time.time()-t,2),'baked':d.get('bakedReceivers'),'geometry':d.get('campusGeometry')}
     print(label,report['pages'][label])
     return p

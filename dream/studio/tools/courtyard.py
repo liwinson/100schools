@@ -50,7 +50,7 @@ def bake():
  opts=['-I'+str(lib),'-l:libembree4.so.4'] if lib.exists() else ['-lembree4']
  execute('g++','-ffast-math','-O3','-march=native','-std=c++17','-fopenmp','tools/courtyard.cpp',*opts,'-o',out/'rays')
  n=int(os.getenv('SUN_SIZE','2048'))
- execute(out/'rays',out/'valley.dat',out/'tint.rgb',out/'lighting',n,os.getenv('RAYS','22'),env={**os.environ,'OMP_NUM_THREADS':os.getenv('THREADS','7')})
+ execute(out/'rays',out/'valley.dat',out/'tint.rgb',out/'lighting',n,os.getenv('RAYS','32'),env={**os.environ,'OMP_NUM_THREADS':os.getenv('THREADS','7')})
  img=Image.frombytes('RGB',(n,n),(out/'tint.rgb').read_bytes())
  img.save('site/ridge-light.webp',quality=92,method=6)
  (Path('site')/'ridge-shade.bin').write_bytes(gzip.compress((out/'lighting').read_bytes(),compresslevel=8,mtime=0))

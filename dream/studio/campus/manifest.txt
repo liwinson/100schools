@@ -86,9 +86,11 @@ lantern-sorting.webp
 lantern-stars.webp
 lantern-veranda.webp
 licenses.txt
+long-shadows.webp
 lotus-lacquer.webp
 paintings-v837.webp
 peaks.webp
+petal-path.webp
 rain-lake.webp
 rain-materials.webp
 registry.json
@@ -96,6 +98,7 @@ ridge-light.webp
 ridge-shade.bin
 room.css
 school-album.webp
+seal-inscriptions.webp
 shore.webp
 song-arrival.mp3
 song-atlas.mp3

@@ -1,12 +1,12 @@
 // Lighting evaluated in the display palette of the painted maquettes.
-export const surface=`vec3 paintSurface(vec3 base,vec3 normal,vec3 viewer,vec3 light,vec3 local,vec3 uvw,float kind){
+export const surface=`vec3 paintSurface(vec3 base,vec3 normal,vec3 viewer,vec3 light,vec3 local,vec3 uvw,float kind,float elevation){
   vec3 n=normalize(normal),eye=normalize(viewer);
   float sun=dot(n,light);
   float incidence=max(0.0,dot(n,eye));
   float lightness=clamp((sun+.60)*.72,0.0,1.0);
-  float sky=clamp(n.y*.5+.5,0.0,1.0);
+  float sky=clamp(elevation*.5+.5,0.0,1.0);
   vec3 shade=mix(vec3(.605,.572,.645),vec3(.898,.89,.975),sky);
-  vec3 illum=mix(shade,vec3(1.10,1.049,.986),lightness);
+  vec3 illum=mix(shade,vec3(1.132,1.042,.935),lightness);
   float edge=pow(1.-incidence,2.8);
   vec3 h=normalize(eye+light);
   float halfDot=clamp(dot(n,h),0.,1.);
@@ -32,14 +32,23 @@ export const surface=`vec3 paintSurface(vec3 base,vec3 normal,vec3 viewer,vec3 l
     broad=.027;polish=.006;
   }else if(m>1.5&&m<2.5){
     col*=1.+spot*(.017*sin(1528.*f.y+wave)+.013*sin(1250.*(f.x+f.z)));
-    broad=.016;polish=.026;
+    // A damask wave glints in raking light. Its period is fixed in the
+    // resting garment, so a moving arm carries the stitch with it.
+    vec2 jade=vec2(f.x+.72*f.z,f.y)*vec2(7.6,15.2);
+    vec2 crest=vec2(fract(jade.x+.5*floor(jade.y))-.5,fract(jade.y)*.45);
+    float jacquard=.5+.5*cos(39.*length(crest));
+    float wash=1.-smoothstep(.0035,.0205,dx);
+    float thread=smoothstep(.62,.97,jacquard)*(1.-smoothstep(.409,.521,length(crest)));
+    col*=1.+wash*(.108*thread-.017);
+    col+=vec3(.029,.020,.009)*thread*wash*(1.-incidence*.75);
+    broad=.018;polish=.028;
   }else if(m>2.5&&m<3.5){
     return col*(.95+.06*lightness)+vec3(.03,.049,.07)*edge+vec3(.205,.199,.17)*pow(halfDot,97.);
   }else if(m>3.5&&m<4.5){
     return col;
   }else if(m>4.5&&m<5.5){
-    float band=.5+.5*n.y;
-    float glint=smoothstep(.18,.27,n.y)*(1.-smoothstep(.27,.54,n.y));
+    float band=.5+.5*elevation;
+    float glint=smoothstep(.18,.27,elevation)*(1.-smoothstep(.27,.54,elevation));
     illum*=mix(vec3(.725,.67,.58),vec3(1.25,1.16,1.08),band)+.14*glint;
     polish=.34;broad=.086;
   }else if(m>5.5&&m<6.5){
@@ -87,6 +96,6 @@ export const surface=`vec3 paintSurface(vec3 base,vec3 normal,vec3 viewer,vec3 l
     return col;
   }
   vec3 shine=vec3(1.,.93,.75)*(polish*pow(halfDot,42.)+broad*pow(halfDot,8.));
-  vec3 rim=mix(vec3(.09,.097,.13),vec3(.23,.158,.085),lightness)*edge;
+  vec3 rim=mix(vec3(.09,.097,.13),vec3(.26,.181,.092),lightness)*edge;
   return clamp(col*illum+shine+rim,0.,1.);
 }`;

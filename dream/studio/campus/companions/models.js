@@ -4,6 +4,7 @@ import {asset} from '../../academy/files.js';
 import {loadModels,dress} from './costume.js';
 import {act} from './acting.js';
 import {rally,players,beat} from './rally.js';
+import {afternoon} from './daylight.js';
 import {wardrobe} from './wardrobe.js';
 
 function shadePool(T,scene,capacity){
@@ -13,7 +14,7 @@ function shadePool(T,scene,capacity){
    vertexShader:`varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
    fragmentShader:`varying vec2 v;void main(){
      float a=dot(v,v);
-     gl_FragColor=vec4(.078,.034,.018,(.19*exp(-a*3.)+.25*exp(-a*12.))*(1.-smoothstep(.40,.98,a)));
+     gl_FragColor=vec4(.078,.034,.018,(.26*exp(-a*3.)+.31*exp(-a*12.))*(1.-smoothstep(.40,.98,a)));
      #include <colorspace_fragment>
    }`});
  const pool=new T.InstancedMesh(g,m,capacity),dummy=new T.Object3D();
@@ -57,6 +58,7 @@ export function makeCompanions(T,scene,cast,hit,ground){
               last:-1,lastNear:-1,stamp:-1e5,d2:Infinity,retry:0,nextTry:0,busy:false};
     visitors.push(v);byId.set(id,v);
  }
+ const shadowsAtDusk=inside?null:afternoon(T,scene,visitors,redraw);
  const game=inside?null:rally(T,scene,visitors,ground),shadows=shadePool(T,scene,cast.length+1);
  let focus=null,last=null,timer=0,brewing=-30,busy=0;
  const incomplete=new Set();
@@ -131,7 +133,7 @@ export function makeCompanions(T,scene,cast,hit,ground){
        if(!rig)continue;
        if(v.high)v.high.root.visible=rig===v.high;
        if(v.medium)v.medium.root.visible=rig===v.medium;
-       if(r<23*23&&!inside)shadows.oval(x,v.y,z,v.r,.79*v.r);
+       if(r<23*23&&!inside)shadows.oval(x,v.y,z,Math.max(.38,v.r),Math.max(.31,.79*v.r));
        const target=v===focus?1:0;
        v.focus=reduced?target:v.focus+(target-v.focus)*rate;
        const face=Math.atan2(dx,dz), off=angle(v.heading,face);
@@ -161,7 +163,7 @@ export function makeCompanions(T,scene,cast,hit,ground){
       const p=game.mesh.position;
       shadows.oval(p.x,ground(p.x,p.z),p.z,.185,.14);
     }
-    shadows.end();
+    shadows.end();shadowsAtDusk?.();
  }
  return {roster:cast,update:frame,attention,serve,respond};
 }

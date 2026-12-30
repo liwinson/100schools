@@ -1,13 +1,15 @@
 import {rooms,makeRoom} from '../academy/places.js';
-import {words} from '../academy/tablets.js';
+import {lines} from '../academy/seal-lines.js';
+import {words,inscriptions} from '../academy/tablets.js';
 import {footsteps,waypoint} from '../academy/motion.js';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const w=(await WebAssembly.instantiate(await readFile('site/campus.wasm'))).instance.exports;
+for(const name of Object.values(inscriptions))assert(Object.hasOwn(lines,name),'Missing typeset sign '+name);
 let count=0,doors=0,bad=0,total=0;
 for(const id of Object.keys(rooms)){
  const data=makeRoom(id);
- for(const label of data.labels)assert(words(label.text),id+' '+label.text);
+ for(const label of data.labels)assert(Object.hasOwn(lines,words(label.text)),id+' '+label.text);
  if(id==='veranda')continue;
  let move;
  try{move=footsteps(w,data)}catch(e){console.log('FAIL',id,e.message);bad++;continue}

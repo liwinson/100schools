@@ -3,7 +3,7 @@ import {groups} from '../campus/portals.js';
 import {paintLatch} from './threshold.js';
 import {names} from '../campus/walk.js';
 import {rooms} from './places.js';
-export const titleOf=key=>typeof key==='number'?names[key]:key==='tea'?'Tea House':rooms[key]?.[0]||key;
+export const titleOf=key=>typeof key==='number'?names[key]:key==='tea'?'Tea House':key==='rally'?'Watch the rally':rooms[key]?.[0]||key;
 export const smallTitle=key=>typeof key==='number'?'':key==='tea'?'茶館':rooms[key]?.[1]||'';
 // Coordinates are percentages of the illustrated v7 document, only for the
 // transparent button overlay. The original bitmap is shown without edits.

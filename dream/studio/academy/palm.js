@@ -14,7 +14,7 @@ const cream='#f3e5c8',gold='#f8c880',quiet='#b1cdc2',sea='#87ecda',ink='#173a34'
 const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
 const tone=(colour)=>colour==='#2f99ca'||colour==='#8a8bff'?cream:ink;
 
-// Wrap once per opened edition. Chunk extremely long unbroken words (URLs,
+// Wrap once per opened edition or archive section. Chunk extremely long unbroken words (URLs,
 // formulae, text without spaces) before measuring. Preserve all code points.
 export function foldLines(value,measure,limit){
  const out=[];
@@ -48,7 +48,7 @@ function paper(T,w,h,metres,name){
  tex.generateMipmaps=false;tex.minFilter=tex.magFilter=T.LinearFilter;
  tex.colorSpace=T.SRGBColorSpace;
  const mesh=new T.Mesh(new T.PlaneGeometry(metres,metres*h/w),
-    new T.MeshBasicMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false,toneMapped:false}));
+    new T.MeshBasicMaterial({map:tex,fog:false,transparent:true,depthTest:false,depthWrite:false,toneMapped:false}));
  mesh.name=name;mesh.visible=false;mesh.frustumCulled=false;// Composite after sky, cloud banks, wisps and petals, without writing scene depth.
  mesh.renderOrder=10000;
  return {mesh,tex,ctx};
@@ -183,17 +183,29 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
  }
  function reading(){
    const {detail:t,data:d,busy,text,trial}=desk.state;
+   if(!text)edition=lines=null; // release the prior volume when returning to its card
    if(busy){status(t?.name||'Opening the shelf…','Fetching a public edition. You can close this window.');return}
    if(t&&text){
-     if(edition!==text){edition=text;part=0;lines=measure(text.lines,1060,31,true)}
+     if(edition!==text){
+       edition=text;lines=measure(text.lines,1060,31,true);
+       part=text.fromEnd?Infinity:0; // clamp to the prior section’s last page
+     }
      const n=11,count=Math.max(1,Math.ceil(lines.length/n));
      part=clamp(part,0,count-1);
-     txt(t.name,40,138,32,gold,1110,'left',true,true);
+     const section=text.section||0,more=section+1<(text.parts?.length||0);
+     txt(t.name,40,138,32,gold,text.parts?530:1110,'left',true,true);
+     if(text.parts){
+       button(584,104,201,63,'‹ Section',section?()=>desk.turnSection(section-1):null);
+       txt((section+1)+' / '+text.parts.length,876,136,25,gold,169,'center',true);
+       button(967,104,201,63,'Section ›',more?()=>desk.turnSection(section+1):null);
+     }
      rect(31,178,1138,509,cream);
      for(let i=0;i<n;i++)txt(lines[part*n+i],65,213+i*44,31,ink,1070,'left',false,true);
      button(30,716,247,73,'‹ Book',()=>desk.back());
-     button(293,716,264,73,'First page',part?()=>{part=0}:null);
-     pager(part,part+1<count,()=>part--,()=>part++,part+1+' / '+count);
+     button(293,716,264,73,'First page',section?()=>desk.turnSection(0):part?()=>{part=0}:null);
+     pager(part||section,part+1<count||more,
+       ()=>{if(part)part--;else desk.turnSection(section-1,true)},
+       ()=>{if(part+1<count)part++;else desk.turnSection(section+1)},part+1+' / '+count);
      return;
    }
    if(t){
@@ -356,7 +368,7 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
    button(743,707,424,76,'Leave public chat',()=>{social.leave();close()});
  }
  function sound(){
-   status('Listen to the campus',m.note||'Each destination has its own music. Audio starts when you choose to play.');
+   status('Listen to the campus',m.note||'Music starts on first interaction. Your pause is remembered on this device.');
    txt('♪   '+pieces[m.piece],36,246,39,gold,1126,'left',true,true);
    button(30,310,315,80,m.on?'Pause music':'Play music',score.toggle,true);
    const volume=n=>{score.volume(Math.round((m.mix+n)*100)/100);social.render()};

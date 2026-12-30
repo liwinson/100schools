@@ -1,5 +1,6 @@
 // Exterior kit, north is -Z. The local +Z face always contains the entry.
 // Nothing in a foyer grants access to a meeting, an account or a document.
+import {legend} from '../academy/tablets.js';
 import {carving} from './graft.js';
 import {porchLife} from './porch-life.js';
 export function buildHalls(T, kit) {
@@ -506,7 +507,7 @@ export function buildHalls(T, kit) {
     plate(91,71,202,183,32,white);plate(115,227,34,55,13,white);plate(235,227,34,55,13,white);
     plate(107,109,170,83,10,paint);plate(188,105,8,90,0,white);plate(151,85,82,11,5,paint);
     for(const x of [126,258])plate(x-12,207,24,24,12,paint);
-    plate(23,305,338,149,17,white);ctx.fillStyle=paint;ctx.font='700 85px "Noto Sans CJK TC",DreamInk,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('巴士站',192,380,315);
+    plate(23,305,338,149,17,white);legend(ctx,'巴士站',192,380,96,paint,false);
     const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
     for(const dir of [1,-1]){
       const marker=kit.add(new T.Mesh(new T.PlaneGeometry(.813,1.016),new T.MeshBasicMaterial({map:tex,toneMapped:false,alphaTest:.46})));

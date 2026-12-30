@@ -86,20 +86,23 @@ function architecture(T,t,facade){
  mat.customProgramCacheKey=()=>'valley-crafted-surfaces';
  return mat;
 }
-function ground(T,tex,mask,atlas,light){
+function ground(T,tex,mask,atlas,light,setts){
  const mat=new T.MeshBasicMaterial({map:tex});
  mat.onBeforeCompile=s=>{
-   s.uniforms.matter={value:atlas};s.uniforms.paths={value:mask};s.uniforms.sun={value:light};
-   s.fragmentShader=sample+'uniform sampler2D paths;uniform sampler2D sun;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+   s.uniforms.matter={value:atlas};s.uniforms.paths={value:mask};s.uniforms.setts={value:setts};s.uniforms.sun={value:light};
+   s.fragmentShader=sample+'uniform sampler2D setts;uniform sampler2D paths;uniform sampler2D sun;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
    vec2 uv=vMapUv;
    vec3 field=diffuseColor.rgb;
    vec2 loc=vec2(uv.x*128.-64.,54.-uv.y*128.);
    float chalk=smoothstep(.62,.795,field.r)*float(abs(loc.x)<4.69&&abs(loc.y)<9.19);
    float zone=texture2D(paths,uv).r;
    vec3 grass=detail(vec2(.0),loc*.56);
-   vec3 rocks=detail(vec2(.5,0.),loc*vec2(.310,.333));
+   // The paving atlas is periodic. Warp its whole metre grid gently and
+   // continuously so neighbouring courses can meander without UV seams.
+   vec2 q=loc+vec2(.114*sin(.77*loc.y+.41*loc.x),.133*sin(.68*loc.x-.33*loc.y));
+   vec3 rocks=texture2D(setts,q/3.24).rgb;
    vec3 meadow=field*mix(vec3(.29),vec3(.81),grass.g)+pow(grass,vec3(2.))*vec3(.415,.456,.291);
-   vec3 stone=field*.134+pow(rocks,vec3(2.04))*vec3(1.154,1.031,.931);
+   vec3 stone=field*.056+rocks*rocks*vec3(1.052,1.029,.987);
    vec3 col=mix(meadow,stone,smoothstep(.37,.62,zone));
    col=mix(col,field,max(chalk,1.-smoothstep(.011,.27,abs(zone-.467))));
    diffuseColor.rgb=col*${light?'(texture2D(sun,uv).rgb*2.)':'1.0'};
@@ -129,8 +132,11 @@ function cloth(T){
 export async function finishTerrain(T,add,land,paths,grain,opts){
  const tex=new T.CanvasTexture(land);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
  const mask=new T.CanvasTexture(paths);
- const light=opts.bake||opts.draft?null:await new T.TextureLoader().loadAsync(asset('ridge-light.webp'));
- const mesh=add(new T.Mesh(cloth(T),ground(T,tex,mask,grain,light)));
+ const loader=new T.TextureLoader();
+ const [light,setts]=await Promise.all([opts.bake||opts.draft?null:loader.loadAsync(asset('ridge-light.webp')),loader.loadAsync(asset('petal-path.webp'))]);
+ setts.colorSpace=T.NoColorSpace;setts.flipY=false;setts.wrapS=setts.wrapT=T.RepeatWrapping;
+ setts.anisotropy=4;setts.needsUpdate=true;
+ const mesh=add(new T.Mesh(cloth(T),ground(T,tex,mask,grain,light,setts)));
  mesh.userData.floor=true;mesh.name='Walking paths · accessible terraces';return mesh;
 }
 async function shadowMap(n){
@@ -177,15 +183,15 @@ export async function finishChunks(T,add,chunks,grain,opts,lights,facade){
      pat[i]=naturalFace?ny:(flat?(slate?horiz:x):horiz)*f;
      pat[i+1]=(flat?(slate?(X>Z?x:z):z):y)*f;
      pat[i+2]=tier;
-     const facing=Math.max(0,-nx*.51+ny*.752+nz*.412);
+     const facing=Math.max(0,-nx*.772+ny*.393+nz*.499);
      const occ=data?data[2*u]/255:.87;
      const m=data?data[2*u+1]:15;
      const sun=(m&15)/15*facing,fire=(m>>4)/15;
-     const bounce=(.195+.497*occ)*(.867+.224*ny);
+     const bounce=(.248+.454*occ)*(.909+.166*ny);
      const gleam=glow?.683:warm?.266:0;
-     rgb[i]=Math.min(65535,.5+16384*r*(bounce+.966*sun+gleam+1.72*fire));
-     rgb[i+1]=Math.min(65535,.5+16384*v*(bounce*1.076+.838*sun+gleam+.81*fire));
-     rgb[i+2]=Math.min(65535,.5+16384*b*(bounce*1.321+.637*sun+.7*gleam+.33*fire));
+     rgb[i]=Math.min(65535,.5+16384*r*(bounce+.90*sun+gleam+1.72*fire));
+     rgb[i+1]=Math.min(65535,.5+16384*v*(bounce*1.047+.64*sun+gleam+.81*fire));
+     rgb[i+2]=Math.min(65535,.5+16384*b*(bounce*1.221+.344*sun+.7*gleam+.33*fire));
     }
    }
    if(todo||sizes[5]!==c.length||sizes.some(n=>n%3))throw Error('Exterior cell misaligned');

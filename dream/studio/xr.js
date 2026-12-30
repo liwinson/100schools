@@ -38,8 +38,8 @@ export async function setupXR({
   // Two small world-space pointers. Both use the *same* nearest-hit test as
   // select, so furniture and the other side of a closed wall block the ray.
   const pointers = [0, 1].map(() => {
-    const beam = new THREE.Line(line, new THREE.LineBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false }))
-    const dot = new THREE.Mesh(bead, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false }))
+    const beam = new THREE.Line(line, new THREE.LineBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, fog: false }))
+    const dot = new THREE.Mesh(bead, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, fog: false }))
     beam.visible = dot.visible = false
     pointersTo(beam, dot)
     return { beam, dot }

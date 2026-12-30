@@ -9,7 +9,10 @@ out=root/'build/folio';out.mkdir(parents=True,exist_ok=True)
 subprocess.run(['node_modules/.bin/esbuild','tests/folio.mjs','--bundle','--global-name=folio','--outfile=build/folio/test.js'],check=True)
 script=(out/'test.js').read_bytes()
 index=re.sub(r'<script type="module".*?</script>',r'<script src="/test.js"></script>',Path('site/index.html').read_text()).encode()
-essays=json.loads(Path('site/registry.json').read_text())['essays']
+registry=json.loads(Path('site/registry.json').read_text())
+essays=registry['essays']
+archives=registry['archives']
+volume=json.dumps(dict(url=archives['list'][2]['url'],lines=['Line '+str(i+1) for i in range(22497)])).encode()
 article=json.dumps(dict(url=essays['list'][0]['url'],lines=['A public reading.','茶、山、月。','Bring a book to the window.','A new leaf on the desk.','Pages remain in the room.','Another line','page twelve','the last line.'])).encode()
 class Test(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
@@ -18,6 +21,8 @@ class Test(SimpleHTTPRequestHandler):
     elif self.path=='/test.js':data,mime=script,'text/javascript'
     elif self.path=='/library-api/essays':data,mime=json.dumps(essays).encode(),'application/json'
     elif self.path=='/library-api/read/essays/1/0/original':data,mime=article,'application/json'
+    elif self.path=='/library-api/archives':data,mime=json.dumps(archives).encode(),'application/json'
+    elif self.path=='/library-api/read/archives/1/2/original':data,mime=volume,'application/json'
     else:return super().do_GET()
     self.send_response(200);self.send_header('Content-Type',mime);self.end_headers();self.wfile.write(data)
 with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Test,directory=str(root/'site'))) as http:

@@ -3,6 +3,7 @@ import {asset} from '../academy/files.js';
 // reflected ray onto the enclosing shore at water level and sample one
 // of its four pre-rendered faces, avoiding a mirror pass for each VR eye.
 import {underwater} from './fish.js';
+import {understory} from './understory.js';
 function jadeSurface(T,kit,baking){
  const clock={value:0};
  if(baking)return {ready:Promise.resolve(),frame(){}};
@@ -68,6 +69,7 @@ function jadeSurface(T,kit,baking){
 }
 export function buildPond(T,kit,baking=false){
  const {pole,ball,box,geo,shadow,sign}=kit;
+ const {bush,bloom,moss}=understory(T,kit);
  const {sin,cos,PI}=Math,turn=PI*2;
  let seed=71039;
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -155,7 +157,7 @@ export function buildPond(T,kit,baking=false){
    for(let s=.22;s<length;s+=.54+rand()*.55){
      const t=rand()*.56-.28,px=x+u*s+v*t,pz=z+v*s-u*t, h=.19+.43*rand();
      ball(px,.02,pz,.4+Math.abs(u)*.29,h,.4+Math.abs(v)*.29,any(colors));
-     if(rand()<.35)ball(px,h*.67,pz,.33,.165,.33,any([0x8aab4c,0x81964f,0x788d41]));
+     if(rand()<.35)moss(px,h*.67,pz,any([0x8aab4c,0x81964f,0x788d41]));
      if(rand()<.37){
        const b=[];
        for(let j=0;j<10;j++){
@@ -213,11 +215,19 @@ export function buildPond(T,kit,baking=false){
    const z=Math.abs(x)>9?-32.23:-49.2;
    for(let i=-1;i<=1;i++){
      const u=x+i*.48,v=z+rand()*.55;
-     ball(u,.32,v,.69,.52,.6,any([0x52794b,0x476438,0x608351]));
+     bush(u,0,v,.689,.872,any([0x52794b,0x476438,0x608351]),4);
+     const stems=[];
      for(let j=0;j<8;j++){
        const a=j*2.4,r=.19+.27*rand();
-       ball(u+cos(a)*r,.64+.24*rand(),v+sin(a)*r,.145,.123,.143,any([0xffd5b9,0xd76665,0xf99990,0xf5bcb9]));
+       const bx=u+cos(a)*r,bz=v+sin(a)*r,by=.64+.24*rand();
+       // The bloom is supported even when looking across the folded leaves.
+       // Two crossing, tapering blades per stem use the blossom's fade range.
+       const x0=u+.35*r*cos(a),z0=v+.35*r*sin(a);
+       stems.push(x0-.017,.305,z0,x0+.017,.305,z0,bx,by,bz,
+                  x0,.305,z0-.017,x0,.305,z0+.017,bx,by,bz);
+       bloom(bx,by,bz,.137,any([0xffd5b9,0xd76665,0xf99990,0xf5bcb9]));
      }
+     tri(stems,0x527042,3);
    }
  }
  // Curved gable eaves for the bridge and clustered far-bank silhouettes.

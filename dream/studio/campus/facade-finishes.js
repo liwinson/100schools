@@ -3,7 +3,7 @@
 const materials = new Map();
 function register(id, colors) { for (const color of colors) materials.set(color, id); }
 register(5, [0xf1d6a4,0xf6e5c6,0xdab58b,0xd8d3ae,0xddd3bd,0xc3ae8b,0xdfd0af]);
-register(6, [0x251d22,0x462725,0x75432c,0x904628,0xa33d25,0xad6736,0x482917,
+register(6, [0x543d31,0x764327,0xbc7542,0x985734,0x82492e,0x4c3429,0x251d22,0x462725,0x75432c,0x904628,0xa33d25,0xad6736,0x482917,
   0x6c281d,0x914028,0x553821,0x373022,0x823e24,0x452524,0x9b4626,0x68341f,
   0x39262a,0x5e392b,0x302026,0x653625,0x743720,0x3e2826,0x673c2a,0x855238,
   0x684839,0x995538,0xc08f61,0x8c5735,0x94603c,0xb2743f,0x844329,0x624433,
@@ -41,11 +41,11 @@ float craftFinish(vec2 uv, float kind, vec3 point){
   vec3 broad=surfaceTex(cell,metres*.32+vec2(.19,.41),frequency);
   float tone=(grain.r-.50)*(wood?1.59:sheet?.83:1.39)+(broad.r-.50)*(wood?.51:.82);
   float relief=dot(grain.gb-.5,vec2(-.86,1.35))*(sheet?.60:1.02);
-  float finish=1.+tone+relief;
+  float finish=1.+1.14*tone+1.19*relief;
   if(ceramic||bronze){
     vec3 eye=normalize(cameraPosition-point);
     float polish=pow(clamp(dot(eye,normalize(vec3(-.44,.60,.67))),0.,1.),9.);
     finish+=polish*(.045+.16*smoothstep(.36,.68,grain.r));
   }
-  return clamp(finish,.49,1.56);
+  return clamp(finish,.42,1.66);
 }`;

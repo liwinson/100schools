@@ -2,6 +2,12 @@
 
 [Visit Dream](https://dream.hundredschools.org/) · [Player guide](PLAY.md) · [Room comparisons](proof/rooms.jpg) · [Library publishing](../library/README.md) · [Current release](published.json)
 
+## Inscriptions
+
+The public plaques, miniature at the Atrium, bus stop and interior tablets use [Chong Xi Small Seal](../CREDITS-Chong-Xi.txt), the School’s seal-script face. English names and ordinary controls remain accessible. The illustrated v7 map is a separate unmodified print. The round 茶 carving behind the Tea House counter remains sculpture.
+
+Use the full authorised web font only as design input. The source copy used here has SHA-256 `a655b0c740f4dca60c0ae354140cca9db728649ef53149e8d36d4d7f2dc11e4b`. With Pillow, WebP and FontTools available, run `python3 tools/seal-signs.py path/to/ChongXiSmallSeal.woff`. Commit the two outputs together. This produces the artwork for entire inscriptions, with an offset for each sign. No font subset is created. Review the print at final size, including the tiny red seals, chalkboards and vertical scrolls. If an inscription has no historical glyph, choose a faithful attested expression. The digital guide keeps the familiar English name. A failed image download falls back to the existing ink face.
+
 ## Close-up exterior materials
 
 The public facades share a 356 KB linear-data atlas, [facade-matter.webp](../site/facade-matter.webp). Its four quadrants contain limewash, cedar, fired glaze and mulberry paper. The red channel carries tone and the green and blue channels carry directional relief. The outdoor shader samples them in metres so a small window and a long wall show fibres of the same size. Keep the texture in linear color space and use mipmaps when changing scale.

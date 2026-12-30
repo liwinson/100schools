@@ -92,7 +92,10 @@ export async function review(){
  check(guestZones.slice().sort().join()===['tea','grounds',...Object.keys(rooms).filter(x=>x!=='veranda')].sort().join(),'Public room separation');
  for(const [,items] of groups)check(items.length<=10,'Folio grid overflow');
  for(const id of [...links.map(t=>t[0]),...groups.flatMap(t=>t[1])]){
-    check(typeof id==='number'?walk.jump(id):guestZones.includes(id),'Travel list '+id);
+    if(id==='rally'){
+      for(const [a,b] of [[1020,115],[1113,-32],[1253,-242]])
+        check(walk.jump(5)&&walk.dispatch(2,a,b),'Court sideline '+a);
+    }else check(typeof id==='number'?walk.jump(id):guestZones.includes(id),'Travel list '+id);
  }
  check(!links.some(([n])=>['sealed','cellar','home'].includes(n)),'Private room link');
  return {exterior,above,blocked,interior,roomCount,failures};
