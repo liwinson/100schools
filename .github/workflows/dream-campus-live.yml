@@ -1,0 +1,45 @@
+name: Dream campus read-only verification
+on:
+  push:
+    branches: [dream/campus-courtyard]
+    paths: [dream/studio/campus/published.json]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: dream/studio
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the Dream front door as an anonymous guest
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request
+          host='https://dream.hundredschools.org'
+          req=urllib.request.Request(host+'/chat-api/rooms',data=b'{}',headers={'Content-Type':'application/json','Origin':host,'Sec-Fetch-Site':'same-origin'})
+          with urllib.request.urlopen(req,timeout=25) as r: v=json.load(r)
+          print('Roster available. Public Long Table exists:',any(x['id']=='hall' for x in v['rooms']),'Hall reserved:',bool(v['closedHall']))
+          assert 'closedHall' in v and isinstance(v['rooms'],list)
+          PY
+      - name: Compare authored HTML and release hashes
+        if: ${{ !contains(github.event.head_commit.message, 'Preflight') }}
+        run: |
+          set -euo pipefail
+          sha="$(python3 -c 'import json;print(json.load(open("campus/published.json"))["artifacts"])')"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --quiet --depth=1 origin "$sha"
+          git show "$sha:dream/studio/build/proof.json" > "$RUNNER_TEMP/proof.json"
+          git show "$sha:dream/studio/site/index.html" > "$RUNNER_TEMP/index.html"
+          python3 -c "import json,sys; assert json.load(open(sys.argv[1]))['commit']==json.load(open('campus/published.json'))['source']" "$RUNNER_TEMP/proof.json"
+          python3 tests/live-assets.py "$RUNNER_TEMP/proof.json" "$RUNNER_TEMP/index.html"
+      - name: Enter from the same address with a browser
+        if: ${{ !contains(github.event.head_commit.message, 'Preflight') }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/visit"
+          source "$RUNNER_TEMP/visit/bin/activate"
+          pip -q install playwright
+          python -m playwright install --with-deps chromium
+          python -u campus/live.py
