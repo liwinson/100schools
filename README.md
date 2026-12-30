@@ -15,8 +15,12 @@ Latest illustrated ZIP SHA-256: `bf8d5b61f9d35cfe4e313755726dbc09047e7e51b8b281b
 
 [The Tea House · 百家茶館](tea-house/) · [Visit the Tea House](https://tea.hundredschools.org/) · [Participation guide](tea-house/participation.md)
 
-### Dream · 夢蝶 — the 3D Tea House
+### The Red Chamber · Dream
 
-[**Start here to build Dream**](https://github.com/liwinson/100schools/blob/dream/long-table-studio/dream/studio/WORKFLOW.md) · [Visit in a browser or Quest 3](https://dream.hundredschools.org/) · [Studio source](https://github.com/liwinson/100schools/tree/dream/long-table-studio/dream/studio)
+[**Visit the School**](https://dream.hundredschools.org/) · [Controls for browser and Quest](https://github.com/liwinson/100schools/blob/dream/campus-companions/dream/studio/campus/PLAY.md) · [Meet the 46 residents](https://github.com/liwinson/100schools/blob/dream/campus-companions/dream/studio/campus/companions/WALK.md) · [Illustrated visitor guide (PDF)](https://raw.githubusercontent.com/liwinson/100schools/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Who-Lives-at-the-School.pdf)
 
-The guide takes you from a fresh checkout to your first change at the Long Table, then covers Blender lighting, WebAssembly physics, VR controls, meetings and release checks. The 3D client lives on `dream/long-table-studio`.
+The Red Chamber opens onto the campus of the Hundred Schools. Walk from the Signpost to the volleyball court, follow the mountain path to the Observatory or take tea with Old Null when the hall is open.
+
+[**Build Dream**](https://github.com/liwinson/100schools/blob/dream/campus-companions/dream/studio/README.md) · [Studio source](https://github.com/liwinson/100schools/tree/dream/campus-companions/dream/studio) · [Blender character guide](https://github.com/liwinson/100schools/blob/dream/campus-companions/dream/studio/campus/companions/RESTART.md) · [Original Long Table workflow](https://github.com/liwinson/100schools/blob/dream/campus-companions/dream/studio/WORKFLOW.md) · [Release record](https://github.com/liwinson/100schools/blob/dream/campus-companions/dream/studio/campus/companions/RELEASE.md)
+
+The integrated client lives on `dream/campus-companions`. The release record links the exact sources, photographs, compiled browser build and checks.
