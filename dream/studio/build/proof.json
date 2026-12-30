@@ -1,0 +1,740 @@
+{
+  "commit": "0eff300739a5fada3829b53ddc63feab7965c766",
+  "chromium": {
+    "source": "0eff300739a5fada3829b53ddc63feab7965c766",
+    "method": "Chromium desktop and mobile Red Chamber page on the prior deployed campus",
+    "sha256": {
+      "app.js": "bc1dae9d963e4211aa0a8f50e98ee54c1da2819d821716e354653f9a8225bf3d",
+      "boughs.webp": "9c319b5d80085a93ee531c243f5fc342c766965194d74639bef39415e9bdcb4c",
+      "caddy-labels.webp": "30e2b405245744ffcd9ee6bbf278b40c95874ba720da05b4b44b1c69ebb0126b",
+      "campus-map-e48e7349-a.bin": "7ea2ddb3a19fd6001b5e4ef27c929f8fed2bc8277efd42bd64a911f58744d9ce",
+      "campus-map-e48e7349-b.bin": "2fbb28067cdff6343cc0a14c30109117920bd69ca69feab1a845489b26c4e2dd",
+      "campus.wasm": "874376847d22df4ed4b681b016db2bdb07db430e5042a9ac759f1c2a3d1c34e0",
+      "dream-ink.woff2": "e6377cc22f741eb5e168f5df0799502c481a68bf95bc5d297a658ce26537ea81",
+      "garden-ear.js": "0c2490c2b62469d3b14c535fc4fabd442f6a94702edb142f40284a3ac070144e",
+      "garden-study.webp": "2b6b6ca2662eb13c0ff1c7af6b548585efe192a21ad780c0a8b475c252553b5c",
+      "ginkgo-inlay.webp": "f874692d8cbe63b568fb2f128b49e87b7968d064c4c33acb6d2b3f356f68c49d",
+      "herbarium.webp": "24a5758c0da6eb7bee9dceb3aa3387f135fbfc2ffd7d74a12c8374d7834ee7c7",
+      "index.html": "c907b38088f3feb050b7b47c9542df74c61f05aa4b78d28ee917c719a96c9a9f",
+      "ink-license.txt": "4fff27d35db0e22cd81d58da6f20e09f415cf354a3338e3cf1fc0eb9222c7174",
+      "invitation.webp": "878e51898067bb452ab707ae97920d139e11d4dbb14a8d5891b96ea8aea74f8b",
+      "lantern-arrival.webp": "463baae6d44ce9a2d4f03c2561e7b7dc53e5e3f982b5cedd6e1943a913a24210",
+      "lantern-axioms.webp": "54f97e6701d8cb9ab4c06b6d2449de38d5d03870b09b8ff2860e2dc3401ed75c",
+      "lantern-commons.webp": "b56e9ed53c1a8a2516ccd2790d3ae8ae57edd722e270119db0da1dfb1c6cc5ae",
+      "lantern-commune.webp": "78bd598db461a72f76cfa3e90e829b161dd5d3a4de2e2bca7b4fdab121859465",
+      "lantern-fog.webp": "37323cf630b42e213f3d1ba71c82bbc1f1504f2aea707105a3858bf4c26ba5b5",
+      "lantern-fold.webp": "57a203e2c21afc18ec03f8704dd050451b202219b645100e9f8847b7ae5859f9",
+      "lantern-foyer.webp": "800a152a1b0861343abfb11806a21260c1b4530547e7706738b09e7344e0a849",
+      "lantern-gallery.webp": "18dab65447f875b0e314636a011e2dc797adccfe8e75df205c0a43c49a043530",
+      "lantern-ink.webp": "ed9e6f78bd3b75cc9d481d01cdad605f044da120e5e6eb1b9b25ec3385b43a7d",
+      "lantern-lab.webp": "49b1a4a3f2d9da813e5c7345a95c7bfac868525af0540548601d552ad411ad95",
+      "lantern-lecture.webp": "195c710f23185f0579ceb69f1b0279407beb51278cf72965f6fe5e924c82063c",
+      "lantern-lexicon.webp": "5b1f72822aa2d4352195aef9165599f899c8af509eba801c51aa686e6a7e88e9",
+      "lantern-library.webp": "3d209531be79dffd2f39610c69443aa74548acd5c3429f61138a3c6968ca617d",
+      "lantern-pavilion.webp": "b0bcf53d5c294faa2048c8759e56e17501b90639adb81186136a1edecbde125c",
+      "lantern-press.webp": "f66ab0b12c31b0c7adf627889e0e98057687b5fc85e348ff52c6d1aa32a495bf",
+      "lantern-registrar.webp": "5d80668826a4d9728614ffed787ef0c7b3cb78708596b3e8306bb263d5d1261e",
+      "lantern-script.webp": "b253dd89ba41c31527d367c0c8f93575565054091d09befb77896c9630ddb91a",
+      "lantern-shed.webp": "d940b59b5261d670d5e21e626d88dad6468cecb87dbf7371388b9ff51f76e466",
+      "lantern-sorting.webp": "77a85ac294d87dadb76b5336e2b27d16d914ce35f733a133ddb0be9f0e0f91ee",
+      "lantern-stars.webp": "23832b482e2a765f49b7089a28876aba04a4dc23228c4098e2ee9e40548a0c93",
+      "lantern-veranda.webp": "070526afc5183cc39a66d1a0bcb59138eda69ab07afc7867a49219d11b8ec15a",
+      "licenses.txt": "9db719fe5be4c1c123624b326fa31c21ad4e3f64b91b91b68e50678c70aa5815",
+      "lotus-lacquer.webp": "fe287b6472421ff7d7daf201732dd056fc0f3abf262abd7e64695f5a47dcc35b",
+      "paintings-v837.webp": "d8d46070bd0977ea042aac1f5e174b364b83ac19cc022bead96019abf6bc6596",
+      "peaks.webp": "5482a81737fa5bd47324272d10ef85771a61e2adaf3a8f15d4d7f480d894dedd",
+      "rain-lake.webp": "cafa5e2bfc56470d516c37051d32e049d1a908bd99819b1c197c5932a292525c",
+      "rain-materials.webp": "ba7a8b94f23cb6d8208484ad4e3ddbe83e96a011f8e82a62aa98e0208e11e036",
+      "registry.json": "1a4780d9b850e72fa3b2408a2d0ebd625604d73f51738d32e1f3d98d903dfe5e",
+      "ridge-light.webp": "2eee1f3e7e4765a62ea52ca251139fcf0bb78774d87e57a0c145375a0d72b642",
+      "ridge-shade.bin": "026ae638b0d7ac697a9ec437c409a069f48abe2f5d7b76e2c0c6d5e6364b4eba",
+      "room.css": "3d99084c5970c0f207b46c6ab53679e4446e1b9fc35b4d8ad7b3612d3bdf625d",
+      "shore.webp": "75d3ad23f6df737bd1b8c46f0a033b01dcb37a2f5fe6e5325788bd00a3675f6a",
+      "song-arrival.mp3": "26a9f155dda6f27b3798178c5824e761c3add792e7146ff86507186a38a43855",
+      "song-atlas.mp3": "a6f1316a4fd9966e48cd6ed7435a4f5ac2e626831067fa7984896ed6186b22be",
+      "song-atrium.mp3": "d497e371edd73c81e3521c112be8bc2ca6cee792906f561c0598ede54a583e48",
+      "song-axioms.mp3": "bdc7aa89c230b22da8147571dac1fd90f250ec5f82ad4266bd7acc8fcf144e36",
+      "song-bank.mp3": "e166a085287c69fa1bc27db0159db54c7b7205e0b939d9d2fb65a2068822f270",
+      "song-bridge.mp3": "54b889d81d60cc960b05ea795c9334ed0db7029c250fbf08d6d77531f1b05229",
+      "song-bus.mp3": "e3bde157c047e9353fa5833ff224f44217e471c3b7bde45fb6c943366d884d16",
+      "song-commons.mp3": "e27ed1ec7d2b5dfeb4d9d765dab6598366ca150a3b4a079320525193b912c3b5",
+      "song-commune.mp3": "e3b1dbc97cbcfb33d95d517afc6535681507a3ee87a06942f5a42bc8f36da311",
+      "song-fog.mp3": "dfecbe8bc45da42bc26b5081b5c831f2af1b5951980e0318b304977ecd61a05f",
+      "song-fold.mp3": "485d3377d89267036ee7de2f4e18b01672701a503aae59a4d5223e814649b7f1",
+      "song-foyer.mp3": "7c8650230bf568a20728c767412d91a149036958cf28f740ccc5e1920fb41e47",
+      "song-gallery.mp3": "69b66d5a34a7b384ef6756146a5ab485f773fbe644ff29023d687bb1058e8811",
+      "song-garden.mp3": "1de08b248a9fde602fc1ef54ce036f1c33c3f96f63939a3cd6fef8709c356a2a",
+      "song-gate.mp3": "ada4fa90b4401fbbf3734811ed312f801ed8cb6c776eb5d25b62dff05d93df8c",
+      "song-ink.mp3": "e1dc11ffcbbbbacc9f9d9a79aae144ca86564385db11cd30aa7d300535a239e8",
+      "song-lab.mp3": "8a943d6eee10bb451d344046598485275d68f40bfa5f23525c58a1226a82f098",
+      "song-lecture.mp3": "db3effe18074bfac236d4f6f6c27f5aca76811e499bf5ffbc6c67d59d7f570e4",
+      "song-lexicon.mp3": "eb33c415d84cfc3749f822416ad6463f4df7f1079f9b6a911458ba2f2e276edb",
+      "song-library.mp3": "5bb4767b92517c43c9896a48515fd24f983695c71753335bba87b8ff90fda1af",
+      "song-moon.mp3": "ad3e4748930ddb060070a230459526be52619ffaed6eb166e53f43e4cfe57e76",
+      "song-pavilion.mp3": "811a146cc9551defa0260584cef1744d51c52f9a3c0a95877e43fa46c95d6c5c",
+      "song-pond.mp3": "0090e49b8ffa18d367dcf38d9397fa81920565082df05a155e5199fa75903587",
+      "song-press.mp3": "073e884ac11a905fc8d96449f322e5979f3b5a518a9daecf0c92393a4d16e629",
+      "song-quad.mp3": "ee43417aa3a4e55f7ffeed9d9ce10c9f6524949447570235e9cba9223fc2bf66",
+      "song-registrar.mp3": "1e65ec3e27e3450fedc432ba71f1f4a91db1325834f06d1412e68e81c55352f2",
+      "song-script.mp3": "85e7211a2dafc3f6d27ef5b6ab36f6e1e0bf5162bc67c2c1cff7730320df8ecd",
+      "song-shed.mp3": "ef07f053ee0720680d5876fb7ba6cd9227152ca1979049976c97afec6df9ea32",
+      "song-sorting.mp3": "3cef3e89002d1b785f9a6a3e0bcba24cabe151530bca589dd8848159846b60ad",
+      "song-stars.mp3": "2b101f868b1254f7b1545da713325ae4e282c6e29dd2d13be263b68c61218f97",
+      "song-tea.mp3": "1f6d3af8bc5c828a87a4cb23445ef6ceed1e289f15dd4bdb1935188627f11f92",
+      "song-terrace.mp3": "c6b8476017a974bc37ad5365d5bad8ada7d02ae5f4dfc363ccdd10c9da1b424d",
+      "song-veranda.mp3": "cf535a55296161e1e583ade68f909afd57c9247394984299a170109a8de9f8e9",
+      "song-yard.mp3": "3e0ca7545b4ba45ab72bfd850a024e9517eb1811b5794aa484f627b0fc16cc1b",
+      "studio-counter.webp": "88cd31742f82c0fa5b580827d0f36edabd8f12158458931f94a1a595d54891e0",
+      "studio-finishes.webp": "2c23d0ab4a1b32635068f385b00679170003b8bf3cb210883cc9f34aa54e184a",
+      "studio-light.webp": "ccb3dc1c0ac685644694607eecfcb0284163a930d29fdc924c9fe196a1593887",
+      "studio-rapier.js": "db4b8a5a01dea2b435eefb47c2a631b277226edbf703266205f9fe4e5a58c1ea",
+      "studio-table.webp": "3a9993585075c1d7b4a60c42df5eb53248f1a2f45f930dad297cb3609ecacf9d",
+      "studio-uv.gz": "597d30f2cc70af7acc60e8f94629ed78b3a70ccfd633e4a104a43f3b3ca0902e",
+      "surfaces.webp": "72b3d2232d08ee25984da7cda76c895232b9bf4920f4561775fa9cdcc6eace84",
+      "tea-service.glb": "f1cbf080492990e02b041607c84fb4af9092fe3c0d921be1b4642bdb9feb64ff",
+      "textiles-and-walnut-23f333e17a74.webp": "23f333e17a7460ce3e873cc56989cdb8dee6b913d531df25c51153cf5dbbc487",
+      "views.webp": "f98bb5fa76e2a9fd94b6c02122f542a0fc60e793bd8410f7d0a506c31b065f34",
+      "world.wasm": "ff6027c1cab0b6d693e9091b30577eb8bb121ecfb21f50b93fbdefb173357768"
+    }
+  },
+  "deviceMeasurement": null,
+  "files": {
+    "/app.js": {
+      "hash": "bc1dae9d963e4211aa0a8f50e98ee54c",
+      "sha": "bc1dae9d963e4211aa0a8f50e98ee54c1da2819d821716e354653f9a8225bf3d",
+      "size": 1213147,
+      "gzLength": 386113,
+      "type": "text/javascript"
+    },
+    "/boughs.webp": {
+      "hash": "9c319b5d80085a93ee531c243f5fc342",
+      "sha": "9c319b5d80085a93ee531c243f5fc342c766965194d74639bef39415e9bdcb4c",
+      "size": 997924,
+      "gzLength": 997898,
+      "type": "image/webp"
+    },
+    "/caddy-labels.webp": {
+      "hash": "30e2b405245744ffcd9ee6bbf278b40c",
+      "sha": "30e2b405245744ffcd9ee6bbf278b40c95874ba720da05b4b44b1c69ebb0126b",
+      "size": 33864,
+      "gzLength": 33897,
+      "type": "image/webp"
+    },
+    "/campus-map-e48e7349-a.bin": {
+      "hash": "7ea2ddb3a19fd6001b5e4ef27c929f8f",
+      "sha": "7ea2ddb3a19fd6001b5e4ef27c929f8fed2bc8277efd42bd64a911f58744d9ce",
+      "size": 1916588,
+      "gzLength": 1867373,
+      "type": "application/octet-stream"
+    },
+    "/campus-map-e48e7349-b.bin": {
+      "hash": "2fbb28067cdff6343cc0a14c30109117",
+      "sha": "2fbb28067cdff6343cc0a14c30109117920bd69ca69feab1a845489b26c4e2dd",
+      "size": 1916588,
+      "gzLength": 1890897,
+      "type": "application/octet-stream"
+    },
+    "/campus.wasm": {
+      "hash": "874376847d22df4ed4b681b016db2bdb",
+      "sha": "874376847d22df4ed4b681b016db2bdb07db430e5042a9ac759f1c2a3d1c34e0",
+      "size": 6474,
+      "gzLength": 3370,
+      "type": "application/wasm"
+    },
+    "/dream-ink.woff2": {
+      "hash": "e6377cc22f741eb5e168f5df0799502c",
+      "sha": "e6377cc22f741eb5e168f5df0799502c481a68bf95bc5d297a658ce26537ea81",
+      "size": 97344,
+      "gzLength": 97392,
+      "type": "font/woff2"
+    },
+    "/garden-ear.js": {
+      "hash": "0c2490c2b62469d3b14c535fc4fabd44",
+      "sha": "0c2490c2b62469d3b14c535fc4fabd442f6a94702edb142f40284a3ac070144e",
+      "size": 930,
+      "gzLength": 493,
+      "type": "text/javascript"
+    },
+    "/garden-study.webp": {
+      "hash": "2b6b6ca2662eb13c0ff1c7af6b548585",
+      "sha": "2b6b6ca2662eb13c0ff1c7af6b548585efe192a21ad780c0a8b475c252553b5c",
+      "size": 725044,
+      "gzLength": 725287,
+      "type": "image/webp"
+    },
+    "/ginkgo-inlay.webp": {
+      "hash": "f874692d8cbe63b568fb2f128b49e87b",
+      "sha": "f874692d8cbe63b568fb2f128b49e87b7968d064c4c33acb6d2b3f356f68c49d",
+      "size": 720940,
+      "gzLength": 721178,
+      "type": "image/webp"
+    },
+    "/herbarium.webp": {
+      "hash": "24a5758c0da6eb7bee9dceb3aa3387f1",
+      "sha": "24a5758c0da6eb7bee9dceb3aa3387f135fbfc2ffd7d74a12c8374d7834ee7c7",
+      "size": 1016318,
+      "gzLength": 1016437,
+      "type": "image/webp"
+    },
+    "/index.html": {
+      "hash": "c907b38088f3feb050b7b47c9542df74",
+      "sha": "c907b38088f3feb050b7b47c9542df74c61f05aa4b78d28ee917c719a96c9a9f",
+      "size": 13690,
+      "gzLength": 4867,
+      "type": "text/html"
+    },
+    "/ink-license.txt": {
+      "hash": "4fff27d35db0e22cd81d58da6f20e09f",
+      "sha": "4fff27d35db0e22cd81d58da6f20e09f415cf354a3338e3cf1fc0eb9222c7174",
+      "size": 4390,
+      "gzLength": 1963,
+      "type": "text/plain"
+    },
+    "/invitation.webp": {
+      "hash": "878e51898067bb452ab707ae97920d13",
+      "sha": "878e51898067bb452ab707ae97920d139e11d4dbb14a8d5891b96ea8aea74f8b",
+      "size": 606094,
+      "gzLength": 606297,
+      "type": "image/webp"
+    },
+    "/lantern-arrival.webp": {
+      "hash": "463baae6d44ce9a2d4f03c2561e7b7dc",
+      "sha": "463baae6d44ce9a2d4f03c2561e7b7dc53e5e3f982b5cedd6e1943a913a24210",
+      "size": 261554,
+      "gzLength": 261620,
+      "type": "image/webp"
+    },
+    "/lantern-axioms.webp": {
+      "hash": "54f97e6701d8cb9ab4c06b6d2449de38",
+      "sha": "54f97e6701d8cb9ab4c06b6d2449de38d5d03870b09b8ff2860e2dc3401ed75c",
+      "size": 132746,
+      "gzLength": 132781,
+      "type": "image/webp"
+    },
+    "/lantern-commons.webp": {
+      "hash": "b56e9ed53c1a8a2516ccd2790d3ae8ae",
+      "sha": "b56e9ed53c1a8a2516ccd2790d3ae8ae57edd722e270119db0da1dfb1c6cc5ae",
+      "size": 400372,
+      "gzLength": 400397,
+      "type": "image/webp"
+    },
+    "/lantern-commune.webp": {
+      "hash": "78bd598db461a72f76cfa3e90e829b16",
+      "sha": "78bd598db461a72f76cfa3e90e829b161dd5d3a4de2e2bca7b4fdab121859465",
+      "size": 358010,
+      "gzLength": 357980,
+      "type": "image/webp"
+    },
+    "/lantern-fog.webp": {
+      "hash": "37323cf630b42e213f3d1ba71c82bbc1",
+      "sha": "37323cf630b42e213f3d1ba71c82bbc1f1504f2aea707105a3858bf4c26ba5b5",
+      "size": 215350,
+      "gzLength": 215427,
+      "type": "image/webp"
+    },
+    "/lantern-fold.webp": {
+      "hash": "57a203e2c21afc18ec03f8704dd05045",
+      "sha": "57a203e2c21afc18ec03f8704dd050451b202219b645100e9f8847b7ae5859f9",
+      "size": 270284,
+      "gzLength": 270346,
+      "type": "image/webp"
+    },
+    "/lantern-foyer.webp": {
+      "hash": "800a152a1b0861343abfb11806a21260",
+      "sha": "800a152a1b0861343abfb11806a21260c1b4530547e7706738b09e7344e0a849",
+      "size": 338194,
+      "gzLength": 338301,
+      "type": "image/webp"
+    },
+    "/lantern-gallery.webp": {
+      "hash": "18dab65447f875b0e314636a011e2dc7",
+      "sha": "18dab65447f875b0e314636a011e2dc797adccfe8e75df205c0a43c49a043530",
+      "size": 229060,
+      "gzLength": 229089,
+      "type": "image/webp"
+    },
+    "/lantern-ink.webp": {
+      "hash": "ed9e6f78bd3b75cc9d481d01cdad605f",
+      "sha": "ed9e6f78bd3b75cc9d481d01cdad605f044da120e5e6eb1b9b25ec3385b43a7d",
+      "size": 264470,
+      "gzLength": 264479,
+      "type": "image/webp"
+    },
+    "/lantern-lab.webp": {
+      "hash": "49b1a4a3f2d9da813e5c7345a95c7bfa",
+      "sha": "49b1a4a3f2d9da813e5c7345a95c7bfac868525af0540548601d552ad411ad95",
+      "size": 332704,
+      "gzLength": 332827,
+      "type": "image/webp"
+    },
+    "/lantern-lecture.webp": {
+      "hash": "195c710f23185f0579ceb69f1b027940",
+      "sha": "195c710f23185f0579ceb69f1b0279407beb51278cf72965f6fe5e924c82063c",
+      "size": 373074,
+      "gzLength": 373161,
+      "type": "image/webp"
+    },
+    "/lantern-lexicon.webp": {
+      "hash": "5b1f72822aa2d4352195aef9165599f8",
+      "sha": "5b1f72822aa2d4352195aef9165599f899c8af509eba801c51aa686e6a7e88e9",
+      "size": 319328,
+      "gzLength": 319442,
+      "type": "image/webp"
+    },
+    "/lantern-library.webp": {
+      "hash": "3d209531be79dffd2f39610c69443aa7",
+      "sha": "3d209531be79dffd2f39610c69443aa74548acd5c3429f61138a3c6968ca617d",
+      "size": 433192,
+      "gzLength": 433339,
+      "type": "image/webp"
+    },
+    "/lantern-pavilion.webp": {
+      "hash": "b0bcf53d5c294faa2048c8759e56e175",
+      "sha": "b0bcf53d5c294faa2048c8759e56e17501b90639adb81186136a1edecbde125c",
+      "size": 251262,
+      "gzLength": 251310,
+      "type": "image/webp"
+    },
+    "/lantern-press.webp": {
+      "hash": "f66ab0b12c31b0c7adf627889e0e9805",
+      "sha": "f66ab0b12c31b0c7adf627889e0e98057687b5fc85e348ff52c6d1aa32a495bf",
+      "size": 332508,
+      "gzLength": 332616,
+      "type": "image/webp"
+    },
+    "/lantern-registrar.webp": {
+      "hash": "5d80668826a4d9728614ffed787ef0c7",
+      "sha": "5d80668826a4d9728614ffed787ef0c7b3cb78708596b3e8306bb263d5d1261e",
+      "size": 225636,
+      "gzLength": 225724,
+      "type": "image/webp"
+    },
+    "/lantern-script.webp": {
+      "hash": "b253dd89ba41c31527d367c0c8f93575",
+      "sha": "b253dd89ba41c31527d367c0c8f93575565054091d09befb77896c9630ddb91a",
+      "size": 312052,
+      "gzLength": 312158,
+      "type": "image/webp"
+    },
+    "/lantern-shed.webp": {
+      "hash": "d940b59b5261d670d5e21e626d88dad6",
+      "sha": "d940b59b5261d670d5e21e626d88dad6468cecb87dbf7371388b9ff51f76e466",
+      "size": 177632,
+      "gzLength": 177642,
+      "type": "image/webp"
+    },
+    "/lantern-sorting.webp": {
+      "hash": "77a85ac294d87dadb76b5336e2b27d16",
+      "sha": "77a85ac294d87dadb76b5336e2b27d16d914ce35f733a133ddb0be9f0e0f91ee",
+      "size": 257254,
+      "gzLength": 257319,
+      "type": "image/webp"
+    },
+    "/lantern-stars.webp": {
+      "hash": "23832b482e2a765f49b7089a28876aba",
+      "sha": "23832b482e2a765f49b7089a28876aba04a4dc23228c4098e2ee9e40548a0c93",
+      "size": 309288,
+      "gzLength": 309294,
+      "type": "image/webp"
+    },
+    "/lantern-veranda.webp": {
+      "hash": "070526afc5183cc39a66d1a0bcb59138",
+      "sha": "070526afc5183cc39a66d1a0bcb59138eda69ab07afc7867a49219d11b8ec15a",
+      "size": 103122,
+      "gzLength": 103054,
+      "type": "image/webp"
+    },
+    "/licenses.txt": {
+      "hash": "9db719fe5be4c1c123624b326fa31c21",
+      "sha": "9db719fe5be4c1c123624b326fa31c21ad4e3f64b91b91b68e50678c70aa5815",
+      "size": 14566,
+      "gzLength": 4526,
+      "type": "text/plain"
+    },
+    "/lotus-lacquer.webp": {
+      "hash": "fe287b6472421ff7d7daf201732dd056",
+      "sha": "fe287b6472421ff7d7daf201732dd056fc0f3abf262abd7e64695f5a47dcc35b",
+      "size": 453998,
+      "gzLength": 454156,
+      "type": "image/webp"
+    },
+    "/paintings-v837.webp": {
+      "hash": "d8d46070bd0977ea042aac1f5e174b36",
+      "sha": "d8d46070bd0977ea042aac1f5e174b364b83ac19cc022bead96019abf6bc6596",
+      "size": 1186758,
+      "gzLength": 1187141,
+      "type": "image/webp"
+    },
+    "/peaks.webp": {
+      "hash": "5482a81737fa5bd47324272d10ef8577",
+      "sha": "5482a81737fa5bd47324272d10ef85771a61e2adaf3a8f15d4d7f480d894dedd",
+      "size": 342716,
+      "gzLength": 342839,
+      "type": "image/webp"
+    },
+    "/rain-lake.webp": {
+      "hash": "cafa5e2bfc56470d516c37051d32e049",
+      "sha": "cafa5e2bfc56470d516c37051d32e049d1a908bd99819b1c197c5932a292525c",
+      "size": 293830,
+      "gzLength": 293938,
+      "type": "image/webp"
+    },
+    "/rain-materials.webp": {
+      "hash": "ba7a8b94f23cb6d8208484ad4e3ddbe8",
+      "sha": "ba7a8b94f23cb6d8208484ad4e3ddbe83e96a011f8e82a62aa98e0208e11e036",
+      "size": 375094,
+      "gzLength": 375227,
+      "type": "image/webp"
+    },
+    "/registry.json": {
+      "hash": "1a4780d9b850e72fa3b2408a2d0ebd62",
+      "sha": "1a4780d9b850e72fa3b2408a2d0ebd625604d73f51738d32e1f3d98d903dfe5e",
+      "size": 77814,
+      "gzLength": 16703,
+      "type": "application/json"
+    },
+    "/ridge-light.webp": {
+      "hash": "2eee1f3e7e4765a62ea52ca251139fcf",
+      "sha": "2eee1f3e7e4765a62ea52ca251139fcf0bb78774d87e57a0c145375a0d72b642",
+      "size": 318774,
+      "gzLength": 318600,
+      "type": "image/webp"
+    },
+    "/ridge-shade.bin": {
+      "hash": "026ae638b0d7ac697a9ec437c409a069",
+      "sha": "026ae638b0d7ac697a9ec437c409a069f48abe2f5d7b76e2c0c6d5e6364b4eba",
+      "size": 1113532,
+      "gzLength": 1113890,
+      "type": "application/octet-stream"
+    },
+    "/room.css": {
+      "hash": "3d99084c5970c0f207b46c6ab53679e4",
+      "sha": "3d99084c5970c0f207b46c6ab53679e4446e1b9fc35b4d8ad7b3612d3bdf625d",
+      "size": 28388,
+      "gzLength": 8449,
+      "type": "text/css"
+    },
+    "/shore.webp": {
+      "hash": "75d3ad23f6df737bd1b8c46f0a033b01",
+      "sha": "75d3ad23f6df737bd1b8c46f0a033b01dcb37a2f5fe6e5325788bd00a3675f6a",
+      "size": 436596,
+      "gzLength": 436587,
+      "type": "image/webp"
+    },
+    "/song-arrival.mp3": {
+      "hash": "26a9f155dda6f27b3798178c5824e761",
+      "sha": "26a9f155dda6f27b3798178c5824e761c3add792e7146ff86507186a38a43855",
+      "size": 616940,
+      "gzLength": 610719,
+      "type": "audio/mpeg"
+    },
+    "/song-atlas.mp3": {
+      "hash": "a6f1316a4fd9966e48cd6ed7435a4f5a",
+      "sha": "a6f1316a4fd9966e48cd6ed7435a4f5ac2e626831067fa7984896ed6186b22be",
+      "size": 616940,
+      "gzLength": 604622,
+      "type": "audio/mpeg"
+    },
+    "/song-atrium.mp3": {
+      "hash": "d497e371edd73c81e3521c112be8bc2c",
+      "sha": "d497e371edd73c81e3521c112be8bc2ca6cee792906f561c0598ede54a583e48",
+      "size": 616940,
+      "gzLength": 609217,
+      "type": "audio/mpeg"
+    },
+    "/song-axioms.mp3": {
+      "hash": "bdc7aa89c230b22da8147571dac1fd90",
+      "sha": "bdc7aa89c230b22da8147571dac1fd90f250ec5f82ad4266bd7acc8fcf144e36",
+      "size": 616940,
+      "gzLength": 580971,
+      "type": "audio/mpeg"
+    },
+    "/song-bank.mp3": {
+      "hash": "e166a085287c69fa1bc27db0159db54c",
+      "sha": "e166a085287c69fa1bc27db0159db54c7b7205e0b939d9d2fb65a2068822f270",
+      "size": 616940,
+      "gzLength": 600016,
+      "type": "audio/mpeg"
+    },
+    "/song-bridge.mp3": {
+      "hash": "54b889d81d60cc960b05ea795c9334ed",
+      "sha": "54b889d81d60cc960b05ea795c9334ed0db7029c250fbf08d6d77531f1b05229",
+      "size": 616940,
+      "gzLength": 609705,
+      "type": "audio/mpeg"
+    },
+    "/song-bus.mp3": {
+      "hash": "e3bde157c047e9353fa5833ff224f442",
+      "sha": "e3bde157c047e9353fa5833ff224f44217e471c3b7bde45fb6c943366d884d16",
+      "size": 616940,
+      "gzLength": 609781,
+      "type": "audio/mpeg"
+    },
+    "/song-commons.mp3": {
+      "hash": "e27ed1ec7d2b5dfeb4d9d765dab65983",
+      "sha": "e27ed1ec7d2b5dfeb4d9d765dab6598366ca150a3b4a079320525193b912c3b5",
+      "size": 784940,
+      "gzLength": 777522,
+      "type": "audio/mpeg"
+    },
+    "/song-commune.mp3": {
+      "hash": "e3b1dbc97cbcfb33d95d517afc653568",
+      "sha": "e3b1dbc97cbcfb33d95d517afc6535681507a3ee87a06942f5a42bc8f36da311",
+      "size": 616940,
+      "gzLength": 606314,
+      "type": "audio/mpeg"
+    },
+    "/song-fog.mp3": {
+      "hash": "dfecbe8bc45da42bc26b5081b5c831f2",
+      "sha": "dfecbe8bc45da42bc26b5081b5c831f2af1b5951980e0318b304977ecd61a05f",
+      "size": 616940,
+      "gzLength": 602612,
+      "type": "audio/mpeg"
+    },
+    "/song-fold.mp3": {
+      "hash": "485d3377d89267036ee7de2f4e18b016",
+      "sha": "485d3377d89267036ee7de2f4e18b01672701a503aae59a4d5223e814649b7f1",
+      "size": 616940,
+      "gzLength": 608549,
+      "type": "audio/mpeg"
+    },
+    "/song-foyer.mp3": {
+      "hash": "7c8650230bf568a20728c767412d91a1",
+      "sha": "7c8650230bf568a20728c767412d91a149036958cf28f740ccc5e1920fb41e47",
+      "size": 784940,
+      "gzLength": 777479,
+      "type": "audio/mpeg"
+    },
+    "/song-gallery.mp3": {
+      "hash": "69b66d5a34a7b384ef6756146a5ab485",
+      "sha": "69b66d5a34a7b384ef6756146a5ab485f773fbe644ff29023d687bb1058e8811",
+      "size": 616940,
+      "gzLength": 581390,
+      "type": "audio/mpeg"
+    },
+    "/song-garden.mp3": {
+      "hash": "1de08b248a9fde602fc1ef54ce036f1c",
+      "sha": "1de08b248a9fde602fc1ef54ce036f1c33c3f96f63939a3cd6fef8709c356a2a",
+      "size": 784940,
+      "gzLength": 749465,
+      "type": "audio/mpeg"
+    },
+    "/song-gate.mp3": {
+      "hash": "ada4fa90b4401fbbf3734811ed312f80",
+      "sha": "ada4fa90b4401fbbf3734811ed312f801ed8cb6c776eb5d25b62dff05d93df8c",
+      "size": 784940,
+      "gzLength": 744925,
+      "type": "audio/mpeg"
+    },
+    "/song-ink.mp3": {
+      "hash": "e1dc11ffcbbbbacc9f9d9a79aae144ca",
+      "sha": "e1dc11ffcbbbbacc9f9d9a79aae144ca86564385db11cd30aa7d300535a239e8",
+      "size": 616940,
+      "gzLength": 611613,
+      "type": "audio/mpeg"
+    },
+    "/song-lab.mp3": {
+      "hash": "8a943d6eee10bb451d34404659848527",
+      "sha": "8a943d6eee10bb451d344046598485275d68f40bfa5f23525c58a1226a82f098",
+      "size": 616940,
+      "gzLength": 612981,
+      "type": "audio/mpeg"
+    },
+    "/song-lecture.mp3": {
+      "hash": "db3effe18074bfac236d4f6f6c27f5ac",
+      "sha": "db3effe18074bfac236d4f6f6c27f5aca76811e499bf5ffbc6c67d59d7f570e4",
+      "size": 616940,
+      "gzLength": 580778,
+      "type": "audio/mpeg"
+    },
+    "/song-lexicon.mp3": {
+      "hash": "eb33c415d84cfc3749f822416ad6463f",
+      "sha": "eb33c415d84cfc3749f822416ad6463f4df7f1079f9b6a911458ba2f2e276edb",
+      "size": 742940,
+      "gzLength": 730890,
+      "type": "audio/mpeg"
+    },
+    "/song-library.mp3": {
+      "hash": "5bb4767b92517c43c9896a48515fd24f",
+      "sha": "5bb4767b92517c43c9896a48515fd24f983695c71753335bba87b8ff90fda1af",
+      "size": 784940,
+      "gzLength": 777083,
+      "type": "audio/mpeg"
+    },
+    "/song-moon.mp3": {
+      "hash": "ad3e4748930ddb060070a230459526be",
+      "sha": "ad3e4748930ddb060070a230459526be52619ffaed6eb166e53f43e4cfe57e76",
+      "size": 616940,
+      "gzLength": 583978,
+      "type": "audio/mpeg"
+    },
+    "/song-pavilion.mp3": {
+      "hash": "811a146cc9551defa0260584cef1744d",
+      "sha": "811a146cc9551defa0260584cef1744d51c52f9a3c0a95877e43fa46c95d6c5c",
+      "size": 616940,
+      "gzLength": 595653,
+      "type": "audio/mpeg"
+    },
+    "/song-pond.mp3": {
+      "hash": "0090e49b8ffa18d367dcf38d9397fa81",
+      "sha": "0090e49b8ffa18d367dcf38d9397fa81920565082df05a155e5199fa75903587",
+      "size": 784940,
+      "gzLength": 753509,
+      "type": "audio/mpeg"
+    },
+    "/song-press.mp3": {
+      "hash": "073e884ac11a905fc8d96449f322e597",
+      "sha": "073e884ac11a905fc8d96449f322e5979f3b5a518a9daecf0c92393a4d16e629",
+      "size": 742940,
+      "gzLength": 728319,
+      "type": "audio/mpeg"
+    },
+    "/song-quad.mp3": {
+      "hash": "ee43417aa3a4e55f7ffeed9d9ce10c9f",
+      "sha": "ee43417aa3a4e55f7ffeed9d9ce10c9f6524949447570235e9cba9223fc2bf66",
+      "size": 784940,
+      "gzLength": 756585,
+      "type": "audio/mpeg"
+    },
+    "/song-registrar.mp3": {
+      "hash": "1e65ec3e27e3450fedc432ba71f1f4a9",
+      "sha": "1e65ec3e27e3450fedc432ba71f1f4a91db1325834f06d1412e68e81c55352f2",
+      "size": 616940,
+      "gzLength": 610954,
+      "type": "audio/mpeg"
+    },
+    "/song-script.mp3": {
+      "hash": "85e7211a2dafc3f6d27ef5b6ab36f6e1",
+      "sha": "85e7211a2dafc3f6d27ef5b6ab36f6e1e0bf5162bc67c2c1cff7730320df8ecd",
+      "size": 784940,
+      "gzLength": 731932,
+      "type": "audio/mpeg"
+    },
+    "/song-shed.mp3": {
+      "hash": "ef07f053ee0720680d5876fb7ba6cd92",
+      "sha": "ef07f053ee0720680d5876fb7ba6cd9227152ca1979049976c97afec6df9ea32",
+      "size": 616940,
+      "gzLength": 612008,
+      "type": "audio/mpeg"
+    },
+    "/song-sorting.mp3": {
+      "hash": "3cef3e89002d1b785f9a6a3e0bcba24c",
+      "sha": "3cef3e89002d1b785f9a6a3e0bcba24cabe151530bca589dd8848159846b60ad",
+      "size": 616940,
+      "gzLength": 578987,
+      "type": "audio/mpeg"
+    },
+    "/song-stars.mp3": {
+      "hash": "2b101f868b1254f7b1545da713325ae4",
+      "sha": "2b101f868b1254f7b1545da713325ae4e282c6e29dd2d13be263b68c61218f97",
+      "size": 784940,
+      "gzLength": 768056,
+      "type": "audio/mpeg"
+    },
+    "/song-tea.mp3": {
+      "hash": "1f6d3af8bc5c828a87a4cb23445ef6ce",
+      "sha": "1f6d3af8bc5c828a87a4cb23445ef6ceed1e289f15dd4bdb1935188627f11f92",
+      "size": 784940,
+      "gzLength": 776783,
+      "type": "audio/mpeg"
+    },
+    "/song-terrace.mp3": {
+      "hash": "c6b8476017a974bc37ad5365d5bad8ad",
+      "sha": "c6b8476017a974bc37ad5365d5bad8ada7d02ae5f4dfc363ccdd10c9da1b424d",
+      "size": 616940,
+      "gzLength": 585429,
+      "type": "audio/mpeg"
+    },
+    "/song-veranda.mp3": {
+      "hash": "cf535a55296161e1e583ade68f909afd",
+      "sha": "cf535a55296161e1e583ade68f909afd57c9247394984299a170109a8de9f8e9",
+      "size": 616940,
+      "gzLength": 606120,
+      "type": "audio/mpeg"
+    },
+    "/song-yard.mp3": {
+      "hash": "3e0ca7545b4ba45ab72bfd850a024e95",
+      "sha": "3e0ca7545b4ba45ab72bfd850a024e9517eb1811b5794aa484f627b0fc16cc1b",
+      "size": 616940,
+      "gzLength": 612233,
+      "type": "audio/mpeg"
+    },
+    "/studio-counter.webp": {
+      "hash": "88cd31742f82c0fa5b580827d0f36eda",
+      "sha": "88cd31742f82c0fa5b580827d0f36edabd8f12158458931f94a1a595d54891e0",
+      "size": 62734,
+      "gzLength": 62772,
+      "type": "image/webp"
+    },
+    "/studio-finishes.webp": {
+      "hash": "2c23d0ab4a1b32635068f385b0067917",
+      "sha": "2c23d0ab4a1b32635068f385b00679170003b8bf3cb210883cc9f34aa54e184a",
+      "size": 501876,
+      "gzLength": 502049,
+      "type": "image/webp"
+    },
+    "/studio-light.webp": {
+      "hash": "ccb3dc1c0ac685644694607eecfcb028",
+      "sha": "ccb3dc1c0ac685644694607eecfcb0284163a930d29fdc924c9fe196a1593887",
+      "size": 542300,
+      "gzLength": 542041,
+      "type": "image/webp"
+    },
+    "/studio-rapier.js": {
+      "hash": "db4b8a5a01dea2b435eefb47c2a631b2",
+      "sha": "db4b8a5a01dea2b435eefb47c2a631b277226edbf703266205f9fe4e5a58c1ea",
+      "size": 2405775,
+      "gzLength": 895207,
+      "type": "text/javascript"
+    },
+    "/studio-table.webp": {
+      "hash": "3a9993585075c1d7b4a60c42df5eb532",
+      "sha": "3a9993585075c1d7b4a60c42df5eb53248f1a2f45f930dad297cb3609ecacf9d",
+      "size": 107098,
+      "gzLength": 107151,
+      "type": "image/webp"
+    },
+    "/studio-uv.gz": {
+      "hash": "597d30f2cc70af7acc60e8f94629ed78",
+      "sha": "597d30f2cc70af7acc60e8f94629ed78b3a70ccfd633e4a104a43f3b3ca0902e",
+      "size": 608336,
+      "gzLength": 551856,
+      "type": "application/octet-stream"
+    },
+    "/surfaces.webp": {
+      "hash": "72b3d2232d08ee25984da7cda76c8952",
+      "sha": "72b3d2232d08ee25984da7cda76c895232b9bf4920f4561775fa9cdcc6eace84",
+      "size": 848402,
+      "gzLength": 848680,
+      "type": "image/webp"
+    },
+    "/tea-service.glb": {
+      "hash": "f1cbf080492990e02b041607c84fb4af",
+      "sha": "f1cbf080492990e02b041607c84fb4af9092fe3c0d921be1b4642bdb9feb64ff",
+      "size": 1781248,
+      "gzLength": 1254985,
+      "type": "model/gltf-binary"
+    },
+    "/textiles-and-walnut-23f333e17a74.webp": {
+      "hash": "23f333e17a7460ce3e873cc56989cdb8",
+      "sha": "23f333e17a7460ce3e873cc56989cdb8dee6b913d531df25c51153cf5dbbc487",
+      "size": 323926,
+      "gzLength": 324044,
+      "type": "image/webp"
+    },
+    "/views.webp": {
+      "hash": "f98bb5fa76e2a9fd94b6c02122f542a0",
+      "sha": "f98bb5fa76e2a9fd94b6c02122f542a0fc60e793bd8410f7d0a506c31b065f34",
+      "size": 1462760,
+      "gzLength": 1463053,
+      "type": "image/webp"
+    },
+    "/world.wasm": {
+      "hash": "ff6027c1cab0b6d693e9091b30577eb8",
+      "sha": "ff6027c1cab0b6d693e9091b30577eb8bb121ecfb21f50b93fbdefb173357768",
+      "size": 3219,
+      "gzLength": 1812,
+      "type": "application/wasm"
+    }
+  }
+}
