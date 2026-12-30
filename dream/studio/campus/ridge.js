@@ -171,9 +171,42 @@ function arboretum(T,k,arch,rnd,lamp){
     }
     shadow(x,z,.674*r,.547*r,.37);
  }
+ // Fractured beds along the north face of the return bend. A shared
+ // dipping seam and offset ledges connect adjacent outcrops visually.
+ function crag(x,z,w,h,seed){
+    const sides=9,rows=6,xyz=[],indices=[];
+    const profile=[1.0,1.08,.91,.96,.74,.63];
+    for(let j=0;j<rows;j++)for(let i=0;i<sides;i++){
+       const a=tau*i/sides;
+       const ridge=.92+.16*sin(a*3+seed)+.08*cos(a*2-seed*.8);
+       const lip=profile[j]*ridge*(1+.065*sin(a+2*j+seed));
+       const u=1.1*cos(a)*lip, v=.60*sin(a)*lip;
+       xyz.push(w*(u+.13*j/5),h*(-.21+j*.152+.10*u+.035*sin(a*2+.42*j+seed)),w*v);
+       if(j+1<rows){
+          const p=j*sides+i,q=j*sides+(i+1)%sides;
+          indices.push(p,p+sides,q,q,p+sides,q+sides);
+       }
+    }
+    const apex=xyz.length/3;xyz.push(w*.1,h*.61,w*.05);
+    for(let i=0;i<sides;i++)indices.push((rows-1)*sides+i,apex,(rows-1)*sides+(i+1)%sides);
+    const mesh=new T.BufferGeometry();
+    mesh.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+    mesh.setIndex(indices);
+    const facets=mesh.toNonIndexed();
+    facets.computeVertexNormals();
+    const tone=[0x72706b,0x827970,0x74726c,0x898374][Math.abs(Math.round(seed*9))%4];
+    geo(facets,tone,x,0,z,1,1,1,.23*sin(seed));
+    shadow(x,z,1.06*w,.73*w,.34);
+ }
  function rock(x,z,w,h){
     const a=rnd()*6,d=w*(.46+rnd()*.417);
-    geo(new T.IcosahedronGeometry(1,1),stones[Math.floor(5*rnd())],x,h*.242-.191,z,w,h*.738,d,a,rnd()*.589-.295);
+    const tone=stones[Math.floor(5*rnd())],tilt=rnd()*.589-.295;
+    if(x>39&&z<-64||x>54&&z<-51){
+       crag(x,z,w,h,a);
+       if(w<1.84)fan(x+.525*w,z-.19*d,9,Math.max(.617,w*.79));
+       return;
+    }
+    geo(new T.IcosahedronGeometry(1,1),tone,x,h*.242-.191,z,w,h*.738,d,a,tilt);
     for(let j=0;j<3;j++){
        const m=tau*j/3+a;
        ball(x+.626*w*sin(m),.149*h-.07,z+.618*d*cos(m),w*.39,h*.319,d*.474,stones[j]);

@@ -20,10 +20,16 @@ function architecture(T,t){
      float cedar=dot(pat,vec3(.68,.35,.22));
      float stone=dot(pat,vec3(.39,.39,.22));
      float value=lineU.z<.5?.86+cedar*.27:lineU.z<1.5?.26+1.26*cedar:lineU.z<2.5?.105+2.69*stone:.17+1.39*stone;
+     if(lineU.z>3.5){
+       // Wind-cut bedding replaces the regular joints of dressed paving.
+       float ripple=sin(lineU.x*3.4+lineU.y*1.2)*.28+sin(lineU.x*1.9)*.17;
+       float bed=.5+.5*sin(lineU.y*14.-lineU.x*2.3+ripple);
+       value=.66+.12*bed+.17*cedar;
+     }
      diffuseColor.rgb*=value*4.;
    `);
  };
- mat.customProgramCacheKey=()=>'valley';
+ mat.customProgramCacheKey=()=>'valley-crag';
  return mat;
 }
 function ground(T,tex,mask,atlas,light){
@@ -124,7 +130,8 @@ export async function finishChunks(T,add,chunks,grain,opts,lights){
      const timber=r>v*1.38&&r>b*1.96&&!warm;
      const slate=b>=r&&b>=v*.95&&v<.25&&ny>.29;
      const rock=!plant&&!warm&&!timber&&!slate&&v<.591&&Math.min(r,v,b)>.09;
-     const tier=timber?1:slate?2:rock?3:0;
+     const naturalFace=rock&&(x>39&&z<-64||x>54&&z<-51);
+     const tier=naturalFace?4:timber?1:slate?2:rock?3:0;
      const X=Math.abs(nx),Y=Math.abs(ny),Z=Math.abs(nz),flat=Y>Math.max(X,Z);
      const horiz=X>Z?z:x;
      const f=timber?.664:slate?.493:1/3;
