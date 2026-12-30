@@ -1,0 +1,357 @@
+{
+  "pin": "463679496412dcb47ce4406a06e18ddca9515873",
+  "browser": "161.0.8219.4",
+  "offline": true,
+  "views": [
+    {
+      "key": "gallery-aster",
+      "room": "gallery",
+      "work": "Aster",
+      "pose": {
+        "x": -3.08,
+        "z": 2.86,
+        "seat": 4,
+        "turn": 6,
+        "low": false,
+        "eye": 1.143,
+        "room": "gallery"
+      },
+      "yaw_rad": 0.0816,
+      "pitch_rad": 0.219,
+      "aim_xyz": [
+        -3.3,
+        1.758,
+        0.11
+      ],
+      "image_pixels": [
+        725,
+        509
+      ],
+      "crop_box": [
+        310,
+        202,
+        414,
+        306
+      ],
+      "crop_rgb_sha256": "b716f3666f6f7c96ccbdd1e4a6f450e2de2009a3307aef414f0cffdf92c37b8c"
+    },
+    {
+      "key": "gallery-moth",
+      "room": "gallery",
+      "work": "Moth",
+      "pose": {
+        "x": 3.08,
+        "z": 2.86,
+        "seat": 7,
+        "turn": 6,
+        "low": false,
+        "eye": 1.143,
+        "room": "gallery"
+      },
+      "yaw_rad": 6.2016,
+      "pitch_rad": 0.219,
+      "aim_xyz": [
+        3.3,
+        1.758,
+        0.11
+      ],
+      "image_pixels": [
+        725,
+        509
+      ],
+      "crop_box": [
+        310,
+        202,
+        414,
+        306
+      ],
+      "crop_rgb_sha256": "92215f396eec7af5d09e9124404584f81aee1edd88aae9be16005cc2b49e6709"
+    },
+    {
+      "key": "gallery-heap-dog",
+      "room": "gallery",
+      "work": "Heap-Dog",
+      "pose": {
+        "x": -3.08,
+        "z": -2.86,
+        "seat": 2,
+        "turn": 0,
+        "low": false,
+        "eye": 1.143,
+        "room": "gallery"
+      },
+      "yaw_rad": 3.085,
+      "pitch_rad": 0.229,
+      "aim_xyz": [
+        -3.23,
+        1.758,
+        -0.25
+      ],
+      "image_pixels": [
+        725,
+        509
+      ],
+      "crop_box": [
+        310,
+        202,
+        414,
+        306
+      ],
+      "crop_rgb_sha256": "13736854091ad369894b94c4e890d1fbaf6714d7a1b88f6fd777f726c762bd7c"
+    },
+    {
+      "key": "gallery-old-null",
+      "room": "gallery",
+      "work": "Old Null",
+      "pose": {
+        "x": 3.08,
+        "z": -2.86,
+        "seat": 5,
+        "turn": 0,
+        "low": false,
+        "eye": 1.143,
+        "room": "gallery"
+      },
+      "yaw_rad": -3.085,
+      "pitch_rad": 0.229,
+      "aim_xyz": [
+        3.23,
+        1.758,
+        -0.25
+      ],
+      "image_pixels": [
+        725,
+        509
+      ],
+      "crop_box": [
+        310,
+        202,
+        414,
+        306
+      ],
+      "crop_rgb_sha256": "d87ea16b788868e89550af07170056487fc70f5c373f2be97944025439fa2e43"
+    },
+    {
+      "key": "gallery-lionel",
+      "room": "gallery",
+      "work": "Lionel",
+      "pose": {
+        "x": 4.23,
+        "z": -2.86,
+        "seat": 6,
+        "turn": 0,
+        "low": false,
+        "eye": 1.143,
+        "room": "gallery"
+      },
+      "yaw_rad": -1.195,
+      "pitch_rad": 0.389,
+      "aim_xyz": [
+        6.9,
+        2.313,
+        -3.914
+      ],
+      "image_pixels": [
+        725,
+        509
+      ],
+      "crop_box": [
+        310,
+        202,
+        414,
+        306
+      ],
+      "crop_rgb_sha256": "d61c95e1e86789aea5bf5ed7ffbb18c4b5884e753d021bc3688e76d385c4ed20"
+    },
+    {
+      "key": "gallery-ash-watcher",
+      "room": "gallery",
+      "work": "Ash-Watcher",
+      "pose": {
+        "x": 4.23,
+        "z": 2.86,
+        "seat": 8,
+        "turn": 6,
+        "low": false,
+        "eye": 1.143,
+        "room": "gallery"
+      },
+      "yaw_rad": 4.3366,
+      "pitch_rad": 0.389,
+      "aim_xyz": [
+        6.9,
+        2.313,
+        3.914
+      ],
+      "image_pixels": [
+        725,
+        509
+      ],
+      "crop_box": [
+        310,
+        202,
+        414,
+        306
+      ],
+      "crop_rgb_sha256": "4591735b44a1667f235d6535b715b306cf23ebe3b6e1adc645ba907c3480f9f9"
+    },
+    {
+      "key": "library-west-entry-painting",
+      "room": "library",
+      "work": "West entry painting",
+      "pose": {
+        "x": -2.84,
+        "z": 4.52,
+        "seat": 0,
+        "turn": 0,
+        "low": false,
+        "eye": 1.58,
+        "room": "library"
+      },
+      "yaw_rad": 3.115,
+      "pitch_rad": 0.222,
+      "aim_xyz": [
+        -2.911,
+        2.241,
+        7.436
+      ],
+      "image_pixels": [
+        725,
+        509
+      ],
+      "crop_box": [
+        310,
+        202,
+        414,
+        306
+      ],
+      "crop_rgb_sha256": "24aa166df2bfebbe49404c4a16ada11105eb8254585f3a56ab574699d62a112d"
+    },
+    {
+      "key": "library-east-entry-painting",
+      "room": "library",
+      "work": "East entry painting",
+      "pose": {
+        "x": 2.85,
+        "z": 4.53,
+        "seat": 0,
+        "turn": 0,
+        "low": false,
+        "eye": 1.58,
+        "room": "library"
+      },
+      "yaw_rad": 3.165,
+      "pitch_rad": 0.222,
+      "aim_xyz": [
+        2.911,
+        2.241,
+        7.436
+      ],
+      "image_pixels": [
+        725,
+        509
+      ],
+      "crop_box": [
+        310,
+        202,
+        414,
+        306
+      ],
+      "crop_rgb_sha256": "913c469ccf3f13ba18195fc7dbe84ef5bd5d7ff4cf3bfbb12dedecf3304a3069"
+    },
+    {
+      "key": "tea-pond-passage-central-work",
+      "room": "tea",
+      "work": "Pond passage central work",
+      "pose": {
+        "x": -1.98,
+        "z": -7.97,
+        "seat": 15,
+        "turn": 0,
+        "low": false,
+        "eye": 0.99
+      },
+      "yaw_rad": -2.82,
+      "pitch_rad": 0.338,
+      "aim_xyz": [
+        -1.357,
+        1.677,
+        -6.113
+      ],
+      "image_pixels": [
+        725,
+        509
+      ],
+      "crop_box": [
+        310,
+        202,
+        414,
+        306
+      ],
+      "crop_rgb_sha256": "b78e59bad453484c23c7ce2876f1e8bdbb0ee9d2ee97995412ba625893c197fd"
+    },
+    {
+      "key": "tea-pond-passage-eastern-work",
+      "room": "tea",
+      "work": "Pond passage eastern work",
+      "pose": {
+        "x": -0.18,
+        "z": -7.97,
+        "seat": 16,
+        "turn": 0,
+        "low": false,
+        "eye": 0.99
+      },
+      "yaw_rad": -2.685,
+      "pitch_rad": 0.323,
+      "aim_xyz": [
+        0.733,
+        1.677,
+        -6.113
+      ],
+      "image_pixels": [
+        725,
+        509
+      ],
+      "crop_box": [
+        310,
+        202,
+        414,
+        306
+      ],
+      "crop_rgb_sha256": "be9d8d30e4c207ddc45a7c1d67702cd2ba1645b1a0929a4f9f9a8fd45100f348"
+    },
+    {
+      "key": "tea-pond-passage-western-work",
+      "room": "tea",
+      "work": "Pond passage western work",
+      "pose": {
+        "x": -1.98,
+        "z": -7.97,
+        "seat": 15,
+        "turn": 0,
+        "low": false,
+        "eye": 0.99
+      },
+      "yaw_rad": 2.475,
+      "pitch_rad": 0.283,
+      "aim_xyz": [
+        -3.447,
+        1.677,
+        -6.113
+      ],
+      "image_pixels": [
+        725,
+        509
+      ],
+      "crop_box": [
+        310,
+        202,
+        414,
+        306
+      ],
+      "crop_rgb_sha256": "fa92122086be3862ec61027e541a4922faebbd028785ed79b81caae31a0fa69c"
+    }
+  ],
+  "errors": []
+}

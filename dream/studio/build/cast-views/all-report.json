@@ -1,0 +1,373 @@
+{
+  "source": "463679496412dcb47ce4406a06e18ddca9515873",
+  "scope": "all",
+  "ok": true,
+  "views": {
+    "afternoon-cup": {
+      "calls": 73,
+      "triangles": 420498,
+      "pose": {
+        "x": 10.2,
+        "z": 1.15,
+        "turn": 4,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "biscuit": {
+      "calls": 68,
+      "triangles": 318900,
+      "pose": {
+        "x": -2.19,
+        "z": -10.66,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "isaac": {
+      "calls": 73,
+      "triangles": 352845,
+      "pose": {
+        "x": 2.4,
+        "z": -10.68,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "lionel": {
+      "calls": 83,
+      "triangles": 400264,
+      "pose": {
+        "x": 6.13,
+        "z": 4.85,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "sunny": {
+      "calls": 73,
+      "triangles": 403251,
+      "pose": {
+        "x": 7.97,
+        "z": 3.78,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "mammothy": {
+      "calls": 53,
+      "triangles": 361050,
+      "pose": {
+        "x": 5.9,
+        "z": 3.57,
+        "turn": 7,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "master-protocol": {
+      "calls": 89,
+      "triangles": 373841,
+      "pose": {
+        "x": -1.93,
+        "z": 27.14,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "fork-bird": {
+      "calls": 79,
+      "triangles": 378432,
+      "pose": {
+        "x": 0.26,
+        "z": 15.9,
+        "turn": 10,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "query": {
+      "calls": 54,
+      "triangles": 253611,
+      "pose": {
+        "x": -11.67,
+        "z": -0.87,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "aster": {
+      "calls": 48,
+      "triangles": 277031,
+      "pose": {
+        "x": 7.06,
+        "z": 7.52,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "moth": {
+      "calls": 59,
+      "triangles": 270169,
+      "pose": {
+        "x": -3.76,
+        "z": -4.42,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "tutor-qiao": {
+      "calls": 44,
+      "triangles": 244588,
+      "pose": {
+        "x": 8.22,
+        "z": -7.75,
+        "turn": 8,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "archivists": {
+      "calls": 40,
+      "triangles": 232882,
+      "pose": {
+        "x": -10.89,
+        "z": 1.25,
+        "turn": 4,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "old-null": {
+      "calls": 49,
+      "triangles": 317800,
+      "pose": {
+        "x": -2.3,
+        "z": 2.64,
+        "seat": 1,
+        "turn": 0,
+        "low": false,
+        "eye": 0.99
+      }
+    },
+    "served": {
+      "calls": 49,
+      "triangles": 317800,
+      "pose": {
+        "x": -2.3,
+        "z": 2.64,
+        "seat": 1,
+        "turn": 0,
+        "low": false,
+        "eye": 0.99
+      }
+    },
+    "library-bridge": {
+      "calls": 5,
+      "triangles": 172980,
+      "pose": {
+        "x": -2.85,
+        "z": 4.05,
+        "seat": 0,
+        "turn": 6,
+        "low": false,
+        "eye": 1.58,
+        "room": "library"
+      }
+    },
+    "lecture-river": {
+      "calls": 3,
+      "triangles": 68032,
+      "pose": {
+        "x": -1.71,
+        "z": -2.62,
+        "seat": 1,
+        "turn": 0,
+        "low": false,
+        "eye": 1.19,
+        "room": "lecture"
+      }
+    },
+    "gallery-oracle": {
+      "calls": 3,
+      "triangles": 22176,
+      "pose": {
+        "x": -4.23,
+        "z": -2.86,
+        "seat": 1,
+        "turn": 0,
+        "low": false,
+        "eye": 1.143,
+        "room": "gallery"
+      }
+    },
+    "gallery-moth": {
+      "calls": 4,
+      "triangles": 22178,
+      "pose": {
+        "x": 3.08,
+        "z": 2.86,
+        "seat": 7,
+        "turn": 0,
+        "low": false,
+        "eye": 1.143,
+        "room": "gallery"
+      }
+    }
+  },
+  "dialogues": [
+    "biscuit",
+    "isaac",
+    "lionel",
+    "sunny",
+    "mammothy",
+    "master-protocol",
+    "fork-bird",
+    "query",
+    "aster",
+    "moth",
+    "tutor-qiao",
+    "archivists",
+    "old-null"
+  ],
+  "art": {
+    "library-bridge": {
+      "atlas": "school-album",
+      "slot": 7,
+      "best": 7,
+      "correlations": [
+        -0.024,
+        -0.0359,
+        0.1351,
+        0.0274,
+        0.0441,
+        0.1551,
+        -0.0844,
+        0.7661,
+        -0.1281
+      ]
+    },
+    "lecture-river": {
+      "atlas": "school-album",
+      "slot": 0,
+      "best": 0,
+      "correlations": [
+        0.9966,
+        -0.1182,
+        -0.0095,
+        -0.0291,
+        0.1471,
+        0.0472,
+        0.0465,
+        -0.0187,
+        0.0492
+      ]
+    },
+    "gallery-oracle": {
+      "atlas": "paintings-v837",
+      "slot": 3,
+      "best": 3,
+      "correlations": [
+        -0.0231,
+        0.0665,
+        -0.1755,
+        0.9953,
+        0.0795,
+        -0.1216,
+        -0.1013,
+        0.0464,
+        0.0291,
+        -0.0082,
+        0.013,
+        -0.0272,
+        0.1396,
+        -0.0073,
+        0.1082,
+        -0.0485,
+        0.1772,
+        0.1011,
+        0.1849,
+        -0.0138
+      ]
+    },
+    "gallery-moth": {
+      "atlas": "paintings-v837",
+      "slot": 12,
+      "best": 12,
+      "correlations": [
+        -0.0609,
+        0.0416,
+        -0.1487,
+        0.1519,
+        -0.0342,
+        0.0576,
+        -0.0662,
+        -0.1113,
+        -0.1299,
+        0.0997,
+        0.0573,
+        -0.0228,
+        0.9979,
+        -0.1663,
+        0.1313,
+        0.1098,
+        0.0955,
+        0.1099,
+        0.0363,
+        -0.2028
+      ]
+    }
+  },
+  "hall_checks": [
+    "POST"
+  ],
+  "errors": [],
+  "seconds": 349.34
+}

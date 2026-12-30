@@ -1,0 +1,1037 @@
+{
+  "pin": "463679496412dcb47ce4406a06e18ddca9515873",
+  "browser": "161.0.8219.4",
+  "viewport_css": [
+    960,
+    730
+  ],
+  "device_scale_factor": 1,
+  "quality": "Fine",
+  "views": [
+    {
+      "key": "library",
+      "name": "Library east entrance",
+      "file": "library.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 4,
+      "planned_xz": [
+        -12.2,
+        -3
+      ],
+      "aim_xz": [
+        -16,
+        -1.25
+      ],
+      "pitch_rad": 0.16,
+      "yaw_rad": 2.0008,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -12.2,
+        "z": -3,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "library-side",
+      "name": "Library south side",
+      "file": "library-side.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 4,
+      "planned_xz": [
+        -20.3,
+        12.5
+      ],
+      "aim_xz": [
+        -22,
+        10
+      ],
+      "pitch_rad": 0.13,
+      "yaw_rad": 0.6158,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -20.24,
+        "z": 12.49,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "commons",
+      "name": "Teaching & Commons west entrance",
+      "file": "commons.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 5,
+      "planned_xz": [
+        12.4,
+        3.7
+      ],
+      "aim_xz": [
+        16,
+        1.35
+      ],
+      "pitch_rad": 0.16,
+      "yaw_rad": 5.2724,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 12.36,
+        "z": 3.62,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "commons-side",
+      "name": "Teaching & Commons south side",
+      "file": "commons-side.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 5,
+      "planned_xz": [
+        24.6,
+        14.6
+      ],
+      "aim_xz": [
+        24,
+        12
+      ],
+      "pitch_rad": 0.12,
+      "yaw_rad": 6.4624,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 24.46,
+        "z": 14.57,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "tea",
+      "name": "Tea House south frontage",
+      "file": "tea.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 6,
+      "planned_xz": [
+        3.8,
+        -10.9
+      ],
+      "aim_xz": [
+        1.5,
+        -14
+      ],
+      "pitch_rad": 0.16,
+      "yaw_rad": 0.62,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 3.73,
+        "z": -10.89,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "tea-side",
+      "name": "Tea House east bypass wall",
+      "file": "tea-side.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 8,
+      "planned_xz": [
+        8.5,
+        -19.55
+      ],
+      "aim_xz": [
+        6.6,
+        -21
+      ],
+      "pitch_rad": 0.11,
+      "yaw_rad": 0.88,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 8.48,
+        "z": -19.44,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "tea-porch",
+      "name": "Tea House north patio",
+      "file": "tea-porch.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 9,
+      "planned_xz": [
+        1.55,
+        -29.35
+      ],
+      "aim_xz": [
+        3.6,
+        -26
+      ],
+      "pitch_rad": 0.14,
+      "yaw_rad": -2.565,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 1.47,
+        "z": -29.27,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "observatory",
+      "name": "Observatory landing frontage",
+      "file": "observatory.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 41,
+      "planned_xz": [
+        22.3,
+        -58.45
+      ],
+      "aim_xz": [
+        20,
+        -59.95
+      ],
+      "pitch_rad": 0.25,
+      "yaw_rad": 7.2652,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 22.25,
+        "z": -58.45,
+        "turn": 7,
+        "seat": 0,
+        "low": false,
+        "eye": 5.882542009867953,
+        "elevation": 4.3025420098679525,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "observatory-side",
+      "name": "Observatory west side",
+      "file": "observatory-side.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 41,
+      "planned_xz": [
+        12.65,
+        -62.05
+      ],
+      "aim_xz": [
+        14.3,
+        -63.15
+      ],
+      "pitch_rad": 0.18,
+      "yaw_rad": 5.3352,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 12.6,
+        "z": -61.93,
+        "turn": 7,
+        "seat": 0,
+        "low": false,
+        "eye": 5.661121911088154,
+        "elevation": 4.081121911088154,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "laboratory",
+      "name": "Science Laboratory measuring yard",
+      "file": "laboratory.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 14,
+      "planned_xz": [
+        18.9,
+        23.1
+      ],
+      "aim_xz": [
+        22,
+        21.2
+      ],
+      "pitch_rad": 0.18,
+      "yaw_rad": 5.2574,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 18.89,
+        "z": 23.09,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "atrium",
+      "name": "Atrium covered passage",
+      "file": "atrium.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 1,
+      "planned_xz": [
+        1.05,
+        24.8
+      ],
+      "aim_xz": [
+        2.55,
+        21
+      ],
+      "pitch_rad": 0.22,
+      "yaw_rad": -0.395,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 1.01,
+        "z": 24.68,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "registrar",
+      "name": "Registrar west office",
+      "file": "registrar.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 1,
+      "planned_xz": [
+        -6.25,
+        27.1
+      ],
+      "aim_xz": [
+        -7.1,
+        23.51
+      ],
+      "pitch_rad": 0.18,
+      "yaw_rad": 0.25,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -6.19,
+        "z": 27.07,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "waiting",
+      "name": "Waiting Room east office",
+      "file": "waiting.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 1,
+      "planned_xz": [
+        4.6,
+        26.8
+      ],
+      "aim_xz": [
+        5.34,
+        23.51
+      ],
+      "pitch_rad": 0.19,
+      "yaw_rad": -0.255,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 4.5,
+        "z": 26.72,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "sorting",
+      "name": "Sorting Office east wing",
+      "file": "sorting.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 1,
+      "planned_xz": [
+        10.8,
+        26.8
+      ],
+      "aim_xz": [
+        10,
+        23.51
+      ],
+      "pitch_rad": 0.18,
+      "yaw_rad": 0.205,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 10.68,
+        "z": 26.75,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "scriptorium",
+      "name": "Scriptorium east window",
+      "file": "scriptorium.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 11,
+      "planned_xz": [
+        -20.7,
+        -51.7
+      ],
+      "aim_xz": [
+        -22.1,
+        -54.55
+      ],
+      "pitch_rad": 0.18,
+      "yaw_rad": 0.455,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -20.7,
+        "z": -51.68,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "field",
+      "name": "Field Pavilion porch and desk",
+      "file": "field.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 12,
+      "planned_xz": [
+        -3.3,
+        -52.1
+      ],
+      "aim_xz": [
+        -4.9,
+        -54.9
+      ],
+      "pitch_rad": 0.19,
+      "yaw_rad": 0.5216,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -3.29,
+        "z": -52.09,
+        "turn": 6,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "fog",
+      "name": "Fog Hut lower eaves",
+      "file": "fog.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 39,
+      "planned_xz": [
+        -45.5,
+        -52.65
+      ],
+      "aim_xz": [
+        -47.1,
+        -55.2
+      ],
+      "pitch_rad": 0.15,
+      "yaw_rad": 0.55,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -45.49,
+        "z": -52.57,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 9.954617906958257,
+        "elevation": 8.374617906958257,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "commune",
+      "name": "Common room door and porch",
+      "file": "commune.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 40,
+      "planned_xz": [
+        37.75,
+        -43.3
+      ],
+      "aim_xz": [
+        36,
+        -46
+      ],
+      "pitch_rad": 0.18,
+      "yaw_rad": 0.555,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 37.67,
+        "z": -43.31,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 5.751851498108055,
+        "elevation": 4.171851498108055,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "shed",
+      "name": "Potting shed public tool wall",
+      "file": "shed.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 10,
+      "planned_xz": [
+        -20.65,
+        21.45
+      ],
+      "aim_xz": [
+        -19.5,
+        24.95
+      ],
+      "pitch_rad": 0.16,
+      "yaw_rad": 3.4758,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -20.72,
+        "z": 21.45,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "village-planter",
+      "name": "Village house with planted sill",
+      "file": "village-planter.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 40,
+      "planned_xz": [
+        30.2,
+        -37.5
+      ],
+      "aim_xz": [
+        31.3,
+        -34.7
+      ],
+      "pitch_rad": 0.16,
+      "yaw_rad": -2.76,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 30.14,
+        "z": -37.6,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 5.047844601956516,
+        "elevation": 3.4678446019565157,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "village-trellis",
+      "name": "Village house with trellis",
+      "file": "village-trellis.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 40,
+      "planned_xz": [
+        42.35,
+        -28.5
+      ],
+      "aim_xz": [
+        42.9,
+        -31.3
+      ],
+      "pitch_rad": 0.18,
+      "yaw_rad": -0.235,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 42.23,
+        "z": -28.52,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 3.1023355323308426,
+        "elevation": 1.5223355323308425,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "village-lantern",
+      "name": "Village house with lantern canopy",
+      "file": "village-lantern.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 40,
+      "planned_xz": [
+        44.1,
+        -42.4
+      ],
+      "aim_xz": [
+        44.5,
+        -45.3
+      ],
+      "pitch_rad": 0.16,
+      "yaw_rad": -0.145,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 44.07,
+        "z": -42.4,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 5.714573462575397,
+        "elevation": 4.134573462575397,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "village-keeper",
+      "name": "Village keeper house workbench",
+      "file": "village-keeper.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 14,
+      "planned_xz": [
+        42.1,
+        -23.35
+      ],
+      "aim_xz": [
+        43.5,
+        -20.55
+      ],
+      "pitch_rad": 0.15,
+      "yaw_rad": 3.6524,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 41.99,
+        "z": -23.25,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 2.0544503626153485,
+        "elevation": 0.47445036261534856,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "rain-gallery",
+      "name": "North-bank rain gallery",
+      "file": "rain-gallery.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 12,
+      "planned_xz": [
+        -12.2,
+        -55.3
+      ],
+      "aim_xz": [
+        -14.35,
+        -53.44
+      ],
+      "pitch_rad": 0.22,
+      "yaw_rad": 2.2666,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -12.16,
+        "z": -55.27,
+        "turn": 6,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "bridge",
+      "name": "Two Star covered bridge",
+      "file": "bridge.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 11,
+      "planned_xz": [
+        -23.3,
+        -31.85
+      ],
+      "aim_xz": [
+        -24.1,
+        -34.25
+      ],
+      "pitch_rad": 0.2,
+      "yaw_rad": 0.28,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -23.42,
+        "z": -31.88,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "hill-pavilion",
+      "name": "Listening Pines hillside pavilion",
+      "file": "hill-pavilion.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 39,
+      "planned_xz": [
+        -39.9,
+        -35.8
+      ],
+      "aim_xz": [
+        -40.8,
+        -37.6
+      ],
+      "pitch_rad": 0.22,
+      "yaw_rad": 0.455,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -39.94,
+        "z": -35.85,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 4.4344716706468486,
+        "elevation": 2.854471670646849,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "garden-pavilion",
+      "name": "Mixed garden pavilion",
+      "file": "garden-pavilion.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 42,
+      "planned_xz": [
+        -44.1,
+        20.7
+      ],
+      "aim_xz": [
+        -44.85,
+        19
+      ],
+      "pitch_rad": 0.22,
+      "yaw_rad": 0.415,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -44.11,
+        "z": 20.68,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 2.248596346433932,
+        "elevation": 0.6685963464339316,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "wisteria",
+      "name": "Wisteria garden pergola",
+      "file": "wisteria.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 10,
+      "planned_xz": [
+        -28.8,
+        20.8
+      ],
+      "aim_xz": [
+        -29.9,
+        18.6
+      ],
+      "pitch_rad": 0.17,
+      "yaw_rad": 0.4708,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -28.78,
+        "z": 20.81,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "mapmaker",
+      "name": "Library Mapmaker terrace canopy",
+      "file": "mapmaker.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 4,
+      "planned_xz": [
+        -11.6,
+        8.1
+      ],
+      "aim_xz": [
+        -13.8,
+        6.17
+      ],
+      "pitch_rad": 0.14,
+      "yaw_rad": 0.8758,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -11.57,
+        "z": 8.02,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "bus",
+      "name": "Bus shelter and timetable",
+      "file": "bus.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 13,
+      "planned_xz": [
+        -10.2,
+        37.9
+      ],
+      "aim_xz": [
+        -11.95,
+        34.75
+      ],
+      "pitch_rad": 0.12,
+      "yaw_rad": 0.5308,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": -10.09,
+        "z": 37.91,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "front-gate",
+      "name": "Hundred Schools roofed front gate",
+      "file": "front-gate.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 0,
+      "planned_xz": [
+        1.8,
+        32.7
+      ],
+      "aim_xz": [
+        0.8,
+        29
+      ],
+      "pitch_rad": 0.27,
+      "yaw_rad": 0.245,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 1.75,
+        "z": 32.76,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "quality": "2"
+    },
+    {
+      "key": "moon-gate",
+      "name": "Moon Gate lantern jamb",
+      "file": "moon-gate.jpg",
+      "method": "public landmark, native exterior walk and pointer aim",
+      "landmark": 40,
+      "planned_xz": [
+        20.1,
+        -51.8
+      ],
+      "aim_xz": [
+        20.4,
+        -55
+      ],
+      "pitch_rad": 0.27,
+      "yaw_rad": -0.11,
+      "image_pixels": [
+        726,
+        509
+      ],
+      "pose": {
+        "x": 20.05,
+        "z": -51.77,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 2.3513911707459725,
+        "elevation": 0.7713911707459726,
+        "campus": true
+      },
+      "quality": "2"
+    }
+  ],
+  "errors": []
+}
