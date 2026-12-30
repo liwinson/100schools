@@ -2,7 +2,7 @@
 // Nothing in a foyer grants access to a meeting, an account or a document.
 import {legend} from '../academy/tablets.js';
 import {carving} from './graft.js';
-import {highGalleries} from './sky-halls.js';
+import {highGalleries,readingPorch} from './sky-halls.js';
 import {porchLife} from './porch-life.js';
 export function buildHalls(T, kit) {
   const {arch,bough,endcap}=carving(T,kit);
@@ -255,7 +255,7 @@ export function buildHalls(T, kit) {
   // arching vine over its moon windows, the hall carries a rising sun.
   function crown(f,w,height,yaw,library){
      const {at}=f;
-     const frontZ=1.754,base=4.328;
+     const frontZ=1.754,base=4.328; // The earlier set becomes an inner row below the coffer.
      for(const t of sides){
         for(let i=0;i<6;i++){
            const x=t*(i+.53)*.73, y=base-.278+.49*Math.pow(Math.abs(x/4.8),5);
@@ -407,7 +407,8 @@ export function buildHalls(T, kit) {
       const pediment=double?9.68:7.6;
       front.block(0,4.12,.4,pediment-.95,.18,1.23,beam);
       front.block(0,4.20,.41,pediment-.85,.064,1.28,copper);
-      front.canopy(0,-.87,4.34,pediment,5.13,1.56,kind==='lab'?0x436760:0x35414d);
+      if(kind==='library')readingPorch(T,kit,front,arch);
+      else front.canopy(0,-.87,4.34,pediment,5.13,1.56,kind==='lab'?0x436760:0x35414d);
     }
     if(double){
       crown(front,w,h,yaw,kind==='library');

@@ -52,9 +52,16 @@ VIEWS = (
     ("bus", "Bus shelter and timetable", 13, -10.2, 37.9, -11.95, 34.75, 0.12),
     ("front-gate", "Hundred Schools roofed front gate", 0, 1.8, 32.7, 0.8, 29, 0.27),
     ("moon-gate", "Moon Gate lantern jamb", 40, 20.1, -51.8, 20.4, -55, 0.27),
+    ("library-approach", "Beneath the Library moon", 4, -9.1, 0, -16, 0, .31),
+    ("library-bay", "Between the lacquered timber bays", 4, -12.06, -.37, -16, .19, .304),
+    ("library-caisson", "Coffered roof over the walk", 4, -12.82, .12, -14.49, -.3, .86),
     ("library-loft", "The moon above the Library", 3, 7, 10.5, -19, 0, .27),
     ("east-sun", "The eastern sun wheel", 4, -8.6, 0, 18, 0, .228),
-    ("kitchen-garden", "Trellises and furrows", 10, -30.29, 23.36, -34, 25.81, -.263),
+    # Keep the axial view above. A second view along the sideline clears the net post.
+    ("east-sun-sideline", "Sun wheel over the court", 4, -8.6, 4.6, 18, 0, .228),
+    # Photograph across the cross-path. A camera on the fourth raised bed
+    # would stand inside the same obstacle that keeps a visitor off the crop.
+    ("kitchen-garden", "Trellises and furrows", 10, -34.05, 21, -34, 26.2, -.13),
 )
 HEROES = ("observatory", "commons", "library", "tea")
 PLANNER = r"""async doors => {

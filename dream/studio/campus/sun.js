@@ -49,7 +49,15 @@ function architecture(T,t,facade){
    s.uniforms.matter={value:t};s.uniforms.karst={value:karst};s.uniforms.facadeMatter={value:facade};
    s.vertexShader='attribute vec3 timber;varying vec3 lineU;varying vec3 hillPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlineU=timber;hillPoint=position;');
    s.fragmentShader='uniform sampler2D karst;varying vec3 lineU;varying vec3 hillPoint;\n'+sample+facadeShader+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-     if(lineU.z>4.5){
+     if(lineU.z>10.5){
+       // Damp, irregular ribs of earth, pale grit and broken clods.
+       vec2 q=hillPoint.xz;
+       vec4 loam=texture2D(karst,vec2(q.x*1.32,q.y*.71));
+       vec4 fleck=texture2D(karst,q*2.34+loam.rg*.066);
+       float earthTone=.90+1.06*(loam.r-.5)+.69*(fleck.b-.5)+.56*(fleck.r-.5);
+       float chips=smoothstep(.54,.73,fleck.g+.34*loam.b);
+       diffuseColor.rgb*=4.*clamp(earthTone,.25,1.86)*mix(vec3(.97,.90,.84),vec3(1.83,1.66,1.43),chips);
+     }else if(lineU.z>4.5){
        diffuseColor.rgb*=4.*craftFinish(lineU.xy,lineU.z,hillPoint);
      }else if(lineU.z>3.5){
        // Two oblique projections in world metres keep the bedding continuous

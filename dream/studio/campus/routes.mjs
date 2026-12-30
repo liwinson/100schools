@@ -57,6 +57,8 @@ for(const [name,a,b] of [
   ['hall',[0,-1350],[0,-2850]],['court',[-700,0],[700,0]],
   ['inlet',[-2750,-3400],[-2750,-4300]],['lake edge',[2200,-4000],[1700,-5050]],
   ['garden bed',[-2700,1500],[-4000,1500]],['bench',[880,300],[1130,300]],
+  ['Library north column',[-1150,-373],[-1340,-373]],
+  ['Library south column',[-1150,373],[-1340,373]],
   ['Signpost',[-160,1580],[-160,1050]],['gate pier',[500,3200],[500,2620]],
   ['Atrium wing',[570,2450],[570,1550]],['max reach',[-4000,0],[-4000,1701]]
 ]){
@@ -133,6 +135,8 @@ for(let i=1;i<climbPoints.length;i++){
   }
   assert(Math.abs(height(...b)-height(...a))/length<.085,'steep climb at '+a);
 }
+// Retain the full 3.4 m paved approach and the original cross path.
+for(const offset of [-170,-80,0,80,170])both([-1110,offset],[-1540,offset],1,'Library porch width');
 path('Library steps',4,26);path('Commons steps',5,27);path('lab entrance',14,[1570,2020],[1820,2020],28);
 path('Commune',40,[2700,-5080],[2810,-4450],[3500,-4210],36);
 path('Mist trail',33,[-3160,-5100],[-3700,-4860],[-4180,-4315],[-4350,-4050],[-4350,-3700],39,rises[7],[-4350,-3700],[-4350,-4050],[-4175,-4350],[-4010,-5020],37);

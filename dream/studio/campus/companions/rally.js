@@ -5,6 +5,16 @@ export function beat(t,at,duration){
  const u=Math.min(1,Math.max(0,(t-at)/duration));
  return Math.sin(u*Math.PI)**2;
 }
+// A visitor can interrupt a volley. Let the ball land, including the
+// follow-through on the kick, before the players turn to the conversation.
+export function advanceRally(clock,dt,listen){
+ if(!listen)return (clock+dt)%11.7;
+ if(clock>=.34&&clock<3.18)return Math.min(3.18,clock+dt);
+ if(clock>=4.328&&clock<5.82)return Math.min(5.82,clock+dt);
+ if(clock>=6.56&&clock<7.48)return Math.min(7.48,clock+dt);
+ if(clock>=7.76&&clock<8.91)return Math.min(8.91,clock+dt);
+ return clock;
+}
 function patchTex(T){
  const tile=document.createElement('canvas');tile.width=512;tile.height=256;
  const ctx=tile.getContext('2d'),d=ctx.createImageData(512,256);
@@ -55,12 +65,11 @@ export function rally(T,scene,visitors,ground){
    [6.79,7.48,duck,trunk,.635],
    [7.48,11.7,trunk,trunk,0]
  ];
- let clock=0,pace=1;
+ let clock=0;
  const tip=new T.Vector3();
  let t=0;
  function step(dt,freeze,reduce){
-   pace+=((freeze?0:1)-pace)*(1-Math.exp(-dt*11));
-   if(!reduce)clock=(clock+dt*pace)%11.7;
+   if(!reduce)clock=advanceRally(clock,dt,freeze);
    t=reduce?.13:clock;
    return t;
  }

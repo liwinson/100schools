@@ -2,6 +2,9 @@
 // as the playable build. No user, chat, visitor, or camera data.
 import * as T from 'three';
 import {campusView} from '../campus/place.js';
+import {cast} from '../campus/cast.js';
+import {height} from '../campus/topography.js';
+import {wardrobe} from '../campus/companions/wardrobe.js';
 // UVs use the upper-left origin of the source canvases. Neither foliage
 // texture flips in the renderer. Send two single-channel fields once.
 function foliage(sprigs){
@@ -41,7 +44,16 @@ try{
  const {source:{instances,lights,rows,floor,sprigs},metrics}=await campusView(T,{bake:true});
  const info=new Uint32Array([instances.length/6,lights.length/4,rows,floor.length/3/rows]);
  if(floor.length!==info[2]*info[3]*3||instances.length%18)throw Error('Truncated terrain');
- const request=await fetch('/geometry',{method:'POST',body:new Blob([info,instances,lights,floor,...foliage(sprigs)])});
+ // Match the anchor offset in models.js. The counter has its own light.
+ const probes=[];
+ for(const {id,position:[x,z]} of cast){
+    if(id==='old-null')continue;
+    const y=height(x,z)+(id==='isaac'?.405:id==='reed'?.027:id==='neris'?.005:0);
+    for(const at of [.12,.54,.87])probes.push(x,y+wardrobe[id].h*at,z);
+ }
+ if(!probes.every(Number.isFinite))throw Error('Invalid resident anchor');
+ const request=await fetch('/geometry',{method:'POST',body:new Blob([info,instances,lights,floor,...foliage(sprigs),
+    new Uint32Array([probes.length/3]),new Float32Array(probes)])});
  if(!request.ok)throw Error('Export '+request.status);
  document.body.textContent=JSON.stringify({...metrics,leafShadowTriangles:sprigs.reduce((n,m)=>n+m.geometry.index.count/3,0)});
  document.body.dataset.state='done';

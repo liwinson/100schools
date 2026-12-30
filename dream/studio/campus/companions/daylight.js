@@ -1,6 +1,6 @@
 import {asset} from '../../academy/files.js';
 import {surfaceSampler} from '../ground-grid.js';
-import {tiles} from './sundial.js';
+import {tiles,siteLight} from './sundial.js';
 
 // One low, conforming mesh carrying the projected dressed figures. A far
 // penumbra follows the bake's broad solar disc. Fade out the sharp component
@@ -53,7 +53,9 @@ export function afternoon(T,scene,visitors,ready){
  return ()=>{
    let changed=false;
    for(const {v,first,end} of slots){
-      const strength=v.anchor.visible&&(v.medium||v.high)?Math.min(255,Math.max(0,Math.round((32-Math.sqrt(v.d2))*28))):0;
+      const beams=siteLight[v.row.id];
+      const light=beams?.length===9 ? .12+.88*(beams[0]+2*beams[3]+beams[6])/1020 : 1;
+      const strength=v.anchor.visible&&(v.medium||v.high)?Math.round(light*Math.min(255,Math.max(0,(32-Math.sqrt(v.d2))*28))):0;
       const turn=Math.round(Math.min(1,Math.abs(Math.sin((v.heading-v.anchor.rotation.y)*.5))*2.45)*255);
       if(strength===weights.array[2*first]&&turn===weights.array[2*first+1])continue;
       for(let p=first;p<end;p++){

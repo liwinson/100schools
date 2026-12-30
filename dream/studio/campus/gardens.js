@@ -154,7 +154,7 @@ export function buildGardens(T,kit){
 
   // Four cultivated rooms, separated by the accessible path cross.
   // Planter rims are inset, so no pickable or solid prop narrows the paths.
-  function frame(x,z,w,d,tone=0xa37a48){
+  function frame(x,z,w,d,tone=0x985734){
     box(x,.075,z,w,.15,d,0x75543a);
     for(const i of [-1,1]){
       box(x+i*(w/2-.052),.115,z,.105,.23,d,tone);
@@ -225,22 +225,49 @@ export function buildGardens(T,kit){
     kit.sign(x,.736,z,1.10,.3,yaw,text);
   }
   label(-21.2,18.73,0,'Peonies');
-  // Small irregular ridges of turned soil, with short pieces of straw in
-  // the furrows. Stay below the cedar lip and clear of the cross paths.
+  // Two banks and a damp, slightly wandering irrigation channel. No shared
+  // random sequence here. Dressing one bed should not move a distant tree.
   function furrows(x,row){
-    const soil=[0x594d3c,0x645745,0x605341],straw=[0x9a743e,0xbb925f,0x735435];
-    const point=(u,n)=>vec(x+.361*u,.156+(Math.abs(u)===1 ? .026 : .007)+
-        .005*sn(2.31*n+row+u),23.37+.6575*n);
-    for(let n=0;n<8;n++){
-      for(let u=-2;u<2;u++){
+    const soil=[0x603f2b,0x835a3d,0x9a6b44,0x865839];
+    const straw=[0xd6a456,0xe3c983,0xb38b44,0xbf8c48];
+    const cut=(u,z)=>.159+.054*(.5-.5*cs(u*Math.PI/.36))+
+        .005*sn(8.7*z+row+u*3.7)+.003*cs(4.7*z-6*u);
+    const point=(u,n)=>{
+      const z=23.37+5.26*n/16;
+      const a=u*.18+(4-Math.abs(u))*.008*sn(z*4+row+u);
+      return vec(x+a,cut(a,z),z);
+    };
+    for(let n=0;n<16;n++){
+      for(let u=-4;u<4;u++){
         const a=point(u,n),b=point(u,n+1),c=point(u+1,n),f=point(u+1,n+1);
-        const tone=soil[u===-2||u===1?0:sn(n*.61+u+row)>.15?1:2];
+        const tone=soil[Math.floor(Math.abs(u+.5))];
         facet(a,b,c,tone);facet(c,b,f,tone);
       }
-      for(let j=0;j<4;j++){
-        const a=n*2.33+j*4.73+row*.9;
-        const p=vec(x+(j%2?-.544:.544)+.07*cs(a),.175+.003*cs(2*a),23.67+.646*n+.126*sn(a));
-        leaf(p,p.clone().add(vec(.092*cs(a),-.007,.136*sn(a))),.014+.006*sn(3*a),straw[(n+j)%3]);
+      // Pieces of rice straw, not flat lines buried under the soil.
+      for(const side of [-1,1])for(let j=0;j<4;j++){
+        const a=n*2.33+j*4.73+row*.9+side;
+        const u=side*((j<2 ? .178:.541)+.042*cs(a));
+        const z=23.562+.324*n+.071*sn(a);
+        const du=.096*cs(a),dz=.162*sn(a);
+        const l=vec(x+u-du/2,cut(u-du/2,z-dz/2)+.011,z-dz/2);
+        const r=vec(x+u+du/2,cut(u+du/2,z+dz/2)+.015,z+dz/2);
+        const edge=vec(-dz,0,du).normalize().multiplyScalar(.009+.003*cs(3*a));
+        const tint=straw[(n+j+row)%4];
+        facet(l.clone().sub(edge),l.clone().add(edge),r.clone().add(edge),tint);
+        facet(l.clone().sub(edge),r.clone().add(edge),r.clone().addScaledVector(edge,-.38),tint);
+      }
+    }
+    for(const d of [-1,1]){
+      const u=x+d*.722;
+      for(const z of [23.385,26,28.615]){
+        box(u,.14,z,.094,.28,.112,grain[1]);
+        box(u,.285,z,.108,.019,.128,0xaf7941);
+      }
+      box(x,.225,26+d*2.69,1.633,.034,.091,0xbc7542);
+      box(x,.091,26+d*2.732,1.623,.012,.012,0x543d31);
+      for(const z of [23.267,28.733]){
+        const pin=vec(x+d*.667,.165,z);
+        branch(pin,pin.clone().add(vec(0,0,z<26?-.012:.012)),.021,.012,0xa67939,8);
       }
     }
   }
@@ -265,7 +292,7 @@ export function buildGardens(T,kit){
     for(let n=0;n<8;n++){
       const z=23.75+n*.64;
       for(const d of [-1,1]){
-        const px=x+d*.35;
+        const px=x+d*.35+(i===1||i===2 ? .047*sn(n*2.41+i+d):0);
         if(i===0){
           const top=vec(x,1.7,z);
           branch(vec(x+.59*d,.15,z),top,.031,.027,0xbca25c,4);
@@ -294,8 +321,17 @@ export function buildGardens(T,kit){
             -.704,.218*sn(n+d),1.04+.117*greens.indexOf(tone));
           rosette(px,.84,z,.28,jade,4);
         }else{
-          rosette(px,.154,z,i===1 ? .42:.33,crop,7);
-          if(i===1)bush(px,.15,z,.258,.364,0x80a358,8);
+          const size=(i===1 ? .42:.33)*(.987+.119*cs(3*n+2*d+i));
+          const crown=z+.073*sn(2.12*n+1.45*d);
+          rosette(px,.204,crown,size,crop,7);
+          if(i===2&&n%2===(d>0?0:1)){
+            // A few red turnips show their shoulders above the mulch.
+            const bulb=new T.SphereGeometry(1,9,5);
+            bulb.userData.distanceTier=4;
+            kit.geo(bulb,0xa43a3e,px+d*.071,.228,crown-.052,.083,.074,.083);
+            branch(vec(px+d*.071,.265,crown-.052),vec(px,.339,crown),.021,.013,0x7c923f,5);
+          }
+          if(i===1)bush(px,.201,crown,.235+.044*sn(2.11*n+d),.346+.066*cs(n+d),0x80a358,8);
           else {
             kit.spray(px,.267,z,.523,.352,8,n*2.12+d,-.44,.113*d,1.008);
             kit.spray(px+.053*d,.318,z,.417,.31,8,n*2.12+d+1.56,-.227,.16*cs(n),.887);

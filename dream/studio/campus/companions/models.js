@@ -6,6 +6,7 @@ import {act} from './acting.js';
 import {rally,players,beat} from './rally.js';
 import {afternoon} from './daylight.js';
 import {wardrobe} from './wardrobe.js';
+import {siteLight} from './sundial.js';
 
 function shadePool(T,scene,capacity){
  const g=new T.PlaneGeometry(2,2);g.rotateX(-Math.PI/2);
@@ -62,7 +63,7 @@ export function makeCompanions(T,scene,cast,hit,ground){
  const game=inside?null:rally(T,scene,visitors,ground),shadows=shadePool(T,scene,cast.length+1);
  let focus=null,last=null,timer=0,brewing=-30,busy=0;
  const incomplete=new Set();
- function attention(id){focus=byId.get(id)||null;if(focus)focus.stamp=timer;}
+ function attention(id){focus=byId.get(id)||null;if(focus){focus.stamp=timer;focus.topic=-1;}}
  function respond(id,topic){
     const v=byId.get(id);
     if(v&&v===focus){v.stamp=timer;v.topic=topic;redraw();}
@@ -72,7 +73,7 @@ export function makeCompanions(T,scene,cast,hit,ground){
     if(info.info.name!==v.row.id)throw Error('Mismatched costume');
     const target=hq?'high':'medium';
     if(v[target])return;
-    const rig=dress(T,info,inside);
+    const rig=dress(T,info,inside,siteLight[v.row.id],wardrobe[v.row.id].h);
     rig.root.visible=false;
     v.anchor.add(rig.root);v[target]=rig;v.last=-1;
     if(hq){loaded.add(v.row.id);mark();}
@@ -142,7 +143,7 @@ export function makeCompanions(T,scene,cast,hit,ground){
        const aim=v.heading+off*v.focus*zoom;
        anchor.rotation.y+=angle(anchor.rotation.y,aim)*rate;
        v.gaze=angle(anchor.rotation.y,face);
-       v.answer=beat(timer,v.stamp,v.row.id==='isaac'&&v.topic===0?1.85:.925);
+       v.answer=v===focus?beat(timer,v.stamp,v.row.id==='isaac'&&v.topic===0?1.85:.925):0;
        if(reduced||v.last<0||ms-v.last>(near?0:r<16*16?74:r<26*26?195:643)){
          act(rig,v,timer,round,reduced,beat(timer,brewing,2.34));v.last=ms;
        }

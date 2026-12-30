@@ -1,5 +1,6 @@
 import {asset} from '../academy/files.js';
 import {tablet,loadScript} from '../academy/tablets.js';
+import {readingBay} from './sky-halls.js';
 import {buildHalls} from './halls.js';
 import {buildPond} from './pond.js';
 import {buildGardens} from './gardens.js';
@@ -132,6 +133,13 @@ export async function campusView(T,options={}){
   for(const [x,z,w,d,h] of [[0,-20,13.2,12,4.24],[-23,0,14,20,9.16],[26,0,20,24,8.04],[29,21,14,12,4.6],
     [-7.82,20,9.36,7,4.25],[7.82,20,9.36,7,4.25],[-9.27,29,11.46,.46,2],[9.27,29,11.46,.46,2]]){
     hit(x,h/2,z,w,h,d,0,{wall:true});
+  }
+  // Query and the Archivists stand inside the outer Library supports.
+  // Stop both a door click and a conversation ray at the nearer pier.
+  for(const side of [-1,1]){
+    const x=-16+readingBay.run,z=side*readingBay.post,d=readingBay.diameter;
+    hit(x,readingBay.beam/2,z,d,readingBay.beam,d,0,{wall:true});
+    hit(x,.218,z,.896,.436,.896,0,{wall:true});
   }
   // The retaining wall sits between the two levels of the eastern climb.
   // The controller ray must meet its masonry before it can select the summit door.

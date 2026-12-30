@@ -150,6 +150,48 @@ export function act(rig,v,t,round,reduced,pouring){
       work.turn.z=.034*slow*rest+.233*pouring;
       work.turn.x=-.081*pouring;
     }
+    // Look up from the work when a visitor comes into view. Retain the
+    // stance that places the ball, counter and kettle in contact.
+    if(id!=='old-null'&&id!=='mammothy'&&id!=='lionel'&&id!=='sunny'){
+       const close=v.d2<13?Math.max(0,Math.min(1,(13-v.d2)/8)):0;
+       const glance=rest*close*Math.min(1,Math.max(0,(1.45-Math.abs(gaze))/.63));
+       h.turn.y+=(clamp(gaze,.43)-h.turn.y)*glance*.81;
+       h.turn.x-=(reading?.19:.074)*glance;
+       const time=Number.isFinite(v.stamp)?t-v.stamp:30;
+       // An intake of breath, then an answer and a smaller return gesture.
+       const ask=greet*beat(time,0,.27);
+       const settle=greet*beat(time,.67,.73);
+       h.turn.x-=.067*ask+.048*settle;
+       h.turn.z+=.062*settle*(v.topic===1?1:-1);
+       if(id==='query'||id==='archivists'){
+          const scan=rest*(1-glance)*pulse(tau,8.12,.77,3.27);
+          const present=.118*speaking-.036*ask;
+          h.turn.y+=.204*scan;
+          h.turn.x+=.069*scan;
+          b.get('work').turn.z+=.066*scan-present;
+          if(id==='query'){
+            b.get('foreR').turn.z-=present;
+            b.get('foreL').turn.z-=present;
+            b.get('foreR').turn.x-=.111*scan;
+          }
+       }else if(id==='aster'){
+          const fan=b.get('tail');
+          fan.turn.y+=.145*speaking-.066*settle;
+          fan.turn.x-=.078*shake;
+          h.turn.z+=.124*glance;
+       }else if(id==='isaac'||id==='biscuit'){
+          const cat=id==='isaac';
+          b.get('earL').turn.z+=.183*glance+.109*ask;
+          b.get('earR').turn.x-=(cat?.141:.087)*(glance+settle);
+          if(cat)b.get('tail').turn.z+=.123*settle-.064*speaking;
+          else h.turn.z+=.133*glance;
+       }else if(id==='master-protocol'){
+          const bow=.139*shake+.055*glance;
+          hips.turn.x+=bow;
+          h.turn.x-=.52*bow;
+          b.get('foreL').turn.z-=.156*shake-.081*settle;
+       }
+    }
     if(id==='mammothy'){
       // The trunk follows the released ball downward and returns before the lob.
       const reach=beat(round,.34,2.01);

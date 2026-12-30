@@ -45,6 +45,9 @@ pub fn legal(x: i32, z: i32) -> i32 {
     if x > -4220 && x < -3980 && z > -4000 && z < -3860 { return 0 }
     if x > 945 && x < 1155 && z > -5980 && z < -5880 { return 0 }
     if x > -4610 && x < -4380 && z > 1675 && z < 1810 { return 0 }
+    // Library porch. Two stone plinths centred on (-1248, +/-373).
+    // 48 cm of dressed stone and 18 cm for the visitor on each side.
+    if x > -1314 && x < -1182 && ((z > 307 && z < 439) || (z > -439 && z < -307)) { return 0 }
     // New court furniture, garden trunks, and the crags on the rising paths.
     // Perimeter plantings lie outside the through-routes.
     if x > -1566 && x < -1216 && z > 425 && z < 812 { return 0 }
@@ -229,6 +232,13 @@ pub fn root(tag: i32) -> i32 {
     let _ = barrier(tag,0,1,2,3,4,5,6)
     let _ = segment(0,0,tag,0)
     2
+}
+test "walk through the Library bay without crossing a pillar" {
+    assert legal(-1248,373) == 0
+    assert legal(-1248,-373) == 0
+    assert segment(-1150,373,-1340,373) == 0
+    assert segment(-860,0,-1540,0) == 1
+    assert segment(-1139,0,-1139,1100) == 1
 }
 test "public path around either side and safe water" {
     assert segment(-830,-1350,-830,-2850) == 1

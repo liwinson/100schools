@@ -1,5 +1,5 @@
 """Offline exterior sun/sky solve. Run in dream/studio after npm ci and subsetting the font."""
-import functools, http.server, os, subprocess, threading, gzip, shutil
+import json, re, functools, http.server, os, subprocess, threading, gzip, shutil
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -51,6 +51,19 @@ def bake():
  execute('g++','-ffast-math','-O3','-march=native','-std=c++17','-fopenmp','tools/courtyard.cpp',*opts,'-o',out/'rays')
  n=int(os.getenv('SUN_SIZE','2048'))
  execute(out/'rays',out/'valley.dat',out/'tint.rgb',out/'lighting',n,os.getenv('RAYS','32'),env={**os.environ,'OMP_NUM_THREADS':os.getenv('THREADS','7')})
+ # Nine bytes per station, XYZ here mean direct sun, sky access and lamplight.
+ sundial=Path('campus/companions/sundial.js')
+ head=sundial.read_text().split('export const siteLight=',1)[0]
+ tiles=json.loads(head.split('export const tiles=')[1].strip().rstrip(';'))
+ names=[key for key in re.findall(r'^    id: "([a-z0-9-]+)", name:',Path('campus/cast.js').read_text(),re.M) if key!='old-null']
+ assert list(tiles)==names and len(names)==45
+ raw=(out/'residents.rgb').read_bytes()
+ assert len(raw)==9*len(names)
+ probes={key:list(raw[i*9:i*9+9]) for i,key in enumerate(names)}
+ suns=[a[3] for a in probes.values()]
+ assert min(suns)<max(suns)
+ print('Costume lighting',len(names),'stations | chest sunlight from',min(suns),'to',max(suns),'|',sum(v<128 for v in suns),'in shade')
+ sundial.write_text(head+'export const siteLight='+json.dumps(probes,separators=(',',':'))+';\n')
  img=Image.frombytes('RGB',(n,n),(out/'tint.rgb').read_bytes())
  img.save('site/ridge-light.webp',quality=92,method=6)
  (Path('site')/'ridge-shade.bin').write_bytes(gzip.compress((out/'lighting').read_bytes(),compresslevel=8,mtime=0))

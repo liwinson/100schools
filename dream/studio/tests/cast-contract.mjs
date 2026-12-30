@@ -11,6 +11,17 @@ import {unpack,dress} from '../campus/companions/costume.js';
 import {act} from '../campus/companions/acting.js';
 import {dialogue} from '../campus/companions/conversation.js';
 import {cast} from '../campus/cast.js';
+import {advanceRally} from '../campus/companions/rally.js';
+
+for(const hz of [30,72,90]){
+ for(const [start,end] of [[.16,.16],[.67,3.18],[1.44,3.18],[3.43,3.43],[4.52,5.82],[5.15,5.82],[6.78,7.48],[7.24,7.48],[8.05,8.91],[11.3,11.3]]){
+   let time=start;
+   for(let i=0;i<4*hz;i++)time=advanceRally(time,1/hz,true);
+   assert.equal(time,end);
+   assert(advanceRally(time,1/hz,false)>time);
+ }
+}
+console.log("PASS Rally completes an interrupted pass or hop at 30, 72 and 90 Hz.");
 
 const report=JSON.parse(readFileSync('build/cast-register.json'));
 assert.deepEqual(report.styles,wardrobe);

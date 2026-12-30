@@ -127,6 +127,9 @@ int main(int argc,char** argv){
  leaves=readMany<Leaf>(f,leafCount);
  masks=readMany<unsigned char>(f,dim*dim*2);
  for(auto &v:leaves)if(v.atlas!=0.f&&v.atlas!=1.f)return 8;
+ const uint32_t probeCount=readOne<uint32_t>(f);
+ if(!probeCount||probeCount>3072||probeCount%3)return 9;
+ const auto probes=readMany<V>(f,probeCount);
  assert(fgetc(f)==EOF);fclose(f);
  int nv=count+sx*sz;
  vector<V> pos(nv+1);
@@ -153,6 +156,21 @@ int main(int argc,char** argv){
  rtcSetSharedGeometryBuffer(plants,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,cutouts.data(),0,sizeof(Tri),cutouts.size());
  rtcCommitGeometry(plants);rtcAttachGeometry(canopy,plants);rtcReleaseGeometry(plants);
  rtcCommitScene(canopy);
+ // Model light only. The character is deliberately absent from the scenery
+ // being tested. Five samples at each height soften a hard leaf or eave edge.
+ FILE *day=fopen("build/sun/residents.rgb","wb");if(!day)return 10;
+ for(uint32_t i=0;i<probeCount;++i){
+    float exposure=0,sky=0,bulb=0;
+    const V offsets[5]={{0,0,0},{.16f,0,0},{-.16f,0,0},{0,0,.16f},{0,0,-.16f}};
+    for(unsigned j=0;j<5;j++){
+       auto s=solve(probes[i]+offsets[j],{0,1,0},64,610201+i*5+j,true);
+       exposure+=s.lit;sky+=s.occ;bulb+=s.fire;
+    }
+    fputc(clamp8(exposure*51.f),day);
+    fputc(clamp8(sky*51.f),day);
+    fputc(clamp8(bulb*51.f),day);
+ }
+ if(fclose(day))return 11;
  fprintf(stderr,"Canopy • %zu triangles filtering direct sunlight, two cutout atlases\n",cutouts.size());
  fprintf(stderr,"Valley • %zu raysource triangles / %d corners / %d x %d / %d lights\n",solid.size(),count,W,H,nl);
  vector<unsigned char> palette(count*2);

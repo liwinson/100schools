@@ -77,6 +77,9 @@ const vertexShader=`
 attribute vec3 pigment,weave;
 attribute vec2 labels;
 uniform mat4 poses[32];
+uniform mat3 climate;
+uniform float stature;
+varying vec3 sunlight;
 uniform float indoors;
 varying vec3 shadeNormal,localPoint,veins,viewDir,baseColor,sun;
 flat varying float glaze;
@@ -88,6 +91,8 @@ void main() {
  vec3 bindNormal=mat3(pose)*normal;
  shadeNormal=normalMatrix*bindNormal;
  elevation=normalize(mat3(modelMatrix)*bindNormal).y;
+ float h=clamp(position.y/stature,0.,1.);
+ sunlight=mix(mix(climate[0],climate[1],smoothstep(.12,.54,h)),climate[2],smoothstep(.54,.87,h));
  localPoint=position;
  veins=weave;baseColor=pigment;glaze=labels.y;
  sun=mat3(viewMatrix)*normalize(mix(vec3(-.772,.393,.499),vec3(-.53,.70,.48),indoors));
@@ -95,6 +100,7 @@ void main() {
 }`;
 // In WebGL 2 the framework translates "varying" and preserves flat qualifiers.
 const fragmentShader=`
+varying vec3 sunlight;
 varying vec3 shadeNormal,localPoint,veins,viewDir,baseColor,sun;
 flat varying float glaze;
 varying float elevation;
@@ -102,15 +108,20 @@ uniform float indoors;
 ${surface}
 void main(){
  vec3 lit=paintSurface(baseColor,shadeNormal,viewDir,sun,localPoint,veins,glaze,elevation);
- lit*=mix(vec3(1.),vec3(.99,.94,.89),indoors);
+ // Cool sky fill in shade, direct peach light and the reach of lanterns.
+ vec3 air=mix(vec3(.872,.909,.979),vec3(1.024,1.,.953),sunlight.x);
+ air*=.948+.064*sunlight.y;
+ air+=vec3(.077,.039,.009)*sunlight.z;
+ lit*=mix(air,vec3(.99,.94,.89),indoors);
  gl_FragColor=sRGBTransferEOTF(vec4(lit,1.));
  #include <colorspace_fragment>
 }`;
-export function dress(T,{geometry,info},inside=false){
+export function dress(T,{geometry,info},inside=false,light=null,metres=1){
+ const climate=new T.Matrix3().fromArray(light?light.map(x=>x/255):[1,1,0,1,1,0,1,1,0]);
  const palette=Array.from({length:MAX},()=>new T.Matrix4());
  const material=new T.ShaderMaterial({
    vertexShader,fragmentShader,toneMapped:false,
-   uniforms:{poses:{value:palette},indoors:{value:inside?1:0}}
+   uniforms:{poses:{value:palette},indoors:{value:inside?1:0},climate:{value:climate},stature:{value:metres}}
  });
  const root=new T.Mesh(geometry,material);
  root.name='resident:'+info.name;

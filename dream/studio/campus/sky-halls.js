@@ -137,3 +137,82 @@ export function highGalleries(T,kit,f,width,depth,height,yaw,library,arch,quad){
    }
  }
 }
+
+// The Library's outer bay crosses the paved approach. It shares the two
+// jambs at the wall, but the outer pillars are at x=-12.48, z=±3.73.
+// Keep their actual footings, control rays and the swept Blood hull in sync.
+export const readingBay=Object.freeze({run:3.52,post:3.73,beam:4.615,diameter:.694});
+export function readingPorch(T,kit,f,arch){
+ const {block,pole,at}=f;
+ const {run,post,beam,diameter}=readingBay;
+ const red=0xa33d25,blue=0x34605b,lacquer=0x543d31,ink=0x251d22,
+       gilt=0xd49445,brass=0xf3c06c,jade=0x48857a,slate=0x596976;
+ // A single swept roof. The leading edge is out past the pillars.
+ f.canopy(0,1.49,4.855,9.97,6.106,1.263,0x35414d);
+ block(0,beam-.058,run,8.93,.331,.494,red);
+ block(0,beam+.118,run,9.39,.077,.744,gilt);
+ block(0,beam-.239,run,8.726,.093,.428,ink);
+ block(0,beam-.031,run+.262,7.66,.176,.082,blue);
+ block(0,beam-.014,run+.311,6.899,.051,.033,gilt);
+ // Exposed mortises on the outer face, and receding rafters to read
+ // from below. Leave a high central bay for a small square coffer.
+ for(let i=-6;i<=6;i++){
+   const x=i*.657;
+   const end=.141*Math.pow(Math.abs(i)/6,3);
+   block(x,beam+.032+end,4.071,.145,.157,.651,lacquer);
+   block(x,beam+.014+end,4.385,.236,.131,.116,blue);
+   block(x,beam+.018+end,4.45,.105,.063,.032,brass);
+   if(Math.abs(i)>1)block(x,beam+.092,1.957,.115,.139,3.618,lacquer);
+ }
+ for(const s of [-1,1]){
+   const u=s*post;
+   f.column(u,run,beam,true,diameter);
+   for(const [y,r,h,c] of [[.033,.475,.066,slate],[.238,.428,.068,blue],
+                           [.403,.387,.122,ink],[.467,.385,.033,gilt],
+                           [3.032,.357,.052,blue],[3.096,.358,.037,gilt],
+                           [3.172,.357,.041,blue],[3.824,.38,.202,lacquer]]){
+      pole(u,y,run,r,h,c,12);
+   }
+   block(u,beam-.251,1.986,.277,.258,3.947,red);
+   block(u-s*.15,beam-.251,1.986,.051,.064,3.947,gilt);
+   // The return braces turn towards the door, unlike the court-facing elbows.
+   const curve=(a,b,c=0)=>at(u+s*c,beam-b,run-a);
+   arch([curve(0,1.76),curve(.126,1.417),curve(.431,.958),curve(.91,.663),curve(1.672,.538),curve(2.69,.505)],
+        [.166,.164,.149,.126,.113,.012],lacquer,6);
+   arch([curve(.194,1.479,-.111),curve(.526,.97,-.112),curve(1.08,.735,-.089),curve(1.79,.561,-.071)],
+        [.038,.047,.036,.008],gilt,4);
+   // A suspended silk spindle and a vermilion tassel inside each corner.
+   const a=s*2.583;
+   pole(a,4.17,3.084,.024,.481,gilt);
+   f.lantern(a,3.354,3.084,1.22);
+   for(const t of [-1,1]){
+     const v=a+.144*t;
+     block(v,2.597,3.085,.042,.467,.045,red);
+     block(v,2.846,3.085,.064,.061,.056,brass);
+   }
+   for(const [x,y,h,d,c] of [[u,3.927,.139,.779,blue],[u,4.114,.151,.985,jade],
+       [u,4.28,.136,1.196,blue],[u,4.386,.068,1.33,gilt]]){
+       block(x,y,run+.078,d,h,d*.878,c);
+   }
+   for(const x of [1.066,2.054,2.94])block(x*s,4.578,1.982,.139,.174,3.262,ink);
+   block(s*1.312,4.625,2.457,.166,.187,2.351,red);
+   block(0,4.663,2.457+s*1.123,2.713,.175,.14,blue);
+ }
+ // An octagonal, receding well of lacquer, teal, and gilt above the path.
+ const v=2.452;
+ block(0,4.839,v,6.64,.055,3.687,0x684839);
+ for(const [i,r,c] of [[0,1.01,blue],[1,.874,gilt],[2,.691,ink],[3,.589,jade],[4,.419,brass]]){
+    const y=4.545+.059*i;
+    for(let j=0;j<8;j++){
+      const a=j*Math.PI/4;
+      block(r*Math.sin(a),y,v+r*Math.cos(a),r*.831,.117,.152,c,a);
+    }
+ }
+ pole(0,4.804,v,.394,.052,ink,12);
+ for(let j=0;j<8;j++){
+   const a=j*Math.PI/4;
+   block(.199*Math.sin(a),4.76,v+.199*Math.cos(a),.073,.051,.258,gilt,a);
+ }
+ pole(0,4.738,v,.102,.093,brass,12);
+ kit.glow(...at(0,4.44,v),.895);
+}
