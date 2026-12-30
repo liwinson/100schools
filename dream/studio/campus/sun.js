@@ -62,6 +62,9 @@ function cloth(T){
  // in the same picking mesh used for the baked ground and controller rays.
  for(let a=18;a<=30;a+=.25)x.add(a);
  for(let b=-60;b<=-55;b+=.125)z.add(b);
+ // Keep the broad eastern hairpin smooth under the mesh as well as the camera.
+ for(let a=47;a<=51;a+=.5)x.add(a);
+ for(let b=-62;b<=-52;b+=.25)z.add(b);
  const X=Array.from(x).filter(a=>a<=64).sort((a,b)=>a-b);
  const Z=Array.from(z).sort((a,b)=>a-b);
  const vv=[],uv=[],ii=[];
