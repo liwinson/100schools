@@ -196,9 +196,18 @@ export function buildGardens(T,kit){
     box(x,.45,18.425,.087,.90,.086,grain[0]);
     box(x,.182,18.88,.08,.365,.08,grain[1]);
   }
-  for(let i=-2;i<=2;i++)kit.spray(-30+i*.458,2.13+.214*cs(i),19.159,1.33,1.686,3,i*.29,-.097,i*.061,1.31);
+  // Train the curtain along the outer beam. The board hangs on a pair of
+  // projecting arms ahead of the folded blossoms, above the seated view.
+  for(let i=-2;i<=2;i++)kit.spray(-30+i*.458,2.293+.158*cs(i),18.896-.057*Math.abs(i),
+      1.33,1.433,3,i*.178,-.091,i*.061,1.31);
+  for(const d of [-1,1]){
+    const x=-30+d*.516;
+    box(x,2.565,19.104,.084,.09,.641,grain[1]);
+    pole(x,2.493,19.317,.017,.145,0xb17a39);
+  }
   shadow(-30,18.6,1.45,.82,.41);
-  kit.sign(-30,2.27,18.849,1.27,.35,0,'Wisteria seat');
+  box(-30,2.27,19.317,1.343,.409,.076,grain[0]);
+  kit.sign(-30,2.27,19.356,1.27,.35,0,'Wisteria seat');
   porchLife(T,kit,(x,y,z)=>[-29.12+x,y,18.796+z],'cuttings');
   // Peonies, banks of iris-like flowers and low evergreen groundcover.
   tree(-23.47,15.12,1.03,plum,false,false);
@@ -216,10 +225,42 @@ export function buildGardens(T,kit){
     kit.sign(x,.736,z,1.10,.3,yaw,text);
   }
   label(-21.2,18.73,0,'Peonies');
+  // Small irregular ridges of turned soil, with short pieces of straw in
+  // the furrows. Stay below the cedar lip and clear of the cross paths.
+  function furrows(x,row){
+    const soil=[0x594d3c,0x645745,0x605341],straw=[0x9a743e,0xbb925f,0x735435];
+    const point=(u,n)=>vec(x+.361*u,.156+(Math.abs(u)===1 ? .026 : .007)+
+        .005*sn(2.31*n+row+u),23.37+.6575*n);
+    for(let n=0;n<8;n++){
+      for(let u=-2;u<2;u++){
+        const a=point(u,n),b=point(u,n+1),c=point(u+1,n),f=point(u+1,n+1);
+        const tone=soil[u===-2||u===1?0:sn(n*.61+u+row)>.15?1:2];
+        facet(a,b,c,tone);facet(c,b,f,tone);
+      }
+      for(let j=0;j<4;j++){
+        const a=n*2.33+j*4.73+row*.9;
+        const p=vec(x+(j%2?-.544:.544)+.07*cs(a),.175+.003*cs(2*a),23.67+.646*n+.126*sn(a));
+        leaf(p,p.clone().add(vec(.092*cs(a),-.007,.136*sn(a))),.014+.006*sn(3*a),straw[(n+j)%3]);
+      }
+    }
+  }
+  // A bean leaf turns at the shoulders and folds around its centre vein.
+  function beanLeaf(base,length,angle,rise,color){
+    const along=vec(sn(angle),0,cs(angle)),across=vec(-cs(angle),0,sn(angle));
+    const tip=base.clone().addScaledVector(along,length);tip.y+=rise;
+    const j=base.clone().lerp(tip,.285),k=base.clone().lerp(tip,.637);
+    j.y+=.099;k.y+=.078+.043*sn(angle);
+    for(const side of [-1,1]){
+      const l=j.clone().addScaledVector(across,.114*side),r=k.clone().addScaledVector(across,.086*side);
+      l.y-=.042+.038*side*cs(angle);r.y-=.057-.043*side*sn(angle);
+      const face=(a,b,c)=>side===1?facet(a,b,c,color):facet(a,c,b,color);
+      face(base,l,j);face(j,l,k);face(l,r,k);face(k,r,tip);
+    }
+  }
   // Bamboo A-frames and climbing beans. Basil, brassicas and tea hedges.
   for(let i=0;i<4;i++){
     const x=-36.77+i*2.14;
-    frame(x,26,1.64,5.46);
+    frame(x,26,1.64,5.46);furrows(x,i);
     const crop=[jade,greens,jade,greens][i];
     for(let n=0;n<8;n++){
       const z=23.75+n*.64;
@@ -228,12 +269,22 @@ export function buildGardens(T,kit){
         if(i===0){
           const top=vec(x,1.7,z);
           branch(vec(x+.59*d,.15,z),top,.031,.027,0xbca25c,4);
+          const turn=n*2.47+d;
           for(let k=0;k<3;k++){
-            const start=vec(x+d*(.48-.16*k),.48+.4*k,z);
-            leaf(start,start.clone().add(vec(.29*d,.17,.2)),.129,pick(crop));
-            leaf(start,start.clone().add(vec(.23*d,-.19,-.18)),.11,pick(crop));
+            const a=turn+1.76*k,y=.497+.39*k+.063*sn(a);
+            const start=vec(x+d*.59*(1.7-y)/1.55,y,z);
+            beanLeaf(start,.286+.032*cs(a),d*(.723+.63*sn(a)),.121+.105*cs(a),pick(crop));
+            beanLeaf(start,.251+.044*sn(a),d*(2.321+.64*cs(a)),-.046+.081*sn(a),pick(crop));
           }
-          if(n%2===0)ball(px,.68,z,.062,.128,.055,0xda5321);
+          // Turn the lower foliage across the supports and tuck a smaller
+          // flowering shoot behind the upper pair of leaves.
+          kit.spray(x+.502*d,.407,z,.485,.561,8,d*1.5+.66*sn(turn),-.285,.145*cs(turn),.893);
+          kit.spray(x+.245*d,1.064+.094*sn(turn),z,.473,.655,7,d*.968+.52*cs(turn),-.217,.186*sn(turn),1.061);
+          if(n%2===0){
+            const pod=vec(px+.066*d,.66,z+.047);
+            branch(vec(x+.343*d,.798,z),pod,.018,.049,0xd4512c);
+            branch(pod,vec(px+.047*d,.507,z+.074),.049,.006,0xaf3926);
+          }
         }else if(i===3){
           // Tea is plucked from the top. Keep the pale new shoots just
           // above a dense, clipped layer of mature glossy leaves.
@@ -245,7 +296,11 @@ export function buildGardens(T,kit){
         }else{
           rosette(px,.154,z,i===1 ? .42:.33,crop,7);
           if(i===1)bush(px,.15,z,.258,.364,0x80a358,8);
-          else blossom(px,.43,z,.101,0xd4bfd9);
+          else {
+            kit.spray(px,.267,z,.523,.352,8,n*2.12+d,-.44,.113*d,1.008);
+            kit.spray(px+.053*d,.318,z,.417,.31,8,n*2.12+d+1.56,-.227,.16*cs(n),.887);
+            blossom(px,.43,z,.101,0xd4bfd9);
+          }
         }
       }
     }
