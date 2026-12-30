@@ -8,7 +8,7 @@ export const smallTitle=key=>typeof key==='number'?'':key==='tea'?'茶館':rooms
 // Coordinates are percentages of the illustrated v7 document, only for the
 // transparent button overlay. The original bitmap is shown without edits.
 export const links=[
- ['fog',9,11,9,8],['script',26,18,10,9],['pavilion',11,24,10,8],['stars',71,12,13,10],
+ ['fog',9,11,9,8],['axioms',12.5,30,3.7,4.6],['script',26,18,10,9],['pavilion',11,24,10,8],['stars',71,12,13,10],
  [40,57,19,5,10],['commune',71,26,15,7],[11,21,29,10,7],[9,46,28,13,6],
  ['library',13,44,16,16],['tea',46,38,15,9],['foyer',79,45,20,11],[3,46,54,21,12],
  [10,14,70,12,11],['shed',22,66,5,8],['lab',87,82,13,11],[14,70,80,8,11],

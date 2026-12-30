@@ -39,7 +39,7 @@ async function getIndex(id,page,signal){
 const el=(tag,c,text)=>{const n=document.createElement(tag);n.className=c;if(text)n.textContent=text;return n};
 const btn=(t,run,c='')=>{const b=el('button',c,t);b.type='button';b.onclick=run;return b};
 function external(t,url){
- const a=el('a','reader-link',t+' ↗');
+ const a=el('a','reader-link',t);const arrow=el('i','way-arrow');arrow.setAttribute('aria-hidden','true');a.append(' ',arrow);
  if(publicLink(url)){a.href=url;a.rel='noreferrer noopener';a.target='_blank'}
  return a;
 }

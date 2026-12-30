@@ -1,5 +1,5 @@
 """Smoke test fixed public catalogue endpoints without opening member rooms."""
-import json,concurrent.futures
+import json,concurrent.futures,sys
 from urllib.request import urlopen,Request
 from urllib.error import HTTPError
 from pathlib import Path
@@ -26,7 +26,15 @@ keys=[k for k in saved if '/' not in k]
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
     rows=dict(zip(keys,pool.map(read,keys)))
 pages=rows['history']['pages']
-if pages>1:read('history/'+str(pages))
+if '--all' in sys.argv:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        feed=[rows['history'],*pool.map(read,('history/'+str(j) for j in range(2,pages+1)))]
+    assert [t['page'] for t in feed]==list(range(1,pages+1))
+    assert all(t['total']==feed[0]['total'] and t['pages']==pages for t in feed)
+    urls=[row['url'] for tab in feed for row in tab['list']]
+    assert len(urls)==len(set(urls))==feed[0]['total']
+    print('PASS',len(urls),'distinct public history entries in index order',flush=True)
+elif pages>1:read('history/'+str(pages))
 read('read/essays/1/0/original')
 for k in ('notes','quad'):
     for i,entry in enumerate(rows[k]['list']):
