@@ -12,7 +12,7 @@ import {hall, tableZ, cushionRows, nookX, nookZ, smallTables} from './layout.js'
 // Metres, +Z out to the patio. Only Blood decides whether a target is legal.
 // Static modelling primitives go into indexed batches with baked vertex light.
 // The renderer has no shadow-map, postprocessing, font or network dependency.
-export function buildRoom(T, scene, {movableService=false}={}) {
+export function buildRoom(T, scene, {movableService=false,pondGallery=true}={}) {
   const targets = [], pi = Math.PI
   let seed = 1929
   const rand = () => ((seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
@@ -193,8 +193,9 @@ export function buildRoom(T, scene, {movableService=false}={}) {
   const {halfWidth,door,back,deckEnd}=hall
   const center=(back+door)/2, length=door-back, bay=length/5
   const doorHalf=2, wing=(halfWidth+doorHalf)/2, wingWidth=halfWidth-doorHalf
-  // Retain the Tea House atlas topology. The two east bays are now an opening.
-  box(-1.4,1.73,back-.075,10.6,3.46,.17,pavilionPalette.plaster)
+  // The joined campus opens two east bays. Its isolated one-room download
+  // retains its original full cabinet. Both preserve the light-map topology.
+  box(pondGallery?-1.4:0,1.73,back-.075,pondGallery?10.6:13.4,3.46,.17,pavilionPalette.plaster)
   box(0,4.63,center,.25,.28,length+1.65,edge)
   for(const s of sides) {
     box(s*3.66,3.99,center,7.59,.14,length+1.66,timber,0,0,-s*.195)
@@ -264,21 +265,21 @@ export function buildRoom(T, scene, {movableService=false}={}) {
 
   // The cabinet is shallow enough to leave room for someone behind the counter.
   const wares = [jade,0x528981,0x476169,0xe8c18d,0x9c5132,0x49303e,0x985337,0x76948b]
-  box(-1.03,1.59,-5.705,9.88,3.2,.12,edge)
-  box(-1.01,.31,-5.47,9.83,.6,.43,timber)
+  box(pondGallery?-1.03:0,1.59,-5.705,pondGallery?9.88:11.94,3.2,.12,edge)
+  box(pondGallery?-1.01:0,.31,-5.47,pondGallery?9.83:11.85,.6,.43,timber)
   for(let i=-6;i<=6;i++) {
     const x=i*.96
-    box(x,i===5?-8:1.56,-5.45,.079,3.1,.5,beam)
-    box(x,i===5?-8:.34,-5.20,.026,.39,.019,brass)
+    box(x,pondGallery&&i===5?-8:1.56,-5.45,.079,3.1,.5,beam)
+    box(x,pondGallery&&i===5?-8:.34,-5.20,.026,.39,.019,brass)
     if (i===6) continue
-    box(x+.48,i>=4?-8:.32,-5.22,.85,.42,.07,panel)
-    box(x+.48,i>=4?-8:.32,-5.175,.74,.32,.027,timber)
-    cyl(x+.48,i>=4?-8:.402,-5.139,.034,.064,brass,1,pi/2)
+    box(x+.48,pondGallery&&i>=4?-8:.32,-5.22,.85,.42,.07,panel)
+    box(x+.48,pondGallery&&i>=4?-8:.32,-5.175,.74,.32,.027,timber)
+    cyl(x+.48,pondGallery&&i>=4?-8:.402,-5.139,.034,.064,brass,1,pi/2)
   }
   for(let j=0;j<=4;j++) {
     const y=.63+.59*j
-    box(-1.01,y,-5.44,9.83,.07,.5,panel)
-    box(-1.01,y-.006,-5.187,9.82,.027,.02,brass)
+    box(pondGallery?-1.01:0,y,-5.44,pondGallery?9.83:11.85,.07,.5,panel)
+    box(pondGallery?-1.01:0,y-.006,-5.187,pondGallery?9.82:11.84,.027,.02,brass)
     if (j===4) continue
     for (let i=-6;i<6;i++){
       if (i===-1||i===0||((j===1||j===2) && [-4,-3,2,3].includes(i))) continue
@@ -286,7 +287,7 @@ export function buildRoom(T, scene, {movableService=false}={}) {
       const c=pick(wares)
       for(let h=0;h<count;h++) {
         const x=.96*i+.96*(h+.5)/count,z=-5.44,r=Math.min(.18,.28/count)+rand()*.014
-        const k=.20+rand()*.128, yy=i>=4?-8:y+.04, glaze=rand()>.65?pick(wares):c
+        const k=.20+rand()*.128, yy=pondGallery&&i>=4?-8:y+.04, glaze=rand()>.65?pick(wares):c
         if(i===2 && j===1 && h===0) continue // this caddy is on the counter
         const variant=(i+6)*17+j*5+h
         service.jar(x, yy, z, r, k, glaze, variant)
@@ -320,7 +321,7 @@ export function buildRoom(T, scene, {movableService=false}={}) {
   brush(.011,-.5,-.127,-.466,.046)
   brush(-.13,-.205,-.38,-.414,.072)
   brush(.143,-.217,.37,-.407,.073)
-  shadow(-1.02,-5.44,9.8,.42,.69,.4)
+  shadow(pondGallery?-1.02:0,-5.44,pondGallery?9.8:12,.42,.69,.4)
 
   for (const side of sides) {
     box(side*6.16,1.63,-5.66,.49,3.07,.12,panel)
