@@ -1,0 +1,194 @@
+[
+  {
+    "key": "gallery-aster",
+    "room": "gallery",
+    "work": "Aster",
+    "pose": {
+      "x": -3.08,
+      "z": 2.86,
+      "seat": 4,
+      "turn": 6,
+      "low": false,
+      "eye": 1.143,
+      "room": "gallery"
+    },
+    "yaw_rad": 0.0816,
+    "pitch_rad": 0.219,
+    "aim_xyz": [
+      -3.3,
+      1.758,
+      0.11
+    ],
+    "image_pixels": [
+      725,
+      509
+    ],
+    "crop_box": [
+      310,
+      202,
+      414,
+      306
+    ],
+    "crop_rgb_sha256": "b716f3666f6f7c96ccbdd1e4a6f450e2de2009a3307aef414f0cffdf92c37b8c"
+  },
+  {
+    "key": "gallery-moth",
+    "room": "gallery",
+    "work": "Moth",
+    "pose": {
+      "x": 3.08,
+      "z": 2.86,
+      "seat": 7,
+      "turn": 6,
+      "low": false,
+      "eye": 1.143,
+      "room": "gallery"
+    },
+    "yaw_rad": 6.2016,
+    "pitch_rad": 0.219,
+    "aim_xyz": [
+      3.3,
+      1.758,
+      0.11
+    ],
+    "image_pixels": [
+      725,
+      509
+    ],
+    "crop_box": [
+      310,
+      202,
+      414,
+      306
+    ],
+    "crop_rgb_sha256": "92215f396eec7af5d09e9124404584f81aee1edd88aae9be16005cc2b49e6709"
+  },
+  {
+    "key": "gallery-heap-dog",
+    "room": "gallery",
+    "work": "Heap-Dog",
+    "pose": {
+      "x": -3.08,
+      "z": -2.86,
+      "seat": 2,
+      "turn": 0,
+      "low": false,
+      "eye": 1.143,
+      "room": "gallery"
+    },
+    "yaw_rad": 3.085,
+    "pitch_rad": 0.229,
+    "aim_xyz": [
+      -3.23,
+      1.758,
+      -0.25
+    ],
+    "image_pixels": [
+      725,
+      509
+    ],
+    "crop_box": [
+      310,
+      202,
+      414,
+      306
+    ],
+    "crop_rgb_sha256": "13736854091ad369894b94c4e890d1fbaf6714d7a1b88f6fd777f726c762bd7c"
+  },
+  {
+    "key": "gallery-old-null",
+    "room": "gallery",
+    "work": "Old Null",
+    "pose": {
+      "x": 3.08,
+      "z": -2.86,
+      "seat": 5,
+      "turn": 0,
+      "low": false,
+      "eye": 1.143,
+      "room": "gallery"
+    },
+    "yaw_rad": -3.085,
+    "pitch_rad": 0.229,
+    "aim_xyz": [
+      3.23,
+      1.758,
+      -0.25
+    ],
+    "image_pixels": [
+      725,
+      509
+    ],
+    "crop_box": [
+      310,
+      202,
+      414,
+      306
+    ],
+    "crop_rgb_sha256": "d87ea16b788868e89550af07170056487fc70f5c373f2be97944025439fa2e43"
+  },
+  {
+    "key": "gallery-lionel",
+    "room": "gallery",
+    "work": "Lionel",
+    "pose": {
+      "x": 4.23,
+      "z": -2.86,
+      "seat": 6,
+      "turn": 0,
+      "low": false,
+      "eye": 1.143,
+      "room": "gallery"
+    },
+    "yaw_rad": -1.195,
+    "pitch_rad": 0.389,
+    "aim_xyz": [
+      6.9,
+      2.313,
+      -3.914
+    ],
+    "image_pixels": [
+      725,
+      509
+    ],
+    "crop_box": [
+      310,
+      202,
+      414,
+      306
+    ],
+    "crop_rgb_sha256": "d61c95e1e86789aea5bf5ed7ffbb18c4b5884e753d021bc3688e76d385c4ed20"
+  },
+  {
+    "key": "gallery-ash-watcher",
+    "room": "gallery",
+    "work": "Ash-Watcher",
+    "pose": {
+      "x": 4.23,
+      "z": 2.86,
+      "seat": 8,
+      "turn": 6,
+      "low": false,
+      "eye": 1.143,
+      "room": "gallery"
+    },
+    "yaw_rad": 4.3366,
+    "pitch_rad": 0.389,
+    "aim_xyz": [
+      6.9,
+      2.313,
+      3.914
+    ],
+    "image_pixels": [
+      725,
+      509
+    ],
+    "crop_box": [
+      310,
+      202,
+      414,
+      306
+    ],
+    "crop_rgb_sha256": "4591735b44a1667f235d6535b715b306cf23ebe3b6e1adc645ba907c3480f9f9"
+  }
+]

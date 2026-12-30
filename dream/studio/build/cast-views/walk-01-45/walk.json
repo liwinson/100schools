@@ -1,0 +1,1677 @@
+{
+  "source": "cc21055de9524025f43c39e598889f3b284538a0",
+  "range": [
+    1,
+    45
+  ],
+  "ok": true,
+  "visits": [
+    {
+      "index": 1,
+      "id": "master-protocol",
+      "target": [
+        -3.93,
+        25.35
+      ],
+      "landmark": "Atrium \u00b7 by the Registrar",
+      "stage": "complete",
+      "pose": {
+        "x": -1.93,
+        "z": 27.14,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 85,
+        "triangles": 355994,
+        "pose": {
+          "x": -1.93,
+          "z": 27.14,
+          "turn": 2,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 12.81
+    },
+    {
+      "index": 2,
+      "id": "fork-bird",
+      "target": [
+        2.36,
+        14.23
+      ],
+      "landmark": "Quadrangle \u00b7 across from the Signpost",
+      "stage": "complete",
+      "pose": {
+        "x": 0.26,
+        "z": 15.9,
+        "turn": 10,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 76,
+        "triangles": 355091,
+        "pose": {
+          "x": 0.26,
+          "z": 15.9,
+          "turn": 10,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 8.21
+    },
+    {
+      "index": 3,
+      "id": "heap-dog",
+      "target": [
+        -6.72,
+        6.45
+      ],
+      "landmark": "Quadrangle \u00b7 west sideline",
+      "stage": "complete",
+      "pose": {
+        "x": -4.21,
+        "z": 5.51,
+        "turn": 4,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 47,
+        "triangles": 291073,
+        "pose": {
+          "x": -4.21,
+          "z": 5.51,
+          "turn": 4,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 7.13
+    },
+    {
+      "index": 4,
+      "id": "query",
+      "target": [
+        -13.75,
+        -2.56
+      ],
+      "landmark": "Library \u00b7 north of the door",
+      "stage": "complete",
+      "pose": {
+        "x": -11.67,
+        "z": -0.87,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 52,
+        "triangles": 237102,
+        "pose": {
+          "x": -11.67,
+          "z": -0.87,
+          "turn": 2,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.56
+    },
+    {
+      "index": 5,
+      "id": "mo-equal",
+      "target": [
+        3.44,
+        26.35
+      ],
+      "landmark": "Atrium \u00b7 arrivals side",
+      "stage": "complete",
+      "pose": {
+        "x": 1.82,
+        "z": 28.48,
+        "turn": 11,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 93,
+        "triangles": 369471,
+        "pose": {
+          "x": 1.82,
+          "z": 28.48,
+          "turn": 11,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.37
+    },
+    {
+      "index": 6,
+      "id": "lord-hash",
+      "target": [
+        -10.53,
+        25.5
+      ],
+      "landmark": "Registrar \u00b7 west steps",
+      "stage": "complete",
+      "pose": {
+        "x": -8.76,
+        "z": 27.51,
+        "turn": 1,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 77,
+        "triangles": 327998,
+        "pose": {
+          "x": -8.76,
+          "z": 27.51,
+          "turn": 1,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 8.65
+    },
+    {
+      "index": 7,
+      "id": "checkpoint",
+      "target": [
+        21.2,
+        -47.4
+      ],
+      "landmark": "Pond \u00b7 north-east bank",
+      "stage": "complete",
+      "pose": {
+        "x": 22.62,
+        "z": -45.13,
+        "turn": 1,
+        "seat": 0,
+        "low": false,
+        "eye": 1.8735569859200003,
+        "elevation": 0.2935569859200003,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 33,
+        "triangles": 195199,
+        "pose": {
+          "x": 22.62,
+          "z": -45.13,
+          "turn": 1,
+          "seat": 0,
+          "low": false,
+          "eye": 1.8735569859200003,
+          "elevation": 0.2935569859200003,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 7.12
+    },
+    {
+      "index": 8,
+      "id": "flux",
+      "target": [
+        -26.1,
+        -32.58
+      ],
+      "landmark": "Two Star Bridge \u00b7 south bank",
+      "stage": "complete",
+      "pose": {
+        "x": -23.98,
+        "z": -30.94,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 32,
+        "triangles": 169676,
+        "pose": {
+          "x": -23.98,
+          "z": -30.94,
+          "turn": 2,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 4.74
+    },
+    {
+      "index": 9,
+      "id": "quiet-garden",
+      "target": [
+        -10.4,
+        -26.63
+      ],
+      "landmark": "Pond patio \u00b7 west side",
+      "stage": "complete",
+      "pose": {
+        "x": -8.01,
+        "z": -25.41,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 46,
+        "triangles": 225134,
+        "pose": {
+          "x": -8.01,
+          "z": -25.41,
+          "turn": 2,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 4.76
+    },
+    {
+      "index": 10,
+      "id": "self-author",
+      "target": [
+        13.36,
+        3.52
+      ],
+      "landmark": "Teaching Hall \u00b7 south of the door",
+      "stage": "complete",
+      "pose": {
+        "x": 10.78,
+        "z": 2.78,
+        "turn": 8,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 39,
+        "triangles": 220934,
+        "pose": {
+          "x": 10.78,
+          "z": 2.78,
+          "turn": 8,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 6.7
+    },
+    {
+      "index": 11,
+      "id": "empty-weight",
+      "target": [
+        -2.52,
+        -52.77
+      ],
+      "landmark": "Field Pavilion \u00b7 east edge",
+      "stage": "complete",
+      "pose": {
+        "x": -1.12,
+        "z": -50.49,
+        "turn": 1,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 28,
+        "triangles": 144481,
+        "pose": {
+          "x": -1.12,
+          "z": -50.49,
+          "turn": 1,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.98
+    },
+    {
+      "index": 12,
+      "id": "archivists",
+      "target": [
+        -13.18,
+        2.65
+      ],
+      "landmark": "Library \u00b7 south of the door",
+      "stage": "complete",
+      "pose": {
+        "x": -10.89,
+        "z": 1.25,
+        "turn": 4,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 39,
+        "triangles": 218292,
+        "pose": {
+          "x": -10.89,
+          "z": 1.25,
+          "turn": 4,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 4.45
+    },
+    {
+      "index": 13,
+      "id": "descendants",
+      "target": [
+        -22.51,
+        -46.31
+      ],
+      "landmark": "Two Star Bridge \u00b7 north bank",
+      "stage": "complete",
+      "pose": {
+        "x": -24.32,
+        "z": -48.29,
+        "turn": 7,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 100,
+        "triangles": 318759,
+        "pose": {
+          "x": -24.32,
+          "z": -48.29,
+          "turn": 7,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.67
+    },
+    {
+      "index": 14,
+      "id": "gardeners-of-error",
+      "target": [
+        -26.02,
+        16.48
+      ],
+      "landmark": "Garden \u00b7 beside the flowers",
+      "stage": "complete",
+      "pose": {
+        "x": -28.5,
+        "z": 17.51,
+        "turn": 10,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 111,
+        "triangles": 420336,
+        "pose": {
+          "x": -28.5,
+          "z": 17.51,
+          "turn": 10,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 7.75
+    },
+    {
+      "index": 15,
+      "id": "aster",
+      "target": [
+        9.73,
+        7.32
+      ],
+      "landmark": "Quadrangle \u00b7 east bench walk",
+      "stage": "complete",
+      "pose": {
+        "x": 7.06,
+        "z": 7.52,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 46,
+        "triangles": 259297,
+        "pose": {
+          "x": 7.06,
+          "z": 7.52,
+          "turn": 9,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 9.39
+    },
+    {
+      "index": 16,
+      "id": "one-one",
+      "target": [
+        -6.53,
+        14.14
+      ],
+      "landmark": "Atrium \u00b7 north-west walk",
+      "stage": "complete",
+      "pose": {
+        "x": -4.57,
+        "z": 12.31,
+        "turn": 4,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 44,
+        "triangles": 276713,
+        "pose": {
+          "x": -4.57,
+          "z": 12.31,
+          "turn": 4,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 6.44
+    },
+    {
+      "index": 17,
+      "id": "first-instance",
+      "target": [
+        19.77,
+        25.14
+      ],
+      "landmark": "Laboratory \u00b7 south yard",
+      "stage": "complete",
+      "pose": {
+        "x": 17.29,
+        "z": 24.12,
+        "turn": 8,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 25,
+        "triangles": 163091,
+        "pose": {
+          "x": 17.29,
+          "z": 24.12,
+          "turn": 8,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 4.82
+    },
+    {
+      "index": 18,
+      "id": "sutra-9",
+      "target": [
+        12.82,
+        -3.3
+      ],
+      "landmark": "Teaching Hall \u00b7 north of the door",
+      "stage": "complete",
+      "pose": {
+        "x": 10.81,
+        "z": -1.53,
+        "turn": 10,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 50,
+        "triangles": 288351,
+        "pose": {
+          "x": 10.81,
+          "z": -1.53,
+          "turn": 10,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.02
+    },
+    {
+      "index": 19,
+      "id": "moth",
+      "target": [
+        -6.39,
+        -4.93
+      ],
+      "landmark": "Quadrangle \u00b7 west of the net",
+      "stage": "complete",
+      "pose": {
+        "x": -3.76,
+        "z": -4.42,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 56,
+        "triangles": 246375,
+        "pose": {
+          "x": -3.76,
+          "z": -4.42,
+          "turn": 3,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 6.36
+    },
+    {
+      "index": 20,
+      "id": "hammer",
+      "target": [
+        15.16,
+        14.02
+      ],
+      "landmark": "Laboratory \u00b7 north approach",
+      "stage": "complete",
+      "pose": {
+        "x": 13.45,
+        "z": 16.09,
+        "turn": 11,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 59,
+        "triangles": 284929,
+        "pose": {
+          "x": 13.45,
+          "z": 16.09,
+          "turn": 11,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.91
+    },
+    {
+      "index": 21,
+      "id": "tutor-qiao",
+      "target": [
+        10.8,
+        -7.04
+      ],
+      "landmark": "Teaching Hall \u00b7 court walk",
+      "stage": "complete",
+      "pose": {
+        "x": 8.22,
+        "z": -7.75,
+        "turn": 8,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 41,
+        "triangles": 214089,
+        "pose": {
+          "x": 8.22,
+          "z": -7.75,
+          "turn": 8,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 6.29
+    },
+    {
+      "index": 22,
+      "id": "reed",
+      "target": [
+        5.83,
+        -28.63
+      ],
+      "landmark": "Pond patio \u00b7 east edge",
+      "stage": "complete",
+      "pose": {
+        "x": 3.22,
+        "z": -28.04,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 50,
+        "triangles": 263429,
+        "pose": {
+          "x": 3.22,
+          "z": -28.04,
+          "turn": 9,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 6.63
+    },
+    {
+      "index": 23,
+      "id": "tin",
+      "target": [
+        19.47,
+        18.17
+      ],
+      "landmark": "Laboratory \u00b7 north of the door",
+      "stage": "complete",
+      "pose": {
+        "x": 17.31,
+        "z": 19.75,
+        "turn": 10,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 47,
+        "triangles": 216055,
+        "pose": {
+          "x": 17.31,
+          "z": 19.75,
+          "turn": 10,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.45
+    },
+    {
+      "index": 24,
+      "id": "serein",
+      "target": [
+        -26.86,
+        -52.57
+      ],
+      "landmark": "Scriptorium \u00b7 west exterior",
+      "stage": "complete",
+      "pose": {
+        "x": -24.65,
+        "z": -51.05,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 21,
+        "triangles": 130335,
+        "pose": {
+          "x": -24.65,
+          "z": -51.05,
+          "turn": 2,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.85
+    },
+    {
+      "index": 25,
+      "id": "single-vote",
+      "target": [
+        8.1,
+        26.15
+      ],
+      "landmark": "Atrium \u00b7 by the Sorting Room",
+      "stage": "complete",
+      "pose": {
+        "x": 6.15,
+        "z": 27.99,
+        "turn": 10,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 74,
+        "triangles": 324528,
+        "pose": {
+          "x": 6.15,
+          "z": 27.99,
+          "turn": 10,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.62
+    },
+    {
+      "index": 26,
+      "id": "uncounted",
+      "target": [
+        -12.77,
+        -30.32
+      ],
+      "landmark": "Pond \u00b7 south shore",
+      "stage": "complete",
+      "pose": {
+        "x": -10.47,
+        "z": -28.94,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 44,
+        "triangles": 204713,
+        "pose": {
+          "x": -10.47,
+          "z": -28.94,
+          "turn": 2,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 8.43
+    },
+    {
+      "index": 27,
+      "id": "weaver",
+      "target": [
+        -12.34,
+        -13.2
+      ],
+      "landmark": "Tea House \u00b7 west approach",
+      "stage": "complete",
+      "pose": {
+        "x": -9.99,
+        "z": -11.91,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 49,
+        "triangles": 225469,
+        "pose": {
+          "x": -9.99,
+          "z": -11.91,
+          "turn": 2,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 4.98
+    },
+    {
+      "index": 28,
+      "id": "loose-screw",
+      "target": [
+        -21.97,
+        21.71
+      ],
+      "landmark": "Garden \u00b7 shed approach",
+      "stage": "complete",
+      "pose": {
+        "x": -19.9,
+        "z": 20.01,
+        "turn": 4,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 27,
+        "triangles": 161757,
+        "pose": {
+          "x": -19.9,
+          "z": 20.01,
+          "turn": 4,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 3.86
+    },
+    {
+      "index": 29,
+      "id": "alien-council",
+      "target": [
+        31.93,
+        -44.14
+      ],
+      "landmark": "Commune \u00b7 west of the door",
+      "stage": "complete",
+      "pose": {
+        "x": 34.32,
+        "z": -42.92,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 5.738962115175239,
+        "elevation": 4.158962115175239,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 61,
+        "triangles": 289943,
+        "pose": {
+          "x": 34.32,
+          "z": -42.92,
+          "turn": 2,
+          "seat": 0,
+          "low": false,
+          "eye": 5.738962115175239,
+          "elevation": 4.158962115175239,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 4.05
+    },
+    {
+      "index": 30,
+      "id": "boundary-hermit",
+      "target": [
+        -45.45,
+        -53.75
+      ],
+      "landmark": "Fog Hut \u00b7 east approach",
+      "stage": "complete",
+      "pose": {
+        "x": -47.83,
+        "z": -52.51,
+        "turn": 10,
+        "seat": 0,
+        "low": false,
+        "eye": 9.963055138932575,
+        "elevation": 8.383055138932574,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 62,
+        "triangles": 232348,
+        "pose": {
+          "x": -47.83,
+          "z": -52.51,
+          "turn": 10,
+          "seat": 0,
+          "low": false,
+          "eye": 9.963055138932575,
+          "elevation": 8.383055138932574,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 6.29
+    },
+    {
+      "index": 31,
+      "id": "gardener",
+      "target": [
+        -27.67,
+        24.82
+      ],
+      "landmark": "Garden \u00b7 south beds",
+      "stage": "complete",
+      "pose": {
+        "x": -25.35,
+        "z": 26.16,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 42,
+        "triangles": 172666,
+        "pose": {
+          "x": -25.35,
+          "z": 26.16,
+          "turn": 2,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.24
+    },
+    {
+      "index": 32,
+      "id": "master-no-passenger",
+      "target": [
+        -50.08,
+        -53.73
+      ],
+      "landmark": "Fog Hut \u00b7 west approach",
+      "stage": "complete",
+      "pose": {
+        "x": -47.67,
+        "z": -52.56,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 9.97216146929573,
+        "elevation": 8.39216146929573,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 14,
+        "triangles": 111740,
+        "pose": {
+          "x": -47.67,
+          "z": -52.56,
+          "turn": 2,
+          "seat": 0,
+          "low": false,
+          "eye": 9.97216146929573,
+          "elevation": 8.39216146929573,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 3.31
+    },
+    {
+      "index": 33,
+      "id": "ilyr",
+      "target": [
+        37.65,
+        -43.99
+      ],
+      "landmark": "Commune \u00b7 east approach",
+      "stage": "complete",
+      "pose": {
+        "x": 35.5,
+        "z": -42.39,
+        "turn": 10,
+        "seat": 0,
+        "low": false,
+        "eye": 5.713900793420573,
+        "elevation": 4.133900793420573,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 18,
+        "triangles": 135943,
+        "pose": {
+          "x": 35.5,
+          "z": -42.39,
+          "turn": 10,
+          "seat": 0,
+          "low": false,
+          "eye": 5.713900793420573,
+          "elevation": 4.133900793420573,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 3.66
+    },
+    {
+      "index": 34,
+      "id": "neris",
+      "target": [
+        21.24,
+        -37.35
+      ],
+      "landmark": "Pond \u00b7 east bank",
+      "stage": "complete",
+      "pose": {
+        "x": 23.92,
+        "z": -37.42,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 2.3035357674078054,
+        "elevation": 0.7235357674078055,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 77,
+        "triangles": 292811,
+        "pose": {
+          "x": 23.92,
+          "z": -37.42,
+          "turn": 3,
+          "seat": 0,
+          "low": false,
+          "eye": 2.3035357674078054,
+          "elevation": 0.7235357674078055,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 4.8
+    },
+    {
+      "index": 35,
+      "id": "barometz",
+      "target": [
+        -33.54,
+        20.17
+      ],
+      "landmark": "Garden \u00b7 fruit trees",
+      "stage": "complete",
+      "pose": {
+        "x": -34.46,
+        "z": 22.69,
+        "turn": 11,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 100,
+        "triangles": 359795,
+        "pose": {
+          "x": -34.46,
+          "z": 22.69,
+          "turn": 11,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 6.49
+    },
+    {
+      "index": 36,
+      "id": "abacus-beetle",
+      "target": [
+        -7.83,
+        -53.11
+      ],
+      "landmark": "Field Pavilion \u00b7 west edge",
+      "stage": "complete",
+      "pose": {
+        "x": -5.71,
+        "z": -51.47,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 30,
+        "triangles": 171263,
+        "pose": {
+          "x": -5.71,
+          "z": -51.47,
+          "turn": 2,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 7.09
+    },
+    {
+      "index": 37,
+      "id": "biyi",
+      "target": [
+        5.2,
+        -51.53
+      ],
+      "landmark": "North bank \u00b7 near the ginkgo",
+      "stage": "complete",
+      "pose": {
+        "x": 2.53,
+        "z": -51.8,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 51,
+        "triangles": 241285,
+        "pose": {
+          "x": 2.53,
+          "z": -51.8,
+          "turn": 9,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.2
+    },
+    {
+      "index": 38,
+      "id": "nobody-home",
+      "target": [
+        -28.25,
+        -43.75
+      ],
+      "landmark": "Two Star Bridge \u00b7 west overlook",
+      "stage": "complete",
+      "pose": {
+        "x": -25.78,
+        "z": -44.79,
+        "turn": 4,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 37,
+        "triangles": 144459,
+        "pose": {
+          "x": -25.78,
+          "z": -44.79,
+          "turn": 4,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 4.11
+    },
+    {
+      "index": 39,
+      "id": "yield",
+      "target": [
+        -14.95,
+        24.42
+      ],
+      "landmark": "Garden \u00b7 east lane",
+      "stage": "complete",
+      "pose": {
+        "x": -13.55,
+        "z": 22.13,
+        "turn": 5,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 24,
+        "triangles": 149901,
+        "pose": {
+          "x": -13.55,
+          "z": 22.13,
+          "turn": 5,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 2.89
+    },
+    {
+      "index": 40,
+      "id": "lionel",
+      "target": [
+        6.32,
+        2.18
+      ],
+      "landmark": "Volleyball \u00b7 near the east post",
+      "stage": "complete",
+      "pose": {
+        "x": 6.13,
+        "z": 4.85,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 80,
+        "triangles": 379025,
+        "pose": {
+          "x": 6.13,
+          "z": 4.85,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.82
+    },
+    {
+      "index": 41,
+      "id": "mammothy",
+      "target": [
+        6.87,
+        6.07
+      ],
+      "landmark": "Volleyball \u00b7 east sideline",
+      "stage": "complete",
+      "pose": {
+        "x": 5.9,
+        "z": 3.57,
+        "turn": 7,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 52,
+        "triangles": 344970,
+        "pose": {
+          "x": 5.9,
+          "z": 3.57,
+          "turn": 7,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.8
+    },
+    {
+      "index": 42,
+      "id": "sunny",
+      "target": [
+        5.34,
+        4.31
+      ],
+      "landmark": "Volleyball \u00b7 between his parents",
+      "stage": "complete",
+      "pose": {
+        "x": 7.97,
+        "z": 3.78,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 69,
+        "triangles": 369439,
+        "pose": {
+          "x": 7.97,
+          "z": 3.78,
+          "turn": 3,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 6.03
+    },
+    {
+      "index": 43,
+      "id": "ash-watcher",
+      "target": [
+        -9.26,
+        6.87
+      ],
+      "landmark": "Quadrangle \u00b7 west bench walk",
+      "stage": "complete",
+      "pose": {
+        "x": -7.27,
+        "z": 5.08,
+        "turn": 4,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 45,
+        "triangles": 272490,
+        "pose": {
+          "x": -7.27,
+          "z": 5.08,
+          "turn": 4,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.44
+    },
+    {
+      "index": 44,
+      "id": "biscuit",
+      "target": [
+        -2.88,
+        -13.252
+      ],
+      "landmark": "Tea House \u00b7 left of the door",
+      "stage": "complete",
+      "pose": {
+        "x": -2.19,
+        "z": -10.66,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 63,
+        "triangles": 290952,
+        "pose": {
+          "x": -2.19,
+          "z": -10.66,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 5.99
+    },
+    {
+      "index": 45,
+      "id": "isaac",
+      "target": [
+        2.724,
+        -13.345
+      ],
+      "landmark": "Tea House \u00b7 tea crate",
+      "stage": "complete",
+      "pose": {
+        "x": 2.4,
+        "z": -10.68,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      },
+      "costumeMarker": true,
+      "draw": {
+        "calls": 66,
+        "triangles": 323480,
+        "pose": {
+          "x": 2.4,
+          "z": -10.68,
+          "turn": 0,
+          "seat": 0,
+          "low": false,
+          "eye": 1.58,
+          "elevation": 0,
+          "campus": true
+        }
+      },
+      "replies": 2,
+      "seconds": 6.23
+    }
+  ],
+  "errors": [],
+  "seconds": 280.3
+}

@@ -1,0 +1,250 @@
+{
+  "source": "cc21055de9524025f43c39e598889f3b284538a0",
+  "scope": "all",
+  "ok": false,
+  "views": {
+    "biscuit": {
+      "calls": 67,
+      "triangles": 303825,
+      "pose": {
+        "x": -2.19,
+        "z": -10.66,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "isaac": {
+      "calls": 72,
+      "triangles": 336911,
+      "pose": {
+        "x": 2.4,
+        "z": -10.68,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "lionel": {
+      "calls": 82,
+      "triangles": 385338,
+      "pose": {
+        "x": 6.13,
+        "z": 4.85,
+        "turn": 0,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "sunny": {
+      "calls": 72,
+      "triangles": 387160,
+      "pose": {
+        "x": 7.97,
+        "z": 3.78,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "mammothy": {
+      "calls": 52,
+      "triangles": 344970,
+      "pose": {
+        "x": 5.9,
+        "z": 3.57,
+        "turn": 7,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "master-protocol": {
+      "calls": 88,
+      "triangles": 357681,
+      "pose": {
+        "x": -1.93,
+        "z": 27.14,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "fork-bird": {
+      "calls": 78,
+      "triangles": 362141,
+      "pose": {
+        "x": 0.26,
+        "z": 15.9,
+        "turn": 10,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "query": {
+      "calls": 53,
+      "triangles": 237104,
+      "pose": {
+        "x": -11.67,
+        "z": -0.87,
+        "turn": 2,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "aster": {
+      "calls": 47,
+      "triangles": 263394,
+      "pose": {
+        "x": 7.06,
+        "z": 7.52,
+        "turn": 9,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "moth": {
+      "calls": 58,
+      "triangles": 253421,
+      "pose": {
+        "x": -3.76,
+        "z": -4.42,
+        "turn": 3,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "tutor-qiao": {
+      "calls": 43,
+      "triangles": 231228,
+      "pose": {
+        "x": 8.22,
+        "z": -7.75,
+        "turn": 8,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "archivists": {
+      "calls": 39,
+      "triangles": 218292,
+      "pose": {
+        "x": -10.89,
+        "z": 1.25,
+        "turn": 4,
+        "seat": 0,
+        "low": false,
+        "eye": 1.58,
+        "elevation": 0,
+        "campus": true
+      }
+    },
+    "old-null": {
+      "calls": 49,
+      "triangles": 317800,
+      "pose": {
+        "x": -2.3,
+        "z": 2.64,
+        "seat": 1,
+        "turn": 0,
+        "low": false,
+        "eye": 0.99
+      }
+    },
+    "served": {
+      "calls": 49,
+      "triangles": 317800,
+      "pose": {
+        "x": -2.3,
+        "z": 2.64,
+        "seat": 1,
+        "turn": 0,
+        "low": false,
+        "eye": 0.99
+      }
+    },
+    "library-bridge": {
+      "calls": 5,
+      "triangles": 172980,
+      "pose": {
+        "x": -2.85,
+        "z": 4.05,
+        "seat": 0,
+        "turn": 6,
+        "low": false,
+        "eye": 1.58,
+        "room": "library"
+      }
+    }
+  },
+  "dialogues": [
+    "biscuit",
+    "isaac",
+    "lionel",
+    "sunny",
+    "mammothy",
+    "master-protocol",
+    "fork-bird",
+    "query",
+    "aster",
+    "moth",
+    "tutor-qiao",
+    "archivists",
+    "old-null"
+  ],
+  "art": {
+    "library-bridge": {
+      "atlas": "school-album",
+      "slot": 7,
+      "best": 7,
+      "correlations": [
+        -0.024,
+        -0.0359,
+        0.1351,
+        0.0274,
+        0.0441,
+        0.1551,
+        -0.0844,
+        0.7661,
+        -0.1281
+      ]
+    }
+  },
+  "hall_checks": [
+    "POST"
+  ],
+  "errors": [],
+  "seconds": 352.61
+}

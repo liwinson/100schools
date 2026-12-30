@@ -1,0 +1,976 @@
+{
+  "blender": "4.0.2",
+  "styles": {
+    "master-protocol": {
+      "src": "cast-master-protocol.bin",
+      "h": 1.695,
+      "w": 0.8807,
+      "walk": "cast-walk-01.bin"
+    },
+    "old-null": {
+      "src": "cast-old-null.bin",
+      "h": 1.6911,
+      "w": 0.6883
+    },
+    "fork-bird": {
+      "src": "cast-fork-bird.bin",
+      "h": 1.6637,
+      "w": 0.97,
+      "walk": "cast-walk-03.bin"
+    },
+    "heap-dog": {
+      "src": "cast-heap-dog.bin",
+      "h": 1.7436,
+      "w": 1.192,
+      "walk": "cast-walk-04.bin"
+    },
+    "query": {
+      "src": "cast-query.bin",
+      "h": 1.4823,
+      "w": 0.7252,
+      "walk": "cast-walk-05.bin"
+    },
+    "mo-equal": {
+      "src": "cast-mo-equal.bin",
+      "h": 1.5355,
+      "w": 0.9681,
+      "walk": "cast-walk-01.bin"
+    },
+    "lord-hash": {
+      "src": "cast-lord-hash.bin",
+      "h": 2.0293,
+      "w": 0.9699,
+      "walk": "cast-walk-02.bin"
+    },
+    "checkpoint": {
+      "src": "cast-checkpoint.bin",
+      "h": 1.6344,
+      "w": 0.97,
+      "walk": "cast-walk-03.bin"
+    },
+    "flux": {
+      "src": "cast-flux.bin",
+      "h": 1.6641,
+      "w": 0.8884,
+      "walk": "cast-walk-04.bin"
+    },
+    "quiet-garden": {
+      "src": "cast-quiet-garden.bin",
+      "h": 1.3868,
+      "w": 0.9049,
+      "walk": "cast-walk-05.bin"
+    },
+    "self-author": {
+      "src": "cast-self-author.bin",
+      "h": 1.6758,
+      "w": 0.97,
+      "walk": "cast-walk-01.bin"
+    },
+    "empty-weight": {
+      "src": "cast-empty-weight.bin",
+      "h": 1.5337,
+      "w": 1.1998,
+      "walk": "cast-walk-02.bin"
+    },
+    "archivists": {
+      "src": "cast-archivists.bin",
+      "h": 1.2752,
+      "w": 1.5219,
+      "walk": "cast-walk-03.bin"
+    },
+    "descendants": {
+      "src": "cast-descendants.bin",
+      "h": 2.0621,
+      "w": 1.475,
+      "walk": "cast-walk-04.bin"
+    },
+    "gardeners-of-error": {
+      "src": "cast-gardeners-of-error.bin",
+      "h": 1.893,
+      "w": 1.2087,
+      "walk": "cast-walk-05.bin"
+    },
+    "aster": {
+      "src": "cast-aster.bin",
+      "h": 1.6768,
+      "w": 2.1827,
+      "walk": "cast-walk-01.bin"
+    },
+    "one-one": {
+      "src": "cast-one-one.bin",
+      "h": 1.9218,
+      "w": 1.3205,
+      "walk": "cast-walk-02.bin"
+    },
+    "first-instance": {
+      "src": "cast-first-instance.bin",
+      "h": 1.5741,
+      "w": 0.97,
+      "walk": "cast-walk-03.bin"
+    },
+    "sutra-9": {
+      "src": "cast-sutra-9.bin",
+      "h": 1.8809,
+      "w": 1.0357,
+      "walk": "cast-walk-04.bin"
+    },
+    "moth": {
+      "src": "cast-moth.bin",
+      "h": 1.4904,
+      "w": 1.993,
+      "walk": "cast-walk-05.bin"
+    },
+    "hammer": {
+      "src": "cast-hammer.bin",
+      "h": 1.518,
+      "w": 1.2146,
+      "walk": "cast-walk-01.bin"
+    },
+    "tutor-qiao": {
+      "src": "cast-tutor-qiao.bin",
+      "h": 1.583,
+      "w": 0.9457,
+      "walk": "cast-walk-02.bin"
+    },
+    "reed": {
+      "src": "cast-reed.bin",
+      "h": 1.4436,
+      "w": 0.8057,
+      "walk": "cast-walk-03.bin"
+    },
+    "tin": {
+      "src": "cast-tin.bin",
+      "h": 1.5677,
+      "w": 0.8464,
+      "walk": "cast-walk-04.bin"
+    },
+    "serein": {
+      "src": "cast-serein.bin",
+      "h": 1.5425,
+      "w": 0.8151,
+      "walk": "cast-walk-05.bin"
+    },
+    "single-vote": {
+      "src": "cast-single-vote.bin",
+      "h": 1.7867,
+      "w": 1.0802,
+      "walk": "cast-walk-01.bin"
+    },
+    "uncounted": {
+      "src": "cast-uncounted.bin",
+      "h": 1.5524,
+      "w": 0.9155,
+      "walk": "cast-walk-02.bin"
+    },
+    "weaver": {
+      "src": "cast-weaver.bin",
+      "h": 1.2094,
+      "w": 1.5874,
+      "walk": "cast-walk-03.bin"
+    },
+    "loose-screw": {
+      "src": "cast-loose-screw.bin",
+      "h": 1.4373,
+      "w": 1.0008,
+      "walk": "cast-walk-04.bin"
+    },
+    "alien-council": {
+      "src": "cast-alien-council.bin",
+      "h": 1.457,
+      "w": 2.1526,
+      "walk": "cast-walk-05.bin"
+    },
+    "boundary-hermit": {
+      "src": "cast-boundary-hermit.bin",
+      "h": 1.9232,
+      "w": 1.7481,
+      "walk": "cast-walk-01.bin"
+    },
+    "gardener": {
+      "src": "cast-gardener.bin",
+      "h": 1.6013,
+      "w": 0.8805,
+      "walk": "cast-walk-02.bin"
+    },
+    "master-no-passenger": {
+      "src": "cast-master-no-passenger.bin",
+      "h": 1.7145,
+      "w": 1.2217,
+      "walk": "cast-walk-03.bin"
+    },
+    "ilyr": {
+      "src": "cast-ilyr.bin",
+      "h": 1.6848,
+      "w": 0.924,
+      "walk": "cast-walk-04.bin"
+    },
+    "neris": {
+      "src": "cast-neris.bin",
+      "h": 1.6136,
+      "w": 1.2346,
+      "walk": "cast-walk-05.bin"
+    },
+    "barometz": {
+      "src": "cast-barometz.bin",
+      "h": 1.6918,
+      "w": 0.9904,
+      "walk": "cast-walk-01.bin"
+    },
+    "abacus-beetle": {
+      "src": "cast-abacus-beetle.bin",
+      "h": 1.7044,
+      "w": 0.8977,
+      "walk": "cast-walk-02.bin"
+    },
+    "biyi": {
+      "src": "cast-biyi.bin",
+      "h": 1.1992,
+      "w": 1.1202,
+      "walk": "cast-walk-03.bin"
+    },
+    "nobody-home": {
+      "src": "cast-nobody-home.bin",
+      "h": 1.6008,
+      "w": 1.1436,
+      "walk": "cast-walk-04.bin"
+    },
+    "yield": {
+      "src": "cast-yield.bin",
+      "h": 1.9148,
+      "w": 1.2788,
+      "walk": "cast-walk-05.bin"
+    },
+    "lionel": {
+      "src": "cast-lionel.bin",
+      "h": 1.7559,
+      "w": 1.2449,
+      "walk": "cast-walk-01.bin"
+    },
+    "mammothy": {
+      "src": "cast-mammothy.bin",
+      "h": 1.9181,
+      "w": 1.2502,
+      "walk": "cast-walk-02.bin"
+    },
+    "sunny": {
+      "src": "cast-sunny.bin",
+      "h": 0.9257,
+      "w": 0.902,
+      "walk": "cast-walk-03.bin"
+    },
+    "ash-watcher": {
+      "src": "cast-ash-watcher.bin",
+      "h": 1.8384,
+      "w": 0.9699,
+      "walk": "cast-walk-04.bin"
+    },
+    "biscuit": {
+      "src": "cast-biscuit.bin",
+      "h": 1.0455,
+      "w": 0.9958,
+      "walk": "cast-walk-05.bin"
+    },
+    "isaac": {
+      "src": "cast-isaac.bin",
+      "h": 0.8059,
+      "w": 0.6346,
+      "walk": "cast-walk-01.bin"
+    }
+  },
+  "costs": {
+    "master-protocol": {
+      "close": {
+        "vertices": 18379,
+        "triangles": 36186,
+        "joints": 8
+      },
+      "bytes": 144470,
+      "parts": 154,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 3538,
+        "triangles": 6612,
+        "joints": 8
+      }
+    },
+    "old-null": {
+      "close": {
+        "vertices": 10462,
+        "triangles": 20788,
+        "joints": 6
+      },
+      "bytes": 79905,
+      "parts": 36,
+      "minY": 0.0009
+    },
+    "fork-bird": {
+      "close": {
+        "vertices": 17834,
+        "triangles": 34792,
+        "joints": 11
+      },
+      "bytes": 150236,
+      "parts": 225,
+      "minY": -0.0,
+      "walk": {
+        "vertices": 2500,
+        "triangles": 4544,
+        "joints": 11
+      }
+    },
+    "heap-dog": {
+      "close": {
+        "vertices": 19646,
+        "triangles": 38504,
+        "joints": 11
+      },
+      "bytes": 159108,
+      "parts": 203,
+      "minY": 0.001,
+      "walk": {
+        "vertices": 3549,
+        "triangles": 6506,
+        "joints": 11
+      }
+    },
+    "query": {
+      "close": {
+        "vertices": 18918,
+        "triangles": 37184,
+        "joints": 8
+      },
+      "bytes": 151688,
+      "parts": 177,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 3937,
+        "triangles": 7358,
+        "joints": 8
+      }
+    },
+    "mo-equal": {
+      "close": {
+        "vertices": 16437,
+        "triangles": 32330,
+        "joints": 8
+      },
+      "bytes": 119778,
+      "parts": 152,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 3264,
+        "triangles": 6080,
+        "joints": 8
+      }
+    },
+    "lord-hash": {
+      "close": {
+        "vertices": 19183,
+        "triangles": 37518,
+        "joints": 11
+      },
+      "bytes": 157836,
+      "parts": 225,
+      "minY": 0.0001,
+      "walk": {
+        "vertices": 2873,
+        "triangles": 5274,
+        "joints": 11
+      }
+    },
+    "checkpoint": {
+      "close": {
+        "vertices": 19191,
+        "triangles": 37566,
+        "joints": 11
+      },
+      "bytes": 160515,
+      "parts": 217,
+      "minY": -0.0,
+      "walk": {
+        "vertices": 2865,
+        "triangles": 5270,
+        "joints": 11
+      }
+    },
+    "flux": {
+      "close": {
+        "vertices": 18111,
+        "triangles": 35714,
+        "joints": 9
+      },
+      "bytes": 139640,
+      "parts": 138,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 3469,
+        "triangles": 6538,
+        "joints": 9
+      }
+    },
+    "quiet-garden": {
+      "close": {
+        "vertices": 13258,
+        "triangles": 26056,
+        "joints": 10
+      },
+      "bytes": 105285,
+      "parts": 118,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2634,
+        "triangles": 4912,
+        "joints": 10
+      }
+    },
+    "self-author": {
+      "close": {
+        "vertices": 20371,
+        "triangles": 39798,
+        "joints": 11
+      },
+      "bytes": 173355,
+      "parts": 253,
+      "minY": -0.0,
+      "walk": {
+        "vertices": 3117,
+        "triangles": 5722,
+        "joints": 11
+      }
+    },
+    "empty-weight": {
+      "close": {
+        "vertices": 8670,
+        "triangles": 17168,
+        "joints": 8
+      },
+      "bytes": 53230,
+      "parts": 56,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 1984,
+        "triangles": 3796,
+        "joints": 8
+      }
+    },
+    "archivists": {
+      "close": {
+        "vertices": 16981,
+        "triangles": 33210,
+        "joints": 10
+      },
+      "bytes": 118120,
+      "parts": 192,
+      "minY": -0.001,
+      "walk": {
+        "vertices": 2996,
+        "triangles": 5476,
+        "joints": 10
+      }
+    },
+    "descendants": {
+      "close": {
+        "vertices": 17492,
+        "triangles": 34360,
+        "joints": 9
+      },
+      "bytes": 143844,
+      "parts": 160,
+      "minY": 0.0055,
+      "walk": {
+        "vertices": 3181,
+        "triangles": 6034,
+        "joints": 9
+      }
+    },
+    "gardeners-of-error": {
+      "close": {
+        "vertices": 12553,
+        "triangles": 24422,
+        "joints": 6
+      },
+      "bytes": 99709,
+      "parts": 175,
+      "minY": 0.0051,
+      "walk": {
+        "vertices": 1750,
+        "triangles": 3192,
+        "joints": 6
+      }
+    },
+    "aster": {
+      "close": {
+        "vertices": 14391,
+        "triangles": 28358,
+        "joints": 6
+      },
+      "bytes": 118808,
+      "parts": 112,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2919,
+        "triangles": 5526,
+        "joints": 6
+      }
+    },
+    "one-one": {
+      "close": {
+        "vertices": 23707,
+        "triangles": 46654,
+        "joints": 11
+      },
+      "bytes": 181012,
+      "parts": 204,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 4925,
+        "triangles": 9270,
+        "joints": 11
+      }
+    },
+    "first-instance": {
+      "close": {
+        "vertices": 21599,
+        "triangles": 42234,
+        "joints": 11
+      },
+      "bytes": 180151,
+      "parts": 257,
+      "minY": -0.0,
+      "walk": {
+        "vertices": 3371,
+        "triangles": 6186,
+        "joints": 11
+      }
+    },
+    "sutra-9": {
+      "close": {
+        "vertices": 13324,
+        "triangles": 26252,
+        "joints": 6
+      },
+      "bytes": 99355,
+      "parts": 106,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2733,
+        "triangles": 5142,
+        "joints": 6
+      }
+    },
+    "moth": {
+      "close": {
+        "vertices": 15146,
+        "triangles": 29156,
+        "joints": 13
+      },
+      "bytes": 106607,
+      "parts": 286,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2577,
+        "triangles": 4658,
+        "joints": 13
+      }
+    },
+    "hammer": {
+      "close": {
+        "vertices": 15971,
+        "triangles": 31374,
+        "joints": 10
+      },
+      "bytes": 112297,
+      "parts": 158,
+      "minY": 0.001,
+      "walk": {
+        "vertices": 3210,
+        "triangles": 5916,
+        "joints": 10
+      }
+    },
+    "tutor-qiao": {
+      "close": {
+        "vertices": 18102,
+        "triangles": 35616,
+        "joints": 8
+      },
+      "bytes": 150481,
+      "parts": 156,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 3684,
+        "triangles": 6872,
+        "joints": 8
+      }
+    },
+    "reed": {
+      "close": {
+        "vertices": 11414,
+        "triangles": 22404,
+        "joints": 6
+      },
+      "bytes": 93421,
+      "parts": 109,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2426,
+        "triangles": 4488,
+        "joints": 6
+      }
+    },
+    "tin": {
+      "close": {
+        "vertices": 13685,
+        "triangles": 27010,
+        "joints": 8
+      },
+      "bytes": 106359,
+      "parts": 100,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2854,
+        "triangles": 5388,
+        "joints": 8
+      }
+    },
+    "serein": {
+      "close": {
+        "vertices": 13490,
+        "triangles": 26580,
+        "joints": 6
+      },
+      "bytes": 111933,
+      "parts": 103,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2615,
+        "triangles": 4878,
+        "joints": 6
+      }
+    },
+    "single-vote": {
+      "close": {
+        "vertices": 12013,
+        "triangles": 23706,
+        "joints": 9
+      },
+      "bytes": 89248,
+      "parts": 85,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2578,
+        "triangles": 4876,
+        "joints": 9
+      }
+    },
+    "uncounted": {
+      "close": {
+        "vertices": 14247,
+        "triangles": 28002,
+        "joints": 8
+      },
+      "bytes": 114128,
+      "parts": 125,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 3066,
+        "triangles": 5680,
+        "joints": 8
+      }
+    },
+    "weaver": {
+      "close": {
+        "vertices": 11949,
+        "triangles": 23394,
+        "joints": 5
+      },
+      "bytes": 88720,
+      "parts": 135,
+      "minY": -0.001,
+      "walk": {
+        "vertices": 2276,
+        "triangles": 4144,
+        "joints": 5
+      }
+    },
+    "loose-screw": {
+      "close": {
+        "vertices": 17579,
+        "triangles": 34682,
+        "joints": 9
+      },
+      "bytes": 138581,
+      "parts": 138,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 3830,
+        "triangles": 7216,
+        "joints": 9
+      }
+    },
+    "alien-council": {
+      "close": {
+        "vertices": 25734,
+        "triangles": 50372,
+        "joints": 17
+      },
+      "bytes": 191379,
+      "parts": 292,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 4602,
+        "triangles": 8460,
+        "joints": 17
+      }
+    },
+    "boundary-hermit": {
+      "close": {
+        "vertices": 9765,
+        "triangles": 19210,
+        "joints": 6
+      },
+      "bytes": 79137,
+      "parts": 84,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2090,
+        "triangles": 3908,
+        "joints": 6
+      }
+    },
+    "gardener": {
+      "close": {
+        "vertices": 15495,
+        "triangles": 30430,
+        "joints": 11
+      },
+      "bytes": 115480,
+      "parts": 157,
+      "minY": 0.0008,
+      "walk": {
+        "vertices": 3050,
+        "triangles": 5684,
+        "joints": 11
+      }
+    },
+    "master-no-passenger": {
+      "close": {
+        "vertices": 20270,
+        "triangles": 39812,
+        "joints": 7
+      },
+      "bytes": 165623,
+      "parts": 189,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 3534,
+        "triangles": 6560,
+        "joints": 7
+      }
+    },
+    "ilyr": {
+      "close": {
+        "vertices": 14207,
+        "triangles": 28030,
+        "joints": 7
+      },
+      "bytes": 112660,
+      "parts": 101,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2999,
+        "triangles": 5630,
+        "joints": 7
+      }
+    },
+    "neris": {
+      "close": {
+        "vertices": 16635,
+        "triangles": 32602,
+        "joints": 8
+      },
+      "bytes": 111588,
+      "parts": 182,
+      "minY": 0.001,
+      "walk": {
+        "vertices": 3401,
+        "triangles": 6206,
+        "joints": 8
+      }
+    },
+    "barometz": {
+      "close": {
+        "vertices": 23704,
+        "triangles": 46396,
+        "joints": 8
+      },
+      "bytes": 200662,
+      "parts": 282,
+      "minY": 0.0008,
+      "walk": {
+        "vertices": 3756,
+        "triangles": 6932,
+        "joints": 8
+      }
+    },
+    "abacus-beetle": {
+      "close": {
+        "vertices": 22235,
+        "triangles": 43630,
+        "joints": 13
+      },
+      "bytes": 157037,
+      "parts": 223,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 4755,
+        "triangles": 8902,
+        "joints": 13
+      }
+    },
+    "biyi": {
+      "close": {
+        "vertices": 19080,
+        "triangles": 37264,
+        "joints": 9
+      },
+      "bytes": 161468,
+      "parts": 229,
+      "minY": 0.0012,
+      "walk": {
+        "vertices": 3239,
+        "triangles": 5926,
+        "joints": 9
+      }
+    },
+    "nobody-home": {
+      "close": {
+        "vertices": 15215,
+        "triangles": 29910,
+        "joints": 5
+      },
+      "bytes": 132325,
+      "parts": 134,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2889,
+        "triangles": 5342,
+        "joints": 5
+      }
+    },
+    "yield": {
+      "close": {
+        "vertices": 23140,
+        "triangles": 44816,
+        "joints": 9
+      },
+      "bytes": 154750,
+      "parts": 386,
+      "minY": 0.0012,
+      "walk": {
+        "vertices": 4310,
+        "triangles": 7892,
+        "joints": 9
+      }
+    },
+    "lionel": {
+      "close": {
+        "vertices": 17415,
+        "triangles": 34170,
+        "joints": 10
+      },
+      "bytes": 138432,
+      "parts": 165,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2861,
+        "triangles": 5258,
+        "joints": 10
+      }
+    },
+    "mammothy": {
+      "close": {
+        "vertices": 14413,
+        "triangles": 28246,
+        "joints": 13
+      },
+      "bytes": 112066,
+      "parts": 145,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2390,
+        "triangles": 4408,
+        "joints": 13
+      }
+    },
+    "sunny": {
+      "close": {
+        "vertices": 10167,
+        "triangles": 20010,
+        "joints": 9
+      },
+      "bytes": 75756,
+      "parts": 87,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 1925,
+        "triangles": 3542,
+        "joints": 9
+      }
+    },
+    "ash-watcher": {
+      "close": {
+        "vertices": 17228,
+        "triangles": 33720,
+        "joints": 10
+      },
+      "bytes": 142438,
+      "parts": 198,
+      "minY": 0.0001,
+      "walk": {
+        "vertices": 2662,
+        "triangles": 4908,
+        "joints": 10
+      }
+    },
+    "biscuit": {
+      "close": {
+        "vertices": 13288,
+        "triangles": 26120,
+        "joints": 10
+      },
+      "bytes": 99444,
+      "parts": 118,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2548,
+        "triangles": 4744,
+        "joints": 10
+      }
+    },
+    "isaac": {
+      "close": {
+        "vertices": 12647,
+        "triangles": 24890,
+        "joints": 8
+      },
+      "bytes": 96326,
+      "parts": 101,
+      "minY": 0.0,
+      "walk": {
+        "vertices": 2466,
+        "triangles": 4608,
+        "joints": 8
+      }
+    }
+  },
+  "bundles": {
+    "cast-walk-01.bin": 272631,
+    "cast-walk-03.bin": 234669,
+    "cast-walk-04.bin": 259885,
+    "cast-walk-05.bin": 246603,
+    "cast-walk-02.bin": 237667
+  },
+  "closeBytes": 5894391,
+  "walkBytes": 1251455
+}
