@@ -17,5 +17,10 @@ const wasm=await readFile('site/campus.wasm'),map=await readFile('site/campus-v7
 if(file.split('./campus-v7.png').length!==2)throw Error('Campus map must have a single offline source.');
 const walk=file.replace('<body>','<body><script type="application/octet-stream" id="campus-bytes">'+wasm.toString('base64')+'</script>').replace('./campus-v7.png','data:image/png;base64,'+map.toString('base64'));
 await writeFile('Dream-Campus.html',walk);
+const middle=Math.ceil(map.length/2);
+const dest=i=>'site/campus-map-e48e7349-'+i+'.bin';
+await writeFile(dest('a'),map.subarray(0,middle));
+await writeFile(dest('b'),map.subarray(middle));
+if(!Buffer.concat([await readFile(dest('a')),await readFile(dest('b'))]).equals(map))throw Error('Campus map assembly mismatch');
 EOF
 wc -c site/campus.wasm site/campus-v7.png site/app.js Dream-Campus.html

@@ -18,6 +18,9 @@ with sync_playwright() as pw:
         def pose():return json.loads(p.locator('body').get_attribute('data-pose'))
         assert p.url==host and pose()['z']==35 and pose()['campus']
         print('PASS regular Dream URL, gate and ready studio')
+        p.click('#atlas')
+        assert p.locator('#illustration img').evaluate('(img)=>img.naturalWidth')>1000
+        p.keyboard.press('Escape')
         p.click('#go-pond');assert pose()['seat']==20
         p.click('#rise');assert pose()['seat']==0
         with p.expect_response(lambda r:r.url==host+'chat-api/rooms') as response:

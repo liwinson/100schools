@@ -123,7 +123,18 @@ export async function campusView(T){
     if(root.rear)hit(...root.rear,2.7,2.8,.5,Math.PI,{portal:'rear'});
   }
   for(const [i,x,z,w,d] of [[20,-2.6,-30.4,1.2,1.1],[21,2.6,-30.4,1.2,1.1],[22,-30,18.7,2.36,.89],[23,7,30.5,2.72,.82],[24,-9.9,3,.78,2.64],[25,9.9,3,.78,2.64]])hit(x,.47,z,w,.87,d,0,{seat:i});
-  const map=await new T.TextureLoader().loadAsync('./campus-v7.png');
+  // Reassemble the approved illustration without transcoding. Each half fits
+  // independently through the release transport; the offline PNG stays whole.
+  let art='./campus-v7.png';
+  if(location.protocol!=='file:'){
+    const parts=await Promise.all(['a','b'].map(async id=>{
+      const reply=await fetch('./campus-map-e48e7349-'+id+'.bin');
+      if(!reply.ok)throw Error('Campus illustration unavailable.');
+      return reply.arrayBuffer();
+    }));
+    art=URL.createObjectURL(new Blob(parts,{type:'image/png'}));
+  }
+  const map=await new T.TextureLoader().loadAsync(art);
   document.querySelector('#illustration img').src=map.image.src;
   map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
   const board=kit.add(new T.Mesh(new T.PlaneGeometry(3.9,3.9*897/1753),new T.MeshBasicMaterial({map})));

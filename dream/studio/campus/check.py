@@ -89,6 +89,15 @@ with serve() as url,sync_playwright() as pw:
         assert pose(p)['z']==-10.6 and pose(p)['x']==0,'Signpost arm did not land at the entrance'
         p.click('#atlas')
         assert p.locator('#illustration img').evaluate('(img)=>img.naturalWidth')>1000
+        import hashlib
+        original=(ROOT/'site/campus-v7.png').read_bytes()
+        digest=p.locator('#illustration img').evaluate("""async img=>{
+           const body=await (await fetch(img.src)).arrayBuffer();
+           const hash=await crypto.subtle.digest('SHA-256',body);
+           return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
+        }""")
+        assert digest==hashlib.sha256(original).hexdigest()
+        print('PASS illustrated map matches the original',digest)
         p.keyboard.press('Escape')
         mode=['closed']
         def roster(route):
