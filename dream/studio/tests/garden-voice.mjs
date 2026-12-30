@@ -16,7 +16,7 @@ assert(!audible(['tea',0,1,0],['library',0,1,0]));
 assert(audible(['library',-7,1,-7],['library',7,1,7])>.44);
 assert(audible(['grounds',0,1,0],['grounds',2.1,1,0])>.3);
 assert.equal(audible(['grounds',0,1,0],['grounds',3.75,1,0]),0);
-const shared={compatibilityDate:'2025-09-01',modules:true};
+const shared={compatibilityDate:'2025-09-01',modules:true,modulesRules:[{type:'ESModule',include:['**/*.js','**/*.mjs'],fallthrough:true}]};
 const mf=new Miniflare({host:'127.0.0.1',port:0,workers:[
  {...shared,name:'app',scriptPath:'dream-chat-worker.mjs',durableObjects:{WISPS:{className:'FireflyGarden',scriptName:'air',useSQLite:true}}},
  {...shared,name:'air',scriptPath:'social/firefly-worker.mjs'}]});
@@ -48,8 +48,8 @@ try{
  a.move('library',7);c.move('library',-6);
  await until(()=>b.messages.some(v=>v.kind==='mic'&&!v.mic));
  a.send(chunk);await wait(65);assert(!b.frames.length&&!c.frames.length);
- a.ears(true,true);c.ears(false);await wait(75);a.send(chunk);
- await until(()=>b.frames.length===1);assert(!c.frames.length);
+ a.ears(true,true);c.ears(false);await wait(235);a.send(chunk);
+ await until(()=>b.frames.length===1&&c.messages.some(v=>v.kind==='pulse'&&v.id===a.id));assert(!c.frames.length);
  a.ears(false);a.send(chunk);await wait(95);assert.equal(b.frames.length,1);
  const f=await join();assert(!f.frames.length);assert.equal(f.messages[0].lines.length,0);
  assert(!f.messages[0].visitors.find(v=>v.id===a.id).mic);

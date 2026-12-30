@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import {catalogue,collect,editionOf,paragraphs,publicLink} from '../library/catalog.mjs';
+import service from '../dream-chat-worker.mjs';
+import {readFileSync} from 'node:fs';
+const root='https://hundredschools.org',base='https://dream.hundredschools.org/library-api/';
+const essay='<main><a href="/essays/water/en/"><h2>Water</h2><p>A public essay.</p></a></main>';
+const plus=essay.replace('</main>','<a href="/essays/ink/en/"><h2>Ink and light</h2></a></main>');
+const page='<header>Nav</header><main><nav>Menu</nav><article><h1>School</h1><p>A &lt; B &amp; C</p><script>forbidden()</script><p>See <em>ink</em>.</p></article></main><footer>Fin</footer>';
+let current=essay,seen=[];
+const send=async (addr,opt)=>{
+   seen.push(addr);
+   assert.equal(opt.method,'GET');assert.equal(opt.credentials,'omit');assert.equal(opt.redirect,'error');
+   const h=new Headers(opt.headers);for(const name of ['Authorization','Cookie','Referer','Origin'])assert(!h.has(name));
+   return new Response(addr===root+'/essays/en/'?current:page,{headers:{'Content-Type':'text/html'}});
+};
+async function request(p,o={}){
+ const res=await catalogue(new Request(base+p,o),send);
+ assert.equal(res.headers.get('X-Content-Type-Options'),'nosniff');
+ return res.ok?await res.json():res.status;
+}
+assert.equal((await request('essays')).total,1);
+current=plus;
+assert.equal((await request('essays')).total,2);
+assert.deepEqual(paragraphs('## Ratios\n2 < 3 > 1\nA &lt; T \n文','algebra.md'),['Ratios','2 < 3 > 1','A < T','文']);
+const one=await request('read/essays/1/1/original',{headers:{Cookie:'none'}});
+assert.deepEqual(one,{url:root+'/essays/ink/en/',lines:['School','A < B & C','See ink.']});
+assert.equal(seen.at(-1),root+'/essays/ink/en/');
+assert.equal(await request('read/essays/1/2/original'),404);
+assert.equal(await request('read/essays/1/0/english'),404);
+assert.equal(await request('read/essays/2/0/original'),404);
+const shared=await request('leaf/trust');
+assert.equal(shared.url,root+'/essays/where-did-that-answer-come-from/en/');
+assert.equal(seen.at(-1),shared.url);
+const q=collect('quad','<main><a href="/text/quadrangle/example/lzh/"><h2>Example</h2></a></main>',1,
+ '<main><a href="/text/quadrangle/example/lzh/">異</a><a href="/text/quadrangle/ash-watcher/lzh/">守燼</a><a href="/text/quadrangle/fresh/lzh/">書</a></main>');
+assert.deepEqual(q.list.map(e=>e.name),['Example','Ash-Watcher','書']);
+assert(q.list[1].edition);
+const n=seen.length;
+for(const p of ['leaf/constructor','leaf/key', 'leaf/bench','leaf/../../','leaf/hack%2F','leaf/trust?path=http:'])assert.equal(await request(p),404);
+for(const p of ['unknown','private','main?q=yes','essays/4','read/catalogue/1/1/english','https://elsewhere.invalid','read/notes/1/0/https%3aexample','read/essays/0/0/original'])assert.equal(await request(p),404);
+for(const options of [{headers:{Authorization:'Bearer placeholder'}},{method:'POST'}])assert.equal(await request('essays',options),404);
+assert.equal(seen.length,n);
+for(const url of ['javascript:1','//example.org','https://other.invalid/essays/x/en/',root+'/private/en/',root+'/scriptorium/sealed/en/',root+'/foo',root+'/notes/%2Fchange.md','https://tea.hundredschools.org/m/',root+'/essays/b/../en/']){
+ assert(!publicLink(url));assert.equal(editionOf(url),null);
+}
+const t=collect('textbooks',JSON.stringify([{published:true,url:root+'/textbooks/birds/en/',title:'Birds'},{published:false,url:root+'/textbooks/cats/en/',title:'Cats'},{title:'Unknown',published:true,url:'https://unrelated.invalid/'}]));
+assert.equal(t.total,1);assert.equal(t.list[0].name,'Birds');
+const saved=globalThis.fetch;
+try{
+ const notice='<main><article id="notice"><a href="/notes/time.html">Interactive</a><a href="/notes/time.txt">Plain</a><h3>Time</h3><p>Clock</p></article></main>';
+ globalThis.fetch=async url=>new Response(url===root+'/en/'?plus:url===root+'/scriptorium/notes/en/'?notice:url===root+'/notes/time.txt'?'Hello, reader.':'Unknown');
+ const origin=await service.fetch(new Request(base+'main'),{});
+ assert(origin.ok);assert.equal((await origin.json()).list[1].url,one.url);
+ const row=(await (await service.fetch(new Request(base+'notes'),{})).json()).list[0];
+ assert.equal(row.url,root+'/notes/time.html');assert.equal(row.plain,root+'/notes/time.txt');
+ assert.deepEqual(await (await service.fetch(new Request(base+'read/notes/1/0/original'),{})).json(),{lines:['Hello, reader.'],url:row.plain});
+}finally{globalThis.fetch=saved}
+const master=JSON.parse(readFileSync('site/registry.json'));
+for(const [key,d]of Object.entries(master)){
+ assert(publicLink(d.source),key);
+ for(const item of d.list){assert(publicLink(item.url),item.url);if(item.edition)assert(editionOf(item.edition));}
+ assert.equal(d.list.length,new Set(d.list.map(a=>a.url)).size);
+}
+const history=[];
+for(let j=1;j<=master.history.pages;j++){
+  const d=master[j>1?'history/'+j:'history'];
+  assert.equal(d.page,j);assert.equal(d.total,master.history.total);
+  history.push(...d.list.map(a=>a.url));
+}
+assert.equal(history.length,master.history.total);
+assert.equal(new Set(history).size,master.history.total);
+console.log('PASS Live insert, plain reader, anonymous routing, textbook opt-in, saved links and '+history.length+' public changes');

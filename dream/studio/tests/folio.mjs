@@ -1,0 +1,112 @@
+export {review} from './terraces.mjs';
+// Runs in Chromium with two synthetic tracked pointers. No headset or
+// public network. Ray transforms, desktop room model, canvas and menu are real.
+import * as T from 'three';
+import {setupXR} from '../xr.js';
+import {readingDesk} from '../library/reader.js';
+import {campusFolio,foldLines} from '../academy/palm.js';
+import {commonsChat} from '../social/window.js';
+
+
+const assert=(ok,what)=>{if(!ok)throw Error(what)};
+const later=()=>new Promise(r=>setTimeout(r,15));
+export async function setup(){
+ const scene=new T.Scene(),rig=new T.Group(),camera=new T.PerspectiveCamera();
+ const space=new EventTarget(),session=new EventTarget(),button=document.createElement('button');
+ button.textContent='Enter VR';scene.add(rig);rig.add(camera);
+ const inputs=['left','right'].map(handedness=>({handedness,targetRayMode:'tracked-pointer',targetRaySpace:{},
+    gamepad:{mapping:'xr-standard',axes:[0,0,0,0],buttons:Array.from({length:6},()=>({pressed:false}))}}));
+ Object.assign(session,{inputSources:inputs,visibilityState:'visible',isSystemKeyboardSupported:true,
+   requestReferenceSpace:async()=>space,end:async()=>session.dispatchEvent(new Event('end'))});
+ Object.defineProperty(navigator,'xr',{value:{isSessionSupported:async()=>true,requestSession:async()=>session}});
+ const renderer={xr:{setFramebufferScaleFactor(){},setReferenceSpaceType(){},setSession:async()=>{},
+    getReferenceSpace:()=>space,getBaseLayer:()=>null,getFoveation:()=>.5}};
+ const nearWall=new T.Mesh(new T.BoxGeometry(18,10,.1));nearWall.userData={pourTea:true};
+ nearWall.position.set(2,1.6,2.25);scene.add(nearWall);scene.updateMatrixWorld(true);
+ let calls=[],sent=[],trip,location={x:2,z:2.5,turn:0,eye:1.61,seat:3,room:'library'},palm;
+ const atlas=document.getElementById('illustration');
+ const social=commonsChat({anchor:()=>['library',2,1.61,2.5],isXR:()=>true,refresh(){},focus(){},stop(){},atlas(){},announce(){}});
+ const guest=social.garden.state;
+ // Browser UI test only. The independent worker suite exercises real sockets.
+ social.join=()=>{guest.mode='live';guest.self={id:'s',name:'Fern 123'};social.render()};
+ social.garden.say=t=>{sent.push(t);return true};
+ const desk=readingDesk({inVR:()=>true,notify:open=>{if(open)palm.open('reading')},stop(){},focus(){}});
+ const chat={state:{open:false},toggle(){this.state.open=!this.state.open;social.pause(this.state.open)},close(){this.state.open=false;social.pause(false)}};
+ palm=campusFolio(T,{desk,social,visit:id=>trip=id,atlas,session:()=>session,meeting:()=>chat.toggle()});
+ scene.add(palm.mesh,palm.icon);
+ const canvas=palm.mesh.material.map.image,g=canvas.getContext('2d');
+ const draw=g.fillText.bind(g);
+ let labels=[];
+ g.fillText=(t,x,y)=>{if(t==='Map'&&y<100)labels=[];labels.push({t,x,y});draw(t,x,y)};
+ const xrChat={mesh:new T.Mesh(),hide(){},update(){this.mesh.visible=chat.state.open}};
+ const host=await setupXR({THREE:T,scene,rig,camera,renderer,button,chat,xrChat,palm,
+   targets:[nearWall],snapshot:()=>({...location}),dispatch:()=>calls.push('room'),pourTea:()=>calls.push('pour')});
+ button.click();await later();assert(button.textContent==='Exit VR','XR session');
+ const origin=new T.Vector3(.35,1.61,-.12),head=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),.35);
+ const controller=new T.Quaternion(),frame={session,getViewerPose:()=>({transform:{position:origin,orientation:head}}),
+      getPose:()=>({transform:{position:origin,orientation:controller}})};
+ let time=0;
+ const tick=()=>host.frame(time+=310,frame);
+ const press=(i=0,j=4)=>{const button=inputs[i].gamepad.buttons[j];button.pressed=true;tick();button.pressed=false;tick()};
+ const select=()=>session.dispatchEvent(Object.assign(new Event('select'),{frame,inputSource:inputs[0]}));
+ const aim=(x,y)=>{
+    const hit=new T.Vector3((x/1200-.5)*1.24,(.5-y/820)*1.24*820/1200,0);
+    const target=rig.worldToLocal(palm.mesh.localToWorld(hit));
+    controller.setFromUnitVectors(new T.Vector3(0,0,-1),target.sub(origin).normalize());
+    tick();select();tick();
+ };
+ function tap(label){
+   const b=labels.findLast(a=>a.t===label);
+   if(!b)throw Error(label+' missing in '+labels.slice(-22).map(l=>l.t).join(','));
+   aim(b.x,b.y);
+ }
+ const picture=()=>canvas.toDataURL('image/jpeg',.95);
+ const words='山河天地'.repeat(140);
+ assert(foldLines([words],line=>line.length,8).join('')===words,'unbroken text');
+ tick();press();
+ for(let i=0;i<300&&!atlas.querySelector('img').naturalWidth;i++)await later();
+ await atlas.querySelector('img').decode();await later();tick();
+ assert(palm.mesh.visible&&!chat.state.open,'left X');
+ const pictures={map:picture()};
+ const start=palm.mesh.position.clone();origin.x+=.15;tick();
+ assert(palm.mesh.position.distanceTo(start)===0,'stationary surface');
+ session.dispatchEvent(Object.assign(new Event('squeeze'),{inputSource:inputs[0]}));
+ inputs[0].gamepad.axes[2]=.92;tick();inputs[0].gamepad.axes[2]=0;tick();
+ aim(10,207);assert(!calls.length,'trigger passed to furniture');
+ tap('All destinations');pictures.list=picture();tap('Library'); // Room button in list.
+ assert(trip==='library'&&!palm.visible,'direct travel');
+ press();aim(420,52);pictures.racks=picture();tap('Edited essays');
+ for(let i=0;i<200&&desk.state.busy;i++)await later();
+ tick();assert(desk.state.data?.id==='essays','shared shelf');
+ pictures.index=picture();aim(250,237);assert(desk.canRead(),'readability');
+ tap('Read book');for(let i=0;i<200&&desk.state.busy;i++)await later();tick();
+ pictures.read=picture();tap('Next ›');assert(labels.some(l=>l.t==='page twelve'),'continuous paging');
+ tap('‹ Book');tap('‹ Shelf');assert(!desk.state.text&&!desk.state.detail,'return to original shelf');
+ desk.show('sine');tick();assert(desk.state.trial?.value===90,'experiment');
+ tap('+');assert(desk.state.trial.value===105,'measurement');pictures.trial=picture();
+ tap('Chat');assert(guest.mode==='solo'&&!desk.state.open,'public confirmation');pictures.consent=picture();
+ tap('Join as a guest');assert(guest.mode==='live','guest');
+ tap('My wisp');aim(505,251);aim(1100,521);pictures.colours=picture();
+ assert(guest.colours[1]==='#2f99ca'&&guest.colours[0]==='#70ead4','individual colour');
+ tap('‹ Chat');tap('Write');tap('q');tap('i');tap('System keyboard');
+ const field=document.querySelector('input[aria-label="Public campus message"]');assert(field,'native hook');
+ field.value='tea';field.dispatchEvent(new Event('input'));field.blur();tick();pictures.write=picture();
+ assert(!sent.length,'explicit send required');tap('Send to campus');
+ assert(sent.length===1&&sent[0]==='qi tea','one public send');
+ guest.lines.push({by:'guest',id:5,at:Date.now(),tint:'#fff',name:'Pine 3',body:'Public example'});
+ social.render();tick();pictures.chat=picture();tap('Public example');assert(labels.some(l=>l.t==='Listen'),'open guest message');
+ guest.lines=[];social.render();labels=[];tick();assert(!labels.some(l=>l.t==='Public example'),'expired selection');
+ tap('Sound');pictures.sound=picture();
+ press(1,5);assert(!palm.visible&&!chat.state.open&&button.textContent==='Exit VR','B closes first');
+ social.audio.state.mic='live';tick();assert(palm.icon.visible,'mic visible');
+ press();assert(!palm.icon.visible&&social.audio.state.mic==='off','quick mute');
+ press();press(1);assert(chat.state.open&&!palm.visible&&!guest.open,'members terminal exclusive');
+ press(0,5);assert(!chat.state.open&&!palm.visible,'Y closes');
+ assert(!calls.length,'no room movement from either panel');
+ location={x:2,z:2.5,turn:0,eye:5.54,seat:3,room:'stars'};tick();
+ assert(Math.abs(rig.localToWorld(origin.clone()).y-5.54)<1e-5,'room change at same coordinates');
+ press();session.visibilityState='hidden';session.dispatchEvent(new Event('visibilitychange'));
+ assert(!palm.visible&&!palm.icon.visible,'disarmed on hide');session.visibilityState='visible';tick();
+ press(1,5);assert(button.textContent==='Enter VR','exit');
+ return pictures;
+}

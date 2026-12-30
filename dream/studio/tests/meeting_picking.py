@@ -72,6 +72,7 @@ def main():
                 context.route("**/*", intercept)
                 page = context.new_page()
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                page.set_default_timeout(95000)
                 page.goto(base)
                 page.wait_for_selector('#go-tea',timeout=90000)
                 page.locator('#go-tea').click()

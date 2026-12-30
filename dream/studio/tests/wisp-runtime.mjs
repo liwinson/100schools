@@ -8,7 +8,7 @@ import {CHANNEL,KEEP_MS} from '../social/guest-room.mjs';
 const require=createRequire(new URL('../qa/emulator/package.json',import.meta.url));
 const {Miniflare}=require('miniflare');
 const WebSocket=require('ws');
-const base={compatibilityDate:'2025-09-01',modules:true};
+const base={compatibilityDate:'2025-09-01',modules:true,modulesRules:[{type:'ESModule',include:['**/*.js','**/*.mjs'],fallthrough:true}]};
 const mf=new Miniflare({host:'127.0.0.1',port:0,workers:[
    {...base,name:'dream',scriptPath:'dream-chat-worker.mjs',durableObjects:{WISPS:{className:'FireflyGarden',scriptName:'lanterns',useSQLite:true}}},
    {...base,name:'lanterns',scriptPath:'social/firefly-worker.mjs'},

@@ -24,7 +24,7 @@ class Tick {
 const time=new Tick(),sockets=new Set(),origin='https://dream.hundredschools.org';
 const hub=new GuestRoom({getWebSockets:()=>[...sockets]},time.now,time);
 let persistent={};
-function visitor(skew=0){
+function visitor(skew=0,pos=['grounds',1.53,1.58,-4.62]){
  const createSocket=(url,protocol)=>{
     assert.equal(url,'wss://dream.hundredschools.org/chat-api/campus');assert.equal(protocol,CHANNEL);
     const client={readyState:1,send:m=>hub.receive(server,m),close(){hub.leave(server);sockets.delete(server);this.readyState=3}};
@@ -32,12 +32,16 @@ function visitor(skew=0){
     sockets.add(server);time.setTimeout(()=>hub.join(server),1);return client;
  };
  const a=publicGarden({origin,storage:{getItem:k=>persistent[k],setItem:(k,v)=>persistent[k]=v},clock:time,wall:()=>time.t+skew,monotonic:time.now,createSocket,
-   getAnchor:()=>['grounds',1.53,1.58,-4.62]});
+   getAnchor:()=>pos});
  a.join();time.advance(1);return a;
 }
-const a=visitor(99003),b=visitor(-900000);
+const last=['grounds',1.53,1.58,-4.62];
+const a=visitor(99003),b=visitor(-900000,last);
 assert.deepEqual(a.state.colours,defaultPalette);
 assert.deepEqual(a.state.people.get(b.state.self.id).pos,['grounds',1.5,1.6,-4.6]);
+last[1]=3.26;b.anchor(true);last[1]=6.44;b.anchor(true);
+time.advance(311);
+assert.deepEqual(a.state.people.get(b.state.self.id).pos,['grounds',6.4,1.6,-4.6]);
 a.style(['#3377ff','#a26d40','#89bb00']);time.advance(450);
 assert.deepEqual(a.state.colours,b.state.people.get(a.state.self.id).colours);
 const id=a.state.self.id;

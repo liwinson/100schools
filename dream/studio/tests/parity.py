@@ -1,4 +1,4 @@
-"""Differential test for ABI 1. Run after blood/build.sh with the same TEA_TOOLS."""
+"""Differential test for ABI 2. Run after blood/build.sh with the same TEA_TOOLS."""
 import ctypes as ct
 import json
 import os
@@ -78,7 +78,7 @@ def cases(lib):
         if got != want:
             raise AssertionError((vectors[-1], "expected", want))
 
-    check(call("room_abi", 0), 1)
+    check(call("room_abi", 0), 2)
     home = step(0, 0)
     check(call("room_eye", home), 158)
 
@@ -87,21 +87,24 @@ def cases(lib):
     zs = {0, MIN, MAX}
     for d in (-1, 0, 1):
         xs.update(sign * (x + d) for sign in (-1, 1)
-                  for x in (171, 238, 300, 326, 426, 456, 636))
-        zs.update(z + d for z in (-494, -386, -286, -250, -54, -9, 66, 298,
+                  for x in (171, 238, 300, 326, 426, 456, 636, 417, 545, 627, 278, 61, 478, 242, 370, 396, 566))
+        zs.update(z + d for z in (-894, -839, -781, -762, -739, -621, -494, -386, -286, -250, -54, -9, 66, 298,
                                    317, 391, 593, 657, 690, 910, 950))
     for x in sorted(xs):
         for z in sorted(zs):
             allowed = call("room_floor", x, z)
             dest = step(home, 2, x, z)
-            check(dest, (x + 640) | ((z + 512) << 11) if allowed else home)
+            check(dest, (x + 640) | ((z + 1024) << 11) if allowed else home)
             check(call("room_eye", dest), 158)
 
     # All cushions, both heights, all 12 headings and wrap in both directions.
     for low in (0, 1):
-        for seat in range(1, 15):
+        for seat in range(1, 17):
             start = s = step(step(home, 6, low), 3, seat)
-            check((s >> 22) & 15, seat)
+            check((s >> 22) & 15, min(15, seat))
+            if seat > 14:
+                check((s & 2047) - 640, -198 if seat == 15 else -18)
+                check(((s >> 11) & 2047) - 1024, -797)
             for turn in (-1, 1):
                 for _ in range(12):
                     check(call("room_eye", s), 99)
@@ -112,7 +115,7 @@ def cases(lib):
             check(step(s, 0), home)
             check(call("room_eye", s ^ 1), -1)  # Cushion shifted by one cm.
 
-    for s in (home, step(home, 2, 0, 317), step(home, 2, 171, 593), step(home, 3, 14)):
+    for s in (home, step(home, 2, 0, 317), step(home, 2, 171, 593), step(home, 3, 14), step(home, 3, 16), step(home, 2, 480, -622)):
         for dx in range(-17, 18):
             for dz in range(-17, 18):
                 moved = step(s, 1, dx, dz)

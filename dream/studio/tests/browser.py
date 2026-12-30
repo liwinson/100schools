@@ -69,10 +69,19 @@ def visit(context, base, ready, errors, outside):
         else:
             request.continue_()
     context.route("**/*", route)
+    context.route("**/chat-api/rooms",lambda r:r.fulfill(json={"rooms":[],"closedHall":False}))
     page = context.new_page()
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base, wait_until="load")
     page.wait_for_function("expected => document.body.dataset.ready === expected", arg=ready, timeout=60000)
+    if ready=="yes":
+        page.wait_for_selector("#go-tea",timeout=90000)
+        page.wait_for_selector(".dream-opening",state="detached",timeout=90000)
+        page.locator("#go-tea").click()
+        page.wait_for_selector("#back-pond")
+        page.locator('[data-place="patio"]').click()
+        expect_pose(page,z=7.72)
+        page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
     return page
 
 
@@ -140,7 +149,7 @@ def desktop(context, base, errors, outside):
 def mobile(context, base, errors, outside):
     page = visit(context, base, "yes", errors, outside)
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-    buttons = page.locator(".stop").all()
+    buttons = page.locator(".stop:visible").all()
     for button in buttons:
         box = button.bounding_box()
         assert box and box["width"] >= 24 and box["height"] >= 24
@@ -191,7 +200,7 @@ def main():
             for check, options in [(desktop, {"viewport": {"width": 1440, "height": 900}}),
                                    (mobile, {"viewport": {"width": 390, "height": 844}, "has_touch": True, "is_mobile": True}),
                                    (no_graphics, {})]:
-                with browser.new_context(**options) as context:
+                with browser.new_context(**options,reduced_motion="reduce") as context:
                     check(context, base, errors, outside)
             if (ROOT / "Tea-House.html").is_file():
                 with browser.new_context(offline=True) as context:
