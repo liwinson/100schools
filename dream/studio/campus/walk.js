@@ -4,7 +4,7 @@ import {height} from './topography.js';
 import {seating} from './portals.js';
 import {latchAt} from '../academy/threshold.js';
 import {tablet} from '../academy/tablets.js';
-export const names=["Front Gate","Atrium","Signpost","Quadrangle","Library","Teaching & Commons","Tea House","West bypass","East bypass","Pond patio","Mixed garden","Two Star Bridge","North bank","Bus Stop","Measuring Yard","Atrium map","Return to Quad","Rear landing","Latecomer’s Bench","Garden entrance","West tea seat","East tea seat","Garden bench","Latecomer’s Bench","Court · west","Court · east",
+export const names=["Front Gate","Atrium","Signpost","Quadrangle","Library · outside","Hall · outside","Tea House · outside","West bypass","East bypass","Pond patio","Mixed garden","Two Star Bridge","North bank","Bus Stop","Measuring Yard","Atrium map","Return to Quad","Rear landing","Latecomer’s Bench","Garden entrance","West tea seat","East tea seat","Garden bench","Latecomer’s Bench","Court · west","Court · east",
  "Library steps","Teaching Hall steps","Laboratory steps","Registrar steps","Waiting Room steps","Sorting steps","Potting shed door","Scriptorium steps","Field Pavilion steps","Observatory steps","Commune garden","Fog Hut steps",
  "Old ginkgo","Hillside pavilion","Moon Gate","Moon-Catching Terrace","Garden pavilion","Ginkgo seat","Hillside seat","Moon seat","Garden seat"];
 export function makeWalk(w){

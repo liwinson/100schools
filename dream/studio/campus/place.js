@@ -1,9 +1,11 @@
+import {asset} from '../academy/files.js';
 import {tablet,loadScript} from '../academy/tablets.js';
 import {buildHalls} from './halls.js';
 import {buildPond} from './pond.js';
 import {buildGardens} from './gardens.js';
 import {courtyardKit} from './kit.js';
 
+import {visibility} from './range.js';
 import {horizon} from './clouds.js';
 import {height} from './topography.js';
 import {entrances} from './portals.js';
@@ -61,9 +63,9 @@ function games(T,k){
 }
 export async function campusView(T,options={}){
   const scene=new T.Scene(),blank=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide});
-  const [dome,leaves,grain]=await Promise.all([horizon(T,scene),canopyTexture(),new T.TextureLoader().loadAsync('./surfaces.webp'),loadScript()]);
+  const [dome,leaves,grain]=await Promise.all([horizon(T,scene),canopyTexture(),new T.TextureLoader().loadAsync(asset('surfaces.webp')),loadScript()]);
   const kit=courtyardKit(T,scene,grain,leaves),targets=[];
-  const roots=buildHalls(T,kit),water=buildPond(T,kit);
+  const roots=buildHalls(T,kit),water=buildPond(T,kit,options.reflectionBake||options.bake);
   buildGardens(T,kit);games(T,kit);panorama(T,kit,bench,light);visitors(T,kit,hit);
   function hit(x,y,z,w,h,d,yaw,userData){
     const o=new T.Mesh(new T.BoxGeometry(w,h,d),blank);
@@ -77,11 +79,15 @@ export async function campusView(T,options={}){
   for(const [j,dir,name,id] of [[0,1,'Tea House  ↑',6],[1,-1,'‹  Library',4],[2,1,'Teaching & Commons',5],[3,-1,'‹  Garden',10],[4,1,'Pond patio  ›',9]]){
     const y=2.88-j*.39,x=poleX+dir*.69;
     kit.box(x,y,post+.09,1.76,.352,.105,j%2?ink:0x9e5129);
-    kit.sign(x,y,post+.15,1.69,.313,0,name);
+    kit.sign(x-.103*dir,y,post+.15,1.512,.313,0,name);
     kit.sign(x,y,post+.01,1.69,.313,Math.PI,name.replace(/[‹›↑]/g,''));
     kit.ball(x+.89*dir,y,post+.094,.085,.12,.066,gold);
     // Tapered ends in bronze point to each wing without relying on labels.
-    for(const r of [-1,1])kit.box(x+.77*dir,y+.053*r,post+.169,.168,.034,.027,gold,0,-dir*r*.736);
+    for(const r of [-1,1]){
+       if(id===6)kit.box(x+.769+r*.052,y+.041,post+.169,.153,.028,.027,gold,0,-r*.799);
+       else kit.box(x+.77*dir,y+.046*r,post+.169,.143,.029,.027,gold,0,-dir*r*.736);
+    }
+    if(id===6)kit.box(x+.769,y-.029,post+.169,.028,.165,.027,gold);
     hit(x,y,post+.11,1.8,.38,.23,0,{destination:id});
   }
   kit.ball(poleX,3.52,post,.23,.28,.23,gold);
@@ -113,7 +119,7 @@ export async function campusView(T,options={}){
   for(const [i,x,z,w,d] of [[20,-2.6,-30.4,1.2,1.1],[21,2.6,-30.4,1.2,1.1],[22,-30,18.7,2.36,.89],[23,7,30.5,2.72,.82],[24,-9.9,3,.78,2.64],[25,9.9,3,.78,2.64],[43,2,-54.3,3.5,.85],[44,-41,-39.3,2.7,1],[45,10.5,-59.3,2.7,1],[46,-45,17.4,2.7,1]])hit(x,height(x,z)+.47,z,w,.87,d,0,{seat:i});
   const board=atriumBoard(T,kit);
   board.userData.map=true;targets.push(board);
-  const {plane,metrics,source}=await kit.finish(options);targets.push(plane);
+  const {plane,metrics,source}=await kit.finish(options);await water.ready;targets.push(plane);
   const paper=document.createElement('canvas');paper.width=768;paper.height=196;
   const ctx=paper.getContext('2d');
   tablet(ctx,0,0,768,196,'Hall unavailable','#4a2118');
@@ -123,8 +129,10 @@ export async function campusView(T,options={}){
     door.position.set(i?4:0,1.68,i?-26.31:-13.69);door.rotation.y=i?Math.PI:0;door.visible=false;return door;
   });
   function closure(value){for(const d of barriers)d.visible=value;for(const t of teaMarks)t.visible=!value;}
-  return {scene,targets,roots,metrics,source,closure,frame(ms,cam,reduced){
+  const limit=visibility(scene);
+  return {scene,targets,roots,metrics,source,closure,frame(ms,cam,reduced,detail=1){
+    limit(cam,detail);
     dome.position.set(cam.x,cam.y,cam.z);
-    water(reduced?0:ms);sparks.rotation.y=reduced?0:ms*.00045;
+    water.frame(reduced?0:ms);sparks.rotation.y=reduced?0:ms*.00045;
   }};
 }

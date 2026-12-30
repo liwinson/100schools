@@ -1,66 +1,72 @@
-// North bank of the school. All bank furniture is world-space, public scenery.
-// The water mirrors a hand-painted-in-code skyline. No second scene render or camera.
-function jadeSurface(T,kit){
-  const w=640,h=144, pixels=new Uint8Array(w*h*4);
-  function dab(x,y,c){const i=(x+y*w)*4;pixels[i]=c>>16;pixels[i+1]=(c>>8)&255;pixels[i+2]=c&255;pixels[i+3]=255;}
-  for(let x=0;x<w;x++){
-    const u=(x-320)/8, trees=23+11*Math.sin(u*.8)+7*Math.sin(u*1.6)+4*Math.sin(u*7)+3*Math.sin(u*23);
-    for(let y=0;y<h;y++){
-      const mist=58+9*Math.sin(.12*u)+17*Math.sin(.3*u)+4*Math.sin(.93*u);
-      let color=y<4?0x466e60:y<trees?0x719a55:y<mist?0x81a9a2:y<85?0xffedbf:0x8fcfdb;
-      if(((u-2)/5)**2+((y-35)/27)**2<1)color=0xe4b949;
-      if(((u+14)/4)**2+((y-30)/23)**2<1)color=0xa4bc51;
-      for(const zone of [[-24,5,33],[-5,4.4,29],[19,5,41]]){
-        const d=Math.abs(u-zone[0]);
-        if(d<zone[1]&&y<zone[2])color= Math.cos(3*u)<.1&&y>7&&y<zone[2]-4?0xffbd61:0x673f2f;
-        if(y>=zone[2]-4&&y<zone[2]+13-d*2&&d<zone[1]+1)color=0x293a48;
-      }
-      dab(x,y,color);
-    }
-  }
-  const sky=new T.DataTexture(pixels,w,h);
-  sky.colorSpace=T.SRGBColorSpace; sky.magFilter=sky.minFilter=T.LinearFilter;sky.needsUpdate=true;
-  const clock={value:0};
-  const mat=new T.ShaderMaterial({
-    uniforms:{skyline:{value:sky},clock},
-    vertexShader:`
-      varying vec3 pos;
-      void main(){pos=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);}
-    `,
-    fragmentShader:`
-      varying vec3 pos;
-      uniform sampler2D skyline;
-      uniform float clock;
-      void main(){
-        vec3 v=normalize(pos-cameraPosition);
+import {asset} from '../academy/files.js';
+// A view-dependent reflection from empty, sunlit scenery. Project the
+// reflected ray onto the enclosing shore at water level and sample one
+// of its four pre-rendered faces, avoiding a mirror pass for each VR eye.
+import {underwater} from './fish.js';
+function jadeSurface(T,kit,baking){
+ const clock={value:0};
+ if(baking)return {ready:Promise.resolve(),frame(){}};
+ underwater(T,kit,clock);
+ const skyline={value:null};
+ const ready=new T.TextureLoader().loadAsync(asset('shore.webp')).then(t=>{
+    t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.needsUpdate=true;skyline.value=t;
+ });
+ const mat=new T.ShaderMaterial({
+   transparent:true,depthWrite:false,uniforms:{skyline,clock},
+   vertexShader:`
+     varying vec3 pos;
+     void main(){pos=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);}
+   `,
+   fragmentShader:`
+     varying vec3 pos;uniform sampler2D skyline;
+     uniform float clock;
+     vec3 mirror(vec3 ray,vec2 ripple,float distanceScale){
+        vec2 bb=vec2(20.01,8.51),p=clamp(pos.xz-vec2(0.,-40.5),-.997*bb,.997*bb);
+        vec2 halfLine=(bb-p*sign(ray.xz))/max(abs(ray.xz),.0002);
+        float toBank=min(halfLine.x,halfLine.y);
+        vec2 h=p+toBank*ray.xz;
+        bool side=abs(h.x)>abs(h.y);
+        float den=max(abs(h.x),abs(h.y));
+        vec2 film=vec2(side?sign(h.x)*h.y:-sign(h.y)*h.x,-ray.y*toBank-.29)/max(.01,den);
+        float face=side?(h.x>0.?1.:3.):(h.y>0.?2.:.0);
+        film+=ripple;
+        vec2 uv=vec2(.5+.5*film.x,1.-film.y);
+        vec3 sky=textureLod(skyline,(vec2(face,0.)+clamp(uv,.006,.994))*vec2(.25,1.),.775+distanceScale*1.41).rgb;
+        return mix(sky,vec3(.321,.514,.769),smoothstep(.84,1.67,film.y));
+     }
+     void main(){
+        vec3 delta=pos-cameraPosition;
+        float range=length(delta);
+        vec3 v=delta/max(.0001,range);
         float x=pos.x,z=pos.z,t=clock;
-        float wave=sin(z*10.+x*.84+sin(x*2.2+t)+t*.87)+.45*sin(z*22.-x*1.1-t*1.4)+.29*sin(z*41.+x*2.8+t);
-        float reach=max(0.,(49.+z)/max(.12,-v.z));
-        vec2 st=vec2(.5+(x+v.x*reach+.3*wave)/80.,-v.y*reach/18.+wave*.034);
-        vec3 bank=texture2D(skyline,st).rgb;
-        float north=smoothstep(.12,.65,-v.z)*(1.-smoothstep(.34,.5,abs(st.x-.5)));
-        float shallow=1.-smoothstep(0.,1.85,min(min(z+49.,-32.-z),20.-abs(x)));
-        vec3 col=mix(vec3(.012,.18,.174),vec3(.064,.34,.258),.48+.23*sin(z+x*.3)+.15*wave+shallow*.3);
-        vec3 horizon=mix(vec3(.37,.58,.60),bank,north);
-        col=mix(col,horizon,(1.-abs(v.y))*.50);
+        float dist=smoothstep(5.,26.,range);
+        float wind=sin(x*1.27+z*.37+t*.41);
+        float roll=sin(z*7.88+x*.94+wind+t*.735);
+        float crests=sin(z*18.7-x*1.1-t*1.4)+.46*sin(z*43.+x*2.81+t);
+        float wave=roll+.412*crests;
+        vec2 offset=vec2(.008*wind+.012*crests,.019*roll+.025*crests)*(.772+dist*.73);
+        vec3 shore=mirror(v,offset,dist);
+        float shallow=1.-smoothstep(0.,2.76,min(min(z+49.,-32.-z),20.-abs(x)));
+        vec3 base=mix(vec3(.012,.154,.197),vec3(.051,.393,.279),.391+.16*sin(z+x*.367)+.11*wave+shallow*.46);
+        float F=pow(clamp(1.-abs(v.y),.0,1.),2.);
+        vec3 col=mix(base,shore*vec3(.855,1.085,1.191),.207+.473*F);
         float band=max(.0,1.-abs(v.x+.32)*2.);
-        float cutoff=1.58-.28*band;
-        float glints=smoothstep(cutoff,cutoff+.12,wave)/(1.+1.8*fwidth(wave));
-        col+=mix(vec3(.16,.29,.25),vec3(.82,.63,.32),band)*glints;
-        gl_FragColor=vec4(col,1.);
+        float cutoff=1.477-.263*band;
+        float glints=smoothstep(cutoff,cutoff+.107,wave)/(1.+2.28*fwidth(wave));
+        col+=mix(vec3(.12,.21,.196),vec3(.84,.66,.349),band)*glints;
+        gl_FragColor=vec4(col,.552+.411*F);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
-      }
-    `
-  });
-  for(const [x,z,width,depth] of [[0,-40.5,40,17],[-25,-38.5,10,5]]){
+     }
+   `
+ });
+ for(const [x,z,width,depth] of [[0,-40.5,40,17],[-25,-38.5,10,5]]){
     const surface=new T.Mesh(new T.PlaneGeometry(width,depth).rotateX(-Math.PI/2),mat);
-    surface.name='Jade water';surface.position.set(x,.015,z);kit.add(surface);
-  }
-  return ms=>{clock.value=ms*.001;};
+    surface.name='Jade water';surface.position.set(x,.016,z);kit.add(surface);
+ }
+ return {ready,frame(ms){clock.value=ms*.001}};
 }
-
-export function buildPond(T,kit){
+export function buildPond(T,kit,baking=false){
  const {pole,ball,box,geo,shadow,sign}=kit;
  const {sin,cos,PI}=Math,turn=PI*2;
  let seed=71039;
@@ -73,8 +79,8 @@ export function buildPond(T,kit){
    g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.normalize()));
    geo(g.translate(...a.map((f,i)=>(f+b[i])*.5)),c);
  };
- function tri(positions,c){
-   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.computeVertexNormals();geo(g,c);
+ function tri(positions,c,tier=2){
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.computeVertexNormals();g.userData.distanceTier=tier;geo(g,c);
  }
  function lantern(x,y,z,k=1){
    kit.glow(x,y,z,.96*k);
@@ -132,7 +138,7 @@ export function buildPond(T,kit){
        const a=j*turn/10, b=a+PI*.5;
        const ux=.05*cos(b),uz=.05*sin(b),p=[x,.09,z],q=[x+.14*cos(a),.195,z+.14*sin(a)];
        const l=[x+.079*cos(a)-ux,.175,z+.079*sin(a)-uz],v=[l[0]+ux*2,.175,l[2]+uz*2];
-       petals.push(...p,...v,...l,...l,...v,...q,...p,...l,...v,...v,...l,...q);
+       petals.push(...p,...v,...l,...l,...v,...q);
      }
      tri(petals,any([0xffccbe,0xffafb6,0xffeee0]));ball(x,.168,z,.064,.055,.064,0xfac758);
    }
@@ -155,7 +161,7 @@ export function buildPond(T,kit){
        for(let j=0;j<10;j++){
          const bx=px+rand()*.43-.215,bz=pz+rand()*.43-.215;
          const a=[bx-.029,0,bz],c=[bx+.029,0,bz],d=[bx+rand()*.39-.19,.39+rand()*.79,bz+rand()*.41-.2];
-         b.push(...a,...c,...d,...a,...d,...c);
+         b.push(...a,...c,...d);
        }
        tri(b,any([0x9dba5b,0x678642,reed]));
      }
@@ -190,7 +196,7 @@ export function buildPond(T,kit){
          const px=end[0]+radius*cos(angle)+skew*f,pz=end[2]+radius*sin(angle);
          const y=end[1]+(.3+.5*sin(PI*f))*k-drop*f*f;
          const w=k*.12*(1.-f*f), lp=[px-w*sin(angle),y,pz+w*cos(angle)],rp=[px+w*sin(angle),y,pz-w*cos(angle)];
-         if(m)rib.push(...l,...lp,...rp,...l,...rp,...r,...l,...rp,...lp,...l,...r,...rp);
+         if(m)rib.push(...l,...lp,...rp,...l,...rp,...r);
          l=lp;r=rp;
        }
        tri(rib,any(colors));
@@ -228,7 +234,7 @@ export function buildPond(T,kit){
        }
        beam(pt(1,j/4),pt(1,(j+1)/4),.13,wood);
      }
-     tri(coords,side>0?ink:0x495368);
+     tri(coords,side>0?ink:0x495368,0);
      for(let i=-9;i<=9;i++)for(let j=0;j<4;j++)beam(pt(j/4,i/9),pt((j+1)/4,i/9),.039,rim);
      ball(x,ridgeY+.08,z+side*d*.49,.19,.28,.19,gold);
    }
@@ -270,5 +276,5 @@ export function buildPond(T,kit){
  }
  box(2,.46,-54.3,3.62,.12,.53,oak);
  for(const d of [-1,1])box(2+1.36*d,.22,-54.3,.24,.45,.48,wood);
- return jadeSurface(T,kit);
+ return jadeSurface(T,kit,baking);
 }

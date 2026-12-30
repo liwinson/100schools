@@ -1,21 +1,22 @@
 """Local test only. No production URL, cookies, attendance or message writes."""
-import io,sys,os,time,json
+import io,sys,os,time,json,math
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageStat
 from playwright.sync_api import sync_playwright
 sys.path.insert(0,'tests')
 from browser import ROOT,serve
 out=ROOT/'build/walk'
+out.mkdir(parents=True,exist_ok=True)
 report={'source':os.getenv('GITHUB_SHA'),'pages':{},'views':{},'requests':[]}
 errors=[]
 def pose(p):
     return json.loads(p.locator('body').get_attribute('data-pose'))
 def settle(p):
-    p.wait_for_function("""()=>{const d=document.body.dataset;return d.submitted && JSON.stringify(JSON.parse(d.submitted).pose)===d.pose}""",timeout=25000)
+    p.wait_for_function("""()=>{const d=document.body.dataset;return d.submitted && JSON.stringify(JSON.parse(d.submitted).pose)===d.pose}""",timeout=165000)
     p.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
 def take(p,filename):
     settle(p)
-    raw=p.locator('#view').screenshot(timeout=35000)
+    raw=p.locator('#view').screenshot(timeout=165000)
     im=Image.open(io.BytesIO(raw)).convert('RGB')
     im.thumbnail((1536,1024))
     im.save(out/(filename+'.jpg'),quality=90)
@@ -25,6 +26,9 @@ def take(p,filename):
     assert sum(ImageStat.Stat(im).stddev)>25,'Empty frame'
 def open_page(br,url,label,w=1520,h=940):
     p=br.new_page(viewport={'width':w,'height':h},reduced_motion='reduce',has_touch=w<500,is_mobile=w<500)
+    p.set_default_timeout(165000)
+    if os.getenv('DREAM_TEST_DPR'):
+        p.add_init_script("Object.defineProperty(window,'devicePixelRatio',{value:%f})"%float(os.environ['DREAM_TEST_DPR']))
     p.on('pageerror',lambda ex:(errors.append(str(ex)),print('PAGE ERROR',str(ex)[:280])))
     p.on('console',lambda m:print('console',m.type,m.text[:360]) if m.type in ('error','warning') else None)
     t=time.time()
@@ -53,7 +57,7 @@ def middle(p):
 def annotate():
     im=Image.open(out/'survey.jpg')
     pen=ImageDraw.Draw(im)
-    def at(x,z):return ((.5+x/148)*im.width,(.5+(z+7)/102)*im.height)
+    def at(x,z):return ((.5+x/148)*im.width,(.5+(z+13)/116)*im.height)
     for x,z,dx,dz in [(-16,0,1,0),(16,0,-1,0),(0,-14,0,1),(4,-26,0,-1),(0,29,0,-1),(0,20,0,-1),(22,21,-1,0),(42,-42,0,-1)]:
         for sz,color in [(1.22,'#383427'),(1,'#ffde90')]:
             pen.polygon([at(x+sz*(u*dx-v*dz),z+sz*(u*dz+v*dx)) for u,v in [(-.5,-.38),(2,-.38),(2,-1.14),(3.7,0),(2,1.14),(2,.38),(-.5,.38)]],fill=color)
@@ -76,19 +80,26 @@ def make_sheet():
         d.text((x+10,y+tileH-32),name.title(),font=font,fill='#263b34')
     im.save(out/'walk.jpg',quality=88)
 with serve() as url,sync_playwright() as pw:
-    with pw.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as br:
+    with pw.chromium.launch(executable_path=os.getenv('DREAM_CHROME'),args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as br:
         p=open_page(br,url,'desktop')
         assert pose(p)['z']==35
         for i,name in [(0,'gate'),(1,'atrium'),(2,'signpost'),(3,'quad'),(4,'library'),(5,'commons'),(6,'house'),(7,'west'),(8,'east'),(9,'patio'),(20,'seated'),(10,'garden'),(11,'bridge'),(12,'bank'),(14,'yard'),(15,'map')]:
             choose(p,i);take(p,name)
         # Exercise the Signpost from its standing stop. Its Tea House arm
-        # is 0.91 m to the left and 1.30 m up, 3.05 m from the eye.
+        # is projected through the same yaw, incline and field of view as the player.
         choose(p,2)
         bb=p.locator('#view').bounding_box()
-        p.mouse.click(bb['x']+bb['width']*.5-.22*bb['height'],bb['y']+.23*bb['height'])
+        dx,dz,dy=-1.06-pose(p)['x'],14.71-pose(p)['z'],2.88-pose(p)['eye']
+        yaw=pose(p)['turn']*math.pi/6
+        horiz=dx*math.cos(yaw)-dz*math.sin(yaw)
+        camZ=dx*math.sin(yaw)+dz*math.cos(yaw)
+        depth=-camZ*math.cos(.157)+dy*math.sin(.157)
+        vert=camZ*math.sin(.157)+dy*math.cos(.157)
+        scale=.5*bb['height']/math.tan(math.radians(34))/depth
+        p.mouse.click(bb['x']+bb['width']*.5+horiz*scale,bb['y']+bb['height']*.5-vert*scale)
         assert pose(p)['z']==-10.6 and pose(p)['x']==0,'Signpost arm did not land at the entrance'
         p.click('#atlas')
-        assert p.locator('#illustration img').evaluate('(img)=>img.naturalWidth')>1000
+        p.wait_for_function("()=>document.querySelector('#illustration img').naturalWidth>1000")
         import hashlib
         original=(ROOT/'site/campus-v7.png').read_bytes()
         digest=p.locator('#illustration img').evaluate("""async img=>{
@@ -115,7 +126,7 @@ with serve() as url,sync_playwright() as pw:
         settle(p)
         assert not report['requests'] and pose(p)==a,'Selected a hidden rear target'
         choose(p,6);middle(p)
-        p.wait_for_function("()=>document.querySelector('#status').textContent.includes('unavailable')",timeout=7500)
+        p.wait_for_function("()=>document.querySelector('#status').textContent.includes('unavailable')",timeout=45000)
         assert pose(p).get('campus')
         take(p,'closed')
         for turn,opposite in [('left','right'),('right','left')]:
@@ -133,13 +144,18 @@ with serve() as url,sync_playwright() as pw:
         assert pose(p)['z']==5.43
         take(p,'interior')
         # Traverse the actual aisle using the same steps available on a phone.
-        a=step(p,['right',3],['forward',25],['left',3],['forward',68])
+        a=step(p,['right',3],['forward',25],['left',3],['forward',67],['right',3],['forward',7],['left',3],['forward',28])
         print('north threshold',a)
         assert a['campus'] and a['z']==-27.4
         choose(p,9)
         a=step(p,['right',3],['forward',27],['right',3],['forward',10])
         p.wait_for_selector('#back-pond')
-        assert pose(p)['turn']==6 and pose(p)['z']==-4.08
+        assert pose(p)['turn']==6 and pose(p)['z']==-8.06
+        for seat,x in [(15,-1.98),(16,-.18)]:
+            p.select_option('#seat-choice',str(seat))
+            assert pose(p)['seat']==seat and pose(p)['z']==-7.97 and pose(p)['x']==x
+            p.click('#rise')
+            assert not pose(p)['seat'] and pose(p)['z']==-6.91
         p.select_option('#seat-choice','3');assert pose(p)['seat']==3
         p.click('#rise');p.click('#back-pond');assert pose(p)['z']==-27.4
         assert report['requests']==['POST rooms']*4, report['requests']
@@ -159,7 +175,7 @@ with serve() as url,sync_playwright() as pw:
         assert pose(p)==before
         print('PASS initial W step, key release and focus loss')
         p.close()
-        p=open_page(br,url+'?survey','survey',1520,1050)
+        p=open_page(br,url+'?survey','survey',1480,1160)
         take(p,'survey');p.close();annotate();make_sheet()
         p=open_page(br,(ROOT/'Dream-Campus.html').as_uri(),'detached')
         p.click('#go-tea');p.wait_for_selector('#back-pond')

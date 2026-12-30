@@ -69,7 +69,9 @@ pub fn legal(x: i32, z: i32) -> i32 {
     if x > -5471 && x < -5329 && z > -5621 && z < -5479 { return 0 }
     if x > -3056 && x < -2926 && z > -5741 && z < -5611 { return 0 }
     if x > -1469 && x < -1349 && z > -5641 && z < -5519 { return 0 }
-    if x > -1179 && x < -1069 && z > -5333 && z < -5223 { return 0 }
+    if x > -1179 && x < -1069 && z > -5618 && z < -5506 { return 0 }
+    // The two rails of the covered rain walk leave two metres open.
+    if x > -2030 && x < -904 && ((z > -5389 && z < -5300) || (z > -5100 && z < -5011)) { return 0 }
     if x > 625 && x < 743 && z > -5509 && z < -5389 { return 0 }
     if x > 2684 && x < 2804 && z > -5618 && z < -5496 { return 0 }
     if x > 2952 && x < 3073 && z > -4837 && z < -4716 { return 0 }
@@ -131,7 +133,7 @@ fn pack(x: i32, z: i32, t: i32) -> i32 {
 pub fn stop(id: i32) -> i32 {
     if id == 0 { return pack(0, 3500, 0) }
     if id == 1 { return pack(0, 2170, 0) }
-    if id == 2 { return pack(0, 1600, 0) }
+    if id == 2 { return pack(0, 1820, 1) }
     if id == 3 { return pack(700, 1050, 1) }
     if id == 4 { return pack(-860, 0, 3) }
     if id == 5 { return pack(860, 0, 9) }

@@ -247,6 +247,81 @@ export function buildHalls(T, kit) {
     }
     if(offset!==null)f.portal(offset,.045,door);
   }
+  // Glazed seedpods cradled by forked corbels. The Library grows an
+  // arching vine over its moon windows, the hall carries a rising sun.
+  function crown(f,w,height,yaw,library){
+     const {at}=f;
+     const frontZ=1.754,base=4.328;
+     for(const t of sides){
+        for(let i=0;i<6;i++){
+           const x=t*(i+.53)*.73, y=base-.278+.49*Math.pow(Math.abs(x/4.8),5);
+           f.block(x,y+.015,frontZ-.18,.17,.131,.386,tea);
+           f.block(x,y-.058,frontZ-.038,.266,.069,.165,turquoise);
+           f.block(x,y-.062,frontZ+.042,.087,.052,.026,brass);
+        }
+        const wing=t*(w*.5-1.579),side=library?jade:0x4d6270;
+        f.canopy(wing,-.51,height-.213,4.67,4.31,1.415,side,false);
+        const g=t*(w*.5-1.107);
+        for(const dx of [-.706,.706])f.block(g+dx,height-.656,.176,.169,.662,.316,tea);
+        // Bell rope and wooden clapper, just above head height.
+        for(const i of [-1,1]){
+           const x=wing+1.916*i,z=1.444,y=height-.361;
+           f.pole(x,y-.313,z,.023,.732,umber,5);
+           f.pole(x,y-.737,z,.073,.186,brass,7);
+           f.pole(x,y-.832,z,.11,.058,0x936031,8);
+           f.block(x,y-1.004,z,.083,.286,.021,library?jade:seal,.177*t);
+           f.dot(x,y-1.157,z,.041,brass);
+        }
+        const x1=library?2.99:4.416;
+        const path=(a,b,z=.773)=>at((x1+a)*t,b,z);
+        arch([path(1.867,height-.133),path(1.309,height-.582),path(.986,3.988),
+          path(.534,3.779),path(-.086,3.72),path(-.741,3.882),path(-.992,4.112)],
+          [.092,.126,.089,.076,.048,.034,.008],0x553821);
+        for(let i=0;i<5;i++){
+           const x=i*.466-.495,y=3.792+.192*Math.sin(1.344*i+1);
+           kit.spray(...path(x,y+.058+.141*(i%2),.866+i*.068),1.371+(i%2)*.194,
+               1.81-(i%2)*.697,library?3:0,yaw+.121*(i-2),.051*i-.083,t*.079*i,1.195);
+        }
+        if(!library){
+           // Each gallery has a pair of bellflowers flanking the portico.
+           arch([path(-.06,3.76),path(.299,3.335),path(.69,3.09),path(.989,3.076)],
+                [.08,.057,.053,.011],copper);
+           f.dot(5.372*t,3.047,.765,.0723,brass);
+        }
+        // Carved rail of the clerestory. Its small open diamonds do not
+        // occlude the upper windows at ground level.
+        for(let i=0;i<3;i++){
+           const x=t*(i+.5)*(w-4.16)/6;
+           const y=height+1.929;
+           const depth=-1.768;
+           f.block(x,y-.007,depth,(w-4.16)/6,.142,.381,tea);
+           f.block(x,y+.093,depth,(w-4.16)/6,.059,.215,brass);
+           for(const a of sides)f.block(x+a*.158,y+.274,depth,.32,.315,.079,jade);
+           arch([at(x-.59,y+.085,depth+.076),at(x-.32,y+.41,depth+.122),at(x,y+.56,depth+.125),
+             at(x+.32,y+.41,depth+.122),at(x+.59,y+.085,depth+.076)],[.061],copper,4);
+        }
+     }
+     // The sun wheel sits against the curved eave, all metal and openwork.
+     if(!library){
+        const x=0,y=5.208,z=.567;
+        for(const [r,tone] of [[.799,cap],[.721,copper],[.414,brass]]){
+           kit.geo(new T.TorusGeometry(r,r>.75?.085:.052,5,30),tone,...at(x,y,z),1,1,1,yaw);
+        }
+        for(let i=0;i<12;i++){
+           const a=i*PI/6,p=(r,b=0)=>at(x+r*Math.cos(a+b),y+r*Math.sin(a+b),z-.046);
+           arch([p(.164,-.173),p(.366),p(.55,.142),p(.723,.14)],[.069,.042,.031,.058],i%2?brass:jade,4);
+        }
+        f.dot(x,y,z,.207,brass);f.dot(x,y,z+.15,.098,jade);
+     }else{
+       for(const t of sides){
+          const p=(a,b)=>at(t*a,4.35+b,1.516);
+          arch([p(.107,.08),p(.767,.128),p(1.245,.42),p(1.568,.788),p(1.716,1.215)],
+                [.123,.18,.144,.127,.012],jade,5);
+          arch([p(.142,.074),p(1.187,.1),p(1.83,.25),p(2.212,.583)],[.068,.079,.058,.003],brass,5);
+       }
+       f.dot(0,4.52,1.53,.174,copper);
+     }
+  }
   function main(x,z,yaw,w,d,h,title,sub,kind){
     const f=frame(x,z,yaw),a=w/2,b=d/2;
     const double=kind==='library'||kind==='commons';
@@ -306,6 +381,7 @@ export function buildHalls(T, kit) {
       front.block(0,4.20,.41,pediment-.85,.064,1.28,copper);
       front.canopy(0,-.87,4.34,pediment,5.13,1.56,kind==='lab'?0x436760:0x35414d);
     }
+    if(double)crown(front,w,h,yaw,kind==='library');
     kit.shadow(x,z,a+1.3,b+1.4,.25);
     roots.push({kind,front:front.at(0,1.36,.05),yaw,...(kind==='tea'?{rear:back.at(-4,1.36,.05)}:{})});
   }
@@ -429,6 +505,7 @@ export function buildHalls(T, kit) {
     const geometry=new T.BufferGeometry();
     geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
     geometry.computeVertexNormals();
+      if(color===0x596976)geometry.userData.distanceTier=2;
       kit.geo(geometry,color);
     }
     batches.clear();
@@ -476,6 +553,31 @@ export function buildHalls(T, kit) {
     f.plaque(0,3.274,2.793,2.71,.546,'Field Pavilion');
     flush();
   });
+  // Rain gallery between the stars and the field table, over the existing
+  // wide accessible walk. The two long rails stop before the cross-paths.
+  kit.pad(-14.68,-52,()=>{
+     const f=frame(-14.68,-52);
+     f.canopy(0,0,3.03,11.33,3.916,.941,0x374555,false);
+     for(const d of sides){
+       const z=1.44*d;
+       for(const h of [.26,.72,2.785])f.block(0,h,z,10.57,h>2?.21:.102,.142,h>2?jade:tea);
+       f.block(0,2.923,z,10.608,.054,.172,copper);
+       f.block(0,.775,z,10.624,.071,.18,cedar);
+       for(let i=-16;i<=16;i++)f.block(.314*i,.5,z,.045,.462,.062,i%4?beam:copper);
+       for(let i=-2;i<=2;i++){
+          const x=i*2.59;
+          f.column(x,z,2.82,false,.169);
+          for(const n of sides)if(i*n<2){
+             const p=(u,v)=>f.at(x+n*u,v,z);
+             arch([p(.05,2.26),p(.137,2.466),p(.365,2.58),p(.668,2.651)],[.067,.085,.064,.032],beam,5);
+          }
+          if(d===1&&i%2===0)f.lantern(x,2.241,z+.261,.712);
+       }
+     }
+     for(let j=-2;j<=2;j++)f.block(j*2.58,2.81,0,.142,.186,3.19,tea);
+     f.plaque(0,2.644,1.63,1.688,.386,'聽泉廊');
+     flush();
+  });
   // A quiet village. A painted gate or a trellis never grants access to
   // an occupier's address, permissions, private status or interior.
   for(const [j,[x,z,angle]]of [[32,-32,PI],[44,-34,0],[46,-48,0],[43.55,-17.85,PI]].entries()){
@@ -497,6 +599,25 @@ export function buildHalls(T, kit) {
           f.column(dx*a,2.681*dz,3.347,false,.203);
           g.window(dz*1.17,.041,1.88,1.78,1.721);
        }
+    }
+    // Individual public façades. No occupant name, selectable door or view inside.
+    const facet=f.child(-1.711,2.839,0);
+    if(j===0){
+      facet.block(0,.727,.134,2.214,.196,.447,cedar);
+      for(const t of [-1,0,1])kit.spray(...facet.at(t*.614,1.014,.188),1,.931,10,angle+.31*t,.06,.16*t,.944);
+    }else if(j===1){
+      for(const t of sides){
+         facet.pole(t*.839,1.66,.15,.07,3.214,0x69592f);
+         kit.spray(...facet.at(.62*t,2.904,.27),1.794,2.008,3,angle,.14,t*.213,1.11);
+      }
+      facet.block(0,3.038,.153,2.337,.136,.384,jade);
+    }else if(j===2){
+      facet.canopy(.096,0,2.912,2.781,1.711,.771,0x5f6669,false);
+      for(const t of sides)facet.lantern(t*.862,2.127,.506,.594);
+    }else{
+      for(let i=0;i<4;i++)facet.block(-.84+i*.48,.374,.128,.448,.748,.302,i%2?cedar:tea);
+      facet.block(0,.75,.148,2.461,.142,.697,umber);
+      for(const i of [-1,0,1])facet.pole(.562*i,.992,.233,.166,.416,i===0?jade:ash,8);
     }
     flush();kit.shadow(x,z,4.28,3.77,.5);
    })

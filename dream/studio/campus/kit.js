@@ -1,14 +1,16 @@
+import {asset} from '../academy/files.js';
 // Static geometry batched into visibility cells. Rigid groups sit on the
 // same land as the walking controller. Sunlight is solved once at build time.
 import {roomFaces,paperScreens} from './screens.js';
 import {earth} from './earth.js';
 import {tablet} from '../academy/tablets.js';
+import {Corners,level} from './range.js';
 import {height} from './topography.js';
 import {sprays} from '../academy/leaves.js';
 import {finishTerrain,finishChunks} from './sun.js';
 export function courtyardKit(T,scene,grain,leaves) {
   const chunks=new Map(), shapes=new Map(), shadows=[],signs=[],boughs=[],lights=[],faces=[];
-  const cultivars=new T.TextureLoader().loadAsync("./herbarium.webp");
+  const cultivars=new T.TextureLoader().loadAsync(asset('herbarium.webp'));
   let altitude=null;
   const at=(x,z)=>altitude??height(x,z);
   function pad(x,z,fn){
@@ -28,7 +30,7 @@ export function courtyardKit(T,scene,grain,leaves) {
     const base=altitude??(x!==0||z!==0?height(x,z):null);
     m.compose(pos.set(x,y,z),quat.setFromEuler(euler.set(0,yaw,tilt,'YXZ')),scale.set(w,h,d));
     n.getNormalMatrix(m);
-    let group;
+    let group;const rank=level(g,w,h,d);
     for(let i=0;i<(k?k.count:a.count);i++){
       const j=k?k.getX(i):i;
       pt.fromBufferAttribute(a,j).applyMatrix4(m);
@@ -36,12 +38,10 @@ export function courtyardKit(T,scene,grain,leaves) {
       pt.y+=up;
       if(!(i%3)){
         const id=Math.floor(pt.x/18)*256+Math.floor(pt.z/18);
-        if(!chunks.has(id))chunks.set(id,{xyz:[],rgb:[],nrm:[]});group=chunks.get(id);
+        if(!chunks.has(id))chunks.set(id,new Corners());group=chunks.get(id);
       }
-      group.xyz.push(pt.x,pt.y,pt.z);
       if(b)norm.fromBufferAttribute(b,j).applyNormalMatrix(n);else norm.set(0,1,0);
-      group.nrm.push(norm.x,norm.y,norm.z);
-      group.rgb.push(tone.r,tone.g,tone.b);
+      group.put(pt,norm,tone,rank);
     }
   }
   function box(x,y,z,w,h,d,c,yaw=0,tilt=0){batch(cube,c,x,y,z,w,h,d,yaw,tilt);}
@@ -82,7 +82,7 @@ export function courtyardKit(T,scene,grain,leaves) {
        const herb=id>99;
        if(herb)for(const t of b)t.index-=4;
        const mesh=add(sprays(b,herb?herbarium:leaves,true,herb?3:2));
-       mesh.geometry.computeBoundingBox();mesh.userData.canopy=true;
+       mesh.geometry.computeBoundingBox();mesh.userData.canopy=true;mesh.userData.tiny=herb&&b.every(leaf=>leaf.height<2.1);
     }
     const labels=document.createElement('canvas');labels.width=2048;labels.height=Math.ceil(signs.length/4)*144;
     const t=labels.getContext('2d'),xyz=[],uv=[];
