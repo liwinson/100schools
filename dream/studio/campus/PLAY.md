@@ -29,6 +29,14 @@ You can walk in alone. Joining public chat is optional. A green jade seal with a
 
 The **X** shortcut mutes an active public mic first when the folio is down. Press it again for the folio. At the Long Table, drag or grip the pot, cup or tea drawer. With a mouse, scroll to change height and hold Shift to tilt.
 
+## Meeting a resident
+
+The people working around the School have two short, written answers each. Approach them and choose a topic. In VR, **X → Map → Characters** gives you a place to start. Use **All destinations** to find **Watch the rally**. You can also stop by a court bench and watch the family pass the ball. Turn on reduced motion if you would like a still scene.
+
+Choosing Old Null from the directory takes you to the public doorstep. Enter if the Tea House is open. From the first cushion, look a little to the left of the round tea carving. Choose **Pour a cup** to start the service. The questions alone leave your cup untouched. Biscuit and Isaac have stories you can open in the reader. None of these conversations uses the guest chat or microphone.
+
+On a desktop, the illustrated edition has a **Plain text** option even when a site refuses to load in a frame. On Quest, open the book in the folio. For a long volume, jump to a section before turning individual pages. At the Latecomer’s Bench, the journal shows only recaps the Tea House has made public.
+
 ## Two different conversations
 
 **Public campus.** The service assigns you a guest name. Choose **Wisp colours & sound** or **My wisp** for one main colour and two accents. The palette stays on this device. The group sees your approximate location. Text reaches everyone who joined, even in different rooms. A wisp briefly brightens after sending a message. Use **Read aloud** if the browser has an on-device voice. **Visitors & mute** lets you silence a guest. The public chat keeps at most 120 messages from the past hour in memory and may clear sooner. Other visitors can save what you share.

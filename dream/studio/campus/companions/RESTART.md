@@ -1,10 +1,52 @@
-# Dream cast restart point
+# Making a resident of the School
 
-Team pause requested by Winson before changing the thinking level. Feature source is [a2326600](https://github.com/liwinson/100schools/commit/a23266008775508e195f68bddef0a81096dfbb1c). The original room artwork is preserved in the Gallery. Nine original album leaves are staged for the other rooms in [a658d504](https://github.com/liwinson/100schools/commit/a658d5041044bee7a0264f91acef075981738538). The cast and artwork are unpublished. The live Red Chamber page version is ffd385c8-e884-4f7d-a403-1a48a91ec5eb.
+[Walk Dream](https://dream.hundredschools.org/) · [Play and controls](../PLAY.md) · [Full build](../BUILD.md) · [Character list and sources](../cast.js) · [Blender builder](../../tools/cast/build.py)
 
-## Resume here
+To see a conversation quickly, open **Find a character**, choose Aster, and press **Enter**. Try both replies and look at her ears, tails and sleeves. For a scene with several people choose **Watch the rally**. To test a room boundary choose Old Null. Finding him takes you to the *outside* of the Tea House. It takes a second action and a normal door check to enter.
 
-1. Gardens writes and validates the 46 cast entries in `dream/studio/campus/cast.js` against the 40 official profiles, three caretakers, Ash-Watcher and the two pets. Validate IDs, walkable positions, aliases, sourced visual details and voluntary interactions. The public portraits and the volleyball cover were inspected. Direct frames from the Drive anime remain unverified. Old Null's public household entry places his conversations with Lionel over tea. The founding guides name him proprietor and place him at the counter. Use the tea interior anchor `[-2.67,-3.97]` facing +Z. Cup service and authored conversation begin on visitor input. Leave private chat and the guest tea equipment independent.
-2. Compiler resumes the staged conversation controller, accessible desktop panel, Quest folio page and tea/campus scene wiring. Complete the Quest name resolver, return pick meshes from hit(), preserve both pet folios and Isaac's existing crate, and test pointer, touch, keyboard and XR controller selection. The model entry point is `campus/companions/models.js`. Its input is the area-specific cast plus the area's ground/target functions.
-3. Rugged reconciles all 46 design IDs and portrait features, tests generated meshes, surface orientation, actor hit targets, animation and conversation-distance detail. Check Biyi as paired complementary half-birds, the Council's six representatives, the three Descendants, and Old Null behind the counter. Stage the three caretakers beside the volleyball court. Capture face, three-quarter and activity views, including Biscuit and Isaac. Measure browser budgets before release. The artwork audit must compare real Gallery, Library and pond-passage frames, confirm Gallery portrait retention, and check art folios and the offline bundle. Save the game critic's evidence before promotion.
-4. Independent of the new cast, the third Observatory/exterior build from f0e83473313e0acaaa7987d903dad9d70e60932a was already running at the pause. Look up [run 52696060454](https://github.com/liwinson/100schools/actions/runs/52696060454) first. The parallel exterior audit timed out waiting for its preview. Retry the waiting audit [52696060544](https://github.com/liwinson/100schools/actions/runs/52696060544) after the playable artifact exists. Complete the independent critic's final review of the walk and texture comparison. Preserve the live predecessor and verify deployed hashes if accepted. Physical Quest performance for these new changes remains unmeasured.
+## Start with the work the resident is doing
+
+The starting company contains 46 conversation entries. Forty correspond to the philosopher roster, including collective speakers. The others are Ash-Watcher, Mammothy, Lionel, Sunny, Biscuit and Isaac. Old Null is one of the forty. There are 45 outdoor encounters. A group like the Alien Council shares a single question panel.
+
+1. Read the public profile, a longer Scriptorium entry and a scene in which the person acts. [The source table](../cast.js) records exact public paths and line numbers. Distinguish a published claim from new dramatic writing. The two responses are original, scripted campus dialogue. They are never direct quotations or live messages. Do not add private meetings, team notes or unpublished drafts.
+2. Pick a physical task a visitor can recognize from across a path. Give the visitor two real reasons to stop. For Old Null those are why he waits before pouring and how a guest can help. Keep the action to pour separate from both questions.
+3. Check shape against the authorized portraits and movement against available animation. We used the School's illustrated portraits and the volleyball film to study proportions, the parents' orientation toward Sunny, and their handoffs. The ball, models and movement are built here. Do not copy reference film frames, its sound or member-only assets into the release.
+4. Set `id`, `name`, `position`, `heading`, `landmark`, `appearance`, `occupation`, `action`, `opening`, `topics` and `urls` in the same format as the adjacent entry. The canonical spelling is **Mammothy**. Keep the alias Namathe with the existing ID. Match the key exactly in the ordered `SOURCES` table in [build.py](../../tools/cast/build.py).
+
+## Build a sculpture you can edit again
+
+See [the court](../../tools/cast/court.py), [the animals](../../tools/cast/companions.py), [feathers](../../tools/cast/feathers.py) and [needlework](../../tools/cast/embroidery.py). Use the ID's actual factory from `SOURCES`. The Python descriptions are the build inputs. The generated Blender file is a self-contained study of the close meshes and controls.
+
+- Model the face, shoulders, hands, coat, objects and tail in profile and three-quarter view. The helpers in [atelier.py](../../tools/cast/atelier.py) build shaped sections, curved strokes, shafts, tufts and folded surfaces. Use sparse loops where the silhouette stays straight, more where cheeks, brows, mouth or fabric turn. Preserve the eyes and central gesture in the lighter mesh. Leave negative space between an arm and the body so a small turn reads clearly.
+- Game units are metres. Ground is Y = 0 and forward is +Z. Blender maps a game point `(x, y, z)` to `(x, -z, y)`, so forward in the studio is −Y and up is +Z. Do not apply this conversion twice.
+- Start clean with Blender 4.0.2 and its NumPy module. The builder calls factory reset. It makes an 8-column lineup in `build/Dream-Residents.blend`. In Blender use solid view with **Color → Attribute** for the painted mesh, or Material Preview. Select the named `.portrait` object. Its vertex groups identify the rigid controls, and child empties mark joint origins. `pivots` stores names, parent indices and game-space origins. The point color is `Paint`, the point material class is `Surface` and the UV map is `Stitch`. Browser cloth shading and performance timing live in code. These objects have no Blender armature timeline.
+- Keep a separate copy for sculpt studies. Direct edits to the generated .blend are overwritten by a clean rebuild. Port a successful change to the Python factory before publishing. The exporter validates the mesh, corrects island normals and measures occlusion in Blender. A clean release never loads a .blend on the visitor's machine.
+
+From a full build checkout in `dream/studio`, use this shorter cycle for a cast-only edit.
+
+```sh
+blender --background --factory-startup -t 4 --python-exit-code 1 --python tools/cast/build.py
+python3 tools/cast/sundial.py
+node tests/cast-contract.mjs
+node build.mjs
+node tools/island.mjs
+```
+
+The Blender step writes a near file per person, five interleaved walk packs, [the model index](wardrobe.js) and `build/cast-register.json`. The second step takes the dressed silhouettes, projects them into an atlas, and writes the placements for [ground contact](daylight.js). Both generated JS files are needed before bundling. See [the full workflow](../../../../.github/workflows/dream-companions.yml) for the clean builder, including exterior lighting and the immutable release inventory.
+
+## Keep two distances and one identity
+
+The first release's 45 lightweight meshes total 256,464 triangles and five compressed files of about 1.25 MB combined. The 46 close assets total 1,480,646 triangles and about 5.89 MB on disk. Those are sums over the whole catalogue. Check the submitted pose and actual visible geometry for a particular camera.
+
+- [The binary writer](../../tools/cast/packing.py) and [decoder](costume.js) share the DC02 format. It stores quantized positions, normals, paint, control and material indices, UVs and triangle indices in a gzip stream. Keep each mesh under 65,536 vertices, within ±3.25 m on each axis and at most 32 joints. Keep one material ID per triangle. A new format needs a new version and matching tests.
+- [The streaming code](models.js) brings in the close mesh within 6.4 m, or 4.65 m at the lowest detail setting. It retains the person in conversation. The outside cache aims for nine close meshes and evicts only safe candidates, leaving active people intact. A failed pack must not remove the rest of the cast. Old Null has no walk pack.
+- [Acting](acting.js) gives the person a task, an attentive pose and a response. Group the held object with the right hand or trunk. Test reduced motion, the handoff and an interruption. [Rally timing](rally.js) uses contacts local to each participant. If any of those stations moves, watch the full pass, stop to talk to each player and return to the sideline.
+- [The conversation controller](conversation.js) shares the two choices across desktop, touch and headset. The open-state controls do not send chat, publish presence or spend a visitor's account. A blocked line of sight stays blocked. [The camera search](viewpoint.js) and the Blood walking rules must agree about the legal arrival.
+
+## Evidence before release
+
+Run `bash campus/test.sh` in the prepared environment. Also run `python tests/cast-views.py` and `python tests/cast-walk.py` with Playwright and Chromium. The first uses a local guest-only fixture, including a simulated open Tea House. The second exercises every outdoor arrival and both responses. Review the photos in `build/cast-views/` at eye level. Check the same resident from both sides, hands and prop contact, visible speech choices, distance transitions and the door behind them. For the tea scene, take the first cushion, look left of the round carving and check that only **Pour a cup** serves tea. Repeat with a closed door. Leave actual guest and meeting traffic out of the tests.
+
+On a public release the committed proof includes a separate `build/Dream-Residents.sha256` and editable lineup. Verify from the **evidence** checkout by running `sha256sum -c build/Dream-Residents.sha256` in `dream/studio`. Only the [site inventory](../manifest.txt) goes to Dream. The archive, source photographs and test reports remain separate.
+
+For a new resident, adjust the ordered roster, both factories, the manifest, expected counts, test coverage, pages of choices and decoder guard together. Check standing and seated trigger reach on a physical Quest. Browser timing and simulated rays alone cannot measure headset frame rate.

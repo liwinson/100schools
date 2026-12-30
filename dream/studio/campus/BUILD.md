@@ -1,6 +1,6 @@
 # Building the Mountain School
 
-[Visit Dream](https://dream.hundredschools.org/) · [Player guide](PLAY.md) · [Room comparisons](proof/rooms.jpg) · [Library publishing](../library/README.md) · [Current release](published.json)
+[Visit Dream](https://dream.hundredschools.org/) · [Player guide](PLAY.md) · [Room comparisons](proof/rooms.jpg) · [Library publishing](../library/README.md) · [Character studio](companions/RESTART.md) · [Current release](published-companions.json)
 
 ## Inscriptions
 
@@ -18,23 +18,32 @@ For a visitor-eye comparison, run `python3 tests/exterior-review.py --pin "$GITH
 
 ## First checkout
 
-Use the integrated branch. The original Long Table and South Walk workflows are historical. The current game keeps the Tea House, campus and public archive at one address. Never point a test build at a live member room.
+Use the [integrated branch](https://github.com/liwinson/100schools/tree/dream/campus-companions/dream/studio). For a quick local walk, read the evidence commit in [the release record](published-companions.json), check out that exact revision in a separate directory and serve its complete `dream/studio/site` on loopback. The feature branch is source. The successful evidence checkout also has the matching generated assets and editable Blender file. The original Long Table and South Walk workflows are historical. The current game keeps the Tea House, campus and public archive at one address. Never point a test build at a live member room.
 
-Run on Linux x86-64 with Git, Bash, curl, Node 22 or 24, npm and Python 3 with venv. A first preview can use the two compiled kernels checked into this branch. For a clean compiler build install clang-19 and lld-19. Choose an empty worktree for a rebuild. The scripts generate files in `site/`, `build/` and the current checkout.
+Run on Linux x86-64 with Git, Bash, curl, Node 22 or 24, npm and Python 3 with venv. For a clean build install clang-19, lld-19, Blender with NumPy, and the lighting dependencies below. The [release builder](../../../.github/workflows/dream-companions.yml) pins the Embree version and sets the include and shared-library paths. The plain source tree does not contain the assembled campus. Choose an empty worktree for a rebuild. The scripts generate files in `site/`, `build/` and the current checkout.
 
 ```sh
-git clone --depth=1 --single-branch --branch dream/mountain-school \
+git clone --depth=1 --single-branch --branch dream/campus-companions \
   https://github.com/liwinson/100schools.git dream-source
 cd dream-source/dream/studio
 export RUNNER_TEMP="$(mktemp -d)"
+export GITHUB_SHA="$(git rev-parse HEAD)"
+python3 -m venv "$RUNNER_TEMP/author"
+source "$RUNNER_TEMP/author/bin/activate"
+python -m pip install pillow playwright
+python -m playwright install chromium
 bash campus/build-blood.sh
 bash campus/build.sh
+python tools/academy-bake.py library stars
+RAYS=40 SUN_SIZE=2560 THREADS=4 python tools/courtyard.py
+node build.mjs
+node tools/island.mjs
 python3 -m http.server 8011 --bind 127.0.0.1 --directory site
 ```
 
 Visit <http://127.0.0.1:8011/>. The static server has no shared services. The catalogue falls back to the saved public list. For a visit to the Tea House without a roster use the generated `Dream-Campus.html` in your file browser. This detached build embeds the map, music, room lighting and both movement kernels, leaving the microphone, chat and attendance disconnected. The separate `Tea-House.html` is a standalone room regression target. Test live service behaviour with local fixtures below.
 
-`campus/build-blood.sh` downloads Blood 0.0.26, checks the release hash from [checksums.txt](../blood/checksums.txt), then builds and runs native tests for each module. `campus/build.sh` checks the outdoor routes, installs pinned node packages and retrieves six inherited lighting and tea-service files at `ee5542a5524eb5e5e74c1a7a26de01930ca2b86e`. A mismatch in the studio renderer or material source aborts reuse of that bake. For normal client edits after initial setup, run `node build.mjs && node tools/island.mjs`. The first script pins the WebAssembly requests and rewrites versioned CSS and JS links. The second checks the approved v7 map object and cuts the lossless map into its two transport files.
+`campus/build-blood.sh` downloads Blood 0.0.26, checks the release hash from [checksums.txt](../blood/checksums.txt), then builds and runs native tests for each module. `campus/build.sh` checks the outdoor routes, installs pinned node packages and retrieves six inherited lighting and tea-service files at `ee5542a5524eb5e5e74c1a7a26de01930ca2b86e`. A mismatch in the studio renderer or material source aborts reuse of that bake. The [cast builder](companions/RESTART.md) regenerates the two distances, character index and afternoon shadows. Finish the lighting steps and rebuild the web and offline shells before using the result. For normal client edits after initial setup, run `node build.mjs && node tools/island.mjs`. The first script pins the WebAssembly requests and rewrites versioned CSS and JS links. The second checks the approved v7 map object and cuts the lossless map into its two transport files.
 
 ## Making the next room
 
@@ -60,7 +69,7 @@ node build.mjs
 node tools/island.mjs
 ```
 
-Omit the room ID to regenerate all room atlases. Rebuild the outdoor bake, shoreline and window views after exterior geometry changes. Change a plaque by editing its short inscription and regenerating the local font with `python3 tools/academy-script.py` using fontTools and Brotli. This checks the LXGW WenKai TC source hash, writes the subset and retains the license. Reproduction of the school gallery uses `tools/academy-plates.py` with an approved v837 illustrated archive matching the source hash. Do not put member drawings or unpublished manuscripts in these atlases.
+Omit the room ID to regenerate all room atlases. Rebuild the outdoor bake, shoreline and window views after exterior geometry changes. For a plaque use the [seal-script process](#inscriptions). The older LXGW WenKai subset is a fallback. The [courtyard solver](../tools/courtyard.cpp) uses the exact folded triangles and alpha masks from the leaf renderer. A change to a plant, a rock, a roof or an atlas therefore needs a fresh solve, even at the same vertex count. A stale geometry file from before leaf export must be rebuilt. Use `python tools/setts.py` with Pillow and NumPy for the repeating courtyard stones. The height and colour are baked into one image with the same texture sample as before. Reproduction of the school gallery uses `tools/academy-plates.py` with an approved v837 illustrated archive matching the source hash. Do not put member drawings or unpublished manuscripts in these atlases.
 
 ### Music and voice
 
@@ -112,7 +121,7 @@ Keep the existing origin. Before any live change, record the serving version, cu
 
 1. Build and test one clean commit. [The packager](release.py) stages only [approved public files](manifest.txt), verifies the digests against Chromium and writes `build/proof.json`. Check all paths and MIME types. The public assets contain neither server modules nor room transcripts. The SHA-256 values refer to the decoded file bytes.
 2. The guest service is `hundredschools-dream-lanterns`. Its [entry point](../social/firefly-worker.mjs) exports `FireflyGarden`. Retain the existing namespace and migration tag, with no public route. Never recreate this class or add message persistence during an asset update. Run the two-client tests against an isolated instance first.
-3. The visitor Worker is `hundredschools-dream`. Package [its entry point](../dream-chat-worker.mjs), [catalogue](../library/catalog.mjs) and the imported [public reading list](../academy/leaves-of-reading.js). Keep the ASSETS binding and the WISPS binding to the external class. Serve `/chat-api/*` and `/library-api/*` through the Worker first, with normal static assets elsewhere, automatic trailing slashes and no HTML fallback for unknown resources. Preserve the existing compatibility date and domain. Compare a new immutable version with the active one before shifting traffic.
+3. The visitor Worker is `hundredschools-dream`. Package [its entry point](../dream-chat-worker.mjs), [catalogue](../library/catalog.mjs) [public reading list](../academy/leaves-of-reading.js) and its [album table](../academy/album.js). The matching emulator needs all four modules. Keep the ASSETS binding and the WISPS binding to the external class. Serve `/chat-api/*` and `/library-api/*` through the Worker first, with normal static assets elsewhere, automatic trailing slashes and no HTML fallback for unknown resources. Preserve the existing compatibility date and domain. Compare a new immutable version with the active one before shifting traffic.
 4. With publishing approval, deploy that version to the same Dream address. Recheck the public shell, each asset, the illustrated map, shelves, doors and public roster. Check the live reader from a clean browser. Never use a member’s meeting as a test fixture or put synthetic messages in a public conversation.
 
 ```sh
@@ -125,4 +134,4 @@ python campus/live.py
 
 The file comparison permits only the documented analytics insertion in the HTML shell. The other assets must match their decoded hashes. Two-client live connection checks create visible visitors, so reserve them for an approved window. Use the local emulator for message expiry and voice tests.
 
-After validation, save the source, immutable release and predecessor in [published.json](published.json) alongside the proof. If an update breaks a door, disconnects the reader or changes access, switch traffic back to the last compatible verified version and rerun the read-only checks. Restore the guest service separately only if it changed and the protocol requires it. A recovered version must still keep live meetings private. Never revert a database or reconstruct expired chat to roll back the interface.
+After validation, save the source, immutable release and predecessor in [the current record](published-companions.json) alongside the proof. If an update breaks a door, disconnects the reader or changes access, switch traffic back to the last compatible verified version and rerun the read-only checks. Restore the guest service separately only if it changed and the protocol requires it. A recovered version must still keep live meetings private. Never revert a database or reconstruct expired chat to roll back the interface.

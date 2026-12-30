@@ -46,6 +46,14 @@ A guide can have both an interactive page and a matching text file. For example,
 
 The Worker uses anonymous GET requests, rejects user-supplied URLs, query strings and authorization headers, omits cookies and refuses redirects. Content is bounded and restricted to public source paths. A path or template outside these rules needs an explicit parser update and tests. The private meeting adapter and guest WebSocket have no publication path into the shelves.
 
+### Reading inside the game
+
+**Read here** presents the public page in a sandbox. Some publishers refuse frames or depend on features the sandbox excludes. The frame footer keeps **Plain text** available on supported editions. The headset uses this text route directly. The journal at the Latecomer’s Bench fetches only [published recaps](https://tea.hundredschools.org/recaps), sends no guest or member credentials and exposes titles and bodies as text. Its response is marked `no-store`. The adapter has no parameter for a room, a draft, an individual meeting or a URL.
+
+The Literary Chinese index uses the public School page. The download directory uses the publisher’s pinned Markdown inventory. Exactly eight Markdown volumes at a fixed public commit (Rev00 through Rev07) have a larger allowance of 2,750,000 input bytes, 24,000 text entries and 2,400,000 normalized characters. Ordinary editions retain their smaller limits. Long works are split into selectable sections. Check the first and last sections and the previous and next controls. A new volume needs an explicit allowed source, a measured size and coverage in [the fixture tests](../tests/racks.mjs).
+
+After deploying, run `python tests/live-shelves.py --all` from an assembled release. This checks all shelf indexes and history pages, selected public editions, the large archive, both animal stories and the anonymous journal. The separate [edition audit](../tests/public-editions.mjs) walks the reading actions against the public sources. Keep new tests away from member endpoints and keep text bodies out of the logs.
+
 ### Updating the fallback catalogue
 
 Run from `dream/studio`. Save the public HTML in a local input folder under these names. Do not save an authenticated page. Each name corresponds to the public path in `racks`.

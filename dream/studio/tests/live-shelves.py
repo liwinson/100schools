@@ -42,3 +42,27 @@ for k in ('notes','quad'):
             r=read(f'read/{k}/1/{i}/'+('original' if k=='notes' else 'english'))
             assert r['url']==(entry.get('plain') or entry['url'] if k=='notes' else entry['edition'])
             break
+
+# Never print a recap or an article body. The URL, structure and ability
+# to reach the right end of a volume are the useful assertions.
+def confirm_entry(shelf, predicate):
+    i,entry=next((i,v) for i,v in enumerate(rows[shelf]['list']) if predicate(v))
+    volume=read(f'read/{shelf}/1/{i}/original')
+    assert set(volume)=={'url','lines'}
+    assert volume['url']==(entry.get('plain') or entry['url'])
+    assert all(isinstance(line,str) for line in volume['lines'])
+    return len(volume['lines'])
+assert confirm_entry('main',lambda v:v['url']=='https://hundredschools.org/text/')>1
+assert confirm_entry('archives',lambda v:v['url'].endswith('/tree/main/text-archive/downloads'))>1
+assert confirm_entry('archives',lambda v:v['name'].startswith('Rev07 '))>16000
+for animal in ['biscuit','isaac']:
+    with urlopen(Request(host+'leaf/'+animal,headers={'Accept':'application/json'}),timeout=25) as r:
+        result=json.load(r)
+        assert r.status==200 and set(result)=={'url','lines'} and len(result['lines'])>0
+        print('PASS',animal,'public reading',len(result['lines']))
+with urlopen(Request(host+'journal',headers={'Accept':'application/json'}),timeout=25) as r:
+    assert r.geturl()==host+'journal' and r.headers.get('Cache-Control')=='no-store'
+    result=json.load(r)
+    assert set(result)=={'url','lines'} and result['url']=='https://tea.hundredschools.org/recaps'
+    assert result['lines'][0]=='Published Tea House recaps' and len(result['lines'])>1
+    print('PASS public journal projection, no-store')
