@@ -1,3 +1,4 @@
+import {climbHeight,climbLength} from './moon-climb.js';
 import {carving} from './graft.js';
 const dark=0x482917,plum=0x6c281d,beam=0x914028,glaze=0x273f4e,teal=0x315b57,gold=0xe2a654,light=0xffda82,brass=0xb17a39,marble=0xdfd0af,stone=0xa79471;
 const side=[-1,1],tau=Math.PI*2,half=tau*.25;
@@ -11,17 +12,34 @@ export function panorama(T,k,bench,lamp){
  }
  // The casting on the roof follows the real armillary in the study below.
  pad(19,-63,()=>{
-    const base=8.101,r=1.94;
-    pole(19,base-.632,-63,.749,1.194,brass,8);
-    for(let j=0;j<3;j++)pole(19,base-.311+.17*j,-63,.88-j*.076,.12,j===1?teal:gold,16);
-    for(const [a,b,sz]of [[.06,0,1.0],[0,half,1.015],[1.42,.09,1.092],[.43,-.56,.95]]){
-       torus(19,base+r,-63,r*sz,.068,gold,a,b,46);
+    // Keep the familiar doorway and both roof courses below the sky lantern.
+    const base=10.64,r=2.86,axis=base+r;
+    const drum=(y,radius,h,tone)=>pole(19,y,-63,radius,h,tone,8);
+    drum(7.21,1.46,1.72,glaze);
+    drum(7.92,1.64,.21,brass);
+    drum(8.09,1.80,.17,teal);
+    drum(8.20,1.84,.08,gold);
+    drum(9.22,.68,2.04,light);
+    for(let i=0;i<8;i++){
+       const a=i*tau/8,x=19+1.36*sin(a),z=-63+1.36*cos(a);
+       pole(x,9.18,z,.162,2.40,plum,8);
+       pole(x,8.34,z,.236,.21,brass,8);
+       box(x,9.95,z,.59,.24,.55,teal,a);
+       box(x,10.08,z,.83,.12,.79,gold,a);
+    }
+    drum(10.19,2.03,.19,glaze);
+    drum(10.31,2.07,.065,gold);
+    drum(10.48,.88,.32,brass);
+    for(const [a,b,sz]of [[.06,0,1],[0,half,1.015],[1.42,.09,1.092],[.43,-.56,.95]]){
+       torus(19,axis,-63,r*sz,.101,gold,a,b,46);
     }
     for(let i=0;i<24;i++){
-      const a=tau*i/24;ball(19+(r+.049)*sin(a),base+r,-63+(r+.049)*cos(a),.057,.125,.057,i%3?brass:light);
+       const a=tau*i/24,rr=r*1.015;
+       ball(19+rr*sin(a),axis,-63+rr*cos(a),.088,.19,.088,i%3?brass:light);
     }
-    pole(19,base+r,-63,.035,4.667,glaze,8);
-    ball(19,base+r,-63,.483,.483,.483,light);ball(19,base+2*r+.444,-63,.166,.279,.166,gold);
+    pole(19,axis,-63,.056,2*r+.96,glaze,8);
+    ball(19,axis,-63,.64,.64,.64,light);
+    ball(19,axis+r+.38,-63,.20,.34,.20,gold);
  });
  pad(19,-55,()=>{
     torus(19,1.356,-55,2.156,.264,marble,0,0,48);
@@ -53,13 +71,56 @@ export function panorama(T,k,bench,lamp){
     box(19,3.994,-55,2.963,.122,.698,glaze);
     for(const d of side)endcap((x,y,z)=>[x,y,z],19+1.425*d,4.04,-55,d,.728);
  });
- for(const d of side)for(let j=0;j<=4;j++){
-   // A pale stone staircase edge along an uninterrupted ramp. Crossing its
-   // center stays smoothly graded for standing, seated and teleport use.
-   const z=-55.865-j*.791;
-   box(19+d*1.58,.141,z,.29,.493,.822,stone);
-   box(19+d*1.58,.37,z,.341,.089,.822,marble);
-   if(j%2===1)lamp(k,19+d*1.58,z,.798);
+ // The old four-metre ramp is now a retaining wall. Its west end meets
+ // the gate jamb. The stones below the upper walk follow the actual grades.
+ pad(19,-55,origin=>{
+   const z=-57.5625,x0=17.89;
+   const at=(x,y,d)=>[x,y-origin,d];
+   box(...at(x0,2.53,-56.405),.28,4.24,2.36,stone);
+   box(...at(x0,4.69,-56.405),.36,.18,2.40,marble);
+   for(let i=0;i<12;i++){
+     const x=x0+.51+i*1.02;
+     const top=climbHeight(climbLength-Math.max(0,x-19));
+     const foot=climbHeight(5.2+Math.max(0,x-19));
+     const h=top-foot+.40;
+     box(...at(x,foot+h*.5-.16,z),1.022,h,.25,0x585747);
+     // Narrow recesses, cut stone faces and a continuous copper waist.
+     for(let j=0;j<6;j++){
+       const tone=[0x9d8c75,0x897b6c,0xab9d84,0x908573][(i*3+j)%4];
+       box(...at(x,foot-.16+(j+.5)*h/6,z+.126),1.006,h/6-.014,.054,tone);
+     }
+     box(...at(x,top+.265,z),1.027,.12,.36,marble);
+     box(...at(x,top+.36,z),1.029,.072,.34,teal);
+     box(...at(x,top+.408,z),1.028,.032,.33,gold);
+     if(i%2===0){
+       const u=x-.45;
+       box(...at(u,top+.58,z),.165,.75,.165,plum);
+       ball(...at(u,top+.994,z),.114,.118,.114,gold);
+       box(...at(u+1.02,top+.835,z),2.07,.096,.112,beam,0,-.053);
+     }
+   }
+   // The Dipper climbs east. Small brass inlays lead the turn from the gate.
+   const p=(x,y)=>at(x,y,z+.20);
+   const stars=[[18.35,2.40],[18.67,2.02],[19.45,2.12],[19.62,2.59],
+                [20.23,2.89],[20.86,3.01],[21.58,2.91]];
+   const points=stars.map(([x,y])=>p(x,y));
+   arch(points,[.023],brass,5);arch([points[0],points[3]],[.023],brass,5);
+   for(const pt of points)ball(...pt,.083,.083,.046,light);
+   for(const x of [19.59,19.93,20.27])
+      arch([p(x,2.04),p(x+.144,1.899),p(x,1.76)],[.035],light,5);
+   // Beyond the masonry the divider breaks into a planted stone spine.
+   for(let i=0;i<10;i++){
+      const x=30.7+1.732*i,r=i<5?.72:1.003;
+      const base=2.02+i*.066,high=1.76+.67*cos(.93*i);
+      geo(new T.IcosahedronGeometry(1,1),[0x817967,0x74816b,0x8d8c72][i%3],
+          ...at(x,base,z),1.38,high,r,0,.13*sin(i));
+      spray(...at(x,base+high*.805,z),1.83,1.24,9,i*2.1,-.31,.14,1.11);
+   }
+ });
+ // An open lantern pair at the turn and a quieter return along the high lip.
+ for(const [x,z] of [[30.9,-57.04],[37.54,-57.05],[43.4,-56.89],
+                      [47.23,-56.84],[47.23,-58.27],[41.6,-58.17],[35,-58.11]]){
+   lamp(k,x,z,.85);k.glow(x,1.19,z,.68);
  }
  // Two open-sided kiosks on small cuts in the slope.
  for(const [x,z,garden]of [[-41,-39.3,false],[-45,17.4,true]])pad(x,z,()=>{
@@ -151,7 +212,7 @@ function arboretum(T,k,arch,rnd,lamp){
      [-42.22,10.58,1.25,12],[-37.85,-7.4,2.966,0],[-45.74,-22.71,2.44,0],[-33.8,-23.99,1.241,2],
      [-34.96,-37.67,1.04,2],[-46.85,-35,1.565,0],[-47,-42.88,1.24,12],[-36.19,-45.21,1.58,0],
      [-44,-55.85,1.64,0],[-54,-55.5,1.85,2],[-29.91,-56.76,1.574,0],[-14.09,-55.8,1.352,2],
-     [-11.24,-55.622,1.095,0],[6.84,-54.49,1.312,0],[27.44,-55.57,1.355,1],
+     [-11.24,-55.622,1.095,0],[6.84,-54.49,1.312,0],[27.44,-53.75,1.355,1],
      [30.127,-47.767,1.351,2],[39.97,-49.51,1.362,0],[33.05,-36.474,.992,2],
      [48.619,-37.65,1.357,12],[42.196,-38.94,1.076,2],[39.93,-27.28,1.147,0],
      [28,-26.45,1.737,0],[25.628,-37.469,1.034,2],[27.872,-12.85,1.053,2],[37.01,11.23,1.855,0],
@@ -159,7 +220,7 @@ function arboretum(T,k,arch,rnd,lamp){
      [-17,-30.346,1.173,0],[16.64,-30.3,1.211,0],[-9.61,-10.873,.97,2],[9.61,-10.873,1.056,0]
  ])tree(x,z,r,i);
  for(let j=0;j<42;j++){
-   const x=(j%2?1:-1)*(52.981+rnd()*3.222),z=-68+j*2.58;
+   const z=-68+j*2.58,x=(j%2?1:-1)*(52.981+rnd()*3.222)+(j%2&&z<-51?3:0);
    rock(x,z,1.713+rnd()*2.64,1.685+rnd()*5.462);
    if(j%5===0)tree(x,z,1.63+rnd(),0);
  }
@@ -168,7 +229,7 @@ function arboretum(T,k,arch,rnd,lamp){
   [-34.8,-38.7,1.316,1.9],[-38.51,-40.7,2.249,2.88],[-44,-29.28,2.59,4.66],[-34.62,-16.35,1.492,2.038],
   [-49.574,-43.646,3.212,3.024],[-51.73,-47.52,2.956,4.823],[-41,-56.05,2.89,3.757],[-34.126,-54.48,2.18,3.46],
   [-14.11,-57.89,2.762,2.523],[-18.56,-58.576,1.64,2.799],[8.7,-58.07,1.167,2.93],[14.547,-53.448,1.466,2.123],
-  [25.12,-54.551,.933,1.361],[26.82,-58.782,2.335,3.793],[28.38,-60.695,2.541,2.817],[26.16,-41.65,.791,1.466],
+  [25.12,-54.551,.933,1.361],[26.82,-62.5,2.335,3.793],[28.38,-64.2,2.541,2.817],[26.16,-41.65,.791,1.466],
   [44.23,-44.346,1.377,1.243],[40,-30.364,1.24,2.442],[36,-26.785,1.593,1.341],[20.056,-24.798,.842,1.608],
   [37.55,18,1.332,1.751],[-36.477,30.9,1.04,1.306],[-44.02,22.028,1.239,1.659],[-6.061,29.917,.612,1.075]
  ])rock(x,z,w,h);
@@ -211,6 +272,13 @@ function arboretum(T,k,arch,rnd,lamp){
  for(const [x,z]of [[-20.834,-44.619],[-26.45,-31.768],[-26.53,-44.487],[-20.89,-32.187],[-39.349,-36.963],[-38.619,-47.714],[-46.366,-52.836],[23.558,-39.676],[32.757,-42.698],[24.844,-50.595],[29.311,-36.183],[37.411,-41.074],[45.877,-40.879],[11.8,-51.05],[-8.522,-52.687],[9.769,-27],[5.194,-27.776],[2.496,32.679],[-2.499,32.677]]){
    lamp(k,x,z,.923);k.glow(x,1.197,z,.787);
  }
+ // Append after the seeded plantings so the rest of the school does not change.
+ // The lower bank hides the summit on the outward leg. Two tall cedars
+ // briefly eclipse the sphere on the return, then open onto its final axis.
+ for(const [x,z,size,type] of [
+    [32.5,-57.68,1.74,0],[36.72,-57.51,1.48,1],[39.65,-57.65,1.99,0],
+    [43.9,-57.54,1.57,2],[33.1,-62.96,2.82,0],[35.65,-63.27,2.50,0]
+ ])tree(x,z,size,type);
 }
 
 // Familiar things on the walk. They lead only to publicly published tales.

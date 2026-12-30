@@ -28,6 +28,15 @@ pub fn legal(x: i32, z: i32) -> i32 {
     if x > -910 && x < -90 && z > -6060 && z < -5437 { return 0 }
     if x > 1390 && x < 2410 && z > -6640 && z < -5955 { return 0 }
     if z > -5560 && z < -5440 && ((x > 1190 && x < 1800) || (x > 2000 && x < 2610)) { return 0 }
+    // Moon Gate. A stone return meets the west jamb, then separates
+    // the two ramp levels until the broad eastern turnaround.
+    if x > 1760 && x < 1818 && z > -5781 && z < -5520 { return 0 }
+    if x > 1760 && x < 3030 && z > -5781 && z < -5730 { return 0 }
+    if x > 3000 && x < 3820 && z > -5840 && z < -5672 { return 0 }
+    if x >= 3820 && x < 4750 && z > -5880 && z < -5635 { return 0 }
+    // The two high pines mask the western reveal from the hairpin.
+    if x > 3240 && x < 3380 && z > -6366 && z < -6226 { return 0 }
+    if x > 3495 && x < 3635 && z > -6397 && z < -6257 { return 0 }
     if x > -5180 && x < -4420 && z > -6090 && z < -5480 { return 0 }
     if x > 3050 && x < 3950 && z < -4560 && z > -5240 { return 0 }
     if ((x > 2850 && x < 3550 && z > -3520 && z < -2880) || (x > 4040 && x < 4760 && z > -3720 && z < -3080) || (x > 4240 && x < 4960 && z > -5120 && z < -4480)) { return 0 }
@@ -73,7 +82,7 @@ pub fn legal(x: i32, z: i32) -> i32 {
     // The two rails of the covered rain walk leave two metres open.
     if x > -2030 && x < -904 && ((z > -5389 && z < -5300) || (z > -5100 && z < -5011)) { return 0 }
     if x > 625 && x < 743 && z > -5509 && z < -5389 { return 0 }
-    if x > 2684 && x < 2804 && z > -5618 && z < -5496 { return 0 }
+    if x > 2684 && x < 2804 && z > -5436 && z < -5314 { return 0 }
     if x > 2952 && x < 3073 && z > -4837 && z < -4716 { return 0 }
     if x > 3937 && x < 4057 && z > -5012 && z < -4890 { return 0 }
     if x > 3252 && x < 3358 && z > -3701 && z < -3594 { return 0 }
@@ -105,8 +114,8 @@ pub fn legal(x: i32, z: i32) -> i32 {
     if x > 772 && x < 968 && z > -5884 && z < -5730 { return 0 }
     if x > 1335 && x < 1574 && z > -5438 && z < -5252 { return 0 }
     if x > 2431 && x < 2593 && z > -5519 && z < -5391 { return 0 }
-    if x > 2500 && x < 2864 && z > -6019 && z < -5738 { return 0 }
-    if x > 2641 && x < 3035 && z > -6221 && z < -5918 { return 0 }
+    if x > 2500 && x < 2864 && z > -6391 && z < -6110 { return 0 }
+    if x > 2641 && x < 3035 && z > -6572 && z < -6269 { return 0 }
     if x > 2546 && x < 2686 && z > -4221 && z < -4109 { return 0 }
     if x > 4310 && x < 4536 && z > -4523 && z < -4346 { return 0 }
     if x > 3897 && x < 4103 && z > -3117 && z < -2956 { return 0 }

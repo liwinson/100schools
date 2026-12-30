@@ -1,3 +1,4 @@
+import {climbHeight,climbLength,closestClimb} from './moon-climb.js';
 // Metres above the lower court. This function is also the camera and hand
 // origin in XR. Actual paths rise with the land, with shelves cut at doors.
 // The lake, inlet and through routes along the water share one contour.
@@ -22,13 +23,49 @@ export function height(x,z){
     pad(-45,-17.4,2.85,2.87,.68);
  }else if(x>6){
     pad(19,63,5.19,3.59,4.56);
-    pad(19,55,7,.49,1.69,1.12);
+    pad(19,55,7,.49,climbHeight(3.8),1.12);
     pad(10.5,59.3,1.52,1.29,3.22);
     pad(35,49.1,4.59,3.75,4.18);
     pad(32,32,3.6,3.27,2.32);
     pad(44,34,3.6,3.27,2.78);
     pad(46,48,3.76,3.27,4.18);
     pad(43.55,17.85,3.61,3.19,.19);
+ }
+ // Cut two shelves into the east hill. In the narrow throat the height
+ // change is inside the stonework at z = -57.5625, between mesh rows.
+ if(x>10.5&&x<54&&n>49.6&&n<65){
+    const {distance,metres}=closestClimb(x,z);
+    let grade=climbHeight(metres);
+    // Inside a tight bend the closest projection can jump between legs.
+    // Blend their grades there while preserving the centreline exactly.
+    if(x>=19&&x<20.7&&n<56.48&&n>54.9){
+       const turn=fade(x-19+n-56.48,-1.22,1.22);
+       const station=(n-51.2)*(1-turn)+(5.2+x-19)*turn;
+       grade+=(climbHeight(station)-grade)*fade(distance,.04,.37);
+    }
+    const spine=57.5625;
+    const split=.0625+1.92*fade(x,27,39);
+    const upper=fade(n,spine-split,spine+split);
+    const lowerY=climbHeight(5.2+Math.max(0,x-19));
+    const upperY=climbHeight(climbLength-Math.max(0,x-19));
+    // Back the narrow cut with a continuous hill. Use the surveyed curve
+    // in the tread itself, fading only beyond its two shoulders.
+    const side=lowerY+(upperY-lowerY)*upper;
+    const apron=fade(x,17.75,18)*fade(n,55.48,56.36)*(1-fade(n,60.75,62.7))*(1-fade(x,44,47));
+    level+=(side-level)*apron;
+    const width=.79+.63*fade(x,28,32);
+    const flank=width+.114+1.23*fade(x,27,32);
+    const weight=(1-fade(distance,width,flank))*(1-fade(x,40,43)*(1-fade(n,51,51.68)));
+    level+=(grade-level)*weight;
+    // Continue west along the high shelf to the Moon seat. The new walk
+    // ends at the existing step, then rises 8 cm to the original sill.
+    const terrace=3.154+1.326*Math.min(1,Math.max(0,(x-11.2)/7.8));
+    const overWall=1-fade(x,17.75,18)*(1-fade(n,57.5,57.625));
+    const westPath=fade(n,55.55,56.96)*(1-fade(n,58.5,60))*shelf(x,11.2,18.66,.34)*overWall;
+    level+=(terrace-level)*westPath;
+    const topEdge=58.5+.08*Math.min(1,Math.max(0,x-19))+.20*fade(x,19,21)+.18*fade(x,21,25);
+    const sill=Math.min(1,Math.max(0,(n-topEdge)/(59.95-topEdge)));
+    level+=(4.56-level)*sill*shelf(x,13.81,24.19,.75)*(1-fade(n,60,61.5));
  }
  return level;
 }
