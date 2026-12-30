@@ -8,7 +8,7 @@ permissions:
   contents: write
 concurrency:
   group: dream-residents-studio
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   sculpt:
     runs-on: ubuntu-24.04
@@ -21,11 +21,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Prepare the pinned compiler and renderer
+      - name: Install Blender and compiler dependencies
+        timeout-minutes: 7
         run: |
-          sudo apt-get -qq update
-          sudo apt-get install -y -qq clang-19 lld-19 libtbb12 blender python3-numpy
-          curl --retry 3 -fsSL https://github.com/RenderKit/embree/releases/download/v4.3.3/embree-4.3.3.x86_64.linux.tar.gz -o "$RUNNER_TEMP/embree.tgz"
+          limit=(-o Acquire::Retries=3 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25)
+          sudo apt-get "${limit[@]}" update
+          sudo apt-get "${limit[@]}" install -y -qq clang-19 lld-19 libtbb12 blender python3-numpy
+      - name: Fetch the Embree renderer
+        timeout-minutes: 8
+        run: |
+          curl --connect-timeout 15 --speed-limit 2048 --speed-time 25 --max-time 180 --retry 3 --retry-max-time 400 -fsSL https://github.com/RenderKit/embree/releases/download/v4.3.3/embree-4.3.3.x86_64.linux.tar.gz -o "$RUNNER_TEMP/embree.tgz"
           mkdir -p "$RUNNER_TEMP/embree"
           tar -xzf "$RUNNER_TEMP/embree.tgz" -C "$RUNNER_TEMP/embree"
           header="$(find "$RUNNER_TEMP/embree" -name rtcore.h -path '*/embree4/*' -print -quit)"
@@ -34,9 +39,12 @@ jobs:
           echo "CPLUS_INCLUDE_PATH=$(dirname "$(dirname "$header")")" >> "$GITHUB_ENV"
           echo "LIBRARY_PATH=$(dirname "$lib")" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$(dirname "$lib")" >> "$GITHUB_ENV"
+      - name: Prepare the headless browser for lighting
+        timeout-minutes: 6
+        run: |
           python3 -m venv "$RUNNER_TEMP/climb-tools"
           "$RUNNER_TEMP/climb-tools/bin/pip" -q install pillow playwright
-          "$RUNNER_TEMP/climb-tools/bin/python" -m playwright install --with-deps chromium
+          "$RUNNER_TEMP/climb-tools/bin/python" -m playwright install --only-shell chromium
           echo "$RUNNER_TEMP/climb-tools/bin" >> "$GITHUB_PATH"
       - name: Compile Blood, sculpt the cast, check poses and relight the halls and grounds
         run: |
@@ -98,13 +106,14 @@ jobs:
           name: Built-campus
           path: ${{ runner.temp }}
       - name: Restore the compiled studio and test browser
+        timeout-minutes: 8
         run: |
           tar -xf "$RUNNER_TEMP/built.tar"
           npm ci --no-audit --no-fund
           if [ "${{ matrix.pass }}" != regression ]; then
             python3 -m venv "$RUNNER_TEMP/stroll"
             "$RUNNER_TEMP/stroll/bin/pip" -q install pillow playwright
-            "$RUNNER_TEMP/stroll/bin/python" -m playwright install --with-deps chromium
+            "$RUNNER_TEMP/stroll/bin/python" -m playwright install --only-shell chromium
             echo "$RUNNER_TEMP/stroll/bin" >> "$GITHUB_PATH"
           fi
       - name: Photograph encounters, the serving counter and four hangings
@@ -166,6 +175,25 @@ jobs:
         with:
           name: Dream-Residents-studio
           path: dream/studio/build
+      - uses: actions/setup-node@v4
+        if: needs.check.result == 'success'
+        with:
+          node-version: '22'
+      - name: Make the illustrated walking guide from the tested encounters
+        if: needs.check.result == 'success'
+        timeout-minutes: 4
+        run: |
+          python3 -m venv "$RUNNER_TEMP/reading-room"
+          "$RUNNER_TEMP/reading-room/bin/pip" --disable-pip-version-check -q install reportlab==4.4.10 pymupdf==1.26.6
+          "$RUNNER_TEMP/reading-room/bin/python" tools/fieldguide.py
+      - name: Offer a separate illustrated guide
+        uses: actions/upload-artifact@v4
+        if: needs.check.result == 'success'
+        with:
+          name: Dream-Walking-Guide
+          retention-days: 30
+          path: dream/studio/build/Who-Lives-at-the-School.pdf
+          if-no-files-found: error
       - name: Pin the photographs and only a fully tested public inventory
         run: |
           set -eu
