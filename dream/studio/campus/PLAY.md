@@ -1,20 +1,41 @@
-# Dream Campus · The South Walk
+# An evening at the Mountain School
 
-Unzip and open **Dream-Campus.html** in a current desktop browser with WebGL 2. The illustrated plan, two Blood modules, architecture, grounds, original lighting and tea service travel in one file. The downloaded model is offline. It has no live meeting, member login, private rooms or shared presence. The separate ordinary Tea House link opens the existing service.
+[Open Dream](https://dream.hundredschools.org/) · [View the rooms](proof/rooms.jpg) · [Wings of the School](proof/wings.jpg) · [Out on the grounds](proof/grounds.jpg) · [How the Library updates](../library/README.md)
 
-### First walk
+You can walk in alone. Joining public chat is optional. A green jade seal with an open doorway and arrow means you can enter. An open book leads to something to read. The dark plaques are place names in traditional Chinese. Open **Map** for an English guide.
 
-1. Look through the Front Gate and enter the Atrium. Turn left at the illustrated map, then return to the north path. Tap a wooden arm on the enchanted Signpost to travel.
-2. Go around the volleyball sidelines. West is the east-facing Library. East is the single Teaching & Commons Hall with a west-facing door. These two and the Measuring Yard stop at the entrances in this build.
-3. At the Tea House, tap the south doorway. Follow the aisle on the right of the Long Table past the serving counter to the pond plaque. Select it or walk north through that exit. Use either outdoor bypass to visit the patio without crossing the hall.
-4. Sit by the water, then rise and walk west to Two Star Bridge. Visit the mixed garden and its bench before returning to the gate.
+## A first walk
 
-### How to play
+1. Walk north from the Front Gate into the Atrium. Drop by the Waiting Room or try a wooden arm of the enchanted Signpost. The people just arriving have a bench outside. The blue municipal pole on the western path marks the Bus Stop.
+2. Cross the lawn beside the volleyball court. The **Library** stands on your left. Try the shelves by the round window or use **Browse shelves**. The **Record of Changes** has an **Older records** button. The miniature books in the scene lead to public editions, so the same work can be consulted in several rooms.
+3. **Teaching & Commons** is opposite. Start under the flowering tree, take either classroom door and visit the Lecture Hall, Gallery and Dining Hall. The **Science Laboratory** faces the Measuring Yard. Try changing the lens distance, then follow a link to a published experiment.
+4. At the **Tea House**, turn right past the counter. Follow the passage behind the tea wall, sit by the pond window and leave through the back door. If the hall is reserved or the reservation service is down, take either side path to the public patio. Look for the carp in the water.
+5. Cross **Two Star Bridge** to the Scriptorium. Try the Printing Room, Translation Room and Broom Closet. The Sealed Reading Room and Root Cellar are private. The **Philosophers’ Commune** has a public gathering space. Personal residences remain closed.
+6. Climb to the Field Pavilion and Fog Hut, or take the path past the Moon Gate to the Observatory. On the way back, stop under the old ginkgo and walk the mixed garden to the potting shed.
 
-Drag to look. Tap clear ground to step or use W A S D, arrow keys and Q / E to turn. Choose a landmark for a direct jump. Tap seats to sit, then Stand up to leave. Expand for a wider view. In the hall the original cushions, tableware and controls work. In immersive mode point and trigger to teleport or sit, grip empty space to stand and flick the stick to turn. Browser WebXR requires a compatible device and secure context. A local file is intended for desktop preview. No physical Quest timing is implied.
+## How to get around
 
-### Staging boundary
+| Action | Desktop or mobile | Quest controllers |
+|---|---|---|
+| Walk and look | Drag to look. Tap clear ground to move. With the view focused, use WASD or arrows and Q / E to turn | Point and use the trigger. Flick the stick to turn |
+| Sit or rise | Choose a seat, then **Stand up** | Trigger a seat. Grip empty space to rise |
+| Visit another space | Tap the jade latch, walk up to an entry or use **Map** (M) | Trigger the latch or use **X → Map** |
+| Read | Choose an open book, **Browse shelves** or L | **X → Library**. Trigger an entry and turn pages |
+| Listen | Choose **♫**. Set the volume in **Controls** | **X → Sound → Play music** |
+| Meet visitors | **Chat** (T) → **Join as a guest** | **X → Chat → Join as a guest** |
+| Tea House meetings | **Meeting** (C) | **A** |
+| Close a panel | Close button or Escape where supported | **B** or **Y** |
 
-On the Dream site the campus opens at the regular address. The gate, grounds and hall are all part of the same page. Entry uses the existing service’s reservation flag. Guests can walk through the public model when open. The members’ Long Table is never added to the guest roster. A missing or closed hall leaves both bypasses open. Selecting a door never joins a meeting. Normal access, attendance and attachments remain server-controlled. The survey view is an orthographic development view. The ZIP is a self-contained offline copy.
+The **X** shortcut mutes an active public mic first when the folio is down. Press it again for the folio. At the Long Table, drag or grip the pot, cup or tea drawer. With a mouse, scroll to change height and hold Shift to tilt.
 
-The separate preview branch pins the Tea House studio bake, unchanged v7 illustration, compiler and movement contracts. The new exterior meshes, labelled stops and ground paint are generated locally. See WORKFLOW.md for the retained service and original credits. Dimensions, route widths, materials and new building silhouettes are provisional.
+## Two different conversations
+
+**Public campus.** The service assigns you a guest name. Choose **Wisp colours & sound** or **My wisp** for one main colour and two accents. The palette stays on this device. The group sees your approximate location. Text reaches everyone who joined, even in different rooms. A wisp briefly brightens after sending a message. Use **Read aloud** if the browser has an on-device voice. **Visitors & mute** lets you silence a guest. The public chat keeps at most 120 messages from the past hour in memory and may clear sooner. Other visitors can save what you share.
+
+**Live voice.** Your mic starts off. Choose **Start mic** and grant microphone access. The light stays on while the mic is live and pulses when you speak. In a room, everyone in that room who has sound on can hear you. Outside, speech fades to silence by 3.75 m. Up to four voices can play together. Closing the panel leaves the mic on. Mute explicitly, change rooms or leave public chat to stop it. Dream does not record this sound. The radius is a listening convenience. Never rely on it for privacy.
+
+**Tea House meetings.** The Meeting window uses the normal Tea House access rules. You can read allowed material, use the projector or close the meeting without giving up your seat. Opening the meeting silences the public mic. No guest wisp is a signed-in member identity. Use the [ordinary text entrance](https://tea.hundredschools.org/?plain=1) for a non-3D visit.
+
+## Offline and hardware limits
+
+A locally built **Dream-Campus.html** includes the public scenery, reading list and music. Opening a linked publication still requires the internet. The detached tour has no chat, attendance or member sign-in. WebXR requires a supported browser and secure origin. Use **Controls** for rendering quality and timings. The desktop captures show the intended views. A physical Quest 3 session is needed to qualify frame rate, comfort, microphone permissions and controller ergonomics.
