@@ -41,7 +41,7 @@ export function courtyardKit(T,scene,grain,leaves) {
         if(!chunks.has(id))chunks.set(id,new Corners());group=chunks.get(id);
       }
       if(b)norm.fromBufferAttribute(b,j).applyNormalMatrix(n);else norm.set(0,1,0);
-      group.put(pt,norm,tone,rank);
+      group.put(pt,norm,tone,rank,g.userData.naturalRock);
     }
   }
   function box(x,y,z,w,h,d,c,yaw=0,tilt=0){batch(cube,c,x,y,z,w,h,d,yaw,tilt);}

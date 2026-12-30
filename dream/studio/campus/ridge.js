@@ -4,6 +4,52 @@ import {carving} from './graft.js';
 const dark=0x482917,plum=0x6c281d,beam=0x914028,glaze=0x273f4e,teal=0x315b57,gold=0xe2a654,light=0xffda82,brass=0xb17a39,marble=0xdfd0af,stone=0xa79471;
 const side=[-1,1],tau=Math.PI*2,half=tau*.25;
 const sin=Math.sin,cos=Math.cos;
+// Tilted beds of grey limestone. The tall joint faces and broken toes use
+// the same local envelope. Plant placement keeps its independent random stream.
+function limestone(T,geo,x,y,z,w,h,d,seed){
+ const xyz=[],indices=[];
+ const dip=.106+.047*sin(seed),skew=.134*cos(seed*3.7);
+ const main=[[0,1],[.29,.96],[.39,.81],[.425,.94],[.615,.84],
+             [.65,.73],[.681,.816],[.856,.695],[.942,.467]];
+ const toe=[[0,1],[.42,.912],[.54,.69],[.6,.855],[.89,.586]];
+ function slab(u,v,rx,rz,rise,rings,sides,s){
+   const start=xyz.length/3;
+   const lean=.27*sin(2.77*s),crest=.115*cos(s*1.8);
+   const sweep=.064*sin(s*.71);
+   for(let j=0;j<rings.length;j++){
+     const [t,r]=rings[j],f=t+sweep*sin(t*3.14159);
+     for(let i=0;i<sides;i++){
+       // Keep fractures lined up through the ledges. Shift the bedding
+       // slightly at each vertical joint, breaking up the horizontal lips.
+       const a=tau*i/sides+s*.269+.094*sin(7*i+s);
+       const notch=.88+.091*sin(5*i+s)+.058*cos(2*a-s);
+       const q=r*notch*(1+.053*cos(s+2.2*i+.83*j));
+       const dx=q*cos(a),dz=q*sin(a);
+       const b=u+rx*(dx+lean*f),c=v+rz*(dz+crest*f);
+       const seam=.048*sin(2*a+s)+.043*cos(5*a-s+.19*j);
+       xyz.push(w*b,h*rise*(f+dip*dx+skew*dz+seam),d*c);
+       if(j===0)continue;
+       const p=start+(j-1)*sides+i,k=start+(j-1)*sides+(i+1)%sides;
+       indices.push(p,p+sides,k,k,p+sides,k+sides);
+     }
+   }
+   const peak=xyz.length/3,last=peak-sides;
+   xyz.push(w*(u+rx*lean),h*rise,d*(v+rz*crest));
+   for(let i=0;i<sides;i++)indices.push(last+i,peak,last+(i+1)%sides);
+ }
+ const hand=sin(seed*2.4)>0?1:-1;
+ slab(-.104*hand,-.08,.806,.836,.962,main,11,seed);
+ slab(.551*hand,.048,.436,.758,.562+.217*sin(seed),toe,8,seed+2.94);
+ slab(-.28*hand,.544,.554,.425,.384+.14*cos(4*seed),toe,7,seed+5.47);
+ const g=new T.BufferGeometry();
+ g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+ g.setIndex(indices);
+ const faces=g.toNonIndexed();
+ faces.computeVertexNormals();
+ faces.userData.naturalRock=true;
+ const stone=[0x80786c,0x756f64,0x8c8575,0x727375,0x837e72];
+ geo(faces,stone[Math.floor(Math.abs(seed*9))%stone.length],x,y,z);
+}
 export function panorama(T,k,bench,lamp){
  const {arch,bough,endcap}=carving(T,k),{pole,ball,box,pad,geo,sign,spray,shadow}=k;
  let seed=101127;
@@ -113,8 +159,9 @@ export function panorama(T,k,bench,lamp){
    for(let i=0;i<10;i++){
       const x=30.7+1.732*i,r=i<5?.72:1.003;
       const base=2.02+i*.066,high=1.76+.67*cos(.93*i);
-      geo(new T.IcosahedronGeometry(1,1),[0x817967,0x74816b,0x8d8c72][i%3],
-          ...at(x,base,z),1.38,high,r,0,.13*sin(i));
+      // Absolute elevations on this shared pad. Lower the eastern ends
+      // into their banks without raising the skyline in the bronze view.
+      limestone(T,geo,...at(x,base-high,z),i===9?1.18:1.42,2*high,r,i*1.793+.73);
       spray(...at(x,base+high*.805,z),1.83,1.24,9,i*2.1,-.31,.14,1.11);
    }
  });
@@ -168,45 +215,20 @@ function arboretum(T,k,arch,rnd,lamp){
     }
     shadow(x,z,.674*r,.547*r,.37);
  }
- // Fractured beds along the north face of the return bend. A shared
- // dipping seam and offset ledges connect adjacent outcrops visually.
- function crag(x,z,w,h,seed){
-    const sides=9,rows=6,xyz=[],indices=[];
-    const profile=[1.0,1.08,.91,.96,.74,.63];
-    for(let j=0;j<rows;j++)for(let i=0;i<sides;i++){
-       const a=tau*i/sides;
-       const ridge=.92+.16*sin(a*3+seed)+.08*cos(a*2-seed*.8);
-       const lip=profile[j]*ridge*(1+.065*sin(a+2*j+seed));
-       const u=1.1*cos(a)*lip, v=.60*sin(a)*lip;
-       xyz.push(w*(u+.13*j/5),h*(-.21+j*.152+.10*u+.035*sin(a*2+.42*j+seed)),w*v);
-       if(j+1<rows){
-          const p=j*sides+i,q=j*sides+(i+1)%sides;
-          indices.push(p,p+sides,q,q,p+sides,q+sides);
-       }
-    }
-    const apex=xyz.length/3;xyz.push(w*.1,h*.61,w*.05);
-    for(let i=0;i<sides;i++)indices.push((rows-1)*sides+i,apex,(rows-1)*sides+(i+1)%sides);
-    const mesh=new T.BufferGeometry();
-    mesh.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
-    mesh.setIndex(indices);
-    const facets=mesh.toNonIndexed();
-    facets.computeVertexNormals();
-    const tone=[0x72706b,0x827970,0x74726c,0x898374][Math.abs(Math.round(seed*9))%4];
-    geo(facets,tone,x,0,z,1,1,1,.23*sin(seed));
-    shadow(x,z,1.06*w,.73*w,.34);
- }
- function rock(x,z,w,h){
+ function rock(x,z,w,h,bed=null){
+    // Four draws for both types so neighbouring trees and sprays stay put.
     const a=rnd()*6,d=w*(.46+rnd()*.417);
     const tone=stones[Math.floor(5*rnd())],tilt=rnd()*.589-.295;
-    if(x>39&&z<-64||x>54&&z<-51){
-       crag(x,z,w,h,a);
-       if(w<1.84)fan(x+.525*w,z-.19*d,9,Math.max(.617,w*.79));
-       return;
-    }
-    geo(new T.IcosahedronGeometry(1,1),tone,x,h*.242-.191,z,w,h*.738,d,a,tilt);
-    for(let j=0;j<3;j++){
-       const m=tau*j/3+a;
-       ball(x+.626*w*sin(m),.149*h-.07,z+.618*d*cos(m),w*.39,h*.319,d*.474,stones[j]);
+    if(bed){
+       const [rx,rz,top]=bed;
+       const buried=.38+.26*top;
+       limestone(T,geo,x,-buried,z,rx,top+buried,rz,a);
+    }else{
+       geo(new T.IcosahedronGeometry(1,1),tone,x,h*.242-.191,z,w,h*.738,d,a,tilt);
+       for(let j=0;j<3;j++){
+          const m=tau*j/3+a;
+          ball(x+.626*w*sin(m),.149*h-.07,z+.618*d*cos(m),w*.39,h*.319,d*.474,stones[j]);
+       }
     }
     if(w<1.84)fan(x+.525*w,z-.19*d,9,Math.max(.617,w*.79));
     shadow(x,z,w*1.34,d*1.42,.46);
@@ -255,18 +277,23 @@ function arboretum(T,k,arch,rnd,lamp){
  ])tree(x,z,r,i);
  for(let j=0;j<42;j++){
    const z=-68+j*2.58,x=(j%2?1:-1)*(52.981+rnd()*3.222)+(j%2&&z<-51?3:0);
-   rock(x,z,1.713+rnd()*2.64,1.685+rnd()*5.462);
+   const w=1.713+rnd()*2.64,h=1.685+rnd()*5.462;
+   rock(x,z,w,h,j%2&&j<=9?[w*1.12,w*.71,h*.72]:null);
    if(j%5===0)tree(x,z,1.63+rnd(),0);
  }
- for(let j=0;j<29;j++)rock(-50.482+j*3.569,-67-rnd()*1.266,2.45+rnd()*1.378,3.5+rnd()*6.661);
- for(const [x,z,w,h]of [
+ // The entire north ridge behind the Observatory belongs to this bed.
+ for(let j=0;j<29;j++){
+   const z=-67-rnd()*1.266,w=2.45+rnd()*1.378,h=3.5+rnd()*6.661;
+   rock(-50.482+j*3.569,z,w,h,j>=14?[w*1.12,w*.69,h*.72]:null);
+ }
+ for(const [x,z,w,h,bed]of [
   [-34.8,-38.7,1.316,1.9],[-38.51,-40.7,2.249,2.88],[-44,-29.28,2.59,4.66],[-34.62,-16.35,1.492,2.038],
   [-49.574,-43.646,3.212,3.024],[-51.73,-47.52,2.956,4.823],[-41,-56.05,2.89,3.757],[-34.126,-54.48,2.18,3.46],
-  [-14.11,-57.89,2.762,2.523],[-18.56,-58.576,1.64,2.799],[8.7,-58.07,1.167,2.93],[14.547,-53.448,1.466,2.123],
-  [25.12,-54.551,.933,1.361],[26.82,-62.5,2.335,3.793],[28.38,-64.2,2.541,2.817],[26.16,-41.65,.791,1.466],
-  [44.23,-44.346,1.377,1.243],[40,-30.364,1.24,2.442],[36,-26.785,1.593,1.341],[20.056,-24.798,.842,1.608],
+  [-14.11,-57.89,2.762,2.523],[-18.56,-58.576,1.64,2.799],[8.7,-58.07,1.167,2.93,[0.96,0.73,2.32]],[14.547,-53.448,1.466,2.123,[1.19,0.89,1.69]],
+  [25.12,-54.551,.933,1.361,[0.79,0.62,1.16]],[26.82,-62.5,2.335,3.793,[1.81,1.38,2.58]],[28.38,-64.2,2.541,2.817,[1.94,1.48,2.46]],[26.16,-41.65,.791,1.466,[0.77,0.52,1.29]],
+  [44.23,-44.346,1.377,1.243,[1.25,0.82,1.17]],[40,-30.364,1.24,2.442],[36,-26.785,1.593,1.341],[20.056,-24.798,.842,1.608],
   [37.55,18,1.332,1.751],[-36.477,30.9,1.04,1.306],[-44.02,22.028,1.239,1.659],[-6.061,29.917,.612,1.075]
- ])rock(x,z,w,h);
+ ])rock(x,z,w,h,bed);
  function border(x,z,a,b,n,i,r){
     for(let j=0;j<n;j++){
        let t=(j+rnd()*.357)/n;
