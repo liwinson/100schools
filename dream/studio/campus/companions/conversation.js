@@ -1,6 +1,6 @@
 // Local choices only. No message composer, session, storage or network client.
 // The pointer, keyboard and tracked-controller paths share this exact state.
-export function dialogue(person,finish,read,serve){
+export function dialogue(person,finish,read,serve,respond){
   let answer=-1,done=false;
   const hasStory=person.id==='biscuit'||person.id==='isaac';
   function close(){
@@ -15,7 +15,7 @@ export function dialogue(person,finish,read,serve){
     get selected(){return answer},
     choose(i){
       if(done||!Number.isInteger(i)||!person.topics[i])return;
-      answer=i;
+      answer=i;respond?.(i);
     },
     serve:person.id==='old-null'&&person.space==='tea'&&serve?()=>{if(close())serve()}:null,
     story:hasStory?()=>{if(close())read(person.id)}:null
@@ -120,7 +120,7 @@ export function conversation(T,{companions,targets,camera,palm,stop,focus,read,s
       guide.attention(null,camera.getWorldPosition(eye));
       redraw();suggest();
       if(!vr)focus();
-    },read,serve);
+    },read,serve,i=>guide.respond?.(id,i));
     guide.attention(id,camera.getWorldPosition(eye));
     redraw();suggest();
     if(vr)palm.talk(current);

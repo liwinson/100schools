@@ -9,6 +9,10 @@ for f in site/studio-{light,table,counter,finishes}.webp site/studio-uv.gz site/
   git show "$ref:dream/studio/$f" > "$f"
 done
 test "$(git hash-object site/campus-v7.png)" = e48e7349af2969fee7d567d091dedd48689795a3
+# Build the painted cast with Blender, without starting a graphical desktop.
+# This runs in a clean checkout and intentionally refreshes both detail levels.
+blender --background --factory-startup -t 4 --python-exit-code 1 --python tools/cast/build.py
+node tests/cast-contract.mjs
 node build.mjs
 node tools/island.mjs
 wc -c site/campus.wasm site/campus-v7.png site/app.js Dream-Campus.html

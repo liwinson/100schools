@@ -2,6 +2,7 @@
 set -euo pipefail
 mkdir -p build/walk
 export GITHUB_SHA="${GITHUB_SHA:-$(git rev-parse HEAD)}"
+node tests/cast-contract.mjs
 node --test tests/studio.mjs tests/xr-chat.mjs tests/chat-contract.mjs
 node tests/xr-grips.mjs
 node campus/controllers.mjs

@@ -1,0 +1,178 @@
+name: Dream · residents and art
+on:
+  push:
+    branches: [dream/campus-companions]
+    paths:
+      - dream/studio/campus/cast-request.json
+permissions:
+  contents: write
+concurrency:
+  group: dream-residents-studio
+  cancel-in-progress: false
+jobs:
+  sculpt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    defaults:
+      run:
+        working-directory: dream/studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the pinned compiler and renderer
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq clang-19 lld-19 libtbb12 blender python3-numpy
+          curl --retry 3 -fsSL https://github.com/RenderKit/embree/releases/download/v4.3.3/embree-4.3.3.x86_64.linux.tar.gz -o "$RUNNER_TEMP/embree.tgz"
+          mkdir -p "$RUNNER_TEMP/embree"
+          tar -xzf "$RUNNER_TEMP/embree.tgz" -C "$RUNNER_TEMP/embree"
+          header="$(find "$RUNNER_TEMP/embree" -name rtcore.h -path '*/embree4/*' -print -quit)"
+          lib="$(find "$RUNNER_TEMP/embree" -name 'libembree4.so' -print -quit)"
+          test -n "$header" && test -n "$lib"
+          echo "CPLUS_INCLUDE_PATH=$(dirname "$(dirname "$header")")" >> "$GITHUB_ENV"
+          echo "LIBRARY_PATH=$(dirname "$lib")" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$lib")" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/climb-tools"
+          "$RUNNER_TEMP/climb-tools/bin/pip" -q install pillow playwright
+          "$RUNNER_TEMP/climb-tools/bin/python" -m playwright install --with-deps chromium
+          echo "$RUNNER_TEMP/climb-tools/bin" >> "$GITHUB_PATH"
+      - name: Compile Blood, sculpt the cast, check poses and relight the halls and grounds
+        run: |
+          blender --version
+          bash campus/build-blood.sh
+          bash campus/build.sh
+          python tools/academy-bake.py library stars
+          python tools/courtyard.py
+          node build.mjs
+          node tools/island.mjs
+      - name: Offer the detached campus to the critic
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dream-Residents-preview
+          retention-days: 14
+          compression-level: 1
+          path: dream/studio/Dream-Campus.html
+      - name: Retain the editable character studio separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dream-Residents-studio
+          retention-days: 7
+          compression-level: 1
+          path: |
+            dream/studio/build/Dream-Residents.blend
+            dream/studio/build/cast-register.json
+      - name: Share one immutable build with the independent browser checks
+        run: |
+          tar -cf "$RUNNER_TEMP/built.tar" site campus/companions/wardrobe.js build/cast-register.json Tea-House.html Dream-Campus.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Built-campus
+          retention-days: 2
+          compression-level: 2
+          path: ${{ runner.temp }}/built.tar
+  check:
+    runs-on: ubuntu-24.04
+    needs: sculpt
+    timeout-minutes: 75
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        pass: [cast, route, art, regression, walls]
+    defaults:
+      run:
+        working-directory: dream/studio
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: Built-campus
+          path: ${{ runner.temp }}
+      - name: Restore the compiled studio and test browser
+        run: |
+          tar -xf "$RUNNER_TEMP/built.tar"
+          npm ci --no-audit --no-fund
+          if [ "${{ matrix.pass }}" != regression ]; then
+            python3 -m venv "$RUNNER_TEMP/stroll"
+            "$RUNNER_TEMP/stroll/bin/pip" -q install pillow playwright
+            "$RUNNER_TEMP/stroll/bin/python" -m playwright install --with-deps chromium
+            echo "$RUNNER_TEMP/stroll/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Photograph encounters, the serving counter and four hangings
+        if: matrix.pass == 'cast'
+        run: python -u tests/cast-views.py
+      - name: Choose each of the 45 outdoor entries and test all 90 replies
+        if: matrix.pass == 'route'
+        run: python -u tests/cast-walk.py
+      - name: Inspect the six Gallery portraits, two Library paintings and three Tea House works
+        if: matrix.pass == 'art'
+        run: |
+          python -u tests/wall-art-review.py --url "file://$PWD/Dream-Campus.html" --pin "$GITHUB_SHA"
+          python -u tests/red-chamber-page.py
+          python -u tests/observatory-walk.py
+      - name: Walk the campus-wide exterior survey
+        if: matrix.pass == 'walls'
+        run: python -u tests/exterior-review.py --pin "$GITHUB_SHA" --url "file://$PWD/Dream-Campus.html"
+      - name: Privacy, gates, movement, offline, touch, controller and file checks
+        if: matrix.pass == 'regression'
+        run: bash campus/test.sh
+      - name: Hand off the browser evidence even if a check fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Walk-${{ matrix.pass }}
+          retention-days: 10
+          path: |
+            dream/studio/build/cast-views/
+            dream/studio/build/wall-art-review/
+            dream/studio/build/climb-review/
+            dream/studio/build/exterior-review/
+            dream/studio/build/walk/
+            dream/studio/build/proof.json
+            dream/studio/build/cast-register.json
+            dream/studio/build/folio/*.jpg
+          compression-level: 2
+  record:
+    needs: [sculpt, check]
+    if: always() && needs.sculpt.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: dream/studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Walk-*
+          merge-multiple: true
+          path: dream/studio/build
+      - uses: actions/download-artifact@v4
+        with:
+          name: Built-campus
+          path: ${{ runner.temp }}
+      - name: Pin the photographs and only a fully tested public inventory
+        run: |
+          set -eu
+          git config user.name 'Dream campus previews'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f build/
+          ref="dream/looks-${GITHUB_SHA:0:12}"
+          if [ "${{ needs.check.result }}" = success ]; then
+            tar -xf "$RUNNER_TEMP/built.tar" site campus/companions/wardrobe.js build/cast-register.json
+            python3 campus/release.py
+            while IFS= read -r f; do git add -f -- "site/$f"; done < campus/manifest.txt
+            git add -f build/proof.json build/transport build/cast-register.json campus/companions/wardrobe.js
+            ref="dream/views-${GITHUB_SHA:0:12}"
+          fi
+          git commit -m "Pin public visitor evidence for $GITHUB_SHA"
+          git push origin "HEAD:refs/heads/$ref"

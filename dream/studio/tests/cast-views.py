@@ -305,6 +305,7 @@ def exercise(browser, base, mode, report):
     page = context.new_page()
     page.set_default_timeout(WAIT)
     page.on("pageerror", lambda exc: report["errors"].append(str(exc)))
+    page.on("console", lambda m: report["errors"].append(m.text[:1700]) if "Shader Error" in m.text or "GL_INVALID" in m.text else None)
     page.on("response", lambda r: report["errors"].append(
         f"HTTP {r.status} {urlsplit(r.url).path}") if r.status >= 400 else None)
     try:

@@ -57,7 +57,7 @@ def isolated(state, pose, talking):
     assert not state["publicOpen"] and "Serving tea" not in state["status"], state
 
 
-def visit(page, row, record):
+def visit(page, row, record, out):
     uid, name = row["id"], row["name"]
     record["stage"] = "directory"
     picker = page.locator("#places")
@@ -76,13 +76,12 @@ def visit(page, row, record):
     isolated(landing, pose, False)
     expect(cue).to_be_visible()
     expect(cue).to_have_text("Talk to "+name)
-    # Both the original synchronous models and near-streamed costumes use
-    # the same directory. When available, require the exact resident token.
+    # Never credit an invisible target. Require its full-detail load.
     record["stage"] = "rendered position"
     page.wait_for_function("""id => {
         const d=document.body.dataset
         return d.submitted && JSON.stringify(JSON.parse(d.submitted).pose)===d.pose
-            && (d.residents===undefined || d.residents.split(' ').includes(id))
+            && (d.residents||'').split(' ').includes(id)
     }""", arg=uid, timeout=45000)
     page.evaluate("""() => new Promise(ok=>requestAnimationFrame(()=>
         requestAnimationFrame(()=>requestAnimationFrame(()=>ok()))))""")
@@ -91,10 +90,11 @@ def visit(page, row, record):
     view.scroll_into_view_if_needed()
     ready = observation(page)
     assert ready["submitted"] == pose and ready["center"] == "view", ready
-    record["costumeMarker"] = "residents" in ready
-    if record["costumeMarker"]:
-        assert uid in ready["residents"].split(), ready
+    assert uid in ready["residents"].split(), ready
+    record["costumeMarker"] = True
     assert ready["prompt"] == "Talk to "+name, ready
+    view.screenshot(path=out/(uid+"-arrival.jpg"), quality=92, timeout=60000)
+    record["draw"] = json.loads(page.locator("body").get_attribute("data-submitted"))
     view.click()
     panel = page.locator("#campus-talk")
     expect(panel).to_be_visible()
@@ -167,8 +167,9 @@ def walk(browser, base, rows, out, report):
             socket.close()
         context.route_web_socket("**/*", reject_socket)
     page = context.new_page()
-    page.set_default_timeout(15000)
+    page.set_default_timeout(60000)
     page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: errors.append(m.text[:1700]) if "Shader Error" in m.text or "GL_INVALID" in m.text else None)
     page.on("popup", lambda popup: errors.append("Unexpected popup"))
     page.on("websocket", lambda ws: errors.append("Unexpected socket"))
     page.on("response", lambda r: errors.append(
@@ -183,7 +184,7 @@ def walk(browser, base, rows, out, report):
         started = time.monotonic()
         error_start = len(errors)
         try:
-            visit(page, actor, result)
+            visit(page, actor, result, out)
             assert len(errors)==error_start, errors[error_start:]
         except Exception as exc:
             result["failure"] = str(exc)[:1400] or type(exc).__name__

@@ -141,7 +141,7 @@ export async function campusView(T,options={}){
     makeCompanions(T,scene,cast.filter(p=>!p.space||p.space==='campus'),hit,height);
   if(companions)wireCompanionHits(companions,targets);
   return {scene,targets,roots,metrics,source,closure,companions,frame(ms,cam,reduced,detail=1){
-    companions?.update(ms,cam,reduced);
+    companions?.update(ms,cam,reduced,detail);
     limit(cam,detail);
     dome.position.set(cam.x,cam.y,cam.z);
     water.frame(reduced?0:ms);sparks.rotation.y=reduced?0:ms*.00045;

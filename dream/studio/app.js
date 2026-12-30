@@ -56,7 +56,7 @@ const embeddedCampus=get('campus-bytes');
 const params=new URLSearchParams(location.search);
 const campusEnabled=!!embeddedCampus||location.protocol!=='file:';
 let wing,desk,palm,social,outside=false,yard,grounds,overhead,doorRequest,meetingPanel,lastOutside=0;
-let proprietor,talk;
+let proprietor,talk,lastPourPose=0;
 const zone=()=>wing?.data.id||(outside?'grounds':'tea');
 const anchor=()=>{if(!world)return;const v=snapshot();return [zone(),v.x,v.eye,v.z];};
 function soundArea(s){
@@ -269,6 +269,7 @@ async function startCampus(xrChat){
     const {instance}=await WebAssembly.instantiate(bytes,{});
     grounds=makeWalk(instance.exports);
     yard=await campusView(THREE);meetingPanel=xrChat.mesh;
+    yard.scene.addEventListener('artready',()=>{dirty=true;talk?.suggest();});
     document.body.dataset.campusGeometry=JSON.stringify(yard.metrics);
     document.title='The Red Chamber · Hundred Schools';
     const rear=await drawRoom('veranda');
@@ -316,6 +317,7 @@ window.addEventListener("pagehide",()=>{chat.close();chat.disconnect();});
 const scene = new THREE.Scene();
 const loadedArt = new Set();
 scene.addEventListener("artready",event=>{
+    if(event.asset==='residents'){dirty=true;talk?.suggest();return;}
     loadedArt.add(event.asset);opening.mark(event.asset);
     if (loadedArt.has("garden") && loadedArt.has("wood") && loadedArt.has("lacquer") && loadedArt.has("labels") && loadedArt.has("rainMaterials") && loadedArt.has("studio")) document.body.dataset.artReady="yes";
     dirty = true;
@@ -723,6 +725,7 @@ async function start() {
         if(outside){
           if(!reduceMotion.matches&&!document.hidden&&time-lastOutside>=(fineEffects?33:83)){dirty=true;lastOutside=time;}
         }else if(!wing){
+        if(proprietor&&!reduceMotion.matches&&!document.hidden&&rig.position.z<3.25&&time-lastPourPose>41){dirty=true;lastPourPose=time;}
         if(!document.hidden&&studio?.frame(time))dirty=true;
         if(scroll.frame(time))dirty=true;
         if(teaService.frame(time)) dirty=true;

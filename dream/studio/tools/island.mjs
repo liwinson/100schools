@@ -18,7 +18,9 @@ const data={},all=await readdir('site');
 const webp='peaks shore views surfaces boughs herbarium invitation ridge-light ginkgo-inlay garden-study facade-matter paintings-v837 school-album rain-materials rain-lake textiles-and-walnut-23f333e17a74 lotus-lacquer studio-finishes'.split(' ').map(n=>n+'.webp');
 const rooms=all.filter(p=>/^lantern-[a-z]+\.webp$/.test(p)).sort();
 assert.equal(rooms.length,21);
-for(const file of [...webp,...rooms,...Object.keys(pieces).map(n=>'song-'+n+'.mp3'),'dream-ink.woff2','ridge-shade.bin','campus-v7.png']){
+const costumes=(await readFile('campus/manifest.txt','utf8')).split(/\r?\n/).filter(p=>/^cast-[a-z0-9-]+\.bin$/.test(p)&&p!=='cast-old-null.bin');
+assert.equal(costumes.length,50);
+for(const file of [...webp,...rooms,...costumes,...Object.keys(pieces).map(n=>'song-'+n+'.mp3'),'dream-ink.woff2','ridge-shade.bin','campus-v7.png']){
  const mime={webp:'image/webp',png:'image/png',woff2:'font/woff2',bin:'application/octet-stream',mp3:'audio/mpeg'}[file.split('.').at(-1)];
  assert(mime);
  data[file]=[mime,(await readFile(site(file))).toString('base64')];
