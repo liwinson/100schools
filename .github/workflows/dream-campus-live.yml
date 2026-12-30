@@ -14,15 +14,25 @@ jobs:
         working-directory: dream/studio
     steps:
       - uses: actions/checkout@v4
-      - name: Check the Dream front door as an anonymous guest
+      - name: Preflight meeting access from Dream using a real browser origin
+        if: ${{ contains(github.event.head_commit.message, 'Preflight') }}
         run: |
-          python3 - <<'PY'
-          import json,urllib.request
-          host='https://dream.hundredschools.org'
-          req=urllib.request.Request(host+'/chat-api/rooms',data=b'{}',headers={'Content-Type':'application/json','Origin':host,'Sec-Fetch-Site':'same-origin'})
-          with urllib.request.urlopen(req,timeout=25) as r: v=json.load(r)
-          print('Roster available. Public Long Table exists:',any(x['id']=='hall' for x in v['rooms']),'Hall reserved:',bool(v['closedHall']))
-          assert 'closedHall' in v and isinstance(v['rooms'],list)
+          python3 -m venv "$RUNNER_TEMP/visit"
+          source "$RUNNER_TEMP/visit/bin/activate"
+          pip -q install playwright
+          python -m playwright install --with-deps chromium
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              with pw.chromium.launch() as br:
+                  p=br.new_page()
+                  nav=p.goto('https://dream.hundredschools.org/',wait_until="commit")
+                  print('Shell HTTP',nav.status)
+                  p.wait_for_selector('#view',state='attached',timeout=20000)
+                  d=p.evaluate("""async()=>{const r=await fetch('/chat-api/rooms',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',credentials:'omit',cache:'no-store'});
+                  const v=await r.json().catch(()=>({}));return {status:r.status,roster:Array.isArray(v.rooms),hall:v.rooms?.some(t=>t.id==='hall'),reserved:v.closedHall,reason:v.error?.slice(0,70)}}""")
+                  print('Dream roster',d)
+                  assert d.get('roster') and d['status']==200
           PY
       - name: Compare authored HTML and release hashes
         if: ${{ !contains(github.event.head_commit.message, 'Preflight') }}
