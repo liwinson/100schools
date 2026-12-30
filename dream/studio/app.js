@@ -416,24 +416,70 @@ function resize() {
     }
     if(world) drawPlan(snapshot());
 }
-get("focus-room").onclick=async()=>{
-    const expand=!document.body.classList.contains("room-full");
-    document.body.classList.toggle("room-full",expand);
-    get("focus-room").textContent=expand?"Restore view":"Expand";
-    get("focus-room").setAttribute("aria-pressed",String(expand));
-    try {
-        if(expand&&document.fullscreenEnabled)await document.documentElement.requestFullscreen();
-        else if(!expand&&document.fullscreenElement)await document.exitFullscreen();
-    } catch {} // The CSS view also works when a browser denies native fullscreen.
-    resize();
-};
-document.addEventListener("fullscreenchange",()=>{
-    if(!document.fullscreenElement){
-        document.body.classList.remove("room-full");
-        get("focus-room").textContent="Expand";get("focus-room").setAttribute("aria-pressed","false");
+// Keep the toolbar and browser dialogs in the same fullscreen element as the canvas.
+{
+    const button=get("focus-room"), note=get("focus-note"), root=document.documentElement;
+    const enter=root.requestFullscreen || root.webkitRequestFullscreen;
+    const leave=document.exitFullscreen || document.webkitExitFullscreen;
+    const current=()=>document.fullscreenElement || document.webkitFullscreenElement;
+    const supported=()=>enter && leave && (document.fullscreenEnabled ?? document.webkitFullscreenEnabled ?? true);
+    let mode="window", pending=false, changes=0, timer;
+    function notify(message) {
+        clearTimeout(timer);
+        note.textContent=message;
+        note.style.padding="5px 12px";
+        timer=setTimeout(()=>{note.textContent="";note.style.padding="0";},3200);
     }
-    resize();
-});
+    function reflect(next) {
+        const active=next!=="window";
+        const theater=next==="theater" || (!active && !supported());
+        const label=theater?"Theater mode":"Fullscreen";
+        button.setAttribute("aria-label",label);
+        button.title=(active?"Exit ":"Enter ")+label.toLowerCase()+(active?" (Esc)":"");
+        button.setAttribute("aria-pressed",String(active));
+        get("focus-out").setAttribute("display",active?"none":"inline");
+        get("focus-in").setAttribute("display",active?"inline":"none");
+        document.body.classList.toggle("room-full",active);
+        if(next===mode)return;
+        ++changes;
+        mode=next;
+        resize();
+        notify(next==="theater"?"Fullscreen unavailable. Theater mode is on. Press Esc to exit.":
+            active?"Fullscreen on. Press Esc to exit.":"Window view restored.");
+    }
+    function syncScreen() {
+        if(current()===root)reflect("fullscreen");
+        else if(mode==="fullscreen")reflect("window");
+    }
+    document.addEventListener("fullscreenchange",syncScreen);
+    document.addEventListener("webkitfullscreenchange",syncScreen);
+    button.onclick=async()=>{
+        if(pending || renderer?.xr.isPresenting)return;
+        if(mode==="theater")return reflect("window");
+        const exiting=current()===root;
+        if(!exiting && !supported())return reflect("theater");
+        const before=changes;
+        pending=true;
+        try {
+            if(exiting)await leave.call(document);
+            else await enter.call(root);
+            syncScreen();
+            if(!exiting && !current() && before===changes)reflect("theater");
+        } catch {
+            if(exiting && current()===root)notify("Use your browser’s fullscreen control or Esc to exit.");
+            else if(!exiting && !current() && before===changes)reflect("theater");
+            else syncScreen();
+        } finally {pending=false;}
+    };
+    // Native Escape belongs to the browser. In the fallback, dialogs get first refusal.
+    document.addEventListener("keydown",event=>{
+        if(mode==="theater" && event.key==="Escape" && !event.defaultPrevented &&
+           !event.repeat && !event.isComposing && !renderer?.xr.isPresenting && !document.querySelector("dialog[open]")){
+            reflect("window");
+        }
+    });
+    reflect(current()===root?"fullscreen":"window");
+}
 get("settings").onclick=()=>{
     controls.hidden=!controls.hidden; get("settings").setAttribute("aria-expanded",String(!controls.hidden));
 };
