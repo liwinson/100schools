@@ -1,0 +1,72 @@
+name: Observatory walking preview
+on:
+  push:
+    branches: [dream/winding-observatory]
+    paths:
+      - dream/studio/campus/climb-request.json
+permissions:
+  contents: write
+concurrency:
+  group: dream-observatory-preview
+  cancel-in-progress: false
+jobs:
+  walk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: dream/studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the pinned compiler and renderer
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq clang-19 lld-19 libtbb12
+          curl --retry 3 -fsSL https://github.com/RenderKit/embree/releases/download/v4.3.3/embree-4.3.3.x86_64.linux.tar.gz -o "$RUNNER_TEMP/embree.tgz"
+          mkdir -p "$RUNNER_TEMP/embree"
+          tar -xzf "$RUNNER_TEMP/embree.tgz" -C "$RUNNER_TEMP/embree"
+          header="$(find "$RUNNER_TEMP/embree" -name rtcore.h -path '*/embree4/*' -print -quit)"
+          lib="$(find "$RUNNER_TEMP/embree" -name 'libembree4.so' -print -quit)"
+          test -n "$header" && test -n "$lib"
+          echo "CPLUS_INCLUDE_PATH=$(dirname "$(dirname "$header")")" >> "$GITHUB_ENV"
+          echo "LIBRARY_PATH=$(dirname "$lib")" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$lib")" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/climb-tools"
+          "$RUNNER_TEMP/climb-tools/bin/pip" -q install pillow playwright
+          "$RUNNER_TEMP/climb-tools/bin/python" -m playwright install --with-deps chromium
+          echo "$RUNNER_TEMP/climb-tools/bin" >> "$GITHUB_PATH"
+      - name: Compile Blood, verify paths and rebake the two halls and the hillside
+        run: |
+          bash campus/build-blood.sh
+          bash campus/build.sh
+          python tools/academy-bake.py library stars
+          python tools/courtyard.py
+          node build.mjs
+          node tools/island.mjs
+      - name: Walk the marked route through the game controls
+        run: python -u tests/observatory-walk.py
+      - name: Check campus regression suite and verify public asset manifest
+        run: bash campus/test.sh
+      - name: Save playable and review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dream-Observatory
+          retention-days: 14
+          path: |
+            dream/studio/Dream-Campus.html
+            dream/studio/build/climb-review
+            dream/studio/build/proof.json
+      - name: Pin the tested public preview for the critic and release steward
+        if: success()
+        run: |
+          git config user.name 'Dream campus previews'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          ref="dream/views-${GITHUB_SHA:0:12}"
+          git switch -c "$ref"
+          git add -f site build/climb-review build/proof.json build/transport
+          git commit -m "Pin tested Observatory climb and walking evidence for $GITHUB_SHA"
+          git push origin "HEAD:refs/heads/$ref"
