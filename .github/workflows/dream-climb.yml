@@ -46,8 +46,24 @@ jobs:
           python tools/courtyard.py
           node build.mjs
           node tools/island.mjs
+      - name: Check desktop and mobile Red Chamber framing and fullscreen
+        run: python -u tests/red-chamber-page.py
       - name: Walk the marked route through the game controls
         run: python -u tests/observatory-walk.py
+      - name: Make visitor photographs available for independent review
+        if: always() && hashFiles('dream/studio/build/climb-review/*moon-gate.jpg') != ''
+        run: |
+          root="$(git rev-parse --show-toplevel)"
+          evidence="$(mktemp -d)"
+          git -C "$root" worktree add --detach "$evidence" "$GITHUB_SHA"
+          cd "$evidence"
+          mkdir -p dream/studio/build/climb-review
+          cp -a "$root/dream/studio/build/climb-review/." dream/studio/build/climb-review/
+          git config user.name 'Dream campus previews'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f dream/studio/build/climb-review
+          git commit -m "Publish visitor photographs from $GITHUB_SHA for the critic"
+          git push origin "HEAD:refs/heads/dream/walk-${GITHUB_SHA:0:12}"
       - name: Check campus regression suite and verify public asset manifest
         run: bash campus/test.sh
       - name: Save playable and review evidence
