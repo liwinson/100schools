@@ -1,6 +1,8 @@
 // Exterior kit, north is -Z. The local +Z face always contains the entry.
 // Nothing in a foyer grants access to a meeting, an account or a document.
+import {carving} from './graft.js';
 export function buildHalls(T, kit) {
+  const {arch,bough,endcap}=carving(T,kit);
   const PI=Math.PI, east=PI/2, west=-east, sides=[-1,1];
   const ivory=0xf1d6a4, chalk=0xf6e5c6, ash=0x938572, step=0xb7ab91,
     night=0x251d22, umber=0x462725, tea=0x75432c, beam=0x904628, seal=0xa33d25,
@@ -29,16 +31,24 @@ export function buildHalls(T, kit) {
     const child=(x,z,a)=>{const [u,,v]=at(x,0,z);return frame(u,v,theta+a);};
     function lantern(x,y,z,scale=1){
       const r=.24*scale;
-      pole(x,y+r*2,z,.017,.95*scale,umber,5);
-      pole(x,y,z,r,2.18*r,flame,8);
+      pole(x,y+.793,z,.017,1.41,umber,5);
+      kit.glow(...at(x,y,z),scale*1.12);
+      kit.geo(new T.SphereGeometry(1,12,8),flame,...at(x,y,z),r,1.36*r,r,theta);
+      for(let v=-4;v<=4;v++){
+        const a=v*Math.PI/4.5;
+        const pt=(u,d)=>at(x+r*d*Math.sin(a),y+u*r,z+r*d*Math.cos(a));
+        arch([pt(-1.12,.61),pt(-.62,.934),pt(0,1.018),pt(.62,.934),pt(1.12,.61)],[.0084*scale],0xd7802f,3);
+      }
       for(const sign of sides){
         pole(x,y+sign*r*1.18,z,.83*r,.28*r,copper,8);
         pole(x,y+sign*r*1.40,z,.61*r,.18*r,umber,8);
       }
       pole(x,y-2.04*r,z,.105*r,1.05*r,seal,5);
-      for(const i of [-1,0,1])plane(x+i*.68*r,y,z+r*.97,r*.053,2.04*r,0xffe598);
+      dot(x,y-1.82*r,z,.055*scale,brass);
+      for(const i of [-1,1])pole(x+i*r*.119,y-2.33*r,z,r*.038,r*.87,0xc95128,4);
     }
     function column(x,z,height,red=false,diam=.29){
+      if((red&&diam>.26)||diam>.38)bough(at,x,height,z,Math.min(1.228,diam*2.78));
       pole(x,height*.5,z,diam/2,height,red?seal:beam,8);
       block(x,.12,z,diam+.14,.24,diam+.14,ash);
       block(x,.29,z,diam+.08,.10,diam+.08,step);
@@ -52,9 +62,14 @@ export function buildHalls(T, kit) {
       block(x,y,z+.055,w+.095,h+.09,.055,copper);
       label(x,y,z+.089,w,h,title,sub);
     }
-    function window(x,z,w,h=2.23,y=1.85,glass=silk){
+    function window(x,z,w,h=2.23,y=1.85,glass=silk,inside=null){
       plane(x,y,z,w+.1,h+.16,umber);
       plane(x,y,z+.007,w-.08,h-.065,glass);
+      if(inside){
+        const l=x-w*.5+.044,r=x+w*.5-.044,b=y-h*.5+.041,t=y+h*.5-.041;
+        const imageWidth=({library:19,commons:23,tea:14,lab:13,arrival:5,sorting:5,registrar:10,script:9,dining:21,gallery:18,lecture:21})[inside]||9;
+        kit.glass([at(l,b,z+.009),at(r,b,z+.009),at(r,t,z+.009),at(l,t,z+.009)],inside,Math.max(-.346,Math.min(.346,.859*x/imageWidth)),s,c,Math.min(.366,.983*w/imageWidth));
+      }
       for(const dx of sides){
         plane(x+dx*(w*.5-.06),y,z+.011,.036,h,copper);
         plane(x+dx*w*.24,y,z+.017,.05,h,tea);
@@ -88,7 +103,7 @@ export function buildHalls(T, kit) {
     // few tile courses. Hip ridges, drip edge and ribbing follow the same patch.
     function canopy(x,z,y,w,d,h,shade=roof,rich=true){
       const a=w/2,b=d/2,k=Math.max(.14,a-b*.77);
-      const lift=Math.min(.82,.055*w,.1*d);
+      const lift=Math.min(1.126,.076*w,.143*d);
       const half=[[k,0,a,b],[-k,0,-a,b],[-k,0,-a,-b],[k,0,a,-b]];
       for(let side=0;side<4;side++){
         const u=half[side],v=half[(side+1)%4],short=side%2;
@@ -105,7 +120,7 @@ export function buildHalls(T, kit) {
           const l=i/strips,r=(i+1)/strips;
           for(let j=0;j<N;j++){
             const t=j/N,o=(j+1)/N;
-            quad(shade,p(t,l),p(t,r),p(o,r),p(o,l));
+            quad(shade,p(t,l),p(o,l),p(o,r),p(t,r));
           }
           for(const [top,bot,color] of [[0,-.108,cap],[-.108,-.156,copper],[-.156,-.267,beam]]){
             quad(color,p(1,l,top),p(1,r,top),p(1,r,bot),p(1,l,bot));
@@ -115,7 +130,7 @@ export function buildHalls(T, kit) {
           const l=i/tileCount,r=(i+(i===0 ? .36 : .105))/tileCount;
           for(let j=0;j<N;j++){
             const t=j/N,o=(j+1)/N;
-            quad(i===0?tile:0x596976,p(t,l,.044),p(t,r,.04),p(o,r,.04),p(o,l,.044));
+            quad(i===0?tile:0x596976,p(t,l,.044),p(o,l,.044),p(o,r,.04),p(t,r,.04));
           }
         }
         // Soffits only in the exposed overhang, with the same curvature.
@@ -128,6 +143,15 @@ export function buildHalls(T, kit) {
       block(x,y+h+.225,z,k*2+.37,.07,.18,copper);
       for(const n of sides){
         pole(x+k*n,y+h+.24,z,.115,.38,cap,6);
+        if(rich){
+           endcap(at,x+k*n,y+h+.255,z,n,.92);
+           for(const u of sides){
+             endcap(at,x+a*n,y+lift+.024,z+b*u,n,Math.min(1.12,.083*w));
+             pole(x+(a-.19)*n,y+lift-.358,z+(b-.165)*u,.024,.31,copper,5);
+             pole(x+(a-.19)*n,y+lift-.563,z+(b-.165)*u,.082,.131,0x847436,6);
+             dot(x+(a-.19)*n,y+lift-.657,z+(b-.165)*u,.033,brass);
+           }
+        }
         pole(x+a*n,y+lift+.07,z+b,.075,.24,copper,6);
         pole(x+a*n,y+lift+.07,z-b,.075,.24,copper,6);
       }
@@ -217,7 +241,7 @@ export function buildHalls(T, kit) {
         }
         if(kind==='library'&&(i===0&&a>0||i===bays-1&&a<0))
           f.roundWindow(x,1.85,.068,Math.min(1,pitch*.356));
-        else f.window(x,.041,pitch-.42,2.05,1.85,glass);
+        else f.window(x,.041,pitch-.42,2.05,1.85,glass,kind);
         if(h>4.27)f.window(x,.056,pitch-.44,h-4.08,3.22+(h-4.08)/2,kind==='library'?ivory:glass);
       }
     }
@@ -251,7 +275,7 @@ export function buildHalls(T, kit) {
         for(let j=0;j<n;j++){
           const px=(j+.5-n*.5)*width/n;
           g.block(px-width/n*.5,h+2.77,.048,.21,H,.20,beam);
-          g.window(px,.022,width/n-.4,1.43,h+2.70);
+          g.window(px,.022,width/n-.4,1.43,h+2.70,ivory,kind==='library'?'library':j%2?'gallery':'lecture');
         }
       }
       f.canopy(0,0,h+4.08,W+2.4,D+2.5,kind==='commons'?3.29:2.81,top);
@@ -259,10 +283,23 @@ export function buildHalls(T, kit) {
         const px=n*3.72;
         front.block(px,1.84,.143,.42,3.68,.31,seal);
         front.block(px,3.63,.204,.76,.19,.35,copper);
+        bough(front.at,px,4.033,.317,.906);
       }
     }
-    const nameWidth=kind==='commons'?6.25:kind==='lab'?5.32:kind==='tea'?3.95:4.65;
-    front.plaque(0,3.58,.789,nameWidth,.77,title,sub);
+    const nameWidth=kind==='tea'?2.8:kind==='lab'?2.73:double?3.18:2.61;
+    front.plaque(0,3.535,.752,nameWidth,.561,title,sub);
+    for(const s of sides){
+      front.block(s*nameWidth*.31,3.857,.581,.13,.51,.511,umber);
+      const ends=double?Math.max(2,Math.ceil(w/6)):1;
+      for(let i=1;i<=ends;i++){
+        const t=2.69+i*(a-3.27)/ends;
+        front.lantern(s*t,2.94,.428,.81);
+      }
+      if(a>4.48)for(let i=0;i<3;i++){
+        const u=front.at((a-.169-i*.777)*s,h-.69+.264*Math.sin(i*2.7),.934+.229*i);
+        kit.spray(...u,2.26-i*.17,2.58-i*.51,3,yaw+.26*s*i,-.12,.132*s,1.14);
+      }
+    }
     if(double||kind==='lab'){
       const pediment=double?9.68:7.6;
       front.block(0,4.12,.4,pediment-.95,.18,1.23,beam);
@@ -285,15 +322,25 @@ export function buildHalls(T, kit) {
       const x=n*7.82;
       f.block(x,H/2,0,9.36,H,7,ivory);
       const office=f.child(x,3.5,0);
-      elevation(office,9.36,H,0,'office');
-      office.plaque(0,3.52,.32,4.3,.70,n<0?'Registrar':'Sorting Office');
+      if(n<0){
+        elevation(office,9.36,H,0,'registrar');office.plaque(0,3.381,.32,2.67,.502,'Registrar');
+      }else{
+        for(const t of sides){
+          const bay=office.child(t*2.34,0,0);
+          elevation(bay,4.68,H,0,t<0?'arrival':'sorting');bay.plaque(0,3.381,.32,2.57,.502,t<0?'Waiting Room':'Sorting Office');
+        }
+      }
       elevation(f.child(x,-3.5,PI),9.36,H);
       elevation(f.child(12.5*n,0,n*east),7,H);
       const inner=f.child(3.14*n,0,-n*east);
       inner.block(0,1.62,.032,4.96,2.53,.086,tea);
       inner.block(0,1.64,.078,4.65,2.32,.038,ivory);
       if(n>0){
-        inner.label(0,1.64,.106,3.88,1.62,'The Quadrangle','LIBRARY   ·   TEA HOUSE   ·   COMMONS');
+        for(const r of [-1,1]){
+          inner.block(1.702*r,1.61,.126,.536,1.55,.063,0x684839);
+          for(const v of [-1,0,1])inner.block(1.697*r+.120*v,1.61,.168,.086,1.39,.031,v===0?0x995538:0xc08f61);
+        }
+        inner.label(0,1.64,.106,2.29,.57,'山靜日長');
       }
       for(const dir of sides){
         f.column(n*3.39,dir*3.43,H-.1,true,.31);
@@ -307,7 +354,7 @@ export function buildHalls(T, kit) {
       const g=f.child(0,3.5*dir,dir>0?0:PI);
       g.block(0,3.87,0,7.4,.51,.3,beam);
       g.block(0,3.57,0,7.36,.104,.36,jade);
-      g.plaque(0,3.72,.24,3.63,.83,'Atrium',dir>0?'QUADRANGLE':'FRONT GATE');
+      g.plaque(0,3.744,.24,2.36,.531,'Atrium',dir>0?'QUADRANGLE':'FRONT GATE');
       for(const x of [-2.41,2.41])g.lantern(x,2.87,.10,.85);
     }
     f.canopy(0,0,H+.18,9.83,9.56,2.56);
@@ -334,8 +381,8 @@ export function buildHalls(T, kit) {
     f.block(0,3.43,0,8.41,.13,.61,copper);
     f.block(0,4.11,0,9.48,.17,.84,jade);
     f.canopy(0,0,H+.14,10.25,3.65,1.72);
-    f.plaque(0,3.78,.341,4.94,.93,'The Hundred Schools','FRONT GATE');
-    f.child(0,0,PI).plaque(0,3.80,.341,3.9,.84,'Front Gate','BUS STOP');
+    f.plaque(0,3.786,.341,2.78,.556,'The Hundred Schools');
+    f.child(0,0,PI).plaque(0,3.80,.341,2.46,.532,'Front Gate');
     for(const n of sides)f.lantern(n*2.72,2.83,.24);
     kit.shadow(0,29,5.5,1.6,.22);
   }
@@ -345,19 +392,114 @@ export function buildHalls(T, kit) {
     b.block(0,1.37,-1.25,5.55,2.74,.16,ivory);
     b.block(0,2.7,1.28,5.96,.24,.24,tea);
     b.window(-1.51,-1.15,2.21,1.35,1.64);
-    b.plaque(1.32,1.68,-1.10,1.92,1.08,'Field trips','DEPARTURES');
+    b.window(1.51,-1.15,2.21,1.35,1.64);
     b.block(0,.48,-.68,4.67,.118,.58,cedar);
     for(const x of [-1.94,0,1.94])b.block(x,.22,-.68,.19,.44,.43,umber);
     b.canopy(0,0,2.90,6.53,3.58,.96,0x34505a,false);
-    b.plaque(0,2.61,1.48,2.92,.54,'Bus Stop');
-    b.child(0,0,PI).plaque(0,2.13,1.41,3,.68,'Bus Stop');
-    kit.shadow(-12,35,3.38,1.97,.23);
+    // A city bus pole is the one contemporary piece. Reflective metal, blue
+    // enamel and a standard white front-view pictogram stand out at the gate.
+    const u=-8.455,v=36.87;
+    kit.pole(u,1.622,v,.057,3.244,0xc7cfd0,16);
+    kit.pole(u,.117,v,.154,.234,0x516270,12);
+    kit.pole(u,1.399,v,.063,.18,0x237adb,16);
+    kit.pole(u,3.252,v,.062,.035,0x435568,16);
+    const canvas=document.createElement('canvas');canvas.width=384;canvas.height=480;
+    const ctx=canvas.getContext('2d');
+    function plate(x,y,w,h,r,col){
+      ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+    }
+    const paint='#074a94',white='#fcfdf4';
+    plate(3,3,378,474,27,white);plate(13,13,358,454,22,paint);
+    plate(91,71,202,183,32,white);plate(115,227,34,55,13,white);plate(235,227,34,55,13,white);
+    plate(107,109,170,83,10,paint);plate(188,105,8,90,0,white);plate(151,85,82,11,5,paint);
+    for(const x of [126,258])plate(x-12,207,24,24,12,paint);
+    plate(23,305,338,149,17,white);ctx.fillStyle=paint;ctx.font='700 85px "Noto Sans CJK TC",DreamInk,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('巴士站',192,380,315);
+    const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+    for(const dir of [1,-1]){
+      const marker=kit.add(new T.Mesh(new T.PlaneGeometry(.813,1.016),new T.MeshBasicMaterial({map:tex,toneMapped:false,alphaTest:.46})));
+      marker.rotation.y=(dir===1?0:PI)+1.002;
+      marker.position.set(u+.064*dir*Math.sin(1.002),2.68,v+.064*dir*Math.cos(1.002));
+    }
+    kit.shadow(-12,35,3.38,1.97,.23);kit.shadow(u,v,.301,.371,.58);
   }
-  for(const [color,vertices] of batches){
+  // Flush each foundation separately so a wing cannot bend over the
+  // contour. The same craft and threshold detail reaches the outer hills.
+  function flush(){
+    for(const [color,vertices] of batches){
     const geometry=new T.BufferGeometry();
     geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
     geometry.computeVertexNormals();
-    kit.geo(geometry,color);
+      kit.geo(geometry,color);
+    }
+    batches.clear();
+  }
+  kit.pad(0,0,flush);
+  for(const [x,z,w,d,h,name,key] of [
+    [-24,-57.7,9,6.3,4.03,'Scriptorium','script'],
+    [-48,-57.85,6.71,5.3,4.19,'Fog Hut','fog'],
+    [35,-49,8.2,6,4.17,'The common room','commune'],
+    [19,-63,9.4,6.1,4.31,'Observatory','stars']
+  ])kit.pad(x,z,()=>{
+    main(x,z,0,w,d,h,name,'',key);
+    const f=frame(x,z+d/2);
+    if(key==='stars'){
+      f.canopy(0,-3.04,h+2.067,5.34,4.88,1.46,0x315461,false);
+      f.pole(0,h+2.788,-3.04,.55,1.34,copper);
+    }else if(key==='script'){
+      for(const i of sides)f.roundWindow(i*3.205,1.84,.22,.896);
+    }else if(key==='fog'){
+      for(const i of sides)kit.spray(...f.at(3.07*i,3.69,.47),2.65,2.11,3,.35*i,-.09,.103*i,.97);
+    }
+    flush();
+  });
+  // The Field Pavilion is open under the eaves. Its reading area is a
+  // separate visitable interior, as indicated by the same moon latch.
+  kit.pad(-5,-57.5,()=>{
+    const f=frame(-5,-57.5);
+    for(const j of sides)for(const i of sides){
+       f.column(3.33*i,2.542*j,3.837,true,.316);
+       f.lantern(2.477*i,2.826,2.499*j,.886);
+    }
+    for(const n of sides){
+       f.block(0,3.71,2.5*n,6.86,.253,.24,tea);
+       f.block(n*3.33,3.71,0,.222,.253,5.25,tea);
+       f.block(n*3.33,.665,0,.117,.178,5.12,seal);
+       for(let i=-6;i<=6;i++)f.pole(n*3.33,.359,.351*i,.055,.677,umber,4);
+       f.block(n*1.908,.516,-1.715,2.277,.139,.52,cedar);
+       for(const a of sides)f.block(n*1.908+a*.726,.243,-1.715,.165,.521,.4,tea);
+    }
+    f.pole(0,.74,-.23,1.279,.147,cedar,12);f.pole(0,.358,-.23,.28,.719,tea,10);
+    f.block(0,.868,-.282,.773,.118,.486,ivory);
+    f.block(0,.956,-.282,.773,.069,.486,0x364854);
+    f.canopy(0,0,3.97,9.18,7.46,1.983,0x305953);
+    f.canopy(0,0,5.544,4.84,3.99,1.542);
+    f.plaque(0,3.274,2.793,2.71,.546,'Field Pavilion');
+    flush();
+  });
+  // A quiet village. A painted gate or a trellis never grants access to
+  // an occupier's address, permissions, private status or interior.
+  for(const [j,[x,z,angle]]of [[32,-32,PI],[44,-34,0],[46,-48,0],[43.55,-17.85,PI]].entries()){
+   kit.pad(x,z,()=>{
+    const f=frame(x,z,angle), a=j<3?3.115:3.075;
+    const tint=[0xdab58b,0xd8d3ae,0xddd3bd,0xc3ae8b][j],paint=[0x4e6060,0x304551,0x576766,0x3d5262][j];
+    f.block(0,1.703,0,a*2,3.406,5.4,tint);f.block(0,.116,0,a*2+.117,.232,5.537,ash);
+    f.block(.611,1.29,2.775,1.55,2.58,.167,umber);
+    for(let i=-4;i<=4;i++)f.block(.611+.142*i,1.218,2.879,.134,2.38,.055,i%2?0x673c2a:0x855238);
+    for(const y of [.371,2.052])f.block(.611,y,2.91,1.37,.111,.074,0x3d3d32);
+    f.dot(.178,1.288,2.96,.077,brass);f.window(-1.717,2.747,1.409,1.838,1.699);
+    f.plaque(.61,2.932,2.791,1.54,.421,j===3?'守舍':'幽居');
+    f.lantern(1.931,2.536,3.07,.87);
+    f.canopy(0,0,3.481,2*a+1.57,6.937,1.974,paint,false);
+    f.child(0,-2.757,PI).roundWindow(0,1.771,0,.92);
+    for(const dx of sides){
+       const g=f.child(dx*a,0,dx*east);
+       for(const dz of sides){
+          f.column(dx*a,2.681*dz,3.347,false,.203);
+          g.window(dz*1.17,.041,1.88,1.78,1.721);
+       }
+    }
+    flush();kit.shadow(x,z,4.28,3.77,.5);
+   })
   }
   return roots;
 }
