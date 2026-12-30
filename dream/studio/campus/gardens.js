@@ -21,15 +21,16 @@ export function buildGardens(T,kit){
     const geo=new T.CylinderGeometry(R,r,v.length(),sides,1,true).toNonIndexed();
     geo.applyQuaternion(new T.Quaternion().setFromUnitVectors(vec(0,1,0),v.normalize()));
     geo.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);
+    geo.userData.distanceTier=r<.066?3:r<.113?2:r<.151?1:0;
     kit.geo(geo,tone);
   }
   // The folded strokes below are grouped by pigment before static batching.
   const swatches=new Map();
-  function facet(a,b,c,color,two=true){
+  function facet(a,b,c,color){
     if(!swatches.has(color))swatches.set(color,[]);
     const q=swatches.get(color);
     q.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z);
-    if(two)q.push(c.x,c.y,c.z,b.x,b.y,b.z,a.x,a.y,a.z);
+    // The outdoor pigment is already double-sided.
   }
   function leaf(a,b,width,color){
     const mid=a.clone().lerp(b,.5);
@@ -276,6 +277,6 @@ export function buildGardens(T,kit){
     g.setAttribute('position',new T.Float32BufferAttribute(q,3));
     g.setAttribute('uv',new T.BufferAttribute(new Float32Array(q.length/3*2),2));
     g.computeVertexNormals();
-    kit.geo(g,color);
+    g.userData.distanceTier=3;kit.geo(g,color);
   }
 }

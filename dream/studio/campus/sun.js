@@ -1,3 +1,4 @@
+import {asset} from '../academy/files.js';
 import {height} from './topography.js';
 // Materials batched into one shader. Original cedar, turf, flagstones and
 // tile occupy quarters. Fold coordinates before sampling to conceal seams,
@@ -19,7 +20,7 @@ function architecture(T,t){
      float cedar=dot(pat,vec3(.68,.35,.22));
      float stone=dot(pat,vec3(.39,.39,.22));
      float value=lineU.z<.5?.86+cedar*.27:lineU.z<1.5?.26+1.26*cedar:lineU.z<2.5?.105+2.69*stone:.17+1.39*stone;
-     diffuseColor.rgb*=value;
+     diffuseColor.rgb*=value*4.;
    `);
  };
  mat.customProgramCacheKey=()=>'valley';
@@ -50,7 +51,7 @@ function ground(T,tex,mask,atlas,light){
 // Sparse triangle grid over the flat court. Two samples per metre on the
 // hillside. The same grid drives the offline sun solver and ray picking.
 function cloth(T){
- const x=new Set([-64,64,-30,0,4,16,20,21,38]),z=new Set([-74,54,-61,-49,-40,-36,-19,0,8,24,39]);
+ const x=new Set([-64,64,-30,-20,0,4,16,20,21,38]),z=new Set([-74,54,-61,-49,-40,-36,-19,0,8,24,39]);
  for(let j=-64;j<=64;j++){
    if(j<=-30||j>=4)x.add(j);
    if(j>=-51&&j<-34||j>=8&&j<=14)x.add(j+.5);
@@ -64,7 +65,8 @@ function cloth(T){
    const a=X[i],b=Z[j],lo=vv.length/3,far=lo+X.length;
    vv.push(a,height(a,b),b);
    uv.push((a+64)/128,1-(b+74)/128);
-   if(i&&j){const b=lo-1,c=lo-X.length,d=c-1;ii.push(d,b,c,c,b,lo)}
+   // Omit the submerged rectangle. The walking grid still rejects water.
+   if(i&&j&&!(X[i-1]>=-20&&a<=20&&Z[j-1]>=-49&&b<=-32)){const b=lo-1,c=lo-X.length,d=c-1;ii.push(d,b,c,c,b,lo)}
  }
  const g=new T.BufferGeometry();
  g.setAttribute('position',new T.Float32BufferAttribute(vv,3));
@@ -75,12 +77,12 @@ function cloth(T){
 export async function finishTerrain(T,add,land,paths,grain,opts){
  const tex=new T.CanvasTexture(land);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
  const mask=new T.CanvasTexture(paths);
- const light=opts.bake||opts.draft?null:await new T.TextureLoader().loadAsync('./ridge-light.webp');
+ const light=opts.bake||opts.draft?null:await new T.TextureLoader().loadAsync(asset('ridge-light.webp'));
  const mesh=add(new T.Mesh(cloth(T),ground(T,tex,mask,grain,light)));
  mesh.userData.floor=true;mesh.name='Walking paths · accessible terraces';return mesh;
 }
 async function shadowMap(n){
- const file=await fetch('./ridge-shade.bin');
+ const file=await fetch(asset('ridge-shade.bin'));
  if(!file.ok)throw Error('Missing sunlight');
  const c=new Uint8Array(await file.arrayBuffer());
  const bytes=new Response(new Blob([c]).stream().pipeThrough(new DecompressionStream('gzip')));
@@ -91,16 +93,20 @@ async function shadowMap(n){
 export async function finishChunks(T,add,chunks,grain,opts,lights){
  const material=architecture(T,grain);
  let vertices=0;
- for(const {xyz} of chunks.values())vertices+=xyz.length/3;
+ for(const c of chunks.values())vertices+=c.length;
  const source=opts.bake?{instances:new Float32Array(vertices*6),lights:new Float32Array(lights)}:null;
  const data=opts.draft||source?null:await shadowMap(vertices);
  let u=0;
  for(const [key,c]of chunks){
-   const {xyz,rgb,nrm}=c;
-   const g=new T.BufferGeometry(),pat=new Float32Array(xyz.length);
-   for(let i=0;i<xyz.length;i+=3,u++){
-     const x=xyz[i],y=xyz[i+1],z=xyz[i+2],r=rgb[i],v=rgb[i+1],b=rgb[i+2];
-     const nx=nrm[i],ny=nrm[i+1],nz=nrm[i+2];
+   const sizes=c.offsets(),starts=Uint32Array.from([0,...sizes]);
+   const g=new T.BufferGeometry(),xyz=new Float32Array(c.length*3),pat=new Float32Array(xyz.length),rgb=new Uint16Array(xyz.length);
+   let todo=c.length;
+   for(const {data:block,levels} of c.pages){
+    const count=Math.min(todo,block.length/9);todo-=count;
+    for(let p=0;p<count;p++,u++){
+     const i=3*starts[levels[Math.floor(p/3)]]++,a=9*p;
+     const x=xyz[i]=block[a],y=xyz[i+1]=block[a+1],z=xyz[i+2]=block[a+2];
+     const nx=block[a+3],ny=block[a+4],nz=block[a+5],r=block[a+6],v=block[a+7],b=block[a+8];
      if(source){
        const buf=source.instances,o=6*u;
        buf[o]=x;buf[o+1]=y;buf[o+2]=z;buf[o+3]=nx;buf[o+4]=ny;buf[o+5]=nz;
@@ -124,16 +130,19 @@ export async function finishChunks(T,add,chunks,grain,opts,lights){
      const sun=(m&15)/15*facing,fire=(m>>4)/15;
      const bounce=(.195+.497*occ)*(.867+.224*ny);
      const gleam=glow?.683:warm?.266:0;
-     rgb[i]=r*(bounce+.966*sun+gleam+1.72*fire);
-     rgb[i+1]=v*(bounce*1.076+.838*sun+gleam+.81*fire);
-     rgb[i+2]=b*(bounce*1.321+.637*sun+.7*gleam+.33*fire);
+     rgb[i]=Math.min(65535,.5+16384*r*(bounce+.966*sun+gleam+1.72*fire));
+     rgb[i+1]=Math.min(65535,.5+16384*v*(bounce*1.076+.838*sun+gleam+.81*fire));
+     rgb[i+2]=Math.min(65535,.5+16384*b*(bounce*1.321+.637*sun+.7*gleam+.33*fire));
+    }
    }
-   g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
-   g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+   if(todo||sizes[5]!==c.length||sizes.some(n=>n%3))throw Error('Exterior cell misaligned');
+   c.pages.length=0;
+   g.setAttribute('position',new T.BufferAttribute(xyz,3));
+   g.setAttribute('color',new T.BufferAttribute(rgb,3,true));
    g.setAttribute('timber',new T.BufferAttribute(pat,3));
    g.computeBoundingSphere();g.computeBoundingBox();
    chunks.delete(key);const mesh=add(new T.Mesh(g,material));mesh.name='School · '+key;
-   mesh.userData.cull=true;
+   mesh.userData.cull=true;mesh.userData.sizes=sizes;
  }
  return {triangles:vertices/3,source};
 }

@@ -22,7 +22,10 @@ export function carving(T,k){
      }
    }
    const buf=new T.BufferGeometry();
-   buf.setAttribute('position',new T.Float32BufferAttribute(g,3));buf.computeVertexNormals();k.geo(buf,hue);
+   buf.setAttribute('position',new T.Float32BufferAttribute(g,3));buf.computeVertexNormals();
+   const bore=Math.max(...radius);
+   buf.userData.distanceTier=bore<.014?5:bore<.032?4:bore<.053?3:bore<.107?2:bore<.192?1:0;
+   k.geo(buf,hue);
  }
  function bough(at,x,y,z,r){
     const u=.273*r,h=1.41*r;

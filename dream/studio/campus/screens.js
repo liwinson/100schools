@@ -1,10 +1,11 @@
+import {asset} from '../academy/files.js';
 // Recessed rice-paper screens. Sixteen PUBLIC empty-room renders only.
 // Lattice strips and handles are actual geometry sitting in front.
 // View direction offsets the painted inner layer across the clear center.
 export const roomFaces=['tea','library','commons','lab','registrar','arrival','sorting','script','fog','commune','stars','shed','lecture','dining','ink','gallery'];
 export async function paperScreens(T,add,faces){
  if(!faces.length)return;
- const image=await new T.TextureLoader().loadAsync('./invitation.webp');
+ const image=await new T.TextureLoader().loadAsync(asset('invitation.webp'));
  image.flipY=false;image.colorSpace=T.SRGBColorSpace;image.anisotropy=4;image.needsUpdate=true;
  const points=[],uv=[],layer=[];
  for(const {corners,slot,offset,sn,cs,span} of faces){

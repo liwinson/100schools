@@ -1,7 +1,8 @@
+import {asset} from '../academy/files.js';
 // Spherical vista. The nearby ridges are fully modeled walkable land. This
 // layer begins beyond the valley and stays centered on the observer.
 export async function horizon(T,scene){
- const texture=await new T.TextureLoader().loadAsync('./peaks.webp');
+ const texture=await new T.TextureLoader().loadAsync(asset('peaks.webp'));
  texture.colorSpace=T.SRGBColorSpace;texture.wrapS=T.MirroredRepeatWrapping;
  const sky=new T.ShaderMaterial({
    uniforms:{paint:{value:texture}},
