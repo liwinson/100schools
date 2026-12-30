@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import json,os
 host='https://dream.hundredschools.org/'
 with sync_playwright() as pw:
-    with pw.chromium.launch(executable_path=os.environ.get("DREAM_CHROME"),args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as br:
+    with pw.chromium.launch(executable_path=os.environ.get("DREAM_CHROME"),proxy={"server":os.environ["HTTPS_PROXY"]} if os.getenv("HTTPS_PROXY") else None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as br:
         p=br.new_page(viewport={'width':1320,'height':870},reduced_motion='reduce')
         p.set_default_timeout(150000)
         if os.getenv('DREAM_TEST_DPR'):

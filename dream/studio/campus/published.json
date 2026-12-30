@@ -1,8 +1,14 @@
 {
-  "source": "e5b1c917cf042f1614633a7f24d7ec7789bbb639",
-  "artifacts": "6933ce55fb09bca400dda7ce7c0d76477878a53c",
-  "version": "34eeb59d-4eb0-4f5b-a3f4-f00043ee5650",
-  "deployment": "f00f54a6-9207-48ca-ad69-e6aff6c2f49d",
-  "previous": "4bb6821a-5739-4e4a-9bab-b33ab401d027",
-  "check": 1
+  "source": "2c668d8f0f8db14ea3ec138fa0430bd985672485",
+  "version": "b9a74f2a-273a-4d5f-a5c3-c99512af6e5e",
+  "deployment": "9d92ee2c-d276-43bc-bd4f-474403095d1f",
+  "previous": "0ac7cea5-67b9-49b9-af4a-35598790b0ea",
+  "baseline": "34eeb59d-4eb0-4f5b-a3f4-f00043ee5650",
+  "check": 2,
+  "branch": "dream/mountain-school",
+  "url": "https://dream.hundredschools.org/",
+  "proof": "proof/release.json",
+  "assets": 91,
+  "uncompressedBytes": 51359578,
+  "deviceMeasurement": null
 }

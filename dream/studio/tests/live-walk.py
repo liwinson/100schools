@@ -1,7 +1,7 @@
 """Check public readers and mapped rooms in a clean browser. No member login or chat."""
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import os,json,hashlib
+import os,json,hashlib,re
 host='https://dream.hundredschools.org/'
 out=Path('build/landmarks')
 out.mkdir(parents=True,exist_ok=True)
@@ -14,12 +14,18 @@ with sync_playwright() as pw:
             p.add_init_script("Object.defineProperty(window,'devicePixelRatio',{value:%f})"%float(os.environ['DREAM_TEST_DPR']))
         errors=[]
         p.on('pageerror',lambda err:errors.append(str(err)))
+        # This tour may only read public web pages. Member routes and guest
+        # connections are entirely disabled. The real roster has a separate test.
+        p.add_init_script("window.WebSocket=class{constructor(){throw new Error('Guest connections disabled for shelf test')}}")
         def watch(r):
-            if r.request.method!='POST' or r.request.url!=host+'chat-api/rooms':
-               errors.append('unexpected meeting request')
-               return r.abort()
+            if r.request.url==host+'chat-api/rooms':
+                return r.fulfill(json={'closedHall':True,'rooms':[]})
+            if r.request.url.startswith(host+'chat-api/'):
+                errors.append('unexpected meeting request')
+                return r.abort()
+            if r.request.method!='GET':return r.abort()
             r.continue_()
-        p.route('**/chat-api/**',watch)
+        p.route('**/*',watch)
         p.on('response',lambda r:print(r.status,r.url[len(host):],flush=True) if r.url.startswith(host+'library-api/') else None)
         def capture(name):
             p.wait_for_timeout(720)
@@ -35,6 +41,10 @@ with sync_playwright() as pw:
             assert 'Saved index' not in p.locator('#book-window .saved-index').inner_text()
         p.goto(host,timeout=120000)
         p.wait_for_function("""()=>document.body.dataset.studio==='ready'&&document.body.dataset.campus==='out'&&document.body.dataset.artReady==='yes'&&!document.querySelector('.dream-opening')""",timeout=120000)
+        for name in ['app.js','room.css']:
+            expected=re.search(r'\./'+name+r'\?v=[a-f0-9]+',Path("site/index.html").read_text()).group(0)
+            assert expected in p.content(),expected
+        print('PASS current public HTML and versioned bundle references',flush=True)
         capture('gate')
         p.click('#quick-map')
         p.wait_for_function("()=>document.querySelector('#illustration img').naturalWidth>1000")

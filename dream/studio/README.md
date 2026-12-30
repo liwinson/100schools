@@ -1,34 +1,27 @@
-# Dream Campus · South Walk
+# Hundred Schools · Dream
 
-[Play the preview](campus/PLAY.md) · [Outdoor movement source](campus/blood/grounds.blood) · [Route checks](campus/routes.mjs) · [Browser checks](campus/check.py)
+[Walk the campus](https://dream.hundredschools.org/) · [Player guide](campus/PLAY.md) · [Update the Library](library/README.md) · [Build and test](campus/BUILD.md) · [Tea House studio](WORKFLOW.md)
 
-The web build opens on the campus at https://dream.hundredschools.org/ and keeps the Tea House in the same scene system. Building this branch does not deploy it or change any meeting permissions. To rebuild, start with a clean checkout of `dream/campus-courtyard` on Ubuntu 24.04 with Node 22, Git, clang-19, lld-19 and Python 3 with venv. From `dream/studio`, run
+Dream opens at the south gate. Walk straight through the Atrium and the Signpost will point you to the Quadrangle. The Library faces the Teaching & Commons Hall across the lawn. Through the Tea House, a two-seat gallery looks onto the pond.
 
-```bash
-export RUNNER_TEMP="$(mktemp -d)"
-bash campus/build-blood.sh
-bash campus/build.sh
-bash campus/test.sh
-```
+Select **Map** to travel, **L** to read or **Chat** to join the public gathering. In immersive VR, press **X** to open the folio. **Meeting** opens the existing Tea House service with its normal access rules. See [how the two conversations work](campus/PLAY.md#two-different-conversations).
 
-The first script checks the Blood compiler archive against the existing hash. The second uses the pinned studio art branch. The last requires Chromium's system dependencies and generates test views in `build/walk`. See [the isolated workflow](../../.github/workflows/dream-campus.yml). The downloaded edition contains the unmodified approved v7 illustration. Use the separate north-up survey to evaluate the actual 3D door positions.
+[![Tea House comparison, Library, Teaching and Commons and the new pond gallery](campus/proof/rooms.jpg)](campus/proof/rooms.jpg)
 
-### Coordinate guide
+[All the other interiors](campus/proof/wings.jpg) · [Walk the mountain paths](campus/proof/grounds.jpg) · [Approved illustrated map](site/campus-v7.png)
 
-Ground is Y = 0. East is +X and north is −Z. The courtyard centre is the origin, with the net on the east-west line. The Library door stands at (−16, 0), Teaching & Commons at (16, 0), the Tea House at (0, −14) and the patio exit at (4, −26). The test routes use the inside edges of the walks. Clicks and controller rays must stop on the near side of a solid wing. To tune scale, change the scenery, the Blood clearances, the wayfinding plan and the route expectations together. Do not redraw the illustrated map.
+## Working on Dream
 
-## Inherited Long Table studio notes
+The integrated branch is [dream/mountain-school](https://github.com/liwinson/100schools/tree/dream/mountain-school/dream/studio). Start from this branch for changes to Dream. The ordinary [Tea House](https://tea.hundredschools.org/?plain=1) and its meeting history remain separate.
 
-This branch builds the playable Tea House at dream.hundredschools.org. The Blood world module owns the legal floor and seated state. The WebXR client draws the room and Rapier's WebAssembly module simulates the service. The existing same-origin meeting adapter serves both clients.
+| Goal | Starting point |
+|---|---|
+| Put a book on several desks | [Publication steps](library/README.md) and the [textbook list](library/textbooks.json) |
+| Make an interactive room | [Room definitions](academy/places.js), [public thresholds](campus/portals.js) and [interior movement](academy/motion.js) |
+| Change a path, hill or view | [Outdoor movement in Blood](campus/blood/grounds.blood), [elevations](campus/topography.js) and [route checks](campus/routes.mjs) |
+| Adjust a sign or the map | [Inscriptions](academy/tablets.js), [entry symbol](academy/threshold.js) and [map overlay](academy/map.js) |
+| Work on the Tea House | [Original studio guide](WORKFLOW.md), [floor in Blood](blood/world.blood) and [pond gallery](academy/passage.js) |
+| Change guest behaviour | [Visitor controls](social/window.js), [volatile chat](social/guest-room.mjs) and [hearing distances](social/near.mjs) |
+| Verify the current release | [Build and release checks](campus/BUILD.md) and [deployment record](campus/published.json) |
 
-## Bake and playtest
-
-Use Node 22, Blender 4, and Python with NumPy, SciPy, Pillow and Playwright. Install the pinned npm dependencies and run `bash tools/studio-build.sh` from this directory. Set `RUNNER_TEMP` to a scratch directory when running the complete comparison locally. The script compares the baked edition with the previous release at the same seated viewpoint. `build/Tea-Hall-Lighting.blend` and `build/Tea-Service.blend` retain the editable room and original brushwork. `build/proof.json` records the baked coverage, browser checks and shipping hashes.
-
-## Controls
-
-On a computer, drag a bowl or pot, scroll to adjust height, hold Shift to tilt, and release. A Quest controller grip picks up the pointed piece or pulls the tea drawer. Grip empty space to rise. A or X opens the meeting at the current seat. The settings panel can restore the service and record frame intervals.
-
-## Headset qualification
-
-At the Long Table, compare each tier while leaning toward the spout, lifting a bowl, opening the meeting and looking toward the lattice. Standard and Fine detail request 90 Hz when supported. The timing download records the negotiated rate, layer dimensions, requested viewport scale and browser callback intervals. Qualifying sustained native refresh requires a physical headset and compositor/GPU timings across a warm session. SwiftShader captures establish imagery and browser behavior.
+The screenshots are captured in Chromium. Check actual controller reach, stereo scale, negotiated refresh, audio and sustained performance on a physical headset before drawing hardware conclusions.

@@ -1,5 +1,7 @@
 # Building Dream · the virtual Tea House
 
+> **For the current campus, start with [Mountain School](README.md).** The [campus build and release guide](campus/BUILD.md) covers the two Blood modules, shared Library, public voice and the current Worker bindings. This page documents the original Long Table studio pipeline, including its original branch and historical deployment example. Use the studio instructions for Tea House art and interactions. Use the campus instructions to package or publish the integrated game.
+
 [Enter the room](https://dream.hundredschools.org/) · [Studio source](./) · [Approved views and Blender files](https://github.com/liwinson/100schools/tree/425a381a3b5b6023790094f3bea88fb676e77b25/dream/studio/build) · [Ordinary Tea House](https://tea.hundredschools.org/?plain=1)
 
 Dream is the browser and Quest 3 entrance to 百家茶館. A visitor can take a cushion, handle a porcelain bowl and join the same conversation as someone using the text site. **The Long Table release is the approved visual baseline.** Start with a small addition that makes the room more useful or more inviting. Judge it from the place a visitor will actually sit.
@@ -292,6 +294,8 @@ Check [xr.js](xr.js) for session negotiation and [studio-quality.js](studio-qual
 4. At 90 Hz a frame has about 11.1 ms. At 72 Hz it has about 13.9 ms. [timing.js](timing.js) measures browser callbacks. Use headset compositor and GPU measurements to establish sustained performance and missed frames. Record the device, browser, duration and controls exercised. Mark hardware performance **unverified** if you only ran the software renderer.
 
 ## Publishing
+
+**Historical studio pipeline only.** On the current campus the X button opens the folio or mutes the guest microphone. A opens the member meeting. For release commands and checks on the integrated game use [the current instructions](campus/BUILD.md#publishing-and-recovery).
 
 ### Submit a change
 
