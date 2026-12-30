@@ -1,8 +1,10 @@
 // Exterior kit, north is -Z. The local +Z face always contains the entry.
 // Nothing in a foyer grants access to a meeting, an account or a document.
 import {carving} from './graft.js';
+import {porchLife} from './porch-life.js';
 export function buildHalls(T, kit) {
   const {arch,bough,endcap}=carving(T,kit);
+  const work=(f,x,kind)=>porchLife(T,kit,f.child(x,0,0).at,kind);
   const PI=Math.PI, east=PI/2, west=-east, sides=[-1,1];
   const ivory=0xf1d6a4, chalk=0xf6e5c6, ash=0x938572, step=0xb7ab91,
     night=0x251d22, umber=0x462725, tea=0x75432c, beam=0x904628, seal=0xa33d25,
@@ -335,6 +337,17 @@ export function buildHalls(T, kit) {
     const front=f.child(0,b,0),back=f.child(0,-b,PI);
     elevation(front,w,h,0,kind);
     elevation(back,w,h,kind==='tea'?-4:null);
+    // The cat and dog already occupy the near bays of the Tea House.
+    // Place each project on its own support, outside the door jambs.
+    const shelf={library:2.836,commons:2.835,tea:3.493,lab:2.221,
+      script:2.467,fog:2.433,commune:-2.607,stars:2.854};
+    work(front,shelf[kind],kind);
+    if(kind==='tea')work(back,-1.27,'pond');
+    const flank=(side,bay,name)=>work(f.child(side*a,0,side*east),bay,name);
+    if(kind==='library'){flank(-1,.714,'press');flank(1,-2.796,'proofs')}
+    if(kind==='commons'){flank(1,-2.25,'rule');flank(-1,2.781,'kitchen')}
+    if(kind==='stars'){flank(-1,-.687,'charts');flank(1,1.29,'scope')}
+    if(kind==='tea'){flank(1,1.134,'leaf');flank(-1,1.891,'ladle')}
     if(kind==='tea')back.plaque(-4,3.35,.27,3.02,.55,'Tea House','POND ENTRANCE');
     const over=double?1.49:1.18;
     f.canopy(0,0,h+.02,w+2*over,d+2*over,double?2.47:2.56,top);
@@ -398,6 +411,7 @@ export function buildHalls(T, kit) {
       const x=n*7.82;
       f.block(x,H/2,0,9.36,H,7,ivory);
       const office=f.child(x,3.5,0);
+      work(office,n<0?2.672:0,n<0?'registry':'post');
       if(n<0){
         elevation(office,9.36,H,0,'registrar');office.plaque(0,3.381,.32,2.67,.502,'Registrar');
       }else{
@@ -438,6 +452,7 @@ export function buildHalls(T, kit) {
   }
   {
     const f=frame(0,29),H=4.15;
+    work(f.child(0,.23,0),-4.473,'gate');
     for(const n of sides){
       const x=9.27*n;
       f.block(x,.96,0,11.46,1.92,.46,chalk);
@@ -470,6 +485,7 @@ export function buildHalls(T, kit) {
     b.window(-1.51,-1.15,2.21,1.35,1.64);
     b.window(1.51,-1.15,2.21,1.35,1.64);
     b.block(0,.48,-.68,4.67,.118,.58,cedar);
+    work(b,0,'bus');
     for(const x of [-1.94,0,1.94])b.block(x,.22,-.68,.19,.44,.43,umber);
     b.canopy(0,0,2.90,6.53,3.58,.96,0x34505a,false);
     // A city bus pole is the one contemporary piece. Reflective metal, blue
@@ -548,6 +564,7 @@ export function buildHalls(T, kit) {
     f.pole(0,.74,-.23,1.279,.147,cedar,12);f.pole(0,.358,-.23,.28,.719,tea,10);
     f.block(0,.868,-.282,.773,.118,.486,ivory);
     f.block(0,.956,-.282,.773,.069,.486,0x364854);
+    work(f,0,'field');
     f.canopy(0,0,3.97,9.18,7.46,1.983,0x305953);
     f.canopy(0,0,5.544,4.84,3.99,1.542);
     f.plaque(0,3.274,2.793,2.71,.546,'Field Pavilion');
@@ -557,6 +574,7 @@ export function buildHalls(T, kit) {
   // wide accessible walk. The two long rails stop before the cross-paths.
   kit.pad(-14.68,-52,()=>{
      const f=frame(-14.68,-52);
+     work(f,0,'gallery');
      f.canopy(0,0,3.03,11.33,3.916,.941,0x374555,false);
      for(const d of sides){
        const z=1.44*d;
@@ -602,6 +620,7 @@ export function buildHalls(T, kit) {
     }
     // Individual public façades. No occupant name, selectable door or view inside.
     const facet=f.child(-1.711,2.839,0);
+    work(f.child(0,2.7,0),2.136,['wreath','apron','straw','broom'][j]);
     if(j===0){
       facet.block(0,.727,.134,2.214,.196,.447,cedar);
       for(const t of [-1,0,1])kit.spray(...facet.at(t*.614,1.014,.188),1,.931,10,angle+.31*t,.06,.16*t,.944);

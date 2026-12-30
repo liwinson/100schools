@@ -1,4 +1,5 @@
 import {trailEdge} from './trail-edge.js';
+import {porchLife} from './porch-life.js';
 import {climbHeight,climbLength} from './moon-climb.js';
 import {carving} from './graft.js';
 const dark=0x482917,plum=0x6c281d,beam=0x914028,glaze=0x273f4e,teal=0x315b57,gold=0xe2a654,light=0xffda82,brass=0xb17a39,marble=0xdfd0af,stone=0xa79471;
@@ -170,6 +171,7 @@ export function panorama(T,k,bench,lamp){
  for(const [x,z,garden]of [[-41,-39.3,false],[-45,17.4,true]])pad(x,z,()=>{
     const at=(a,b,c)=>[x+a,b,z+c];
     bench(k,x,z,0);
+    porchLife(T,k,at,garden?'garden':'dawn');
     for(const n of side)for(const j of side){
        const u=x+1.64*n,v=z+j*1.56;
        pole(u,1.659,v,.125,3.32,beam);pole(u,.14,v,.226,.28,stone);

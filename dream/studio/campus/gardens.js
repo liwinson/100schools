@@ -1,5 +1,6 @@
 // Garden of four seasons. All foliage and flower strokes are modeled in 3D.
 // Anchors in metres, +Z toward the gate. Fixed seed keeps the composition stable.
+import {porchLife} from './porch-life.js';
 export function buildGardens(T,kit){
   const {box,pole,ball,shadow}=kit;
   const tau=Math.PI*2, sn=Math.sin, cs=Math.cos;
@@ -260,6 +261,7 @@ export function buildGardens(T,kit){
   box(-19.53,2.43,25.05,3.7,.14,.18,grain[2]);
   kit.sign(-19.53,2.37,24.91,1.89,.48,Math.PI,'Potting shed');
   for(let i=0;i<19;i++)box(-21.23+.186*i,1.095,28.49,.167,2.19,.095,i%2?0x94603c:0x8c5735);
+  porchLife(T,kit,(x,y,z)=>[-19.675-x,y,28.4425-z],'shed');
   box(-19.8,.81,26.75,2.68,.115,.82,0xb2743f);
   for(const x of [-21,-18.62])for(const z of [26.45,27.05])box(x,.4,z,.1,.8,.09,grain[1]);
   for(let i=0;i<6;i++){
