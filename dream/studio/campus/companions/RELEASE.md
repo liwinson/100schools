@@ -47,6 +47,26 @@ The [first visit](https://github.com/liwinson/100schools/actions/runs/5273747519
 
 ![The Red Chamber with Aster’s two conversation choices](live/aster.jpg)
 
+## The public rooms and the phone view
+
+The [extended walk](https://github.com/liwinson/100schools/actions/runs/52740305669) opened 20 public rooms in a desktop browser. The campus illustration matched the approved v7 file byte for byte. Its 26 clickable regions and the 55 destination buttons give visitors two ways to travel. The visitor entered the Library from the picture, opened a public essay in the reading window and could switch to plain text without leaving Dream.
+
+| Find a door | Through the Library door |
+|---|---|
+| ![Polka’s illustrated map with the list of destinations below it](live/map.jpg) | ![Library aisle, central window and reading desks](live/library.jpg) |
+
+| Read at the desk | Across the bridge |
+|---|---|
+| ![What is machine consciousness? in the Library reading window](live/illustrated.jpg) | ![The Scriptorium with a side menu for the printing and translation rooms](live/script.jpg) |
+
+In a 390 × 844 Chromium touch simulation, the visitor tapped the map, watched the rally, tried both replies with Aster and opened the plain-text reader. With a simulated closure at the Tea House, the visitor could still sit on the patio and stand up again. These captures show the full browser viewport. A physical phone and Quest 3 still need a separate walk.
+
+| Three players from the sideline | Talking with Aster |
+|---|---|
+| ![Mammothy, Sunny and Lionel on the court, with touch controls below](live/touch-sideline.jpg) | ![Aster responding to a question about arranging the chairs](live/touch-aster.jpg) |
+
+The [first phone check](https://github.com/liwinson/100schools/actions/runs/52739352323) waited for all three close-up costumes at once. The portrait camera stands far enough back to keep the family in view. Two players are beyond the 6.4 m loading radius. We corrected the check to verify all five walking packs, inspect the court and test the detailed mesh at Aster’s conversation distance. The game stayed the same.
+
 ## From the studio to the screen
 
 The [editable Blender lineup](https://raw.githubusercontent.com/liwinson/100schools/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Dream-Residents.blend) and [cast register](https://raw.githubusercontent.com/liwinson/100schools/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/cast-register.json) match this release. Use the [character workshop](RESTART.md) to work from the original sources.

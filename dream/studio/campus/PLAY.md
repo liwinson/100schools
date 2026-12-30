@@ -1,6 +1,6 @@
 # An evening at the Mountain School
 
-[Open Dream](https://dream.hundredschools.org/) · [Photo guide to the 46 residents](companions/WALK.md) · [View the rooms](proof/rooms.jpg) · [Wings of the School](proof/wings.jpg) · [Out on the grounds](proof/grounds.jpg) · [How the Library updates](../library/README.md)
+[Open Dream](https://dream.hundredschools.org/) · [Photo guide to the 46 residents](companions/WALK.md) · [On a phone](companions/RELEASE.md#the-public-rooms-and-the-phone-view) · [View the rooms](proof/rooms.jpg) · [Wings of the School](proof/wings.jpg) · [Out on the grounds](proof/grounds.jpg) · [How the Library updates](../library/README.md)
 
 You can walk in alone. Joining public chat is optional. A green jade seal with an open doorway and arrow means you can enter. An open book leads to something to read. The dark plaques are place names in traditional Chinese. Open **Map** for an English guide.
 

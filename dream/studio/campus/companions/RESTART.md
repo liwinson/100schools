@@ -53,6 +53,8 @@ The first release's 45 lightweight meshes total 256,464 triangles and five compr
 
 ## Evidence before release
 
+For the [public touch walk](../../tests/live-walk.py), check the five walking packs and look at the [sideline and conversation pictures](RELEASE.md#the-public-rooms-and-the-phone-view). The list of loaded near meshes only tracks close-up costumes. A player can still be visible from the sideline in a walking pack.
+
 Run `bash campus/test.sh` in the prepared environment. Also run `python tests/cast-views.py` and `python tests/cast-walk.py` with Playwright and Chromium. The first uses a local guest-only fixture, including a simulated open Tea House. The second exercises every outdoor arrival and both responses. Review the photos in `build/cast-views/` at eye level. Check the same resident from both sides, hands and prop contact, visible speech choices, distance transitions and the door behind them. For the tea scene, take the first cushion, look left of the round carving and check that only **Pour a cup** serves tea. Repeat with a closed door. Leave actual guest and meeting traffic out of the tests.
 
 On a public release the committed proof includes a separate `build/Dream-Residents.sha256` and editable lineup. Verify from the **evidence** checkout by running `sha256sum -c build/Dream-Residents.sha256` in `dream/studio`. Only the [site inventory](../manifest.txt) goes to Dream. The archive, source photographs and test reports remain separate.
