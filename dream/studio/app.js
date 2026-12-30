@@ -1,4 +1,11 @@
+import {rooms} from './academy/places.js';
+import {entrances,approaching,groups,seating} from './campus/portals.js';
+import {footsteps,roomPlan} from './academy/motion.js';
+import {bindMap,atlasImage,titleOf,smallTitle} from './academy/map.js';
+import {readingDesk} from './library/reader.js';
+import {commonsChat} from './social/window.js';
 import {makeTeaware} from './teaware.js';
+import {drawRoom} from './academy/render.js';
 import {lightStudio} from './studio-light.js';
 import {createStudioService} from './studio-service.js';
 import {createEaves} from './studio-weather.js';
@@ -43,35 +50,134 @@ let remainderX = 0, remainderZ = 0;
 const embeddedCampus=get('campus-bytes');
 const params=new URLSearchParams(location.search);
 const campusEnabled=!!embeddedCampus||location.protocol!=='file:';
-let outside=false,yard,grounds,overhead,doorRequest,meetingPanel,lastOutside=0;
+let wing,desk,palm,social,outside=false,yard,grounds,overhead,doorRequest,meetingPanel,lastOutside=0;
+const zone=()=>wing?.data.id||(outside?'grounds':'tea');
+const anchor=()=>{if(!world)return;const v=snapshot();return [zone(),v.x,v.eye,v.z];};
+function soundArea(s){
+   if(wing)return wing.data.id;
+   if(!outside)return s.z<-5.67?'veranda':'tea';
+   const {x,z}=s;
+   if(x<-34&&z<-30)return 'atlas';
+   if(x>8&&x<26&&z<-55.21)return 'terrace';
+   if(x>27&&z<-27)return 'commune';
+   if(x>=12&&z<-29)return 'moon';
+   if(z<-49)return 'bank';
+   if(x<-21&&z<-32)return 'bridge';
+   if(z<-22)return 'pond';
+   if(x<-13&&z>=11&&z<31)return 'garden';
+   if(x>12&&z>=13&&z<29)return 'yard';
+   if(z>30&&x<-5)return 'bus';
+   if(z>26)return 'gate';
+   if(z>=13)return 'atrium';
+   return 'quad';
+}
+function openMap(){
+  stopWalking();releaseGrip(false);
+  if(renderer?.xr.isPresenting){palm?.open('map');return}
+  const panel=get('illustration');
+  if(!panel.open)panel.showModal();panel.scrollTop=0;
+  atlasImage(panel).catch(()=>announce('Map illustration unavailable. The destination list below still works.'));
+}
+function focusView(){if(!renderer?.xr.isPresenting&&!chat.state.open&&!document.querySelector('dialog[open]'))view.focus({preventScroll:true})}
 const viewer=new THREE.Vector3(),xrPointers=[];
-function currentTargets(){return outside?yard.targets:targets;}
-function currentScene(){return outside?yard.scene:scene;}
-function locate(x,z){return outside?grounds.clear(x,z):world.room_floor(x,z)===1;}
-function changeSpace(out){
-    outside=out;stopWalking();releaseGrip(false);chat.close();
+function currentTargets(){return wing?.targets||(outside?yard.targets:targets);}
+function currentScene(){return wing?.scene||(outside?yard.scene:scene);}
+function locate(x,z){return wing?wing.move.clear(x,z):outside?grounds.clear(x,z):world.room_floor(x,z)===1;}
+const descriptions={
+ library:'Select a bookcase, a book or a chair. Look for a paper star at the Mapmaker’s Window.',
+ foyer:'Walk to a door or tap its jade marker. The lanterns lead to five rooms.',
+ lab:'Browse the experiment ledger or try a demonstration at the bench.',
+ script:'Explore a manuscript, the printing room or the translation desk.',
+ press:'Watch for the changing flight of birds on the drying prints. Open a case to read.',
+ lexicon:'Two suspended rings meet here. Compare a glossary and a translation at the desk.',
+ stars:'Look through the telescope or follow the stars on the wall.',
+ commune:'You’re in the public lounge. Your neighbours’ homes are private.',
+ fog:'Sit by a window and look down the valley.',
+ commons:'Take a seat. See what is on the game shelf.'
+};
+const bookRooms={library:'main',script:'script',lab:'experiments',lexicon:'notes',press:'drafts',gallery:'quad',lecture:'essays',
+ ink:'textbooks',fold:'textbooks',commune:'portraits',axioms:'main',stars:'main',foyer:'main'};
+function redrawDoors(){
+ const nav=get('annex-nav');
+ nav.replaceChildren();nav.hidden=!wing;
+ if(!wing)return;
+ const item=(icon,title,fn)=>{
+   const b=document.createElement('button'),i=document.createElement('b'),text=document.createElement('span');
+   b.className='stop';b.type='button';i.lang='zh-Hant';i.textContent=icon;text.textContent=title;b.append(i,text);b.onclick=fn;nav.append(b)
+ };
+ for(const p of wing.data.portals){
+   item(p.to==='out'?'出':smallTitle(p.to),p.to==='out'?'Exit · '+p.name:titleOf(p.to),()=>go(p.to));
+ }
+ const rack=bookRooms[zone()];
+ if(rack)item('書','Browse shelves',()=>desk.shelf(rack));
+}
+function changeSpace(out,next=null){
+    const old=wing;
+    stopWalking();releaseGrip(false);if(chat.state.open)chat.close();if(desk?.state.open)desk.close();
+    outside=out;wing=next;
     dragYaw=0;pitch=-.088;
-    camera.far=out?190:70;camera.updateProjectionMatrix();
+    camera.far=out?206:70;camera.updateProjectionMatrix();
     currentScene().add(rig,meetingPanel,...xrPointers);
-    document.body.dataset.campus=out?'out':'in';
+    if(old&&old!==wing)old.dispose();
+    const hallHere=!out&&!wing;
+    document.body.dataset.campus=out?'out':wing?'wing':'in';
+    document.body.dataset.room=zone();
     const label=(q,t)=>{document.querySelector(q).textContent=t;};
-    label('.edition',out?'THE SOUTH WALK':'RAIN PAVILION');
-    document.querySelector('h1').innerHTML=out?'Dream Campus <em lang="zh">百家學苑</em>':'Tea House <em lang="zh">茶館</em>';
-    label('.intro',out?'Walk beneath the gate. Beyond the Atrium, choose a path at the Signpost.':'The Quadrangle is south. Take the east aisle north to the pond.');
-    label('.plan small',out?'Campus · north up':'Hall · north up');
+    label('.edition',out?'THE HUNDRED SCHOOLS':wing?'DREAM CAMPUS':'RAIN PAVILION');
+    const h=document.querySelector('h1'),em=document.createElement('em');em.lang='zh-Hant';
+    h.textContent=out?'Dream Campus':wing?wing.data.name:'Tea House';em.textContent=out?'百家學苑':wing?wing.data.han:'茶館';h.append(em);
+    label('.intro',out?'Choose a path at the Signpost. Look for a jade door with an arrow to enter.':wing?descriptions[zone()]||'Choose a seat or open a book. The jade marks lead to other rooms.':'The Quadrangle is south. Follow the east aisle behind the shelves to the pond.');
+    label('.plan small',out?'Campus · north up':wing?'Room · entry below':'Hall · north up');
     label('.foot span:last-child',embeddedCampus?'Offline preview':'Dream');
-    get('campus-nav').hidden=!out;get('campus-exits').hidden=out;
-    get('room-nav').hidden=seatChoice.parentElement.hidden=out;
-    get('pour-tea').hidden=get('reset-service').hidden=out;
-    view.setAttribute('aria-label',out?'Campus. Drag to look, tap a path to move or choose a destination.':'Tea House. Tap cushions to sit or a doorway plaque to go outside.');
-    refresh();resize();
+    get('campus-nav').hidden=!out;get('campus-exits').hidden=!hallHere;
+    get('room-nav').hidden=!hallHere;seatChoice.parentElement.hidden=out;
+    get('pour-tea').hidden=get('reset-service').hidden=!hallHere;
+    redrawDoors();
+    if(!out){
+      get('seat-label').textContent=wing?'Choose a seat':'Choose a cushion';
+      seatChoice.length=1;
+      for(let i=1;i<=(wing?wing.data.seats.length:16);i++)seatChoice.add(new Option(wing?i+' · '+seatName(i):seatName(i),String(i)));
+      seatChoice.parentElement.hidden=seatChoice.length<2;
+    }
+    view.setAttribute('aria-label',out?'Campus. Drag to look, select a path or a jade arrow.':wing?wing.data.name+'. Select a seat, display or jade door.':'Tea House. Tap cushions to sit or a doorway plaque to go outside.');
+    refresh();resize();social?.travel();focusView();
+}
+function cancelCrossing(){
+ doorRequest?.abort();doorRequest=null;get('door-light').hidden=true;
 }
 function travel(id){
     if(!grounds||!grounds.jump(id))return;
-    doorRequest?.abort();doorRequest=null;
-    stopWalking();dragYaw=0;pitch=id>=20?-.12:id===15?0:id===6?.222:[0,1,2,4,5,14].includes(id)?.054:-.055;
-    if(!outside)changeSpace(true);else refresh();
-    announce(names[id]+(id>=20?' · seated.':id===6?' · Tap the door to enter.':''));
+    cancelCrossing();
+    stopWalking();
+    if(!outside)changeSpace(true);
+    dragYaw=0;pitch=seating(id)?-.12:id===15?0:id===6?.222:[0,1,2,4,5,14].includes(id)?.054:-.055;
+    refresh();social?.garden.anchor(true);focusView();
+    announce(names[id]+(seating(id)?' · seated.':id===6?' · Tap the door to enter.':''));
+}
+async function go(id){
+ if(typeof id==='number')return travel(id);
+ if(id==='out')return travel(entrances[zone()]?.[4]??3);
+ if(id==='terrace')return travel(17);
+ if(id==='tea'||id==='rear'){
+   if(!outside||Math.abs(grounds.snap().z+(id==='tea'?14:26))>6)travel(id==='tea'?6:17);
+   return enterHall(id==='rear');
+ }
+ if(!Object.hasOwn(rooms,id)||id==='veranda'||!grounds)return;
+ cancelCrossing();
+ const ctl=doorRequest=new AbortController(),prior=zone(),low=snapshot().low;
+ stopWalking();releaseGrip(false);
+ const notice=get('door-light');notice.textContent='Entering '+titleOf(id)+'…';notice.hidden=false;
+ announce(notice.textContent);
+ let dest;
+ try{
+   dest=await drawRoom(id);
+   if(ctl.signal.aborted||chat.state.open){dest.dispose();return}
+   dest.move=footsteps(grounds.w,dest.data,prior,low);
+   changeSpace(false,dest);announce(dest.data.name+' · Tap a door, seat or exhibit.');
+ }catch(e){
+    if(dest&&dest!==wing)dest.dispose();
+    if(!ctl.signal.aborted){announce('Could not load '+titleOf(id)+'. Try the door again.');console.error('Room load',id,e.message)}
+ }finally{if(doorRequest===ctl){notice.hidden=true;doorRequest=null}}
 }
 async function enterHall(rear=false){
     if(!outside||doorRequest)return;
@@ -93,18 +199,19 @@ async function enterHall(rear=false){
     }
     yard.closure(false);
     state=world.room_next(0,0,0,0);
-    state=world.room_next(state,2,rear?400:0,rear?-408:543);
+    state=world.room_next(state,2,rear?480:0,rear?-806:543);
     if(rear)for(let i=0;i<6;i++)state=world.room_next(state,4,1,0);
     if(grounds.snap().low)state=world.room_next(state,6,1,0);
     changeSpace(false);
-    announce(rear?'The Quadrangle is straight ahead.':'Follow the right aisle to the Pond patio plaque.');
+    announce(rear?'The Quadrangle is straight ahead.':'Walk through the right end of the shelves to the pond gallery.');
 }
 function useTag(tag){
     if(tag.destination!=null){travel(tag.destination);return true;}
-    if(!tag.portal)return false;
-    if(tag.portal==='tea'||tag.portal==='rear')enterHall(tag.portal==='rear');
-    else announce('This walk reaches the entrance. This interior is still to come.');
-    return true;
+    if(tag.map){openMap();return true}
+    if(tag.shelf){desk.shelf(tag.shelf);return true}
+    if(tag.folio){desk.show(tag.folio);return true}
+    if(!tag.portal&&!tag.to)return false;
+    go(tag.to||tag.portal);return true;
 }
 async function startCampus(xrChat){
     const bytes=embeddedCampus?Uint8Array.from(atob(embeddedCampus.textContent.trim()),c=>c.charCodeAt(0)):await (await fetch('./campus.wasm')).arrayBuffer();
@@ -113,16 +220,26 @@ async function startCampus(xrChat){
     yard=await campusView(THREE);meetingPanel=xrChat.mesh;
     document.body.dataset.campusGeometry=JSON.stringify(yard.metrics);
     document.title='Dream Campus · Hundred Schools';
+    const rear=await drawRoom('veranda');
+    scene.add(...rear.scene.children.slice());targets.push(...rear.targets);
     doorMarkers(THREE,scene,targets);
-    for(const i of [0,1,2,3,4,5,6,7,8,9,20,21,10,22,11,12,13,14,15,18,23,24,25]){
-      const subtitle=i===24?' · west':i===25?' · east':i===23?' · sit':'';
-      get('places').add(new Option(names[i]+subtitle,String(i)));
+    desk=readingDesk({inVR:()=>!!renderer?.xr.isPresenting,stop:()=>{stopWalking();releaseGrip(false)},
+       focus:focusView,notify:visible=>{dirty=true;if(visible&&renderer?.xr.isPresenting)palm?.open('reading')}});
+    const atlas=get('illustration');bindMap(atlas,go,id=>desk.shelf(id),focusView);
+    const seen=new Set();
+    for(const [name,ids] of groups){
+       const group=document.createElement('optgroup');group.label=name;
+       for(const id of ids){
+          if(seen.has(id))continue;
+          seen.add(id);group.append(new Option(titleOf(id),String(id)));
+       }
+       get('places').append(group);
     }
-    get('places').onchange=e=>{if(e.target.value!=='')travel(+e.target.value);e.target.value='';};
+    get('places').onchange=e=>{const v=e.target.value;if(v!=='')go(/^\d+$/.test(v)?Number(v):v);e.target.value='';};
     get('go-tea').onclick=()=>{travel(6);enterHall();};
     get('go-pond').onclick=()=>travel(20);
     get('back-campus').onclick=()=>travel(16);get('back-pond').onclick=()=>travel(17);
-    get('atlas').onclick=()=>{stopWalking();get('illustration').showModal();};
+    get('atlas').onclick=openMap;
     if(embeddedCampus){get('meeting-toggle').hidden=true;get('meeting-window').hidden=true;}
     if(params.has('survey')&&!embeddedCampus&&location.hostname==='127.0.0.1'){
       overhead=new THREE.OrthographicCamera(-74,74,51,-51,.1,200);
@@ -134,7 +251,7 @@ const chat=createChatModel(get('campus-bytes')?{online:false}:{});
 const voice=voiceNotes(chat);
 const gallery=createGallery(chat,voice),input=questInput(chat,()=>renderer?.xr.getSession());
 const syncMeeting=bindMeetingWindow(chat,()=>!!renderer?.xr.isPresenting,{gallery,voice});
-chat.listen(s=>{if(s.open){stopWalking();releaseGrip(false);}dirty=true;});
+chat.listen(s=>{social?.pause(s.open);if(s.open){stopWalking();releaseGrip(false);cancelCrossing();palm?.close();}dirty=true;});
 window.addEventListener("pagehide",()=>{chat.close();chat.disconnect();});
 const scene = new THREE.Scene();
 const loadedArt = new Set();
@@ -150,15 +267,18 @@ scene.add(rig);
 const pointerRay = new THREE.Raycaster();
 
 function snapshot() {
+    if(wing)return wing.move.snap();
     if(outside)return grounds.snap();
-    return {x: ((state & 2047) - 640) / 100, z: (((state >>> 11) & 2047) - 512) / 100,
-        seat: (state >>> 22) & 15, turn: (state >>> 26) & 15, low: (state >>> 30) === 1, eye: world.room_eye(state) / 100};
+    return {x: ((state & 2047) - 640) / 100, z: (((state >>> 11) & 2047) - 1024) / 100,
+        seat: ((state >>> 22) & 15)===15&&(state&2047)===622?16:(state >>> 22) & 15, turn: (state >>> 26) & 15, low: (state >>> 30) === 1, eye: world.room_eye(state) / 100};
 }
 function seatName(seat) {
+    if(wing)return wing.data.seats[seat-1]?.title||'Reading seat';
+    if(seat>=15)return seat===15?"Pond gallery · west cushion":"Pond gallery · east cushion";
     if (seat >= 13) return seat === 13 ? "West reading mat" : "East reading mat";
     return "Long Table · cushion " + seat;
 }
-for (let seat = 1; seat <= 14; seat++) seatChoice.add(new Option(seatName(seat), String(seat)));
+for (let seat = 1; seat <= 16; seat++) seatChoice.add(new Option(seatName(seat), String(seat)));
 
 function drawPlan(s) {
     const plan = get("plan");
@@ -172,7 +292,8 @@ function drawPlan(s) {
     }
     context.setTransform(dpr,0,0,dpr,0,0); context.clearRect(0,0,w,h);
     if(outside)return drawCampusPlan(context,w,h,s,dragYaw);
-    const {back,door,halfWidth,deckEnd}=hall;
+    if(wing)return roomPlan(context,w,h,wing.data,s,dragYaw);
+    const {north:back,door,halfWidth,deckEnd}=hall;
     const scale = Math.min(w/(halfWidth*2+1),h/(deckEnd-back+1));
     context.translate(w/2,(.5-back)*scale); context.scale(scale,scale);
     context.lineWidth = .12; context.strokeStyle = "#808473";
@@ -180,7 +301,9 @@ function drawPlan(s) {
     context.strokeRect(-4.8,door,9.6,deckEnd-door);
     context.fillStyle = "#eeeadd"; context.fillRect(-1.8,door-.16,3.6,.32);
     context.fillStyle = "#aaa48e";
-    context.fillRect(-5.94,back,11.88,.64);
+    context.fillRect(-6.57,hall.back,10.528,.676);context.fillRect(5.731,hall.back,.87,.676);
+    context.fillRect(-2.57,-7.065,1.11,.982);context.fillRect(-.74,-7.065,1.11,.982);
+    context.fillStyle = "#eeeadd";context.fillRect(3.91,back-.16,1.81,.32);context.fillStyle="#aaa48e";
     context.fillRect(-3.03,-3.65,6.06,.94);
     context.fillRect(-2.74,tableZ-.615,5.48,1.23);
     for (const side of [-1,1]) {
@@ -197,11 +320,12 @@ function refresh() {
     dirty = true;
     const s = snapshot();
     document.body.dataset.pose = JSON.stringify(s);
-    const name = outside?grounds.title():s.seat ? seatName(s.seat) : s.z >= hall.door ? "Patio entrance" : "Main hall";
+    social?.score.place(soundArea(s));
+    const name = outside?grounds.title():s.seat ? seatName(s.seat) :wing ? wing.data.name : s.z >= hall.door ? "Patio entrance" : s.z< -5.68 ? "Pond gallery" : "Main hall";
     get("location").textContent = name; get("rise").hidden = !s.seat; get("low").checked = s.low;
     seatChoice.value = s.seat ? String(s.seat) : "";
     const place = s.seat > 12 ? "reading" : s.seat ? "table" : s.z >= hall.door ? "patio" : "";
-    document.querySelectorAll(".stop").forEach(b => {
+    document.querySelectorAll("#room-nav .stop").forEach(b => {
         b.classList.toggle("current",b.dataset.place === place);
         b.setAttribute("aria-pressed", String(b.dataset.place === place));
     });
@@ -213,16 +337,21 @@ function refresh() {
 }
 function dispatch(op,a=0,b=0) {
     if (!world || ![op,a,b].every(i=>Number.isInteger(i) && i>=-2147483648 && i<=2147483647)) return false;
+    if(wing){
+       if(doorRequest&&op!==4)return false;
+       const moved=wing.move.dispatch(op,a,b);
+       if(op!==1)remainderX=remainderZ=0;
+       if(moved&&(op===3||op===0)){dragYaw=0;pitch=op===3?-.146:-.085}
+       if(moved)refresh();
+       const to=op===1&&wing.move.threshold(a,b);if(to)go(to);
+       return moved;
+    }
     if(outside){
       if(op===3){travel(a);return true;}
-      if(doorRequest&&op!==4){doorRequest.abort();doorRequest=null;}
+      if(doorRequest&&op!==4)return false;
       const moved=grounds.dispatch(op,a,b);
       if(moved)refresh();
-      const {x,z,seat}=snapshot();
-      if(!seat && op===1){
-        if(b<0 && Math.abs(x)<1.25 && z>-14 && z<=-13.47)enterHall(false);
-        if(b>0 && Math.abs(x-4)<1.18 && z<-26 && z>=-26.54)enterHall(true);
-      }
+      const entry=op===1&&approaching(snapshot(),a,b);if(entry)go(entry);
       return moved;
     }
     const next = world.room_next(state,op,a,b);
@@ -232,7 +361,7 @@ function dispatch(op,a=0,b=0) {
     if(grounds&&op===1){
       const {x,z,seat}=snapshot();
       if(!seat && b>0 && Math.abs(x)<1.55 && z>=7.45){travel(16);return true;}
-      if(!seat && b<0 && Math.abs(x-4)<.88 && z<=-4.64){travel(17);return true;}
+      if(!seat && b<0 && Math.abs(x-4.8)<.84 && z<=-8.73){travel(17);return true;}
     }
     if(changed&&(op===0||op===2||op===3||op===4||op===5))releaseGrip(false);
     if (op !== 1) { remainderX=0; remainderZ=0; }
@@ -310,7 +439,7 @@ get("right").onclick=()=>dispatch(4,-1);
 get("forward").onclick=()=>moveLocal(0,1,.15);
 get("rise").onclick=()=>visit(5);
 seatChoice.onchange=()=>{if(seatChoice.value) visit(3,Number(seatChoice.value));};
-document.querySelectorAll(".stop").forEach(b=>b.onclick=()=>{
+document.querySelectorAll("#room-nav .stop").forEach(b=>b.onclick=()=>{
     if(b.dataset.place==="patio") visit(0); else visit(3,b.dataset.place==="table"?3:13);
 });
 view.addEventListener("keydown",event=>{
@@ -320,6 +449,8 @@ view.addEventListener("keydown",event=>{
         return;
     }
     if(document.hidden || document.activeElement!==view || renderer?.xr.isPresenting) return;
+    if(code==="KeyL"){event.preventDefault();if(!repeat)desk?.shelf(bookRooms[zone()]||'main');return;}
+    if(code==="KeyT"||code==="KeyM"){event.preventDefault();if(!repeat){if(code==='KeyM')openMap();else social?.toggle()}return;}
     if(code==="KeyC"){event.preventDefault();if(!repeat&&!embeddedCampus)chat.toggle();return;}
     if(code==="KeyQ" || code==="KeyE"){
         event.preventDefault();
@@ -386,7 +517,7 @@ function pointAt(e) {
 view.onpointerdown=e=>{
     if(!world || !renderer || e.button!==0 || !e.isPrimary) return;
     view.focus({preventScroll:true}); view.setPointerCapture(e.pointerId);
-    if(!outside&&studio&&!chat.state.open){
+    if(!outside&&!wing&&studio&&!chat.state.open){
       const ray=handRay(e),hit=pointerRay.intersectObjects(targets,false)[0];
       if(hit && hit.distance<3.5 && studio.begin(desktopKey,hit,hit.point,camera.getWorldQuaternion(new THREE.Quaternion()),performance.now())){
         document.body.dataset.hand='holding';
@@ -416,7 +547,7 @@ async function start() {
     const bytes=inline ? Uint8Array.from(atob(inline.textContent.trim()),c=>c.charCodeAt(0)) : await (await fetch("./world.wasm")).arrayBuffer();
     const {instance}=await WebAssembly.instantiate(bytes,{});
     world=instance.exports;
-    if(world.room_abi(0)!==1)throw new Error("This room needs version 1 of its world module.");
+    if(world.room_abi(0)!==2)throw new Error("This room needs version 2 of its world module.");
     state=world.room_next(0,0,0,0);opening.mark("world"); refresh();
     try {renderer=new THREE.WebGLRenderer({canvas:view,antialias:true,powerPreference:"high-performance"});}
     catch {document.body.dataset.ready="text"; refresh(); new ResizeObserver(()=>drawPlan(snapshot())).observe(get("plan")); visibleError("3D graphics are unavailable here. The seat selector and floor plan still work.");return;}
@@ -444,18 +575,20 @@ async function start() {
     const scroll=hangingScroll(THREE,scene,chat,gallery,reduceMotion);
     syncMeeting({
       aim(show){
-        if(renderer.xr.isPresenting||outside)return;
+        if(renderer.xr.isPresenting||outside||wing)return;
         refresh();
         if(show){camera.lookAt(0,2.19,-4.965);camera.updateMatrixWorld();dirty=true;}
       },
       tap(e){
-        if(outside)return;
+        if(outside||wing)return;
         const box=view.getBoundingClientRect();
         if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)return;
         handRay(e);scroll.activate(pointerRay.intersectObject(scroll.mesh,false)[0]?.uv);
       }
     });
     indexRoom(targets);
+    social=commonsChat({anchor,refresh:()=>dirty=true,stop:stopWalking,isXR:()=>!!renderer?.xr.isPresenting,
+       available:!embeddedCampus&&campusEnabled,focus:()=>view.focus({preventScroll:true}),atlas:openMap,announce});
     if(campusEnabled)await startCampus(xrChat);
     pointerRay.firstHitOnly=true;
     resize(); new ResizeObserver(resize).observe(viewport);
@@ -472,7 +605,7 @@ async function start() {
         if(renderer.xr.isPresenting) xrHost?.frame(time,frame); else walk(time);
         if(outside){
           if(!reduceMotion.matches&&!document.hidden&&time-lastOutside>=(fineEffects?33:83)){dirty=true;lastOutside=time;}
-        }else{
+        }else if(!wing){
         if(!document.hidden&&studio?.frame(time))dirty=true;
         if(scroll.frame(time))dirty=true;
         if(teaService.frame(time)) dirty=true;
@@ -483,6 +616,7 @@ async function start() {
         if(mist && closeToKettle && time-lastSteamFrame>=1000/20){lastSteamFrame=time;dirty=true;}
         steam(time,mist);
         }
+        if(grounds && social?.step(currentScene(),snapshot(),time,reduceMotion.matches))dirty=true;
         if(renderer.xr.isPresenting || dirty || timing.active()){
             if(outside)yard.frame(time,camera.getWorldPosition(viewer),reduceMotion.matches);
             renderer.render(currentScene(),outside&&overhead&&!renderer.xr.isPresenting?overhead:camera);
@@ -497,7 +631,7 @@ async function start() {
     });
     document.body.dataset.ready="yes"; announce(outside?'Drag to look. Tap a path or choose a landmark.':'Tap a cushion to sit. Drag to look around.');
     xrHost=await setupXR({THREE,renderer,camera,rig,scene,targets,snapshot,dispatch,button:get("vr"),announce,chat:embeddedCampus?null:chat,xrChat:embeddedCampus?null:xrChat,scroll,voice,pourTea,service:studio,
-        pickTargets:currentTargets,useTag,activeService:()=>!outside,pointersTo:(...items)=>{xrPointers.push(...items);currentScene().add(...items);},qualityDetail:on=>{fineEffects=on&&get("quality").value!=="0.85";lighting?.setDetail(fineEffects);},
+        pickTargets:currentTargets,useTag,activeService:()=>!outside&&!wing,pointersTo:(...items)=>{xrPointers.push(...items);currentScene().add(...items);},qualityDetail:on=>{fineEffects=on&&get("quality").value!=="0.85";lighting?.setDetail(fineEffects);},
         floorOK:locate,tier:()=>get("quality").value==="0.85"?"comfort":get("quality").value==="2"?"detail":"balanced"});
 }
 start().catch(error=>visibleError("Room setup needs attention. "+error.message));
