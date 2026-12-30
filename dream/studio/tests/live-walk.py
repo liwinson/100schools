@@ -127,19 +127,41 @@ with sync_playwright() as pw:
         mobile.set_default_timeout(120000)
         mobile.add_init_script("window.WebSocket=class{constructor(){throw new Error('No live guests')}}")
         mobile.on('pageerror',lambda e:errors.append(str(e)))
+        # data-residents lists only high-detail outfits. A portrait phone
+        # frames the court from outside the high-detail radius. Verify the
+        # five interleaved walk packs, a submitted camera pose and the
+        # actual court image, then test a close-up at Aster's stop.
+        loaded_packs=set()
+        def received(response):
+            leaf=urlsplit(response.url).path.rsplit('/',1)[-1]
+            if leaf.startswith('cast-walk-') and response.status==200:loaded_packs.add(leaf)
+        mobile.on('response',received)
+        mobile.on('console',lambda m:errors.append(m.text[:160]) if
+            any(s in m.text for s in ('Costume pack unavailable','High detail unavailable','Shader Error','GL_INVALID')) else None)
         mobile.route('**/*',watch)
         mobile.goto(host,wait_until='domcontentloaded')
         mobile.wait_for_function("document.body.dataset.artReady==='yes' && !document.querySelector('.dream-opening')")
         assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         assert mobile.get_by_role('link',name='The Hundred Schools home').is_visible()
+        mobile.wait_for_function("""() => {
+            const packs = performance.getEntriesByType('resource').filter(r=>
+             /^\\/cast-walk-0[1-5]\\.bin$/.test(new URL(r.name).pathname));
+            return new Set(packs.map(r=>r.name)).size===5;
+        }""")
+        assert loaded_packs=={'cast-walk-0'+str(i)+'.bin' for i in range(1,6)},loaded_packs
         mobile.locator('#quick-map').tap()
         mobile.locator('#atlas-links button[data-place="rally"]').tap()
         mobile.wait_for_function("""() => {
           const d = document.body.dataset;
-          return ['lionel','sunny','mammothy'].every(id=>(d.residents||'').split(' ').includes(id)) &&
+          const pos=JSON.parse(d.pose);
+          return d.room==='grounds' && pos.campus && !pos.seat &&
+            ((pos.x===11.13 && pos.z===-.32)||(pos.x===12.53 && pos.z===-2.42)||(pos.x===10.2 && pos.z===1.15)) &&
             d.submitted && JSON.stringify(JSON.parse(d.submitted).pose) === d.pose
         }""")
+        phone_pose=mobile.evaluate('JSON.parse(document.body.dataset.pose)')
+        print('PASS portrait court camera',phone_pose['x'],phone_pose['z'],'with all walking packs',flush=True)
         mobile.locator('#view').scroll_into_view_if_needed()
+        mobile.locator('#view').screenshot(path=str(out/'touch-court.jpg'),quality=94)
         mobile.screenshot(path=str(out/'touch-sideline.jpg'),quality=91)
         mobile.select_option('#places','companion:aster')
         mobile.wait_for_function("""() => {
@@ -148,6 +170,7 @@ with sync_playwright() as pw:
             JSON.stringify(JSON.parse(d.submitted).pose) === d.pose &&
             document.querySelector('#talk-near').textContent==='Talk to Aster'
         }""")
+        print('PASS close-up loaded at Aster',flush=True)
         mobile.locator('#talk-near').tap()
         assert mobile.locator('#talk-name').inner_text()=='Aster'
         lines=[mobile.locator('#talk-words').inner_text()]
