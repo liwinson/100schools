@@ -58,6 +58,10 @@ function cloth(T){
    if(j-10< -6||j%4===0)z.add(j-10);
    if(j-10<-49&&j-10>=-63)z.add(j-9.5);
  }
+ // The switchback folds back above itself beside the gate. Resolve both shelves
+ // in the same picking mesh used for the baked ground and controller rays.
+ for(let a=18;a<=30;a+=.25)x.add(a);
+ for(let b=-60;b<=-55;b+=.125)z.add(b);
  const X=Array.from(x).filter(a=>a<=64).sort((a,b)=>a-b);
  const Z=Array.from(z).sort((a,b)=>a-b);
  const vv=[],uv=[],ii=[];

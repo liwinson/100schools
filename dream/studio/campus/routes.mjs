@@ -2,6 +2,8 @@
 // These are outdoor collision/arrival tests only. No login, mocked door
 // permissions, network requests or inference about the interior route.
 import assert from 'node:assert/strict';
+import {climbPoints, climbLength} from './moon-climb.js';
+import {height} from './topography.js';
 import {readFile} from 'node:fs/promises';
 
 const bytes = await readFile(new URL('../site/campus.wasm',import.meta.url));
@@ -113,7 +115,24 @@ path('scriptorium',11,[-2400,-4260],33);
 path('ginkgo and Field Pavilion',12,38,rises[6],34);
 path('potting and wisteria seats',10,32,10,[-3800,2100],42,rises[9]);
 path('offices',1,[0,2550],29,[0,2550],30,31);
-path('Observation and moon view',12,[1100,-5200],40,[1900,-5500],35,41,rises[8]);
+path('North bank to the Moon Gate',12,[1100,-5200],40);
+const climbCm = climbPoints.map(point => point.map(value => Math.round(value*100)));
+path('Winding Observatory climb',40,...climbCm.slice(1,-1),35);
+path('Moon terrace from Observatory steps',35,41,rises[8]);
+path('Observatory sill from steps',35,[1900,-5945]);
+both(climbCm[0],climbCm.at(-1),0,'retaining wall across abandoned straight ramp');
+assert(climbLength>=69.35 && climbLength<=76.65,'distance within five percent of ten original ascents');
+for(let i=1;i<climbPoints.length;i++){
+  const a=climbPoints[i-1], b=climbPoints[i], dx=b[0]-a[0], dz=b[1]-a[1];
+  const length=Math.hypot(dx,dz), samples=Math.ceil(length/.11);
+  for(const offset of [-.64,0,.64]){
+    for(let j=0;j<=samples;j++){
+      const x=a[0]+dx*j/samples-dz*offset/length, z=a[1]+dz*j/samples+dx*offset/length;
+      assert.equal(floor(Math.round(x*100),Math.round(z*100)),1,'climb clearance at '+[x,z]);
+    }
+  }
+  assert(Math.abs(height(...b)-height(...a))/length<.085,'steep climb at '+a);
+}
 path('Library steps',4,26);path('Commons steps',5,27);path('lab entrance',14,[1570,2020],[1820,2020],28);
 path('Commune',40,[2700,-5080],[2810,-4450],[3500,-4210],36);
 path('Mist trail',33,[-3160,-5100],[-3700,-4860],[-4180,-4315],[-4350,-4050],[-4350,-3700],39,rises[7],[-4350,-3700],[-4350,-4050],[-4175,-4350],[-4010,-5020],37);
