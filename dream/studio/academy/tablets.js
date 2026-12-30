@@ -1,3 +1,4 @@
+import {asset} from './files.js';
 // The archive and the travel sheet retain English names. In-world marks
 // are concise inscriptions, read from the right or vertically downwards.
 export const inscriptions={
@@ -41,7 +42,7 @@ let ready;
 export async function loadScript(){
  if(typeof document==='undefined'||!globalThis.FontFace)return;
  if(!ready)ready=(async()=>{
-   const f=await new FontFace('DreamInk','url("./dream-ink.woff2")',{style:'normal',weight:'400'}).load();
+   const f=await new FontFace('DreamInk','url("'+asset('dream-ink.woff2')+'")',{style:'normal',weight:'400'}).load();
    document.fonts.add(f);
  })();
  return ready;

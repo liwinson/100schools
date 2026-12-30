@@ -1,3 +1,4 @@
+import {asset} from './files.js';
 import * as T from 'three';
 import {sprays,canopyTexture} from './leaves.js';
 import {tablet,loadScript} from './tablets.js';
@@ -9,7 +10,7 @@ function common(name){
  return assets.get(name);
 }
 async function loadImage(name,baked=false){
- const tex=await new T.TextureLoader().loadAsync('./'+name+'.webp');
+ const tex=await new T.TextureLoader().loadAsync(asset(name+'.webp'));
  tex.flipY=false;
  tex.name=name;
  if(baked){tex.generateMipmaps=false;tex.minFilter=T.LinearFilter}
@@ -31,7 +32,8 @@ void main(){
  gl_Position=projectionMatrix*viewMatrix*p;
 }`;
 const fragmentShader=`
-uniform sampler2D materials,linen,weather,displayArt,indirect,carving,relief,windowArt,ginkgo;
+uniform sampler2D materials,linen,weather,displayArt,indirect,carving,relief,windowArt,ginkgo,windowSet;
+uniform vec3 vistas;
 uniform vec3 nightTone;
 uniform float strength;
 varying vec3 vP,vN,vC,vU;
@@ -47,17 +49,32 @@ vec3 skies(vec3 d){
  return texture2D(weather,vec2(.006+.988*coord.x,coord.y)).rgb;
 }
 float lineAA(float value,float r){float p=max(fwidth(value),.00015);return 1.-smoothstep(r-p*.53,r+p*.53,abs(value));}
+// The panorama is still used for polished surfaces and oblique cut edges.
+// Keep both eyes looking through the same sill, with a little depth beyond.
+vec3 outlook(float n,vec2 q){
+ vec2 base=vec2(mod(n,4.),floor(n/4.));
+ vec2 inset=clamp(q,vec2(.009,.014),vec2(.991,.986));
+ return texture2D(windowSet,(base+inset)/vec2(4.,3.)).rgb;
+}
 vec3 garden(vec3 ray,bool night){
- // Perspective moves across the scroll while the sill stays attached to the wall.
  vec3 far=skies(ray);
- // Paint the reverse garden as a fixed, distant plane behind the moon opening.
- // It shifts with the eye, without stretching hills across the entire aperture.
  if(vN.z>.85 && vP.z<0.){
-   vec2 q=vec2(.433+.091*vP.x+.128*ray.x,.579-.155*(vP.y-2.)-.166*ray.y);
-   far=texture2D(windowArt,clamp(q,vec2(.001),vec2(.999))).rgb;
+   if(vistas.x<0.){
+     // The Mapmaker's Window is the painter's own imaginary valley.
+     vec2 q=vec2(.433+.091*vP.x+.128*ray.x,.579-.155*(vP.y-2.)-.166*ray.y);
+     far=texture2D(windowArt,clamp(q,vec2(.001),vec2(.999))).rgb;
+   }else{
+     vec2 q=vistas.x==0.?
+       vec2(.5+.049*vP.x+.129*ray.x,.536-.124*(vP.y-1.6)-.099*ray.y):
+       vec2(.5+.048*vP.x+.136*ray.x,.553-.117*(vP.y-2.12)-.133*ray.y);
+     far=outlook(vistas.x,q);
+   }
  }else if(abs(vN.x)>.75){
-   vec2 q=vec2(.531+sign(vN.x)*(.047*vP.z+.159*ray.z),.607-.142*(vP.y-1.7)-.092*ray.y);
-   far=texture2D(weather,clamp(q,vec2(.001),vec2(.999))).rgb;
+   vec2 q=vec2(.508+sign(vN.x)*(.039*vP.z+.139*ray.z),.566-.111*(vP.y-1.98)-.099*ray.y);
+   float side=vN.x>0.?vistas.z:vistas.y;
+   far=side<0.?texture2D(weather,clamp(q,vec2(.001),vec2(.999))).rgb:outlook(side,q);
+ }else if(vN.z<-.85 && vP.z>0.){
+   far=outlook(vistas.x,vec2(.5-.039*vP.x-.139*ray.x,.564-.112*(vP.y-2.12)-.117*ray.y));
  }
  vec3 colour=(.047+pow(far,vec3(1.96))*1.53)*vec3(1.01,.982,.957);
  if(night)colour=colour*vec3(.21,.36,.62);
@@ -235,8 +252,16 @@ export function hitProxy(t){
  m.position.fromArray(t.pos);m.rotation.y=t.yaw;m.scale.fromArray(t.size);m.userData={...t.tag};m.updateMatrixWorld(true);
  return m;
 }
+// Back, right, left. The Survey photographs are static public art.
+const views={
+ veranda:[0,2,0],library:[-1,4,1],foyer:[5,9,4],ink:[4,5,9],
+ fold:[4,0,5],lecture:[4,9,8],commons:[5,5,4],gallery:[4,0,11],
+ lab:[7,9,5],script:[2,8,6],axioms:[8,2,10],press:[6,2,10],lexicon:[8,6,3],
+ arrival:[9,4,1],registrar:[4,5,1],sorting:[9,9,4],
+ stars:[7,11,3],pavilion:[8,7,3],fog:[6,2,-1],commune:[11,7,8],shed:[10,1,9]
+};
 export async function drawRoom(id,room=null){
- const images=Promise.all([common('rain-materials'),common('textiles-and-walnut-23f333e17a74'),common('rain-lake'),common('paintings-v837'),loadImage('lantern-'+id,true),common('lotus-lacquer'),common('studio-finishes'),common('garden-study'),common('ginkgo-inlay'),canopyTexture(),loadScript()]);
+ const images=Promise.all([common('rain-materials'),common('textiles-and-walnut-23f333e17a74'),common('rain-lake'),common('paintings-v837'),loadImage('lantern-'+id,true),common('lotus-lacquer'),common('studio-finishes'),common('garden-study'),common('ginkgo-inlay'),canopyTexture(),loadScript(),common('views')]);
  const data=room||makeRoom(id);
  const tex=await images;
  if(data.atlas.width!==tex[4].image.width||data.atlas.height!==tex[4].image.height){
@@ -244,7 +269,7 @@ export async function drawRoom(id,room=null){
  }
  delete data.atlas.tile;
  const uniforms=Object.fromEntries(['materials','linen','weather','displayArt','indirect','carving','relief','windowArt','ginkgo'].map((v,i)=>[v,{value:tex[i]}]));
- Object.assign(uniforms,{strength:{value:data.strength??1.27},nightTone:{value:new T.Color(1,1,1)}});
+ Object.assign(uniforms,{windowSet:{value:tex[11]},vistas:{value:new T.Vector3(...views[id])},strength:{value:data.strength??1.27},nightTone:{value:new T.Color(1,1,1)}});
  const surface=new T.Mesh(data.geometry,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,toneMapped:false}));
  surface.name=id+' • receiver';const scene=new T.Scene();scene.name=data.name;
  scene.background=new T.Color(0x819091);

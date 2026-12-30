@@ -1,3 +1,4 @@
+import {asset} from './files.js';
 import {groups} from '../campus/portals.js';
 import {paintLatch} from './threshold.js';
 import {names} from '../campus/walk.js';
@@ -6,7 +7,7 @@ export const titleOf=key=>typeof key==='number'?names[key]:key==='tea'?'Tea Hous
 export const smallTitle=key=>typeof key==='number'?'':key==='tea'?'茶館':rooms[key]?.[1]||'';
 // Coordinates are percentages of the illustrated v7 document, only for the
 // transparent button overlay. The original bitmap is shown without edits.
-const links=[
+export const links=[
  ['fog',9,11,9,8],['script',26,18,10,9],['pavilion',11,24,10,8],['stars',71,12,13,10],
  [40,57,19,5,10],['commune',71,26,15,7],[11,21,29,10,7],[9,46,28,13,6],
  ['library',13,44,16,16],['tea',46,38,15,9],['foyer',79,45,20,11],[3,46,54,21,12],
@@ -42,8 +43,8 @@ export function bindMap(panel,visit,books,finish){
 let illustration;
 export function atlasImage(panel){
  if(!illustration)illustration=(async()=>{
-   let art='./campus-v7.png';
-   if(location.protocol!=='file:'){
+   let art=asset('campus-v7.png');
+   if(!globalThis.DreamOffline&&location.protocol!=='file:'){
      const parts=await Promise.all(['a','b'].map(async id=>{
        const reply=await fetch('./campus-map-e48e7349-'+id+'.bin');
        if(!reply.ok)throw Error('Campus illustration unavailable.');

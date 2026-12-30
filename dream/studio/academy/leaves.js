@@ -1,3 +1,4 @@
+import {asset} from './files.js';
 import * as T from 'three';
 // Individual sprays grow from modeled branch tips. A folded grid keeps the
 // crown volumetric from below and when crossing it. One alpha-tested draw.
@@ -37,7 +38,7 @@ export function cluster(k,x,y,z,w,h,index,angle=0,pitch=0,roll=0,shade=1){
 }
 let pending;
 export function canopyTexture(){
- return pending??=new T.TextureLoader().loadAsync('./boughs.webp').then(t=>{
+ return pending??=new T.TextureLoader().loadAsync(asset('boughs.webp')).then(t=>{
    t.flipY=false;t.anisotropy=2;t.colorSpace=T.SRGBColorSpace;
    return t;
  }).catch(err=>{pending=null;throw err});

@@ -19,23 +19,25 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     super().do_GET()
  def do_POST(self):
     size=int(self.headers.get('content-length','0'))
-    if self.path!='/geometry' or not 16<size<220000000 or self.headers.get('Origin')!='http://127.0.0.1:'+str(self.server.server_port):
+    if self.path!=self.server.accept or not 16<size<220000000 or self.headers.get('Origin')!='http://127.0.0.1:'+str(self.server.server_port):
         return self.send_error(403)
-    with (out/'valley.dat').open('wb') as f:
+    dest=out/'valley.dat' if self.path=='/geometry' else Path('site/views.webp' if self.path=='/views' else 'site/shore.webp')
+    with dest.open('wb') as f:
         while size>0:
             b=self.rfile.read(min(1048576,size))
             if not b:raise OSError('Early end of stream')
             f.write(b);size-=len(b)
     self.send_response(204);self.end_headers()
 def execute(*args,**kwargs):subprocess.run(list(map(str,args)),check=True,**kwargs)
-def export():
- execute('node_modules/.bin/esbuild','tools/courtyard.mjs','--bundle','--format=esm','--outfile=build/sun/courtyard.mjs')
+def export(shore=False):
+ execute('node_modules/.bin/esbuild','tools/windows.mjs' if shore=='windows' else 'tools/shore.mjs' if shore else 'tools/courtyard.mjs','--bundle','--format=esm','--outfile=build/sun/courtyard.mjs')
  with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(ROOT/'site'))) as server:
+    server.accept='/views' if shore=='windows' else '/strip' if shore else '/geometry'
     threading.Thread(target=server.serve_forever,daemon=True).start()
     try:
         with sync_playwright() as pw:
             cmd=os.getenv('DREAM_CHROME') or ('qa/browser/chromium' if Path('qa/browser/chromium').exists() else None)
-            with pw.chromium.launch(executable_path=cmd) as browser:
+            with pw.chromium.launch(executable_path=cmd,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']) as browser:
                 page=browser.new_page()
                 page.on('pageerror',lambda err:print(err))
                 page.goto('http://127.0.0.1:%d/'%server.server_port)
@@ -54,5 +56,8 @@ def bake():
  (Path('site')/'ridge-shade.bin').write_bytes(gzip.compress((out/'lighting').read_bytes(),compresslevel=8,mtime=0))
  print([(p.name,p.stat().st_size) for p in Path('site').glob('ridge-*')])
 if __name__=='__main__':
- if not os.getenv('REUSE_COURT'):export()
- bake()
+ if not os.getenv('SHORE_ONLY') and not os.getenv('VIEWS_ONLY'):
+    if not os.getenv('REUSE_COURT'):export()
+    bake()
+ if not os.getenv('VIEWS_ONLY'):export(True)
+ export('windows')
