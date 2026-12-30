@@ -214,9 +214,13 @@ function arboretum(T,k,arch,rnd,lamp){
     if(w<1.84)fan(x+.525*w,z-.19*d,9,Math.max(.617,w*.79));
     shadow(x,z,w*1.34,d*1.42,.46);
  }
- function tree(x,z,r=1,plant=0){
+ function tree(x,z,r=1,plant=0,lean=0,spread=1){
    pad(x,z,()=>{
-      const bark=0x593525,a=tau*rnd(),point=(u,y,v)=>[x+r*(u*cos(a)-v*sin(a)),y*r,z+r*(u*sin(a)+v*cos(a))];
+      const bark=0x593525,a=tau*rnd();
+      // Bend the whole branch system from the root, keeping leaf clusters
+      // attached. Lean is measured in metres toward +Z at the crown.
+      const point=(u,y,v)=>[x+r*(u*cos(a)-v*sin(a)),y*r,
+        z+r*(u*sin(a)+v*cos(a))+lean*Math.max(0,Math.min(1,(y-.5)/2))];
       const p0=point(0,-.81,0),p1=point(.131,.74,.095),p2=point(-.21,1.78,-.034),p3=point(-.19,2.393,-.15),p4=point(.222,3.008,-.107);
       arch([p0,p1,p2,p3,p4],[.28*r,.205*r,.162*r,.135*r,.083*r],bark,7);
       for(let h=0;h<4;h++){
@@ -224,19 +228,19 @@ function arboretum(T,k,arch,rnd,lamp){
         arch([p1,[x+r*.259*cos(m),.084*r,z+.259*r*sin(m)],[x+r*.768*cos(m),-.22*r,z+.788*r*sin(m)]],[.116*r,.14*r,.018*r],bark,4);
       }
       for(let i=0;i<7;i++){
-        const phi=i*2.4,t=i===6?.046:1.025+rnd()*.994;
+        const phi=i*2.4,t=i===6?.046:(1.025+rnd()*.994)*spread;
         const tip=point(cos(phi)*t,2.49+i*.277+.378*rnd(),sin(phi)*t);
         const elbow=point(.577*cos(phi)*t,2.014+i*.276,.61*sin(phi)*t);
         arch([i<2?p2:i<4?p3:p4,elbow,tip],[.11*r,.081*r,.029*r],i%2?bark:0x674331);
-        spray(tip[0],tip[1],tip[2],r*2.384,r*2.315,plant||11,a-phi,-1.08,.113,.855);
+        spray(tip[0],tip[1],tip[2],r*2.384*spread,r*2.315*spread,plant||11,a-phi,-1.08,.113,.855);
         for(let h=0;h<3;h++){
-          const q=r*(2.133+.344*rnd());
+          const q=r*spread*(2.133+.344*rnd());
           spray(tip[0]+.216*r*cos(phi+h),tip[1]+q*.078,tip[2]+.216*r*sin(phi+h),q*1.205,q,plant===0&&h===0?11:plant,a+phi+h*2.177,-.575+h*.491,.171*sin(h+phi),1.047+i*.074);
         }
       }
       shadow(x,z,2.62*r,2.34*r,.3);shadow(x,z,.91*r,.91*r,.53);
    });
-   fan(x-.327,z+.224,9,1.374*r);
+   fan(x-.327,z+.224,9,(lean ? .69 : 1.374)*r);
  }
  // The paved approaches, special seats and axis between the gates stay open.
  for(const [x,z,r,i]of [
@@ -306,12 +310,15 @@ function arboretum(T,k,arch,rnd,lamp){
    lamp(k,x,z,.923);k.glow(x,1.197,z,.787);
  }
  // Append after the seeded plantings so the rest of the school does not change.
- // The lower bank hides the summit on the outward leg. Two tall cedars
- // briefly eclipse the sphere on the return, then open onto its final axis.
- for(const [x,z,size,type] of [
-    [32.5,-57.68,1.74,0],[36.72,-57.51,1.48,1],[39.65,-57.65,1.99,0],
-    [43.9,-57.54,1.57,2],[33.1,-62.96,2.82,0],[35.65,-63.27,2.50,0]
- ])tree(x,z,size,type);
+ // Sight through the outer lamps to the bronze axis at (19,18.06,-63).
+ // The spine leans south and the high cedars north. The opposing crowns
+ // frame a narrow glimpse here, then clear the roof on the upper traverse.
+ // Root positions, the collision footprints and the seeded order stay fixed.
+ for(const [x,z,size,type,lean,spread] of [
+    [32.5,-57.68,1.80,0,.26,.46], [36.72,-57.51,1.38,1,.93,.74],
+    [39.65,-57.65,1.75,0,1.67,.52], [43.9,-57.54,1.44,2,1.875,.52],
+    [33.1,-62.96,2.57,0,-2.14,.57], [35.65,-63.27,2.36,0,-2.17,.65]
+ ])tree(x,z,size,type,lean,spread);
 }
 
 // Familiar things on the walk. They lead only to publicly published tales.
