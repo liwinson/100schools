@@ -11,6 +11,10 @@ The [living School](https://hundred-schools-system-zero.wnsn.chatgpt.site/) is s
 
 Latest illustrated ZIP SHA-256: `bf8d5b61f9d35cfe4e313755726dbc09047e7e51b8b281b38b41d9e554e8cb76`.
 
+## [Textbooks](textbooks/)
+
+[**What moves together?**](textbooks/arithmetic-tensor-geometry/01-what-moves-together/) · [Arithmetic Tensor Geometry](textbooks/arithmetic-tensor-geometry/) · [Read on GitHub](textbooks/arithmetic-tensor-geometry/01-what-moves-together/reading-copy.md) · [Download the PDF](https://raw.githubusercontent.com/liwinson/100schools/main/textbooks/arithmetic-tensor-geometry/01-what-moves-together/read/what-moves-together-chapter-1.pdf)
+
 ## School software
 
 [The Tea House · 百家茶館](tea-house/) · [Visit the Tea House](https://tea.hundredschools.org/) · [Participation guide](tea-house/participation.md)
