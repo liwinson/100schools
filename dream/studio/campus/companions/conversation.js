@@ -1,6 +1,6 @@
 // Local choices only. No message composer, session, storage or network client.
 // The pointer, keyboard and tracked-controller paths share this exact state.
-export function dialogue(person,finish,read,serve,respond){
+export function dialogue(person,finish,read,serve,respond,kiln){
   let answer=-1,done=false;
   const hasStory=person.id==='biscuit'||person.id==='isaac';
   function close(){
@@ -17,6 +17,7 @@ export function dialogue(person,finish,read,serve,respond){
       if(done||!Number.isInteger(i)||!person.topics[i])return;
       answer=i;respond?.(i);
     },
+    kiln:person.id==='old-null'&&person.space==='tea'&&kiln?()=>{if(close())kiln()}:null,
     serve:person.id==='old-null'&&person.space==='tea'&&serve?()=>{if(close())serve()}:null,
     story:hasStory?()=>{if(close())read(person.id)}:null
   };
@@ -41,12 +42,17 @@ export function wireCompanionHits(group,targets){
   }
 }
 
-export function conversation(T,{companions,targets,camera,palm,stop,focus,read,serve,immersive,active,redraw}){
+export function conversation(T,{companions,targets,camera,palm,stop,focus,read,serve,kiln,immersive,active,redraw}){
   const el=id=>document.getElementById(id);
   const prompt=el('talk-near'),panel=el('campus-talk'),options=el('talk-choices');
   const name=el('talk-name'),word=el('talk-words'),bio=el('talk-role');
   const story=el('talk-story'),pour=el('talk-pour'),bye=el('talk-leave');
   let group,people,figures;
+  let make;
+  if(kiln){
+    make=document.createElement('button');make.type='button';make.hidden=true;
+    make.id='talk-kiln';make.textContent='Make a cup with Old Null';pour.after(make);
+  }
   function selectSpace(){
     const next=companions();
     if(next===group)return;
@@ -101,6 +107,7 @@ export function conversation(T,{companions,targets,camera,palm,stop,focus,read,s
       options.append(b);
     }
     story.hidden=!turn.story;story.onclick=turn.story;
+    if(make){make.hidden=!turn.kiln;make.onclick=turn.kiln}
     pour.hidden=!turn.serve;pour.onclick=turn.serve;
     const actor=figures.find(o=>o.userData.companion===person.id);
     panel.dataset.flank=actor&&actor.getWorldPosition(screen).project(camera).x>.12?'left':'right';
@@ -120,7 +127,7 @@ export function conversation(T,{companions,targets,camera,palm,stop,focus,read,s
       guide.attention(null,camera.getWorldPosition(eye));
       redraw();suggest();
       if(!vr)focus();
-    },read,serve,i=>guide.respond?.(id,i));
+    },read,serve,i=>guide.respond?.(id,i),kiln);
     guide.attention(id,camera.getWorldPosition(eye));
     redraw();suggest();
     if(vr)palm.talk(current);

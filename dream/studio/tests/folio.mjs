@@ -2,6 +2,8 @@ export {review} from './terraces.mjs';
 // Runs in Chromium with two synthetic tracked pointers. No headset or
 // public network. Ray transforms, desktop room model, canvas and menu are real.
 import * as T from 'three';
+import {handWheel} from '../kiln/hand-wheel.js';
+import {asCup} from '../kiln/guest.mjs';
 import {horizon} from '../campus/clouds.js';
 import {setupXR} from '../xr.js';
 import {readingDesk} from '../library/reader.js';
@@ -37,7 +39,10 @@ export async function setup(){
  const desk=readingDesk({inVR:()=>headset,notify:open=>{if(headset&&open)palm.open('reading')},stop(){},focus(){}});
  const chat={state:{open:false},toggle(){this.state.open=!this.state.open;social.pause(this.state.open)},close(){this.state.open=false;social.pause(false)}};
  const directory=cast.slice().sort((a,b)=>a.name.localeCompare(b.name,'en')),found=[];
- palm=campusFolio(T,{desk,social,visit:id=>trip=id,atlas,session:()=>session,meeting:()=>chat.toggle(),
+ let handmade=null;
+ const pottery={paint:handWheel({current:()=>handmade,inside:()=>true,ready:()=>true,
+   apply:v=>{handmade=v&&asCup(v).r}})};
+ palm=campusFolio(T,{desk,social,kiln:()=>pottery,visit:id=>trip=id,atlas,session:()=>session,meeting:()=>chat.toggle(),
    directory,findCompanion:person=>found.push(person.id)});
  scene.add(palm.mesh,palm.icon);
  const canvas=palm.mesh.material.map.image,g=canvas.getContext('2d');
@@ -115,6 +120,13 @@ export async function setup(){
  session.dispatchEvent(Object.assign(new Event('squeeze'),{inputSource:inputs[0]}));
  inputs[0].gamepad.axes[2]=.92;tick();inputs[0].gamepad.axes[2]=0;tick();
  aim(10,207);assert(!calls.length,'trigger passed to furniture');
+ tap('Make a cup');tap('Rain');tap('Celadon');tap('Bare');tap('8 flutes');
+ pictures.wheel=picture();
+ tap('Ask Old Null to serve');
+ assert(!palm.visible&&handmade?.glaze==='Celadon'&&handmade.paint==='Bare'&&handmade.height===97&&handmade.lobes===8,'XR recipe');
+ assert(!calls.length&&!chat.state.open,'Cup trigger escaped into the room');
+ press();tap('Make a cup');tap('Restore original bowl');assert(!handmade&&!palm.visible,'XR restore');
+ press();tick();
  // Enter from each map surface. In list mode the last area row used to
  // overlap Characters and intercept its centre hit as a seating request.
  tap('Characters');
@@ -200,7 +212,7 @@ export async function setup(){
  wireCompanionHits(encounters,[actorProbe]);
  talk=conversation(T,{companions:()=>encounters,targets:()=>worldTargets,camera,palm,
    stop(){},focus(){},immersive:()=>true,active:()=>true,redraw(){},
-   read:id=>desk.show(id),serve:()=>served.push('cup')});
+   read:id=>desk.show(id),serve:()=>served.push('cup'),kiln:()=>palm.open('kiln')});
  nearWall.userData={wall:true};
  aimActor();select();tick();
  assert(!palm.visible&&!gaze.length,'Talk bypassed a nearer wall');
@@ -243,6 +255,9 @@ export async function setup(){
  assert(!served.length&&sent.length===1&&!guest.open&&!chat.state.open,'Unexpected serving or message');
  press(1,5);
  assert(gaze.at(-1)===null&&!palm.visible&&!served.length,'B must end only the encounter');
+ aimActor();select();tick();tap('Make a cup');
+ assert(palm.visible&&labels.findLast(l=>l.t==='A cup for the crossing')&&!served.length,'Owner to wheel');
+ press(1,5);
  aimActor();select();tick();
  // Keep a stick held while closing via an action. A turn is allowed only
  // after a neutral frame and a new, deliberate deflection.

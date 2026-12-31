@@ -2,7 +2,9 @@
 
 > **Ask Winson first, even for a preview.** Show the video list, purpose, lengths, route and estimated cost. Wait for explicit approval before rendering, uploading jobs or starting a GPU session. Over 10 seconds always requires GPU. Offer one Higgsfield batch or a Colab package Winson can give Gemini. [Decision and batch workflow](GPU.md).
 
-An offline story and an open workbench for **The Red Chamber**. The last ferry is late. A painted umbrella, a lantern and a place at Old Null’s table tell you who is missing. You can make the cup that appears in the ending.
+[Play in Dream](https://dream.hundredschools.org/) · [Find the book and make a cup](../campus/PLAY.md#make-a-cup-with-old-null) · [Connect a reviewed edition](../campus/BUILD.md#the-book-on-the-long-table)
+
+A playable story in **The Red Chamber**, with an offline edition and an open workbench. The last ferry is late. A painted umbrella, a lantern and a place at Old Null’s table tell you who is missing. You can make the cup that appears in the ending.
 
 ![Eight objects on a celadon tabletop, including a white bird on a pierced brass censer](images/service.jpg)
 

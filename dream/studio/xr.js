@@ -79,14 +79,14 @@ export async function setupXR({
       beam.position.copy(ray.ray.origin)
       beam.quaternion.copy(quat)
       beam.scale.z = hit ? hit.distance : 2
-      beam.material.color.setHex(modal ? (hit ? 0xffd78e : 0xb8aca0) : tag?.companion || tag?.portal || tag?.to || tag?.shelf || tag?.folio || tag?.map || tag?.destination!=null || tag?.art || tag?.drawer || tag?.pourTea ? 0x9bdec6 : seat ? 0xffc359 : floor ? 0x6cffe1 : 0xb8aca0)
+      beam.material.color.setHex(modal ? (hit ? 0xffd78e : 0xb8aca0) : tag?.kiln || tag?.companion || tag?.portal || tag?.to || tag?.shelf || tag?.folio || tag?.map || tag?.destination!=null || tag?.art || tag?.drawer || tag?.pourTea ? 0x9bdec6 : seat ? 0xffc359 : floor ? 0x6cffe1 : 0xb8aca0)
       dot.visible = !!hit
       if (hit) {
         dot.position.copy(hit.point)
         dot.scale.setScalar(Math.max(0.016, 0.005 * hit.distance))
         dot.material.color.copy(beam.material.color)
       }
-      return !modal && tag?.companion ? tag.talkName : undefined
+      return !modal && tag?.kiln ? 'Make a cup' : !modal && tag?.companion ? tag.talkName : undefined
     } else if (modal) {
       if (hit && hit.object===palm?.mesh) palm.activate(hit.uv)
       else if (hit && hit.object===scroll?.mesh) scroll.activate(hit.uv)

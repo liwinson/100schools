@@ -31,7 +31,7 @@
     function fail(){
       if(ticket!==generation)return
       reader.replaceChildren()
-      $('loading').textContent='The chapter did not open. Try a current desktop browser or open '+k+'.html from the kit.'
+      $('loading').textContent=book.readChapter?'Couldn’t load this chapter. Return to the cover and try again.':'The chapter did not open. Try a current desktop browser or open '+k+'.html from the kit.'
     }
     if(!cover.hidden){
       prevY=window.scrollY;selected=document.activeElement
@@ -43,8 +43,8 @@
     $('cancel').focus({preventScroll:true})
     document.title=chapters[k]+' · Dream'
     try{
-      const data=$('page'+k).textContent
-      const bytes=typeof Uint8Array.fromBase64==='function'?Uint8Array.fromBase64(data):decode(data)
+      const data=$('page'+k)?.textContent
+      const bytes=data?(typeof Uint8Array.fromBase64==='function'?Uint8Array.fromBase64(data):decode(data)):await book.readChapter(k)
       const text=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
       if(ticket!==generation)return
       book.start=start
@@ -54,6 +54,7 @@
         if(ticket!==generation||!f.contentDocument?.getElementById('toCover'))return
         clearTimeout(timer)
         e.hidden=true
+        book.didOpen?.(f)
         if(!f.contentDocument.querySelector('dialog[open]'))f.contentWindow.focus()
       })
       timer=setTimeout(fail,55000)

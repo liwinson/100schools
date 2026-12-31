@@ -2,13 +2,13 @@
 
 > **Ask Winson first, even for a preview.** Show the video list, purpose, lengths, route and estimated cost. Wait for explicit approval before rendering, uploading jobs or starting a GPU session. Over 10 seconds always requires GPU. Offer one Higgsfield batch or a Colab package Winson can give Gemini. [Decision and batch workflow](kiln/GPU.md).
 
-[Walk the campus](https://dream.hundredschools.org/) · [Player guide](campus/PLAY.md) · [Find all 46 residents](campus/companions/WALK.md) · [Blender and resident guide](campus/companions/RESTART.md) · [Update the Library](library/README.md) · [Build and test](campus/BUILD.md) · [Tea House studio](WORKFLOW.md) · [Kiln · offline 3D workshop](kiln/README.md)
+[Walk the campus](https://dream.hundredschools.org/) · [Player guide](campus/PLAY.md) · [Find all 46 residents](campus/companions/WALK.md) · [Blender and resident guide](campus/companions/RESTART.md) · [Update the Library](library/README.md) · [Build and test](campus/BUILD.md) · [Tea House studio](WORKFLOW.md) · [Make a cup with Old Null](campus/PLAY.md#make-a-cup-with-old-null) · [Kiln workbench](kiln/README.md)
 
 [Browse the 14-page field guide](https://github.com/liwinson/100schools/blob/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Who-Lives-at-the-School.pdf) · [Download the PDF](https://raw.githubusercontent.com/liwinson/100schools/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Who-Lives-at-the-School.pdf)
 
 Dream opens at the south gate. Walk straight through the Atrium and the Signpost will point you to the Quadrangle. The Library faces the Teaching & Commons Hall across the lawn. Through the Tea House, a two-seat gallery looks onto the pond.
 
-Use **Watch the rally** to join Sunny, Mammothy and Lionel by the volleyball net. Choose **Find a character** for a closer encounter. The painted residents answer two questions each. Behind the Tea House counter, Old Null can pour a cup.
+Use **Watch the rally** to join Sunny, Mammothy and Lionel by the volleyball net. Choose **Find a character** for a closer encounter. The painted residents answer two questions each. Sit on cushion 3 in the Tea House and open the book beside your bowl. Make a cup, choose **Take to tea** and **Serve & return**, and Old Null will fill it for you.
 
 Select **Map** to travel, **L** to read or **Chat** to join the public gathering. In immersive VR, press **X** to open the folio. **Meeting** opens the existing Tea House service with its normal access rules. See [how the two conversations work](campus/PLAY.md#two-different-conversations).
 

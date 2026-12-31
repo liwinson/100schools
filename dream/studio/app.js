@@ -3,6 +3,8 @@ import {entrances,approaching,groups,seating} from './campus/portals.js';
 import {footsteps,roomPlan} from './academy/motion.js';
 import {bindMap,atlasImage,titleOf,smallTitle} from './academy/map.js';
 import {readingDesk} from './library/reader.js';
+import {hasKiln} from './kiln/chapters.js';
+import {inRoom} from './kiln/in-room.js';
 import {campusFolio} from './academy/palm.js';
 import {commonsChat} from './social/window.js';
 import {makeTeaware} from './teaware.js';
@@ -46,9 +48,14 @@ const firstRepeatWait = 1100, repeatWait = 300;
 let walkDeadline = 0;
 const announce = message => { status.textContent = message; };
 let dirty = true;
-let teaService, studio, lighting, desktopHold, fineEffects=true;
+let teaService, studio, kiln, lighting, desktopHold, fineEffects=true;
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-function pourTea(){if(teaService?.pour(reduceMotion.matches)){dirty=true;announce("Serving tea at the counter.");}}
+function pourTea(){
+  const offered=kiln?.pour();
+  if(teaService?.pour(reduceMotion.matches)||offered){
+    dirty=true;announce(offered?"Old Null refills your cup.":"Serving tea at the counter.");
+  }
+}
 let world, state, renderer, xrHost, targets = [];
 let dragYaw = 0, pitch = -0.10, lastTime = 0, activeDrag;
 let remainderX = 0, remainderZ = 0;
@@ -148,6 +155,7 @@ function changeSpace(out,next=null){
     }
     view.setAttribute('aria-label',out?'Campus. Select a path, jade arrow or character. Enter talks to a nearby character.':wing?wing.data.name+'. Select a seat, display or jade door.':'Tea House. Tap cushions to sit or a doorway plaque to go outside.');
     refresh();resize();social?.travel();focusView();
+    kiln?.room(hallHere?snapshot():null);
 }
 function cancelCrossing(){
  doorRequest?.abort();doorRequest=null;get('door-light').hidden=true;
@@ -249,6 +257,7 @@ function findCompanion(person){
   announce(person.name+' · '+person.landmark+'. '+guide);
 }
 function useTag(tag){
+    if(tag.kiln&&kiln){kiln.open();return true}
     if(tag.destination!=null){travel(tag.destination);return true;}
     if(tag.map){openMap();return true}
     if(tag.shelf){desk.shelf(tag.shelf);return true}
@@ -269,6 +278,28 @@ function startConversations(){
   proprietor=makeCompanions(THREE,scene,cast.filter(p=>p.space==='tea'),teaHit,()=>0);
   proprietor.indoor=true;
   wireCompanionHits(proprietor,targets);
+  if(hasKiln&&grounds&&!embeddedCampus){
+    kiln=inRoom({
+      scene,studio,renderer,targets,viewport,announce,hit:teaHit,reduce:reduceMotion,redraw:()=>dirty=true,
+      xr:()=>renderer.xr.isPresenting,openPalm:()=>palm.open('kiln'),focus:focusView,
+      canOpen:()=>!doorRequest&&!overhead&&!chat.state.open&&!desk?.state.open,
+      pause:value=>{
+        if(value){
+          stopWalking();releaseGrip(false);talk?.close();
+          controls.hidden=true;get('settings').setAttribute('aria-expanded','false');
+        }
+        social.pause(value||chat.state.open);dirty=true;
+      },
+      serve:()=>{
+        proprietor.serve();dirty=true;
+        const s=snapshot();
+        if(s.seat&&s.seat<=12&&!renderer.xr.isPresenting){dragYaw=0;pitch=-.655;refresh()}
+      }
+    });
+    const activity=document.createElement('optgroup');activity.label='Play at your own pace';
+    activity.append(new Option('A cup for the crossing · Make a cup','kiln'));
+    get('places').firstElementChild.after(activity);
+  }
   if(!palm){
     palm=campusFolio(THREE,{social,session:()=>renderer.xr.getSession(),offline:true,talkOnly:true});
     scene.add(palm.mesh,palm.icon);
@@ -276,7 +307,8 @@ function startConversations(){
   talk=conversation(THREE,{
     camera,palm,companions:()=>outside?yard.companions:proprietor,targets:currentTargets,
     immersive:()=>renderer.xr.isPresenting,
-    active:()=>!wing&&!overhead&&!doorRequest&&!chat.state.open&&!desk?.state.open,
+    active:()=>!wing&&!overhead&&!doorRequest&&!chat.state.open&&!desk?.state.open&&!kiln?.visible,
+    kiln:kiln?kiln.open:null,
     stop:()=>{stopWalking();releaseGrip(false)},focus:focusView,read:id=>desk?.show(id),redraw:()=>dirty=true,
     serve:()=>{if(!wing&&!outside){proprietor.serve();pourTea()}}
   });
@@ -296,7 +328,7 @@ async function startCampus(xrChat){
     desk=readingDesk({inVR:()=>!!renderer?.xr.isPresenting,stop:()=>{stopWalking();releaseGrip(false)},
        focus:focusView,notify:visible=>{dirty=true;if(visible&&renderer?.xr.isPresenting)palm?.open('reading')}});
     const atlas=get('illustration');bindMap(atlas,go,id=>desk.shelf(id),focusView);
-    palm=campusFolio(THREE,{desk,social,atlas,visit:go,directory,findCompanion,session:()=>renderer.xr.getSession(),offline:!!embeddedCampus,meeting:()=>chat.toggle()});
+    palm=campusFolio(THREE,{desk,social,atlas,visit:go,directory,findCompanion,session:()=>renderer.xr.getSession(),kiln:()=>kiln,offline:!!embeddedCampus,meeting:()=>chat.toggle()});
     xrPointers.push(palm.mesh,palm.icon);
     const seen=new Set();
     for(const [name,ids] of groups){
@@ -312,6 +344,7 @@ async function startCampus(xrChat){
     get('places').append(castList);
     get('places').onchange=e=>{
       const v=e.target.value;e.target.value='';
+      if(v==='kiln'){kiln?.open();return}
       if(v.startsWith('companion:'))findCompanion(directory.find(p=>p.id===v.slice(10)));
       else if(v!=='')go(/^\d+$/.test(v)?Number(v):v);
     };
@@ -401,6 +434,7 @@ function drawPlan(s) {
 function refresh() {
     dirty = true;
     const s = snapshot();
+    if(!outside&&!wing)kiln?.seat(s);
     document.body.dataset.pose = JSON.stringify(s);
     social?.score.place(soundArea(s));
     const name = outside?grounds.title():s.seat ? seatName(s.seat) :wing ? wing.data.name : s.z >= hall.door ? "Patio entrance" : s.z< -5.68 ? "Pond gallery" : "Main hall";
@@ -580,6 +614,7 @@ view.addEventListener("keydown",event=>{
     }
     if(document.hidden || document.activeElement!==view || renderer?.xr.isPresenting) return;
     if(code==="Enter"&&!repeat&&talk?.nearby()){event.preventDefault();return;}
+    if(code==="KeyK"&&kiln){event.preventDefault();if(!repeat)kiln.open();return;}
     if(code==="KeyL"){event.preventDefault();if(!repeat)desk?.shelf(bookRooms[zone()]||'main');return;}
     if(code==="KeyT"||code==="KeyM"){event.preventDefault();if(!repeat){if(code==='KeyM')openMap();else social?.toggle()}return;}
     if(code==="KeyC"){event.preventDefault();if(!repeat&&!embeddedCampus)chat.toggle();return;}
@@ -705,7 +740,7 @@ async function start() {
     targets.push(...teaService.targets);
     const work=await Promise.allSettled([lightStudio(scene,renderer),createStudioService(scene,renderer)]);
     if(work[0].status==='fulfilled')lighting=work[0].value;
-    if(work[1].status==='fulfilled'){studio=work[1].value;targets.push(...studio.targets);get('reset-service').disabled=false;get('reset-service').onclick=()=>{releaseGrip(false);studio.reset();dirty=true;announce('The tea service is back in place.');};}
+    if(work[1].status==='fulfilled'){studio=work[1].value;targets.push(...studio.targets);get('reset-service').disabled=false;get('reset-service').onclick=()=>{releaseGrip(false);studio.reset();kiln?.sync();dirty=true;announce('The tea service is back in place.');};}
     if(!studio){
       const legacy=makeTeaware(THREE,(geo,mat,name)=>{const mesh=new THREE.Mesh(geo,mat);mesh.name=name+' • fallback';scene.add(mesh);targets.push(mesh);return mesh;});
       for(const sign of [-1,1]){
@@ -741,7 +776,7 @@ async function start() {
     pointerRay.firstHitOnly=true;
     resize(); new ResizeObserver(resize).observe(viewport);
     renderer.xr.addEventListener("sessionstart",()=>{
-      talk?.close();talk?.suggest();
+      kiln?.leave();talk?.close();talk?.suggest();
       stopWalking();chat.close();syncMeeting();social.audio.off();social.toggle(false);
       if(desk?.state.open)desk.close();
       const map=get('illustration');if(map?.open)map.close();
@@ -755,12 +790,16 @@ async function start() {
     let lastSteamFrame=-1000;
     const timing=setupTiming(renderer,get("quality"),()=>xrHost?.detail?.());
     renderer.setAnimationLoop((time,frame)=>{
+        if(kiln?.visible&&!renderer.xr.isPresenting)return;
         if(renderer.xr.isPresenting) xrHost?.frame(time,frame); else walk(time);
         if(outside){
           if(!reduceMotion.matches&&!document.hidden&&time-lastOutside>=(fineEffects?33:83)){dirty=true;lastOutside=time;}
         }else if(!wing){
         if(proprietor&&!reduceMotion.matches&&!document.hidden&&rig.position.z<3.25&&time-lastPourPose>41){dirty=true;lastPourPose=time;}
-        if(!document.hidden&&studio?.frame(time))dirty=true;
+        if(!document.hidden){
+          const moved=studio?.frame(time);
+          if(kiln?.frame(time,moved)||moved)dirty=true;
+        }
         if(scroll.frame(time))dirty=true;
         if(teaService.frame(time)) dirty=true;
         const mist=fineEffects && !reduceMotion.matches && get("quality").value!=="0.85" && !document.hidden;

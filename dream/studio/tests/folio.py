@@ -6,7 +6,9 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
 out=root/'build/folio';out.mkdir(parents=True,exist_ok=True)
-subprocess.run(['node_modules/.bin/esbuild','tests/folio.mjs','--bundle','--global-name=folio','--outfile=build/folio/test.js'],check=True)
+kiln=root/'kiln/edition.json'
+define='--define:__KILN_PAGES__='+(kiln.read_text().strip())
+subprocess.run(['node_modules/.bin/esbuild','tests/folio.mjs','--bundle',define,'--global-name=folio','--outfile=build/folio/test.js'],check=True)
 script=(out/'test.js').read_bytes()
 index=re.sub(r'<script type="module".*?</script>',r'<script src="/test.js"></script>',Path('site/index.html').read_text()).encode()
 registry=json.loads(Path('site/registry.json').read_text())

@@ -15,6 +15,19 @@ You can walk in alone. Joining public chat is optional. A green jade seal with a
 5. Cross **Two Star Bridge** to the Scriptorium. Try the Printing Room, Translation Room and Broom Closet. The Sealed Reading Room and Root Cellar are private. The **Philosophers’ Commune** has a public gathering space. Personal residences remain closed.
 6. Climb to the Field Pavilion and Fog Hut, or take the path past the Moon Gate to the Observatory. On the way back, stop under the old ginkgo and walk the mixed garden to the potting shed.
 
+## Make a cup with Old Null
+
+Try **Tea House → Long Table → cushion 3**. There is a book beside your bowl. Open it, choose **Make a cup**, or press **K** with the view focused. You can also ask Old Null behind the counter. The title and chapters load as you open them.
+
+1. At the wheel, change the silhouette and turn your work in the light. Try celadon, plum branches and eight flutes.
+2. Choose **Take to tea**. In the book you can inspect the setting, follow the story of the last ferry, or go back to the wheel.
+3. Choose **Serve & return** above the book to come back to your cushion. Look down. Try picking up your cup and setting it down beside the saucer. Use **Controls → Reset tableware** if you drop it.
+4. **My cup → Clear my cup → Restore original bowl?** removes your design from this browser. You can also make a new one.
+
+In immersive VR, press **X** and choose **Make a cup**. Pick a profile, glaze, brushwork and flutes, then **Ask Old Null to serve**. The controller version keeps you in the room. For the full story and the wheel sliders, open the book in a regular browser.
+
+If the hall is reserved, select **A cup for the crossing · Make a cup** from the campus travel list. The public book works outside. Your cup can join you later when the Tea House opens. You can play without joining a conversation. Only a short design code carries over on this browser when storage is available. The cup is personal and other guests still see their usual setting.
+
 ## How to get around
 
 | Action | Desktop or mobile | Quest controllers |

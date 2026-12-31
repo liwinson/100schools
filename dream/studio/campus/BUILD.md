@@ -45,6 +45,25 @@ Visit <http://127.0.0.1:8011/>. The static server has no shared services. The ca
 
 `campus/build-blood.sh` downloads Blood 0.0.26, checks the release hash from [checksums.txt](../blood/checksums.txt), then builds and runs native tests for each module. `campus/build.sh` checks the outdoor routes, installs pinned node packages and retrieves six inherited lighting and tea-service files at `ee5542a5524eb5e5e74c1a7a26de01930ca2b86e`. A mismatch in the studio renderer or material source aborts reuse of that bake. The [cast builder](companions/RESTART.md) regenerates the two distances, character index and afternoon shadows. Finish the lighting steps and rebuild the web and offline shells before using the result. For normal client edits after initial setup, run `node build.mjs && node tools/island.mjs`. The first script pins the WebAssembly requests and rewrites versioned CSS and JS links. The second checks the approved v7 map object and cuts the lossless map into its two transport files.
 
+## The book on the long table
+
+For **A cup for the crossing**, start with the [player route](PLAY.md#make-a-cup-with-old-null). The online edition runs inside the existing Dream host. The two detached campus previews omit the networked reader. Use the [standalone Kiln edition](../kiln/README.md) for a self-contained copy.
+
+A normal Dream build uses the checked-in [edition](../kiln/edition.json) and the matching `site/kiln-*.bin` files. You do not need a film, GPU rental or art rebuild. From `dream/studio` with the campus prerequisites installed, use
+
+```sh
+node build.mjs && node tools/island.mjs
+python3 tests/cup-in-dream.py
+python3 tests/folio.py
+```
+
+The first test uses an intercepted Tea House directory, checks closed and open service responses, makes a cup on desktop and touch, and returns to the same cushion. The second uses synthetic controller rays. Physically check both hands, text size and the seated view in a headset before describing hardware performance. Keep a real meeting out of tests.
+
+* [Reader](../kiln/in-room.js) opens the public book from the table, conversation, travel list or K. The cover and chapters share only trusted project code. The book cannot admit anyone to the hall. Keep the existing room check in the host.
+* [Transport](../kiln/chapters.js) fetches known parts on demand without credentials. The title and four chapters are gzipped HTML. The four separate paint wraps are JPEGs. Check the complete SHA-256 before using any bytes. The HTML runs as trusted same-origin code. Never bind third-party pages, uploaded HTML or private records.
+* [Service](../kiln/table-service.js) temporarily hides one original bowl, uses its existing body and grip, and fits the surface of the tea to the new rim. [Controller wheel](../kiln/hand-wheel.js) shares the same validated recipe. Only `dream-cup-v1` persists the 14-character design. Keep this separate from all meeting and guest storage.
+* To revise the book, build the four **production** chapters using the [workbench](../kiln/README.md). From `dream/studio`, `python3 kiln/campus.py` emits candidate parts and `kiln/build/kiln-pages.json`. Review their inputs and the candidate manifest. Then run `python3 kiln/campus.py --bind-reviewed`. Inspect the [allowlist](manifest.txt) diff and commit the reviewed edition and its named parts with the sources. Stale parts on disk never belong in the release. Rebuild and run both tests above and the normal campus walk. [Film decisions](../kiln/GPU.md) are a separate process.
+
 ## Making the next room
 
 1. Choose a stable public ID. Give it an English map name and short Chinese inscription in [places](../academy/places.js) and [tablets](../academy/tablets.js). Add a matching zone in [the guest service](../social/guest-room.mjs) and a music entry in [score](../social/score.js). A private surface gets no destination, network request, public identifier or entry latch.

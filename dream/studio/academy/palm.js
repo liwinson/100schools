@@ -53,7 +53,7 @@ function paper(T,w,h,metres,name){
  mesh.renderOrder=10000;
  return {mesh,tex,ctx};
 }
-export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,meeting,talkOnly=false,directory=[],findCompanion}){
+export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,meeting,talkOnly=false,directory=[],findCompanion,kiln}){
  const {mesh,tex,ctx:g}=paper(T,width,height,1.24,'Campus folio');
  const icon=paper(T,370,72,.327,'Guest microphone');
  const garden=social.garden,s=garden.state,a=social.audio,h=a.state,score=social.score,m=score.state;
@@ -65,7 +65,7 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
  let mode='',dirty=true,center=true,oldRev=-1,showIcon='',mapArt,failed=false,roster=0,part=0,leaf=0,group=0,mapSheet=true;
  let current,edition,lines,thread,chatIndex=0,sheet=0,editCaps=false,digits=false,slot=0,warn='';
  let actions=[];
- let moment=null,cue='';
+ let moment=null,cue='',newWheel=false;
  function close(){
    if(!mode)return;
    const done=moment;
@@ -86,7 +86,7 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
     if(!mode){center=true;chatIndex=0;}
     if(next!=='write')keyboard.release();
     if(next!=='reading'&&desk.state.open)desk.close();
-    mode=next;
+    mode=next;newWheel=mode==='kiln';
     model.state.open=mode==='write';
     if(offline&&['chat','write','roster','wisp','line'].includes(next))mode='sound';
     const chat=['chat','write','roster','line','wisp'].includes(mode);
@@ -163,7 +163,8 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
      for(const [id,x,y,b,c] of links)zone(u+(x-b*.5)*w/100,v+(y-c*.5)*d/100,b*w/100,c*d/100,()=>tour(id));
      button(27,720,325,68,'All destinations',()=>{mapSheet=false},true);
      if(directory.length)button(828,720,337,68,'Characters',()=>{mode='characters'});
-     txt('Tap a building to visit.',380,754,27,quiet,435);
+     if(kiln?.())button(369,720,442,68,'Make a cup',()=>open('kiln'));
+     else txt('Tap a building to visit.',380,754,27,quiet,435);
      return;
    }
    const [,ids]=groups[group];
@@ -404,6 +405,7 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
        label,()=>choose(i),selected===i,two?24:29);
    });
    if(serve)button(35,716,435,72,'Pour a cup',serve,true);
+   if(moment.kiln)button(487,716,389,72,'Make a cup',moment.kiln);
    if(story)button(35,716,435,72,'Read the story',story);
    txt('B or Y to leave',1151,754,25,quiet,470,'right');
  }
@@ -418,6 +420,10 @@ export function campusFolio(T,{desk,social,visit,atlas,session,offline=false,mee
    tabs.forEach(([id,label],i)=>button(26+i*262,24,248,66,label,offline&&id==='chat'?null:()=>open(id),shown===id));
    button(1078,24,93,66,'×',close,false,40);
    if(mode==='map')map();
+   else if(mode==='kiln'&&kiln?.()){
+      kiln().paint({g,rect,txt,button,status,close,start:newWheel,repaint:()=>{dirty=true}});
+      newWheel=false;
+   }
    else if(mode==='characters')characters();
    else if(mode==='shelves')shelves();
    else if(mode==='reading')reading();
