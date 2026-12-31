@@ -6,10 +6,12 @@ import bpy
 R=Path(__file__).resolve().parent
 sys.path.insert(0,str(R))
 import crossing as c
+from render_policy import gpu_permission
 start=clock()
 dest=Path(os.environ.get('REEL',str(R/'output')));dest.mkdir(parents=True,exist_ok=True)
 mode=sys.argv[sys.argv.index('--')+1:]
 if mode not in (['proof'],['full']):raise SystemExit('Use proof or full')
+gpu_permission(R,mode[0])
 proof=mode==['proof']
 tick=open(dest/('proof.jsonl' if proof else 'timing.jsonl'),'a',buffering=1)
 def event(**kw):

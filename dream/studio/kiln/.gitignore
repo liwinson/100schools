@@ -6,3 +6,4 @@
 *.blend[0-9]*
 *.py[co]
 .DS_Store
+approval.json

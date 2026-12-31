@@ -24,6 +24,8 @@ This is an offline Blender film. The interactive work uses the same geometry in 
 
 ## Render a single frame before the reel
 
+**Ask Winson first.** Follow [the decision step](GPU.md#start-with-winsons-decision) and [record the decision](GPU.md#record-the-decision-outside-git) before even a preview. The following commands describe an approved job. Skip them when preparing a handoff from existing files.
+
 In a clean copy follow the [regular setup](GUIDE.md#build-the-book). Use the Linux x86-64 reference toolchain. Make sure `ffmpeg` with libx264 and AAC, `ffprobe` and Blender 4.3.2 are on PATH. Our denoiser binding uses the pinned package's native library. Use this path only for an isolated still. The full film requires the [GPU workflow](GPU.md).
 
 ```sh
@@ -40,7 +42,7 @@ Use the GPU master to check both sides of each cut. The stop value is exclusive.
 
 ## Budget the reel on a GPU
 
-**Video rule** — If the finished animation exceeds 10 seconds, use a Higgsfield GPU. Group ready shorts into one rental. Never divide a longer edit into CPU jobs or fall back to CPU if a rental fails. See [GPU batch workflow](GPU.md).
+**Ask Winson first, even for a preview.** Show the video list, purpose, lengths, route and estimated cost. Wait for explicit approval before rendering, uploading jobs or starting a GPU session. Over 10 seconds always requires GPU. Offer one Higgsfield batch or a Colab package Winson can give Gemini. [Decision and batch workflow](GPU.md).
 
 This edit is 48.5 seconds. Only a still is available through [the CPU proof runner](camera.py) or the direct CLI in [crossing.py](crossing.py). The finished film used one L40S rental, including all seven shots, at a settled cost of **5.45 credits**. The partial CPU attempt was cancelled. Keep the GPU print as the master.
 

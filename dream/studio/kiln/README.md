@@ -1,6 +1,6 @@
 # A cup for the crossing
 
-> **Video rule** — If the finished animation exceeds 10 seconds, use a Higgsfield GPU. Group ready shorts into one rental. Never divide a longer edit into CPU jobs or fall back to CPU if a rental fails. See [GPU batch workflow](GPU.md).
+> **Ask Winson first, even for a preview.** Show the video list, purpose, lengths, route and estimated cost. Wait for explicit approval before rendering, uploading jobs or starting a GPU session. Over 10 seconds always requires GPU. Offer one Higgsfield batch or a Colab package Winson can give Gemini. [Decision and batch workflow](GPU.md).
 
 An offline story and an open workbench for **The Red Chamber**. The last ferry is late. A painted umbrella, a lantern and a place at Old Null’s table tell you who is missing. You can make the cup that appears in the ending.
 

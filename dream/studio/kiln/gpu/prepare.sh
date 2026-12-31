@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
+python3 -B render_policy.py proof
 date +%s.%N
 sha256sum -c CHECKSUMS.txt
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader

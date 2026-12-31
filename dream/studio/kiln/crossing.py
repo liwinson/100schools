@@ -225,12 +225,14 @@ def main():
     ap.add_argument('--threads',type=int)
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
     sys.path.insert(0,str(B.parent))
-    from render_policy import cpu_window
+    from render_policy import cpu_window,still
     if args.frames and (args.first is not None or args.stop is not None):
         ap.error('Choose one frame or one range.')
     first=args.frames[0] if args.frames else (args.first or 0)
     stop=args.stop if args.stop is not None else first+1
     try:frames=cpu_window(CUT[-1],FPS,first,stop)
+    except ValueError as e:ap.error(str(e))
+    try:still(B,first,args.width,args.samples)
     except ValueError as e:ap.error(str(e))
     dest=B/args.out;dest.mkdir(parents=True,exist_ok=True)
     group=-1

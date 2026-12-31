@@ -1,6 +1,6 @@
 # The Red Chamber · Hundred Schools Dream
 
-> **Video rule** — If the finished animation exceeds 10 seconds, use a Higgsfield GPU. Group ready shorts into one rental. Never divide a longer edit into CPU jobs or fall back to CPU if a rental fails. See [GPU batch workflow](kiln/GPU.md).
+> **Ask Winson first, even for a preview.** Show the video list, purpose, lengths, route and estimated cost. Wait for explicit approval before rendering, uploading jobs or starting a GPU session. Over 10 seconds always requires GPU. Offer one Higgsfield batch or a Colab package Winson can give Gemini. [Decision and batch workflow](kiln/GPU.md).
 
 [Walk the campus](https://dream.hundredschools.org/) · [Player guide](campus/PLAY.md) · [Find all 46 residents](campus/companions/WALK.md) · [Blender and resident guide](campus/companions/RESTART.md) · [Update the Library](library/README.md) · [Build and test](campus/BUILD.md) · [Tea House studio](WORKFLOW.md) · [Kiln · offline 3D workshop](kiln/README.md)
 

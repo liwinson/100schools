@@ -10,7 +10,7 @@ def pack(source, sound, out):
         if (w.getnframes(), w.getframerate(), w.getnchannels()) != (2328000,48000,2):
             raise ValueError('Expected a cleared 48.5 s 48 kHz stereo WAV')
     inputs = ('build/kiln.blend','build/Ferry.blend','crossing.py','develop.py')
-    d={name:(source/name).read_bytes() for name in (*inputs,'edit.py',
+    d={name:(source/name).read_bytes() for name in (*inputs,'edit.py','render_policy.py',
          'art/type/Roman.woff','art/type/Italic.woff','art/type/Bold.woff',
          'licenses/DM-Sans.txt','licenses/Cormorant.txt')}
     d['film.json']=(json.dumps(dict(samples=12,width=1920,
@@ -33,6 +33,7 @@ def pack(source, sound, out):
     with zipfile.ZipFile(out) as z:
         if z.testzip() or set(z.namelist())!=set(d):raise ValueError("Damaged archive")
     print(sha(out.read_bytes()),out)
+    print('Job fingerprint for approval',sha(d['CHECKSUMS.txt']))
 
 if __name__=='__main__':
     s=Path(__file__).resolve().parent.parent

@@ -9,7 +9,7 @@ for job in "$@";do
     path="$(realpath -e -- "$job")"
     [[ -z "${seen[$path]:-}" ]] || { echo "Duplicate job $path" >&2;exit 3; }
     seen["$path"]=1
-    (cd -- "$path"; sha256sum --quiet -c CHECKSUMS.txt
+    (cd -- "$path"; sha256sum --quiet -c CHECKSUMS.txt; python3 -B render_policy.py "$phase"
      if [[ "$phase" == full ]];then sha256sum --quiet -c proof.ok;fi)
 done
 for job in "$@";do

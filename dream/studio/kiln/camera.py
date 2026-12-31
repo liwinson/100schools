@@ -1,7 +1,7 @@
 """Single still from The Last Crossing. For motion use gpu/pack.py."""
 from pathlib import Path
 import sys,os,subprocess,json,time,hashlib,argparse
-from render_policy import cpu_window
+from render_policy import cpu_window,still
 ROOT=Path(__file__).resolve().parent
 B=ROOT/'build'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -21,6 +21,8 @@ def run():
     try:cpu_window(1164,24,args.first,args.stop)
     except ValueError as e:ap.error(str(e))
     if not 0<args.size<=16:ap.error('Invalid group size.')
+    try:still(B,args.first,args.width,args.samples)
+    except ValueError as e:ap.error(str(e))
     from PIL import Image
     from develop import Develop,render
     folder=B/args.out;folder.mkdir(parents=True,exist_ok=True)
