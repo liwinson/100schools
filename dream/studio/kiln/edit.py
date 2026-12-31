@@ -39,25 +39,20 @@ def sound(a):
             assert abs(src.getnframes()/48000-DURATION)<.01
         score=['-i',str(a.score)]
     else:score=['-f','lavfi','-i','anullsrc=sample_rate=48000:channel_layout=stereo:d=48.5']
-    cues=['lid','tea','drop']
+    cues=['lid','tea']
     for source in cues:score+=['-i',str(R/'art'/(source+'.wav'))]
     tempo={'native':'anull','reel':'asetrate=40000,aresample=48000',
            'stretch':'rubberband=tempo=0.8333333333:pitch=1:transients=crisp:channels=together'}[a.tempo]
     # f756 seat, f907 stream meets cup, last two drops arrive at f993 and f998.
-    # Centre the pour slightly to the left. Leave space for the last note.
+    # Keep the stream silent. Centre the one soft peak on frame 998.
     fx=(
         '[0:a]'+tempo+',apad=whole_dur=48.5,atrim=duration=48.5,volume=8dB,'
-        "volume='1-0.42*between(t,37.4,41.92)*sin((t-37.4)*PI/4.52)':eval=frame,"
         'afade=t=out:st=46.72:d=1.78[score];'
         '[1:a]asetrate=26880,aresample=48000,pan=stereo|c0=0.85*c0|c1=0.96*c0,'
         'adelay=31374:all=1[lid];'
-        '[2:a]aresample=48000,acompressor=threshold=0.037:ratio=3.5:attack=6:release=65:makeup=2.24,'
-        'atrim=duration=3.76,afade=t=out:st=3.3:d=.46,pan=stereo|c0=0.93*c0|c1=0.88*c0,'
-        'adelay=37655:all=1[pour];'
-        '[3:a]asplit[one][two];[one]aresample=48000,pan=stereo|c0=0.51*c0|c1=0.49*c0,adelay=41225:all=1[a];'
-        '[two]asetrate=35400,aresample=48000,pan=stereo|c0=0.24*c0|c1=0.27*c0,adelay=41452:all=1[b];'
-        '[score][lid][pour][a][b]amix=inputs=5:duration=first:normalize=0,afade=t=in:d=0.026[master]'
-    ).replace('d=.46','d=0.46')
+        '[2:a]aresample=48000,pan=stereo|c0=0.67*c0|c1=0.70*c0,adelay=41564:all=1[bead];'
+        '[score][lid][bead]amix=inputs=3:duration=first:normalize=0,afade=t=in:d=0.026[master]'
+    )
     cmd=['ffmpeg','-hide_banner','-nostdin','-loglevel','error','-y',*score,
           '-filter_complex',fx,'-map','[master]','-map_metadata','-1','-ac','2','-ar','48000','-c:a','pcm_s16le',str(w)]
     subprocess.run(cmd,check=True)

@@ -14,12 +14,13 @@ def run():
     ap.add_argument('--samples',type=int,default=12)
     ap.add_argument('--threads',type=int,default=6)
     ap.add_argument('--first',type=int,default=0)
-    ap.add_argument('--stop',type=int,default=1164)
+    ap.add_argument('--stop',type=int,help='Exclusive frame limit. Defaults to one proof frame.')
     ap.add_argument('--size',type=int,default=6)
     ap.add_argument('--out',default='negative')
     ap.add_argument('--keep-exr',action='store_true')
     ap.add_argument('--raw',action='store_true')
     args=ap.parse_args()
+    if args.stop is None:args.stop=args.first+1
     assert 0<=args.first<args.stop<=1164 and 0<args.size<=16
     folder=B/args.out;folder.mkdir(parents=True,exist_ok=True)
     log=folder/'camera.log'

@@ -159,14 +159,25 @@ def animate(b):
     p.click('#audio');assert not probe(p)['sound']['active']
     p.click('#audio')
     seat(p,'Saved.glb')
+    p.evaluate("""() => {
+        window.teaEvents=[]
+        const start=AudioBufferSourceNode.prototype.start
+        AudioBufferSourceNode.prototype.start=function(...args){
+            window.teaEvents.push([probe().stream,this.buffer.duration])
+            return start.apply(this,args)
+        }
+    }""")
     p.click('#side')
     startAt=time.monotonic()
     lit(p,'probe().stream>.25 && probe().stream<.74')
     mid=probe(p)
+    assert p.evaluate('teaEvents.length')==0
     assert mid['frame']['stream'] and mid['pot']=='Tide'
     lit(p,'probe().stream===1 && probe().tasks[1]')
     end=probe(p)
     elapsed=time.monotonic()-startAt
+    events=p.evaluate('teaEvents')
+    assert len(events)==1 and .813<=events[0][0]<.93 and events[0][1]<.5,events
     assert 6.55<=elapsed<=15.2,elapsed
     assert end['frame']['height']>.0829 and set(end['sound']['clips'])=={'lid','drop','tea'},end
     print('Pour finished after',elapsed,'seconds in the software browser',flush=True)
@@ -174,8 +185,9 @@ def animate(b):
     p.click('#main');lit(p,'probe().stream===1')
     p.click('button[data-open=help]');p.click('#quiet');p.keyboard.press('Escape')
     assert p.is_hidden('#play')
+    assert p.evaluate('teaEvents')==events
     finish(p,e,o)
-    return {'elapsed':elapsed,'mid':mid,'end':end}
+    return {'elapsed':elapsed,'teaEvents':events,'mid':mid,'end':end}
 if __name__=='__main__':
     if '--motion' in sys.argv:run('table-motion',animate)
     else:run('table',experiment)

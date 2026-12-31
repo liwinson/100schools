@@ -34,19 +34,22 @@ python -B edit.py --frames build/test-reel --out build/test-print --proof 90
 python -B edit.py --out build/test-print --mix-only
 ```
 
-Open `build/test-print/proof-0090.png`. The title should read clearly to the left of the light. Listen to `build/test-print/Sound.wav`. Without a score the first part intentionally has silence. Check the lid around 31.5 seconds and the pour around 38 seconds.
+Open `build/test-print/proof-0090.png`. The title should read clearly to the left of the light. Listen to `build/test-print/Sound.wav`. Without a score the first part intentionally has silence. Check the lid around 31.5 seconds and a soft final bead around 41.58 seconds. The continuous pour should be silent.
 
 Use the same short command with individual frames near both sides of each cut. The stop value is exclusive. Switch to a new `--out` for any change to width, samples, sources or masters. The table build produces `build/kiln.blend` and `build/Ferry.blend` from the GLBs. The separate kit copies of the masters can go directly in `build/` in a fresh source copy.
 
-## Expose the reel
+## Budget the reel on a GPU
+
+Run one proof first. The default range in [camera.py](camera.py) now stops after one frame. The original 1,164-frame edition used CPU Cycles at 1,920 × 1,080 with 12 samples and batches of five. It took hours. For a new movie use a Blender GPU worker. Keep local CPU use to short proofs, editing and checks.
+
+Before renting, confirm the current rate, billing increment, storage and transfer costs with the owner. The reference scripts were validated on CPU. On the GPU host explicitly select a compatible Cycles backend and device in the renderer and confirm the log shows that device in use. Keep the same masters and passes. Compare a close shot, a wide shot and the stream against the proofs. Time a few frames in each before committing the full range. Include upload, startup, denoising, retrieval and any billed idle time in the estimate. Watch for silent CPU fallback.
+
+Use an even width divisible by 32 for a 16:9 yuv420p image. Budget for the PNGs, the largest group of multilayer EXRs, the movie and a backup. Save the manifest and numbered PNGs to durable storage. Once the verified frames are in `build/negative/`, finish with
 
 ```sh
-python -Bu camera.py --width 1920 --samples 12 --threads 7 --size 5 --out negative
 python -B edit.py --proof 90 388 389 756 996 1110
 python -Bu edit.py --threads 6
 ```
-
-Use a lower thread count when sharing the machine. `--size` is a batch limit, independent of frame size. Use an even width divisible by 32 to give an even 16:9 image for yuv420p. Watch the first two groups for the actual time per frame and budget for the PNGs, the largest group of multilayer EXRs, plus the final movie and a backup. A small CPU host can spend many hours on this step. Keep the host alive and checkpoint to durable storage.
 
 1. [camera.py](camera.py) records width, samples and hashes of both master files and both rendering scripts in `build/negative/film.json`. Keep the manifest and the exact masters when moving a job. Recreating a visually identical Blender file can change its binary hash.
 2. [crossing.py](crossing.py) renders the real objects and the staged liquid mesh in Blender Cycles. Frames use fixed shot timing. Inspect `camera.log` if a batch stops.
@@ -58,7 +61,7 @@ Use a lower thread count when sharing the machine. `--size` is a batch limit, in
 
 The open build includes the three original effects in [art](art). The private viewing edition also uses an original guqin and xiao score. The source score is not required to run the editor. For your own cleared 48.5-second stereo PCM WAV at 48 kHz, use `--score /path/to/score.wav`. Begin with `--mix-only`, listen for clipping and check loudness. The gain envelope was made for one particular cue.
 
-For the reference cue `--tempo stretch` delays the entrance of the flute to the cut at 389 while preserving pitch. That setting requires an FFmpeg build with the `rubberband` filter. The editor dips the score during the pour. Two copies of the short drop with different playback rates finish the stream. Retain enough quiet after the final drop for the closing line.
+For the reference cue `--tempo stretch` delays the entrance of the flute to the cut at 389 while preserving pitch. That setting requires an FFmpeg build with the `rubberband` filter. The score continues through the pour. A single filtered note from the tail of the rain drop lands with the very last bead. Retain enough quiet after the final drop for the closing line.
 
 The title font can load from `KILN_FONTS` as in [the regular setup](GUIDE.md#trouble-on-a-fresh-machine), or from the packaged renamed WOFF subsets via fontTools. Proof the quotation marks and the descending letters in “crossing” before printing the whole film.
 

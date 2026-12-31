@@ -404,8 +404,8 @@ function paint(now){
     // Advance by real active time. Do not jump if a dialog or tab was hidden.
     const old=stream
     stream=clamp(stream+Math.max(0,delta)/7.36,0,1)
-    if(old<.20&&stream>=.20&&stream<.57)fx('tea',1,.83)
-    if(old<.79&&stream>=.79)sound.off()
+    // The last bead starts at .78 and takes .033 of a pour to land.
+    if(old<.813&&stream>=.813&&stream<.93)fx('tea',1,.68)
     if(stream>=1){find(1);message()}
     keep=true
   }
