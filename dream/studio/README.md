@@ -1,5 +1,7 @@
 # The Red Chamber · Hundred Schools Dream
 
+> **Video rule** — If the finished animation exceeds 10 seconds, use a Higgsfield GPU. Group ready shorts into one rental. Never divide a longer edit into CPU jobs or fall back to CPU if a rental fails. See [GPU batch workflow](kiln/GPU.md).
+
 [Walk the campus](https://dream.hundredschools.org/) · [Player guide](campus/PLAY.md) · [Find all 46 residents](campus/companions/WALK.md) · [Blender and resident guide](campus/companions/RESTART.md) · [Update the Library](library/README.md) · [Build and test](campus/BUILD.md) · [Tea House studio](WORKFLOW.md) · [Kiln · offline 3D workshop](kiln/README.md)
 
 [Browse the 14-page field guide](https://github.com/liwinson/100schools/blob/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Who-Lives-at-the-School.pdf) · [Download the PDF](https://raw.githubusercontent.com/liwinson/100schools/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Who-Lives-at-the-School.pdf)

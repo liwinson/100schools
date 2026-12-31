@@ -1,10 +1,7 @@
-"""Lazy CPU film runner. Work in groups to cap the number of on-disk EXRs.
-Use the render environment for this optional job. Keep the ordinary kit lightweight.
-"""
+"""Single still from The Last Crossing. For motion use gpu/pack.py."""
 from pathlib import Path
 import sys,os,subprocess,json,time,hashlib,argparse
-from PIL import Image
-from develop import Develop,render
+from render_policy import cpu_window
 ROOT=Path(__file__).resolve().parent
 B=ROOT/'build'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -21,7 +18,11 @@ def run():
     ap.add_argument('--raw',action='store_true')
     args=ap.parse_args()
     if args.stop is None:args.stop=args.first+1
-    assert 0<=args.first<args.stop<=1164 and 0<args.size<=16
+    try:cpu_window(1164,24,args.first,args.stop)
+    except ValueError as e:ap.error(str(e))
+    if not 0<args.size<=16:ap.error('Invalid group size.')
+    from PIL import Image
+    from develop import Develop,render
     folder=B/args.out;folder.mkdir(parents=True,exist_ok=True)
     log=folder/'camera.log'
     manifest=folder/'film.json'

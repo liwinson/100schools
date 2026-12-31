@@ -1,8 +1,7 @@
 """The last crossing | a short film rendered from the same two glTF assets.
 
-Build the two masters with photograph.py --master, then render a test strip first.
-This script animates actual meshes, light, liquid and camera on the Blender CPU.
-It never regenerates a picture, relies on a billboard or contacts a service.
+The CLI is for an isolated still only. Use the GPU runner for animation.
+Both paths stage the same meshes, lights, liquid and camera.
 """
 import bpy,os,sys,argparse,math,time,hashlib,json
 from math import cos,sin,pi,sqrt,tau,radians
@@ -48,7 +47,7 @@ def add_light(kind,pos,power,col,size,focus=(0,0,.14),name='Extra light'):
         data.shape='DISK';data.size=size;orient(ob,focus)
     else:data.shadow_soft_size=size
     return ob
-def composition(n,w,samples):
+def composition(n,w,samples,*,multilayer=True):
     with_lamp=n in (0,1)
     src='Ferry' if with_lamp else 'kiln'
     bpy.ops.wm.open_mainfile(filepath=str(B/(src+'.blend')),load_ui=False,use_scripts=False)
@@ -86,7 +85,7 @@ def composition(n,w,samples):
     s.view_layers[0].cycles.denoising_store_passes=True
     s.render.engine='CYCLES'
     s.render.resolution_percentage=100;s.render.resolution_x=w;s.render.resolution_y=w*9//16
-    s.render.image_settings.file_format='OPEN_EXR_MULTILAYER'
+    s.render.image_settings.file_format='OPEN_EXR_MULTILAYER' if multilayer else 'OPEN_EXR'
     s.render.image_settings.color_depth='16'
     s.render.image_settings.exr_codec='ZIPS'
     s.render.use_persistent_data=True
@@ -220,14 +219,22 @@ def main():
     ap.add_argument('--out',default='proofs')
     ap.add_argument('--width',type=int,default=768)
     ap.add_argument('--samples',type=int,default=6)
-    ap.add_argument('--frames',type=int,nargs='*')
-    ap.add_argument('--first',type=int,default=0)
-    ap.add_argument('--stop',type=int,default=CUT[-1])
+    ap.add_argument('--frames',type=int,nargs=1,help='One proof frame')
+    ap.add_argument('--first',type=int)
+    ap.add_argument('--stop',type=int)
     ap.add_argument('--threads',type=int)
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
+    sys.path.insert(0,str(B.parent))
+    from render_policy import cpu_window
+    if args.frames and (args.first is not None or args.stop is not None):
+        ap.error('Choose one frame or one range.')
+    first=args.frames[0] if args.frames else (args.first or 0)
+    stop=args.stop if args.stop is not None else first+1
+    try:frames=cpu_window(CUT[-1],FPS,first,stop)
+    except ValueError as e:ap.error(str(e))
     dest=B/args.out;dest.mkdir(parents=True,exist_ok=True)
     group=-1
-    for f in (args.frames or range(args.first,args.stop)):
+    for f in frames:
         assert 0<=f<CUT[-1]
         n=next(i for i,j in enumerate(CUT[1:]) if f<j)
         name='shot-%04d'%f

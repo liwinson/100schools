@@ -24,7 +24,7 @@ This is an offline Blender film. The interactive work uses the same geometry in 
 
 ## Render a single frame before the reel
 
-In a clean copy follow the [regular setup](GUIDE.md#build-the-book). Use the Linux x86-64 reference toolchain. Make sure `ffmpeg` with libx264 and AAC, `ffprobe` and Blender 4.3.2 are on PATH. Our denoiser binding uses the pinned package's native library. Check the wheel and CPU compatibility before committing a long run.
+In a clean copy follow the [regular setup](GUIDE.md#build-the-book). Use the Linux x86-64 reference toolchain. Make sure `ffmpeg` with libx264 and AAC, `ffprobe` and Blender 4.3.2 are on PATH. Our denoiser binding uses the pinned package's native library. Use this path only for an isolated still. The full film requires the [GPU workflow](GPU.md).
 
 ```sh
 python -m pip install -r requirements-cinema.txt
@@ -36,26 +36,15 @@ python -B edit.py --out build/test-print --mix-only
 
 Open `build/test-print/proof-0090.png`. The title should read clearly to the left of the light. Listen to `build/test-print/Sound.wav`. Without a score the first part intentionally has silence. Check the lid around 31.5 seconds and a soft final bead around 41.58 seconds. The continuous pour should be silent.
 
-Use the same short command with individual frames near both sides of each cut. The stop value is exclusive. Switch to a new `--out` for any change to width, samples, sources or masters. The table build produces `build/kiln.blend` and `build/Ferry.blend` from the GLBs. The separate kit copies of the masters can go directly in `build/` in a fresh source copy.
+Use the GPU master to check both sides of each cut. The stop value is exclusive. Switch to a new `--out` for any change to width, samples, sources or masters. The table build produces `build/kiln.blend` and `build/Ferry.blend` from the GLBs. The separate kit copies of the masters can go directly in `build/` in a fresh source copy.
 
 ## Budget the reel on a GPU
 
-Run one proof first. The default range in [camera.py](camera.py) now stops after one frame. The original 1,164-frame edition used CPU Cycles at 1,920 × 1,080 with 12 samples and batches of five. It took hours. For a new movie use a Blender GPU worker. Keep local CPU use to short proofs, editing and checks.
+**Video rule** — If the finished animation exceeds 10 seconds, use a Higgsfield GPU. Group ready shorts into one rental. Never divide a longer edit into CPU jobs or fall back to CPU if a rental fails. See [GPU batch workflow](GPU.md).
 
-Before renting, confirm the current rate, billing increment, storage and transfer costs with the owner. The reference scripts were validated on CPU. On the GPU host explicitly select a compatible Cycles backend and device in the renderer and confirm the log shows that device in use. Keep the same masters and passes. Compare a close shot, a wide shot and the stream against the proofs. Time a few frames in each before committing the full range. Include upload, startup, denoising, retrieval and any billed idle time in the estimate. Watch for silent CPU fallback.
+This edit is 48.5 seconds. Only a still is available through [the CPU proof runner](camera.py) or the direct CLI in [crossing.py](crossing.py). The finished film used one L40S rental, including all seven shots, at a settled cost of **5.45 credits**. The partial CPU attempt was cancelled. Keep the GPU print as the master.
 
-Use an even width divisible by 32 for a 16:9 yuv420p image. Budget for the PNGs, the largest group of multilayer EXRs, the movie and a backup. Save the manifest and numbered PNGs to durable storage. Once the verified frames are in `build/negative/`, finish with
-
-```sh
-python -B edit.py --proof 90 388 389 756 996 1110
-python -Bu edit.py --threads 6
-```
-
-1. [camera.py](camera.py) records width, samples and hashes of both master files and both rendering scripts in `build/negative/film.json`. Keep the manifest and the exact masters when moving a job. Recreating a visually identical Blender file can change its binary hash.
-2. [crossing.py](crossing.py) renders the real objects and the staged liquid mesh in Blender Cycles. Frames use fixed shot timing. Inspect `camera.log` if a batch stops.
-3. [develop.py](develop.py) reads the EXR passes, uses normal and albedo guides for CPU denoising and applies the photographic finish. The runner checks each temporary PNG before moving it into place. Keep EXRs with `--keep-exr` only if there is sufficient disk. A run with `--raw` needs its **own** directory.
-4. Resume a sound run with the same command. Existing PNGs are checked and skipped. If a crash left a corrupt intermediate, move that specific file aside and rerun. Never erase a manifest to blend two incompatible sequences. Version the tools, colour settings and Blender executable alongside it.
-5. The final edit accepts exactly the expected numbered frames. It writes a temporary H.264/yuv420p and stereo AAC file, moves the playback header to the front and checks the streams and decode before handing off `build/cinema/The-Last-Crossing.mp4`. Use `--opening` for a separate 12-second preview once the first 288 frames exist.
+Pack once with [gpu/pack.py](gpu/pack.py). Proof, render and verify on the GPU rental following [the batch instructions](GPU.md#use-one-rental). Copy the checked MP4 to `build/cinema/The-Last-Crossing.mp4` for the local release checks below.
 
 ## Sound and titles
 

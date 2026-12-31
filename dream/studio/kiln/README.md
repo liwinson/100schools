@@ -1,5 +1,7 @@
 # A cup for the crossing
 
+> **Video rule** — If the finished animation exceeds 10 seconds, use a Higgsfield GPU. Group ready shorts into one rental. Never divide a longer edit into CPU jobs or fall back to CPU if a rental fails. See [GPU batch workflow](GPU.md).
+
 An offline story and an open workbench for **The Red Chamber**. The last ferry is late. A painted umbrella, a lantern and a place at Old Null’s table tell you who is missing. You can make the cup that appears in the ending.
 
 ![Eight objects on a celadon tabletop, including a white bird on a pierced brass censer](images/service.jpg)

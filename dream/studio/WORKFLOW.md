@@ -1,5 +1,7 @@
 # Building Dream · the virtual Tea House
 
+> **Video rule** — If the finished animation exceeds 10 seconds, use a Higgsfield GPU. Group ready shorts into one rental. Never divide a longer edit into CPU jobs or fall back to CPU if a rental fails. See [GPU batch workflow](kiln/GPU.md).
+
 > **For the current campus, start with [Mountain School](README.md).** The [campus build and release guide](campus/BUILD.md) covers the two Blood modules, shared Library, public voice and the current Worker bindings. This page documents the original Long Table studio pipeline, including its original branch and historical deployment example. Use the studio instructions for Tea House art and interactions. Use the campus instructions to package or publish the integrated game.
 
 [Enter the room](https://dream.hundredschools.org/) · [Studio source](./) · [Approved views and Blender files](https://github.com/liwinson/100schools/tree/425a381a3b5b6023790094f3bea88fb676e77b25/dream/studio/build) · [Ordinary Tea House](https://tea.hundredschools.org/?plain=1)

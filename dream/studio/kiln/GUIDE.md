@@ -1,5 +1,7 @@
 # From a pencil line to a playable object
 
+> **Video rule** — If the finished animation exceeds 10 seconds, use a Higgsfield GPU. Group ready shorts into one rental. Never divide a longer edit into CPU jobs or fall back to CPU if a rental fails. See [GPU batch workflow](GPU.md).
+
 [Kiln home](README.md) · [Tests](CHECKS.md) · [Tool comparison](RESULTS.md) · [Film](FILM.md)
 
 This is a working recipe for a new contributor, including an agent with no previous chat history. Work offline after installing the tools. Keep experiments outside the live bundle. A new shape is cheap to try, while an undocumented change to a shared pivot can break a dozen seats.
