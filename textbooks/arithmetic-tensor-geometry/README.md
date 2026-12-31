@@ -2,24 +2,22 @@
 
 # Arithmetic Tensor Geometry
 
-*Pocket Mathematics* · Loom
+**[Folds, steps and hidden numbers](book/)** · Loom · Pocket Mathematics
 
-How can one crease control the sizes of several pieces of paper? This course starts with geometry and elementary algebra, then uses tables of areas to introduce tensor algebra.
+[<img src="book/art/cover.png" width="214" alt="Two sheets of squared paper folded along one common line.">](book/reading-copy.md)
 
-## [1 · What moves together?](01-what-moves-together/)
+Here is the whole three-chapter textbook. Fold paper, move a strip across a ruler, and decide what a handful of loose counters tells you about a hidden stack. The drawings lead into equations, tensor rank and an example of measuring size at a prime.
 
-[Read the illustrated chapter](01-what-moves-together/reading-copy.md) · [Formats and downloads](01-what-moves-together/) · [Lesson notes](01-what-moves-together/teaching/lesson-notes.md)
+[**Read on GitHub**](book/reading-copy.md) · [**Interactive book (ZIP)**](https://raw.githubusercontent.com/liwinson/100schools/main/textbooks/arithmetic-tensor-geometry/book/arithmetic-tensor-geometry-interactive.zip) · [**Pocket PDF**](https://raw.githubusercontent.com/liwinson/100schools/main/textbooks/arithmetic-tensor-geometry/book/read/arithmetic-tensor-geometry.pdf) · [All formats and teacher materials](book/)
 
-Bring two strips of paper, two sheets of squared paper and a pencil, or trace the drawings with a finger. You’ll use multiplication, fractions and a little algebra.
+| Chapter | Print pages | What you can try |
+| --- | --- | --- |
+| [1 · What moves together?](book/reading-copy.md#p3) | 3–30 | Pass one crease through two sheets. Decide whether twelve correct sums can hide a mistake. |
+| [2 · Which arrangements are possible?](book/reading-copy.md#p31) | 31–38 | Change the allowed stops without changing the slope. Undo a move on a whole table. |
+| [3 · What can we reconstruct?](book/reading-copy.md#p39) | 39–47 | Recover a hidden pair of sheets. Find an entry by drawer, sheet, row and column. |
 
-| Pages | Start with a question |
-| --- | --- |
-| [3 to 7](01-what-moves-together/reading-copy.md#p3) | What changes when the train doors open and nobody moves? |
-| [8 to 13](01-what-moves-together/reading-copy.md#p8) | Where does a rectangle’s area appear on a graph? |
-| [14 to 17](01-what-moves-together/reading-copy.md#p14) | Could one straight fold have made four given areas? |
-| [18 to 20](01-what-moves-together/reading-copy.md#p18) | How do you point to one piece in a stack? |
-| [21 to 23](01-what-moves-together/reading-copy.md#p21) | How many outer products make the stack? Can one sheet show an average? |
-| [24 to 25](01-what-moves-together/reading-copy.md#p24) | How can twelve sums agree and one copy still be impossible? |
-| [26 to 31](01-what-moves-together/reading-copy.md#p26) | Eight problems, worked solutions and a guide to the pencil marks |
+Start with multiplication and fractions. The [contents](book/reading-copy.md#p2) suggest a short route. Return to the algebra when you want to prove why a method works. The [pencil key](book/reading-copy.md#p51) collects the workshop marks. Sixteen problems have [worked solutions for Chapter 1](book/reading-copy.md#p28) and [for Chapters 2 and 3](book/reading-copy.md#p48).
 
-For a first lesson you can go from page 20 straight to the mystery on page 24. The optional algebra on pages 21 to 23 develops tensor rank and averaging.
+## Earlier edition
+
+The original [What moves together?](01-what-moves-together/) is the 32-page standalone version of Chapter 1. Its eight experiments and lessons are included in the complete textbook. The lessons on pages 3 through 30 retain their original page numbers. The pencil key is now on page 51.

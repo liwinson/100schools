@@ -1,0 +1,87 @@
+% The short bars and separate arrows used in Arithmetic Tensor Geometry.
+% Regular body or display size. Inputs are math-mode material.
+% Place this file beside the manuscript and use \usepackage{pencilmarks}.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pencilmarks}[2026/12/31 v1.0 Hundred Schools pencil marks]
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\newdimen\hsmark@pos
+\newdimen\hsmark@roof
+\newdimen\hsmark@ht
+\newdimen\hsmark@lo
+% Modes: 0 total, 1 capacity, 2 unspecified, 3 rising, 4 falling,
+% 5 horizontal, 6 vertical. The middle argument of the drawing is the letter.
+\newcommand*\HSTotal[4][]{\hsmark@draw{0}{#1}{#2}{#3}{#4}}
+\newcommand*\HSCap[4]{\hsmark@draw{1}{#1}{#2}{#3}{#4}}
+\newcommand*\HSPair[3]{\hsmark@draw{2}{}{#1}{#2}{#3}}
+\newcommand*\HSRise[4]{\hsmark@draw{3}{#1}{#2}{#3}{#4}}
+\newcommand*\HSFall[4]{\hsmark@draw{4}{#1}{#2}{#3}{#4}}
+\newcommand*\HSHorizontal[3]{\hsmark@draw{5}{}{#1}{#2}{#3}}
+\newcommand*\HSVertical[3]{\hsmark@draw{6}{}{#1}{#2}{#3}}
+\newcommand*\hsmark@draw[5]{%
+  \begingroup
+  \setbox0=\hbox{$\m@th#3$}%
+  \hsmark@roof=.5\wd0 \advance\hsmark@roof by .20em
+  \ifdim\hsmark@roof<.585em \hsmark@roof=.585em\fi
+  \setbox2=\hbox{$\m@th\scriptscriptstyle#4$}%
+  \setbox4=\hbox{$\m@th\scriptscriptstyle#5$}%
+  \hsmark@pos=.5\wd2
+  \ifdim\wd4>\wd2 \hsmark@pos=.5\wd4\fi
+  \advance\hsmark@pos by \hsmark@roof
+  \advance\hsmark@pos by .375em
+  \hsmark@ht=.82em
+  \ifnum#1>4 \advance\hsmark@pos by .1em\fi
+  \hsmark@lo=-\hsmark@ht
+  \begin{tikzpicture}[baseline=(m.base),x=1em,y=1em,
+    line width=.056em,line join=round,line cap=round,
+    every node/.style={outer sep=0pt,inner sep=0pt},
+    hsfix/.style={draw,ellipse,inner xsep=.072em,inner ysep=.048em,
+        minimum width=.68em,minimum height=.66em},
+    hstip/.style={>={Straight Barb[length=.23em,width=.34em]}}]
+    \node (m) at (0,0) {$\m@th#3$};
+    \ifnum#1=2\else
+      \draw (-\hsmark@roof,\hsmark@ht) -- (\hsmark@roof,\hsmark@ht);
+    \fi
+    \ifnum#1=1\else
+      \draw (-\hsmark@roof,\hsmark@lo) -- (\hsmark@roof,\hsmark@lo);
+    \fi
+    \ifnum#1=0
+      \draw (-\hsmark@roof,\hsmark@lo) -- (-\hsmark@roof,\hsmark@ht);
+    \fi
+    \ifnum#1>2
+      \draw (-\hsmark@roof,\hsmark@lo) -- (-\hsmark@roof,\hsmark@ht);
+    \fi
+    \ifnum#1<2
+      \if\relax\detokenize{#2}\relax\else
+        \node[anchor=south] at (0,1) {$\m@th\scriptstyle#2$};
+      \fi
+    \fi
+    \ifnum#1=6
+      \node[hsfix] at (\hsmark@pos,.49) {$\m@th\scriptscriptstyle#4$};
+    \else
+      \node at (\hsmark@pos,.49) {$\m@th\scriptscriptstyle#4$};
+    \fi
+    \ifnum#1=5
+      \node[hsfix] at (\hsmark@pos,-.49) {$\m@th\scriptscriptstyle#5$};
+    \else
+      \node at (\hsmark@pos,-.49) {$\m@th\scriptscriptstyle#5$};
+    \fi
+    \coordinate (wall) at (-\hsmark@roof,0);
+    \ifnum#1=3
+      \node[anchor=east] (amount) at ([xshift=-.23em]wall) {$\m@th\scriptstyle#2$};
+      \draw[hstip,->] ([xshift=-.26em,yshift=-.5em]amount.west) -- ++(0,1);
+    \fi
+    \ifnum#1=4
+      \node[anchor=east] (amount) at ([xshift=-.23em]wall) {$\m@th\scriptstyle#2$};
+      \draw[hstip,->] ([xshift=-.26em,yshift=.5em]amount.west) -- ++(0,-1);
+    \fi
+    \ifnum#1=5
+      \draw[hstip,<->] ([xshift=-1.4em]wall) -- ++(1.1,0);
+    \fi
+    \ifnum#1=6
+      \draw[hstip,<->] ([xshift=-.65em,yshift=-.56em]wall) -- ++(0,1.12);
+    \fi
+  \end{tikzpicture}%
+  \endgroup
+}
+\endinput

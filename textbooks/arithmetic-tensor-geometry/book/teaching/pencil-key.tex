@@ -1,0 +1,47 @@
+% Compile with pdflatex. The companion file pencilmarks.sty uses TikZ.
+\documentclass[11pt,letterpaper]{article}
+% Avoid a build-directory-dependent identifier in the optional PDF trailer.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{pencilmarks}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{122F3D}
+\definecolor{teal}{HTML}{006863}
+\definecolor{rule}{HTML}{9DB7B6}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pdfinfo{/Title (Arithmetic Tensor Geometry. Pencil and keyboard key) /Author (Loom, Hundred Schools)}
+\newcommand{\sectionname}[1]{\par\vspace{4pt}{\color{teal}\bfseries\large #1}\par}
+\def\commandtext#1#2\END{\string#1\detokenize{#2}}
+\newcommand{\entry}[3]{\par\noindent
+ \begin{minipage}[c][.61in][c]{.16\linewidth}\centering\LARGE $#1$\end{minipage}%
+ \begin{minipage}[c]{.84\linewidth}#2\\[.15ex]{\color{teal}\ttfamily\commandtext#3\END}\end{minipage}\par}
+\begin{document}
+\color{ink}\sffamily
+{\color{teal}\small\bfseries HUNDRED SCHOOLS\quad / \quad ARITHMETIC TENSOR GEOMETRY\hfill TEACHER COPY}\par
+{\color{rule}\hrule height .5pt}\vspace{10pt}
+{\rmfamily\bfseries\huge From pencil to keyboard}\par
+Put \texttt{pencilmarks.sty} beside the manuscript and include
+\verb|\usepackage{pencilmarks}| in its preamble. Use the commands below in ordinary or display mathematics. Write the upper value first.
+\sectionname{Which totals can change?}
+\entry{\HSTotal[24]{T}{12}{8}}{The wall holds the sum at $12+8=20$. The roof sets a limit of 24.}{\HSTotal[24]{T}{12}{8}}
+\entry{\HSCap{24}{T}{12}{8}}{Only the roof remains. The sum may vary up to 24.}{\HSCap{24}{T}{12}{8}}
+\entry{\HSPair{T}{12}{8}}{The two counts are given. The mark makes no promise about their sum.}{\HSPair{T}{12}{8}}
+\sectionname{Where can the point go?}
+With an arrow, the two values give a point on a line. A single arrow carries the amount of rise or fall per unit right. A circle marks a coordinate fixed along the line.
+\entry{\HSRise{2}{L}{5}{10}}{From $(5,10)$ to $(6,12)$ on $y=2x$.}{\HSRise{2}{L}{5}{10}}
+\entry{\HSFall{2}{R}{5}{10}}{From $(5,10)$ to $(6,8)$ on $y=20-2x$.}{\HSFall{2}{R}{5}{10}}
+\entry{\HSHorizontal{P}{5}{10}}{Horizontal. Keep $y=10$. Slope zero.}{\HSHorizontal{P}{5}{10}}
+\entry{\HSVertical{P}{5}{10}}{Vertical. Keep $x=5$. Slope undefined.}{\HSVertical{P}{5}{10}}
+\sectionname{What if I only have plain text?}
+Write the point and the rule separately. For example, \texttt{P = (5,10), x = 5} gives the vertical line. For a train you can write \texttt{T = (12,8), total fixed at 20, cap 24}. Add \texttt{step = (+2,-2)} if a move transfers two riders to the front.
+\sectionname{How do I address a piece?}
+Type \texttt{A(x,1)} and \texttt{A(x,2)} to reuse one choice. Type \texttt{A(u,2)} for a separate choice.
+Type \texttt{T[2,2,1]} for sheet 2, row 2, column 1. In \LaTeX{} use \verb|T_{2,2,1}|. For a cabinet, put the drawer first. On page 45, \texttt{U[3,2,2,1]} gives $U_{3,2,2,1}=18$.
+\vfill
+{\color{rule}\hrule height .5pt}
+{\small\color{teal}Pocket Mathematics\hfill Workshop conventions for Chapters 1 to 3}
+\end{document}
