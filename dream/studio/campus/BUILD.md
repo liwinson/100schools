@@ -64,6 +64,29 @@ The first test uses an intercepted Tea House directory, checks closed and open s
 * [Service](../kiln/table-service.js) temporarily hides one original bowl, uses its existing body and grip, and fits the surface of the tea to the new rim. [Controller wheel](../kiln/hand-wheel.js) shares the same validated recipe. Only `dream-cup-v1` persists the 14-character design. Keep this separate from all meeting and guest storage.
 * To revise the book, build the four **production** chapters using the [workbench](../kiln/README.md). From `dream/studio`, `python3 kiln/campus.py` emits candidate parts and `kiln/build/kiln-pages.json`. Review their inputs and the candidate manifest. Then run `python3 kiln/campus.py --bind-reviewed`. Inspect the [allowlist](manifest.txt) diff and commit the reviewed edition and its named parts with the sources. Stale parts on disk never belong in the release. Rebuild and run both tests above and the normal campus walk. [Film decisions](../kiln/GPU.md) are a separate process.
 
+### A cup for the crossing
+
+* [Release source](https://github.com/liwinson/100schools/tree/6fe913ed0858b1a33f851f2c6b66dfd733ac00c0/dream/studio) and [reproducible visitor files](https://github.com/liwinson/100schools/tree/d7ad9210fee73a8e9b1c2e7045652231df6321a6/dream/studio). The [public proof](https://github.com/liwinson/100schools/blob/d7ad9210fee73a8e9b1c2e7045652231df6321a6/dream/studio/build/proof.json) records the hash of each of the 215 files and the walkthrough poses.
+* The release reuses the [previously approved cast, lighting and sound](https://github.com/liwinson/100schools/tree/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio). The editable Blender lineup and the earlier illustrated guide remain at that revision. The release adds 68 independently addressed parts weighing 16,184,700 bytes in total. Opening the campus fetches none of them. The minified app grew by 29,999 bytes before compression.
+* The room test uses only synthetic availability responses. It opens every chapter, tries a reserved hall, returns to the same seat, grips a cup and tests a saved design. [Open the test](../tests/cup-in-dream.py) before using `DREAM_LIVE_KILN=1 python3 tests/cup-in-dream.py`. This uses a clean profile with the real public assets and intercepts all meeting calls. [Controller tests](../tests/folio.mjs) cover the compact wheel and the proprietor’s conversation. A headset pass is still needed.
+* To reproduce this release without a new bake, work in a **fresh checkout** of the release source. Fetch the earlier evidence commit. Keep both pins. From the repository root run the following in a disposable copy only. This replaces the generated site files with the approved art, without pulling in the older web shell. The book parts are already in the new source tree.
+
+```sh
+set -eu
+art=ec86ef755dfdcda1111c60a5e4dc8326099ee168
+git fetch --depth=1 origin "$art"
+test "$(git rev-parse HEAD)" = 6fe913ed0858b1a33f851f2c6b66dfd733ac00c0
+git archive "$art" dream/studio/site dream/studio/build/cast-register.json \
+  dream/studio/campus/companions/wardrobe.js dream/studio/campus/companions/sundial.js \
+  | tar -x --exclude=dream/studio/site/index.html
+cd dream/studio
+npm ci --no-audit --no-fund
+node build.mjs
+node tools/island.mjs
+node tests/cast-contract.mjs
+python3 tests/cup-in-dream.py
+```
+
 ## Making the next room
 
 1. Choose a stable public ID. Give it an English map name and short Chinese inscription in [places](../academy/places.js) and [tablets](../academy/tablets.js). Add a matching zone in [the guest service](../social/guest-room.mjs) and a music entry in [score](../social/score.js). A private surface gets no destination, network request, public identifier or entry latch.

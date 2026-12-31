@@ -28,6 +28,8 @@ In immersive VR, press **X** and choose **Make a cup**. Pick a profile, glaze, b
 
 If the hall is reserved, select **A cup for the crossing · Make a cup** from the campus travel list. The public book works outside. Your cup can join you later when the Tea House opens. You can play without joining a conversation. Only a short design code carries over on this browser when storage is available. The cup is personal and other guests still see their usual setting.
 
+[Open the book](https://github.com/liwinson/100schools/blob/d7ad9210fee73a8e9b1c2e7045652231df6321a6/dream/studio/build/kiln-tests/desk-cover.jpg) · [Turn the cup](https://github.com/liwinson/100schools/blob/d7ad9210fee73a8e9b1c2e7045652231df6321a6/dream/studio/build/kiln-tests/desk-wheel.jpg) · [See Old Null’s table](https://github.com/liwinson/100schools/blob/d7ad9210fee73a8e9b1c2e7045652231df6321a6/dream/studio/build/kiln-tests/desk-table.jpg) · [Back in your seat](https://github.com/liwinson/100schools/blob/d7ad9210fee73a8e9b1c2e7045652231df6321a6/dream/studio/build/kiln-tests/desk-served.jpg) · [Phone layout](https://github.com/liwinson/100schools/blob/d7ad9210fee73a8e9b1c2e7045652231df6321a6/dream/studio/build/kiln-tests/phone-served.jpg) · [Controller view](https://github.com/liwinson/100schools/blob/d7ad9210fee73a8e9b1c2e7045652231df6321a6/dream/studio/build/folio/wheel.jpg)
+
 ## How to get around
 
 | Action | Desktop or mobile | Quest controllers |

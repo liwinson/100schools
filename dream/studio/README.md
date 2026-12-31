@@ -32,6 +32,6 @@ The integrated branch is [dream/campus-companions](https://github.com/liwinson/1
 | Make a 3D prop, playable story or short film | [A cup for the crossing](kiln/README.md) · [First object](kiln/GUIDE.md) · [Tool trials](kiln/RESULTS.md) |
 | Work on the Tea House | [Original studio guide](WORKFLOW.md), [floor in Blood](blood/world.blood) and [pond gallery](academy/passage.js) |
 | Change guest behaviour | [Visitor controls](social/window.js), [volatile chat](social/guest-room.mjs) and [hearing distances](social/near.mjs) |
-| Verify the current release | [Build and release checks](campus/BUILD.md) and [deployment record](campus/published-companions.json) · [What changed](campus/companions/RELEASE.md) |
+| Verify the current release | [Build and release checks](campus/BUILD.md) and [deployment record](campus/published-companions.json) · [Pottery release](campus/BUILD.md#a-cup-for-the-crossing) · [Residents](campus/companions/RELEASE.md) |
 
 The screenshots are captured in Chromium. Check actual controller reach, stereo scale, negotiated refresh, audio and sustained performance on a physical headset before drawing hardware conclusions.
