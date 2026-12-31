@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The double take · A teapot study · Hundred Schools Dream</title><style>/*css*/</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="seal" viewBox="0 0 40 40"><path d="M3 3h34v34H3zM7 26l9-13 6 8 4-5 7 10M8 30h24M14 33h12"/><circle cx="10.3" cy="10.4" r="3.1"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6M3 3l6 6m6 0 6-6m0 18-6-6m-6 0-6 6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m-1-6h1m-2 6h4m-2-10v.3"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M10 3c0 5-5 7-5 11a7 7 0 0 0 14 0c0-3-1-4-2-5 0 2-1 3-2 3 0-4-1-7-5-9ZM10 19c-1-2 .5-3 2-5 1.2 2.4 3.7 4 1.4 6.5"/></symbol>
+<symbol id="grip" viewBox="0 0 24 24"><path d="M4 15V9a8 8 0 0 1 16 0v6M7 15h10M5 19h14"/><circle cx="4" cy="15" r="1.5"/><circle cx="20" cy="15" r="1.5"/></symbol>
+<symbol id="scroll" viewBox="0 0 24 24"><path d="M4 4v16M20 4v16M4 6h16M4 18h16M4 16l6-6 4 4 2-1 4 3M3 4h2M3 20h2M19 4h2M19 20h2"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M4 10V4m0 6h6M4 10a8 8 0 1 1 1 7"/></symbol>
+</defs></svg>
+
+<header class="nav"><div class="brand"><svg class="title glyph"><use href="#seal"/></svg><span class="word">Dream</span><span class="smallcap">The double take</span></div>
+<div class="right"><button class="subbtn" data-open="sets" id="lessons">Try a comparison</button>
+<button id="full" class="icon" aria-label="Enter full screen"><svg><use href="#expand"/></svg></button><button class="icon" data-open="about" aria-label="How to read this study"><svg><use href="#info"/></svg></button></div></header>
+<main>
+<div class="lineup"><h1>One pot, <em id="count">four editions</em></h1>
+<div class="pill" id="styles"><button data-style="Clay">Shape</button><button data-style="Paint" aria-pressed="true">Glaze</button><button data-style="Wire">Mesh</button><button data-style="Depth">Depth</button></div>
+</div>
+<div class="hintline" id="hint" aria-live="polite">Turn either pot to move both. Try lifting the lids.</div>
+<div id="pairs" aria-label="Two synchronized views">
+<canvas id="view" tabindex="0" aria-label="Matched teapots. Drag or use arrow keys to turn both."></canvas>
+</div>
+<div class="legend" hidden id="legend"><span>Difference in mm</span><span><i></i>&lt; 1</span><span><i></i>1–4</span><span><i></i>4–10</span><span><i></i>10+</span><span><i></i>Master only</span><span><i></i>Other only</span></div>
+<footer>
+<div class="switches" id="moves"><button class="icon" id="minus" aria-label="Zoom out">−</button><button class="icon" id="plus" aria-label="Zoom in">+</button>
+<button class="icon" id="reset" aria-label="Reset view"><svg><use href="#undo"/></svg></button></div>
+<div class="switches" id="poses"><button data-angle="0">Side</button><button data-angle="1">Underside</button>
+<button data-angle="2">Above</button><button data-angle="3">Spout</button></div>
+<button id="lift" aria-pressed="false" class="mainbtn">Lift lids</button>
+</footer>
+</main>
+<template id="plate"><section class="sample">
+<div class="selectbar"><span class="smallcap tag"></span><select></select><span class="role"></span></div>
+<div class="space"><img hidden alt=""></div>
+<div class="details">
+<div class="stats"></div><p class="note"></p></div></section></template>
+<dialog id="sets"><div class="bar"><h2>Where to look</h2><button class="icon" aria-label="Close" data-close>×</button></div><div id="guides"></div></dialog>
+<dialog id="about"><div class="bar"><h2>Reading the pot</h2><button class="icon" aria-label="Close" data-close>×</button></div>
+<p>Inspect the same object at the same size. Drag either side, pinch to zoom, or use <b>arrow keys</b> and <b>+ / −</b>. <b>L</b> lifts any working lids and <b>R</b> resets the camera. Shape turns off the painting. Mesh exposes the triangles.</p>
+<p>Each card reports triangles and material draws in one main pass. Texture is an RGBA8 estimate with a full mip chain per image. The model size is the file itself. Materials and shadows in a scene can change the cost.</p>
+<p><b>Depth</b> compares the nearest surface with the 35,030-triangle master, at 1 mm per pixel in the 560 px build. A camera directly in front looks from +9°, −30° or +43°. The percentage is the overlap of both silhouettes divided by their union. In the shared area, 95% of the absolute depth differences fall at or below the printed distance.</p>
+<p>The ordinary readout averages those statistics over six directions and three heights. Depth shows just the chosen view, with lids seated. This is a geometry comparison against our own shape. A match says little about paint, character or playability.</p>
+<p id="vendors" hidden>One view from an earlier build went into Meshy and Tripo. The rebuilt master is related, but differs from their source. Each received mesh is only oriented, scaled to 238 mm and centred for display. The fitted files also have new tangents and lighter textures. Tripo fit has a repaired foot and a working lid. Both engines were sampled once.</p>
+<details><summary>Software and type credits</summary><pre>/*terms*/</pre></details></dialog>
+<script type="application/json" id="data">/*data*/</script>
+<script>/*app*/</script>
+</body></html>

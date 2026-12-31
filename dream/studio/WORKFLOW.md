@@ -156,6 +156,8 @@ A **changed mesh order, triangle order, placement or light** warrants a new bake
 
 ## Tea service
 
+For an isolated build, see [Kiln](kiln/README.md). Make a [small GLB from a recipe](kiln/GUIDE.md), compare [four editions of a teapot](kiln/RESULTS.md) and [check the old sockets](kiln/CHECKS.md#rehearse-a-room-change) before proposing a room change.
+
 Open [Tea-Service.blend](https://github.com/liwinson/100schools/blob/425a381a3b5b6023790094f3bea88fb676e77b25/dream/studio/build/Tea-Service.blend) to study how the parts fit. Use [Tea-Hall-Lighting.blend](https://github.com/liwinson/100schools/blob/425a381a3b5b6023790094f3bea88fb676e77b25/dream/studio/build/Tea-Hall-Lighting.blend) for lighting and room scale. Download the raw files from GitHub to open in Blender. Save experiments under a new name. **The Python scripts regenerate both projects.** Carry an approved edit back into the generator, or explicitly add an authored source input and its export step. A manual change left only under `build/` disappears on the next bake.
 
 **Build a new object in this order.**

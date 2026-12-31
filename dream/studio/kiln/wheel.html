@@ -1,0 +1,141 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>The potter’s wheel · Hundred Schools</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102528">
+<style>/*css*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="seal" viewBox="0 0 40 40"><path d="M3 3h34v34H3zM7 26l9-13 6 8 4-5 7 10M8 30h24M14 33h12"/><circle cx="10.3" cy="10.4" r="3.1"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6M3 3l6 6m6 0 6-6m0 18-6-6m-6 0-6 6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m-1-6h1m-2 6h4m-2-10v.3"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M10 3c0 5-5 7-5 11a7 7 0 0 0 14 0c0-3-1-4-2-5 0 2-1 3-2 3 0-4-1-7-5-9ZM10 19c-1-2 .5-3 2-5 1.2 2.4 3.7 4 1.4 6.5"/></symbol>
+<symbol id="grip" viewBox="0 0 24 24"><path d="M4 15V9a8 8 0 0 1 16 0v6M7 15h10M5 19h14"/><circle cx="4" cy="15" r="1.5"/><circle cx="20" cy="15" r="1.5"/></symbol>
+<symbol id="scroll" viewBox="0 0 24 24"><path d="M4 4v16M20 4v16M4 6h16M4 18h16M4 16l6-6 4 4 2-1 4 3M3 4h2M3 20h2M19 4h2M19 20h2"/></symbol>
+<symbol id="icon-reset-view" viewBox="0 0 24 24"><path d="M4 10V4m0 6h6M4 10a8 8 0 1 1 1 7"/></symbol>
+</defs></svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="left" viewBox="0 0 24 24"><path d="M3 9h11a6 6 0 0 1 6 6v3M3 9l5-5M3 9l5 5"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M21 9H10a6 6 0 0 0-6 6v3M21 9l-5-5m5 5-5 5"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M4 15v5h16v-5m-8-12v12m0 0-5-5m5 5 5-5"/></symbol>
+<symbol id="load" viewBox="0 0 24 24"><path d="M3 17V5h7l2 3h8v4M3 19h15l4-8H7l-4 8Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M12 3 3 7v10l9 4 9-4V7ZM3 7l9 4 9-4m-9 4v10M8 5l9 4v10M3 12l9 4 9-4"/></symbol>
+<symbol id="bottom" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="9" ry="6"/><ellipse cx="12" cy="14" rx="4" ry="2.7"/><path d="M4 7q8-7 16 0"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="cut" viewBox="0 0 24 24"><path d="M11 3a9 9 0 0 0 0 18ZM15 4l4 4m-4 1 6 6m-6-1 4 4m-4 1 1 1"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M4 10c4-5 12-5 16 0M3 6l1 4 4-.3M20 14c-4 5-12 5-16 0m17 4-1-4-4 .3"/></symbol>
+</defs></svg>
+<div class="wash"></div>
+<div class="sheet">
+<header class="nav">
+<div class="brand"><svg class="title glyph"><use href="#seal"/></svg><span class="word">Dream</span><span class="smallcap">Hundred Schools</span></div>
+<div class="right">
+<button class="icon" id="undo" aria-label="Undo" title="Undo"><svg><use href="#left"/></svg></button>
+<button class="icon" id="redo" aria-label="Redo" title="Redo"><svg><use href="#right"/></svg></button>
+<button id="post" title="Make a postcard" aria-label="Make a postcard"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2.5 6.5 12 13l9.5-6.5M3 18l6-6M21 18l-6-6"/></svg><span class="hideSmall">Postcard</span></button>
+<button id="open" title="Open a recipe, model, postcard or code" aria-label="Open recipe"><svg><use href="#load"/></svg><span class="hideSmall">Open recipe</span></button>
+<input type="file" id="file" accept=".json,.glb,.png" hidden>
+<button class="icon" id="full" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+<button class="icon" id="help" title="How to use the wheel" aria-label="How to use the wheel" data-open="guide"><svg><use href="#info"/></svg></button>
+</div></header>
+<main>
+<section class="heading">
+<div class="smallcap gold"><span class="rule"></span>Workshop &nbsp; / &nbsp; 01</div>
+<h1 class="titleText">The potter’s <em>wheel</em></h1>
+</section>
+<section class="model" aria-label="The vessel">
+<div id="stage" class="stage">
+<canvas id="pot" tabindex="0" aria-label="Orbit the vessel by dragging or with arrow keys. Press plus or minus to zoom."></canvas>
+<canvas id="plan" hidden aria-label="Flat elevation of the current vessel"></canvas>
+<div id="tag" role="status" aria-live="polite"></div>
+</div>
+<div class="eyeline"><span id="dragHint">Drag to turn & tilt</span><span id="modeHint"></span></div>
+<div class="tools">
+<div class="pill">
+<button class="icon" id="run" title="Turn the wheel" aria-label="Turn the wheel"><svg><use href="#play"/></svg></button>
+<button class="icon" id="base" title="See maker’s mark" aria-label="See maker’s mark"><svg><use href="#bottom"/></svg></button>
+<button class="icon" id="section" title="Show a cross section" aria-label="Show a cross section"><svg><use href="#cut"/></svg></button>
+<button class="icon" id="wire" title="See the mesh" aria-label="See the mesh"><svg><use href="#grid"/></svg></button>
+</div>
+<div class="pill">
+<button class="icon" id="out" title="Zoom out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+<button class="icon" id="in" title="Zoom in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+<button class="icon" id="reset" title="Reset view" aria-label="Reset view"><svg><use href="#icon-reset-view"/></svg></button>
+</div>
+</div>
+</section>
+<div class="switches" role="group" aria-label="Workshop controls"><button id="goForm" aria-pressed="true">Shape</button><button id="goArt" aria-pressed="false">Paint</button><button id="goSend" aria-pressed="false">Save</button></div>
+<section class="shaping">
+<div class="chart">
+<div class="chart-title"><span class="smallcap">Profile</span><span class="capt">Pull a gold point</span></div>
+<svg id="chart" viewBox="0 0 320 256" aria-label="Editable vessel profile. Drag a point, or select a dimension below.">
+<defs>
+<pattern id="lineGrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0h16" fill="none" stroke="#edd7ac" opacity=".19" stroke-width=".7"/></pattern>
+<linearGradient id="inside"><stop stop-color="#b5895a" stop-opacity=".04"/><stop offset="1" stop-color="#ebc890" stop-opacity=".20"/></linearGradient></defs>
+<path d="M0 0h320v256H0z" fill="url(#lineGrid)"/>
+<g stroke-width="1"><path d="M160 10v231M26 233h268" stroke="#f5ddaa" opacity=".3" stroke-dasharray="3 4"/>
+<path id="fill" fill="url(#inside)"/><path id="sectionOutline" stroke="#f8e5b8" fill="#dbbe7e5c" stroke-width="1.12"/>
+<g id="handles"></g></g></svg>
+</div>
+<div id="inputs"></div>
+<small class="capt measure">Height and diameters in millimetres</small>
+</section>
+<section class="colours">
+<div class="paintlabel"><h2>Brushwork</h2><span id="motif"></span></div>
+<div id="panels" class="tray" aria-label="Brushwork"></div>
+<div class="paintlabel"><h2>Glaze</h2><span id="glazeName"></span></div>
+<div id="glazes" aria-label="Glaze"></div>
+<div class="paintlabel"><h2>Fluting</h2><span id="ribs"></span></div>
+<div id="lobes" class="segments" aria-label="Fluting"></div>
+</section>
+<section class="saving">
+<div class="numbered"><h2>Mesh</h2><span id="budget"></span></div>
+<div id="quality" class="segments"></div>
+<div class="download"><button id="glb" class="mainbtn"><svg><use href="#save"/></svg>Save GLB</button><button id="recipe" class="subbtn">Save recipe</button></div>
+<small class="capt" id="weight"></small>
+<div class="seat"><button id="setting"><svg><use href="#seal"/></svg><span>Fit a cup</span></button><span class="capt" id="atTea"></span></div>
+</section>
+</main>
+<footer>
+<div class="forms"><div class="cap"><span class="smallcap">Start from</span><span class="capt">Choose a form</span></div><div id="presets"></div></div>
+<button id="chance" class="subbtn" title="Try another combination"><svg><use href="#turn"/></svg><span>Surprise me</span></button>
+</footer>
+</div>
+<dialog id="postcard" aria-labelledby="posthead"><div class="bar"><h2 id="posthead">Send a <em>vessel</em></h2><button class="icon" data-close aria-label="Close postcard">×</button></div>
+<canvas id="cardFace" width="1440" height="960" aria-label="Postcard preview of this vessel"></canvas>
+<label for="greeting">A line for your guest <span class="capt">Printed on the picture only</span></label>
+<input type="text" id="greeting" maxlength="38" autocomplete="off" placeholder="From the potter’s wheel">
+<div class="stampRow"><input id="mark" class="stampCode" aria-label="Wheel code" readonly><button class="subbtn" id="copyMark">Copy code</button>
+<button class="mainbtn" id="sendCard">Save PNG</button></div>
+<p class="capt" id="postalStatus" role="status"></p>
+<p>Share this picture as an original file. Your guest can open it here to continue the design. If an app changes the picture, the printed code works too.</p></dialog>
+<dialog id="openCard" aria-labelledby="openhead"><div class="bar"><h2 id="openhead">Open a <em>gift</em></h2><button class="icon" data-close aria-label="Close import">×</button></div>
+<p>Open a GLB, JSON recipe or postcard PNG saved by this wheel. Only the recipe is read.</p>
+<button class="mainbtn" id="localFile">Choose file</button>
+<form id="markForm"><label for="enterMark">Or type the code on a postcard</label>
+<div class="stampRow"><input class="stampCode" id="enterMark" required autocomplete="off" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX"><button class="subbtn" id="applyMark">Open code</button></div>
+<p id="openStatus" role="alert" class="capt"></p></form></dialog>
+<dialog id="guide"><div class="bar"><h2>The potter’s wheel</h2><button class="icon" data-close aria-label="Close">×</button></div>
+<p><b>Try this.</b> Pick the moon jar and pull in its neck. Stretch the top point up. A carafe is hiding inside the jar. Give it a glaze, then turn it over to find the seal.</p>
+<p><b>Shape.</b> Drag the gold points on the drawing or use the six sliders. The wheel reads the height and five diameters in millimetres. Fluting makes the widest lobes slightly larger.</p>
+<p><b>Look.</b> Drag the model, scroll or pinch to zoom. Focus the model to use arrow keys and + or −. The four left tools turn the piece, show the foot, slice it in half and show triangles. These views leave the exported model whole.</p>
+<p><b>Postcard.</b> The envelope makes a picture that carries your recipe. Send it as an original PNG or share its printed code. Your guest can bring it back here with Open recipe.</p>
+<p><b>Bring a friend.</b> Save the GLB to take your model to a game or Blender. The drawing, glaze, underside and recipe travel together. You can also send the tiny JSON recipe by itself. Open either file here to continue, or drop it on the page.</p>
+<p><b>Serve tea.</b> For a cup that fits Old Null’s saucer, start with Cup or choose Fit a cup to keep your glaze, fluting and brushwork. Save it and open <b>Kiln.html</b>. Choose My cup to bring your work to the table. Recipes stay on your device.</p>
+<p><b>To start again</b> pick any shape along the bottom. Undo and redo work for the last thirty changes. Save before you close this file. Everything happens on your device.</p>
+<p>The wheel creates a hollow game prop, with a centre pivot on the ground. Light and Fine change the number of triangles. If WebGL is unavailable, the flat drawing and both exports still work.</p>
+<details><summary>Credits and licences</summary><pre>/*terms*/</pre></details>
+</dialog>
+<dialog id="trouble"><div class="bar"><h2>One more turn</h2><button class="icon" data-close aria-label="Close">×</button></div><p id="problem"></p></dialog>
+<div id="paperHint" hidden>Drop your postcard, recipe or model</div>
+<script type="application/json" id="data">/*data*/</script>
+<script>/*app*/</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Linux reference environment, Python 3.12
+numpy==2.3.5
+pillow==13.0.0
+scipy==1.17.0
+fonttools==4.61.1
+playwright==1.62.0

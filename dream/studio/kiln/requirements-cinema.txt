@@ -1,0 +1,5 @@
+# Optional film post-production on Linux x86-64, Python 3.12
+# Run from a fresh virtual environment. See FILM.md.
+-r requirements.txt
+OpenEXR==3.5.5
+oidn==0.2.1

@@ -1,0 +1,74 @@
+{
+  "Tide": {
+    "nav": "Teapot",
+    "name": "Returning|swallows",
+    "type": "Celadon teapot",
+    "size": "238 mm tall",
+    "line": "On the first evening of spring, two old friends ask for the same seat. Old Null brings a longer bench.",
+    "detail": "The lid has sixteen petals. Look inside the spout, then look for the two gold bands on the handle.",
+    "action": "Lift lid"
+  },
+  "Reeds": {
+    "nav": "Cup",
+    "name": "Six lotus|winds",
+    "type": "Porcelain cup",
+    "size": "79 mm tall",
+    "line": "A cup just wide enough for one small moon. Let the tea settle before you look for it.",
+    "detail": "A sliver of cobalt runs around the inside. The tea has a raised meniscus where it meets the glaze.",
+    "action": "Take a sip"
+  },
+  "Lotus": {
+    "nav": "Saucer",
+    "name": "Petal|boat",
+    "type": "Lobed saucer",
+    "size": "217 mm across",
+    "line": "Twelve small waves, one for every seat at the long table. Old Null always counts the empty places, too.",
+    "detail": "The rim rises and falls twelve times. Seen from above, the cup stands in the still centre of a flower.",
+    "action": "See from above"
+  },
+  "Plum": {
+    "nav": "Clay pot",
+    "name": "First|plum",
+    "type": "Red clay teapot",
+    "size": "164 mm tall",
+    "line": "Before the snow lifts, the old tree flowers. A little of its shadow still clings to the warm clay.",
+    "detail": "The branch, petals and stamens sit proud of the surface. Turn the pot until a flower breaks the silhouette.",
+    "action": "Lift lid"
+  },
+  "Weave": {
+    "nav": "Tray",
+    "name": "Eleven|reeds",
+    "type": "Lacquer & bamboo",
+    "size": "454 mm long",
+    "line": "Ten reeds make a tray, Old Null says. The eleventh is for the creak that tells him tea has arrived.",
+    "detail": "There are eleven separate slats under the little clay pot. The gold ties turn back over the frame.",
+    "action": "See from above"
+  },
+  "Rain": {
+    "nav": "Bowl",
+    "name": "Rain on|the pond",
+    "type": "Crackle bowl",
+    "size": "203 mm across",
+    "line": "One raindrop falls into the bowl. The sound travels further than the rain.",
+    "detail": "Fine branches divide the glaze. A second pattern, much fainter, catches the light as you turn the bowl.",
+    "action": "Drop of rain"
+  },
+  "Crane": {
+    "nav": "Censer",
+    "name": "Keeper of|the mist",
+    "type": "Pierced bronze",
+    "size": "277 mm tall",
+    "line": "The bird on the lid sees the ferry before we do. When its beak turns gold, the last guest is near.",
+    "detail": "Look through the two rows of windows under the bird. Their bronze walls continue all the way to the inside.",
+    "action": "Lift lid"
+  },
+  "Moon": {
+    "nav": "Flask",
+    "name": "Across the|narrows",
+    "type": "Moon flask",
+    "size": "286 mm tall",
+    "line": "An empty boat has come to shore. Turn the flask to find the traveller the ferryman is waiting for.",
+    "detail": "The two pictures curve around one vessel. A single brush of red carries a traveller from this flask to the lantern.",
+    "action": "Turn the flask"
+  }
+}

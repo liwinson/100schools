@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b232f">
+<title>The ferryman’s lantern · Dream · Hundred Schools</title>
+<style>/*css*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="seal" viewBox="0 0 40 40"><path d="M3 3h34v34H3zM7 26l9-13 6 8 4-5 7 10M8 30h24M14 33h12"/><circle cx="10.3" cy="10.4" r="3.1"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6M3 3l6 6m6 0 6-6m0 18-6-6m-6 0-6 6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m-1-6h1m-2 6h4m-2-10v.3"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M10 3c0 5-5 7-5 11a7 7 0 0 0 14 0c0-3-1-4-2-5 0 2-1 3-2 3 0-4-1-7-5-9ZM10 19c-1-2 .5-3 2-5 1.2 2.4 3.7 4 1.4 6.5"/></symbol>
+<symbol id="grip" viewBox="0 0 24 24"><path d="M4 15V9a8 8 0 0 1 16 0v6M7 15h10M5 19h14"/><circle cx="4" cy="15" r="1.5"/><circle cx="20" cy="15" r="1.5"/></symbol>
+<symbol id="scroll" viewBox="0 0 24 24"><path d="M4 4v16M20 4v16M4 6h16M4 18h16M4 16l6-6 4 4 2-1 4 3M3 4h2M3 20h2M19 4h2M19 20h2"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M4 10V4m0 6h6M4 10a8 8 0 1 1 1 7"/></symbol>
+</defs></svg>
+<div class="wash"></div>
+<div class="page">
+<header class="nav"><div class="brand"><svg class="title glyph"><use href="#seal"/></svg><span class="word">Dream</span><span class="smallcap">Hundred Schools</span></div>
+<div class="right"><button id="scrollOpen" data-open="handscroll"><svg><use href="#scroll"/></svg>Silk painting</button>
+<button class="icon" id="full" aria-label="Enter full screen" title="Full screen"><svg><use href="#expand"/></svg></button>
+<button class="icon" data-open="about" aria-label="About the lantern" title="About"><svg><use href="#info"/></svg></button></div></header>
+<main>
+<section class="story"><div class="kicker smallcap gold"><span class="rule"></span>On the river &nbsp; / &nbsp; <span id="counter">01</span></div>
+<h1 class="titleText">The ferryman’s<br><em>lantern</em></h1>
+<section class="passage" aria-live="polite" aria-atomic="true"><h2><span id="marker">01</span><span id="verse">On the bridge</span></h2>
+<p id="line">One red umbrella crosses the river. The ferryman turns up his lamp.</p></section>
+<div class="buttons"><button class="mainbtn" id="light" aria-pressed="true"><svg><use href="#flame"/></svg><span>Put out light</span></button>
+<button id="fold" class="subbtn" aria-pressed="false"><svg><use href="#grip"/></svg><span>Fold handle</span></button></div>
+</section>
+<section class="stage" id="stage" aria-label="Lantern study">
+<div id="aura"></div><div class="platform"></div>
+<canvas id="stage3" aria-label="Painted lantern. Drag to turn and tilt, or use arrow keys." tabindex="0"></canvas>
+<div class="fallback" id="flat" hidden><img alt="Photograph of the lantern" id="still"></div>
+<div class="tray"><div id="instruction">Lighting the lantern…</div>
+<div class="pill" id="zoom"><button class="icon" id="spin" title="Play a turn" aria-label="Play a turn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z"/></svg></button><button class="icon" id="less" aria-label="Zoom out">−</button><button class="icon" id="more" aria-label="Zoom in">+</button><button class="icon" id="reset" title="Reset view" aria-label="Reset view"><svg><use href="#undo"/></svg></button></div>
+</div>
+</section>
+</main>
+<footer><div class="direction smallcap"><span class="gold">Turn the story</span><span>Choose a view</span></div>
+<nav aria-label="Choose a scene on the lantern" id="ports">
+<button class="port" data-n="0" aria-pressed="true"><svg viewBox="0 0 38 28"><path d="M1 21Q19 1 37 21M2 24q16-19 34 0M19 13V7M13 7q6-7 12 0ZM5 26h4m17 0h8"/></svg><span>Bridge</span></button>
+<button class="port" data-n="1"><svg viewBox="0 0 38 28"><circle cx="19" cy="11" r="8"/><path d="M10 22h18m-14 3h9M5 9l3 3L10 9m15-5 3 3 4-3"/></svg><span>Moon</span></button>
+<button class="port" data-n="2"><svg viewBox="0 0 38 28"><path d="M3 16q15 4 31 0l-6 5H10ZM11 17v-4q5-11 10 0v4m-5-9h8q5 1 5 9M3 25h12m7-1h12M24 16l12-12"/></svg><span>Ferry</span></button>
+<button class="port" data-n="3"><svg viewBox="0 0 38 28"><path d="M2 13q10 1 17-10 8 11 17 10l-4 3H6ZM10 16v7m18-7v7M5 24h28M19 1v3m-4 12v7m8-7v7"/></svg><span>Home</span></button>
+</nav></footer>
+</div>
+<dialog id="handscroll"><div class="bar"><h2>Home by moonlight</h2><button class="icon" aria-label="Close painting" data-close>×</button></div>
+<img id="art" alt="Ink painting of a person carrying a red umbrella across an arched bridge, with a moon and swallows above, a boat downriver and a house across the water.">
+<p>Find the boat or the umbrella in the painting. Select either to turn the lantern to that part of the river.</p><div class="group" id="choose"></div></dialog>
+<dialog id="about"><div class="bar"><h2>A light for the way home</h2><button class="icon" aria-label="Close" data-close>×</button></div>
+<p>Spin the lantern. Eight metal swallows fly behind the windows above the silk. When you put out the light they come to rest. The three birds on the painting stay in the sky.</p>
+<p>The hinged handle, split bamboo, knots, tassels and shadow drum were drawn as geometry. A single original AI illustration wraps around the silk. The back rib hides the join.</p>
+<p><b>1–4</b> choose a view. <b>Arrows</b> turn and tilt. <b>+</b> and <b>−</b> zoom. <b>L</b> changes the light. <b>H</b> folds the handle. <b>R</b> resets.</p>
+<button id="quiet" aria-pressed="false" class="subbtn">Reduce motion</button>
+<details><summary>Credits and software licences</summary><pre>/*terms*/</pre></details></dialog>
+<script type="application/json" id="data">/*data*/</script>
+<script>/*app*/</script>
+</body></html>

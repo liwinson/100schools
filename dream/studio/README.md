@@ -1,6 +1,6 @@
 # The Red Chamber · Hundred Schools Dream
 
-[Walk the campus](https://dream.hundredschools.org/) · [Player guide](campus/PLAY.md) · [Find all 46 residents](campus/companions/WALK.md) · [Blender and resident guide](campus/companions/RESTART.md) · [Update the Library](library/README.md) · [Build and test](campus/BUILD.md) · [Tea House studio](WORKFLOW.md)
+[Walk the campus](https://dream.hundredschools.org/) · [Player guide](campus/PLAY.md) · [Find all 46 residents](campus/companions/WALK.md) · [Blender and resident guide](campus/companions/RESTART.md) · [Update the Library](library/README.md) · [Build and test](campus/BUILD.md) · [Tea House studio](WORKFLOW.md) · [Kiln · offline 3D workshop](kiln/README.md)
 
 [Browse the 14-page field guide](https://github.com/liwinson/100schools/blob/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Who-Lives-at-the-School.pdf) · [Download the PDF](https://raw.githubusercontent.com/liwinson/100schools/ec86ef755dfdcda1111c60a5e4dc8326099ee168/dream/studio/build/Who-Lives-at-the-School.pdf)
 
@@ -27,6 +27,7 @@ The integrated branch is [dream/campus-companions](https://github.com/liwinson/1
 | Make an interactive room | [Room definitions](academy/places.js), [public thresholds](campus/portals.js) and [interior movement](academy/motion.js) |
 | Change a path, hill or view | [Outdoor movement in Blood](campus/blood/grounds.blood), [elevations](campus/topography.js) and [route checks](campus/routes.mjs) |
 | Adjust a sign or the map | [Inscriptions](academy/tablets.js), [entry symbol](academy/threshold.js) and [map overlay](academy/map.js) |
+| Make a 3D prop, playable story or short film | [A cup for the crossing](kiln/README.md) · [First object](kiln/GUIDE.md) · [Tool trials](kiln/RESULTS.md) |
 | Work on the Tea House | [Original studio guide](WORKFLOW.md), [floor in Blood](blood/world.blood) and [pond gallery](academy/passage.js) |
 | Change guest behaviour | [Visitor controls](social/window.js), [volatile chat](social/guest-room.mjs) and [hearing distances](social/near.mjs) |
 | Verify the current release | [Build and release checks](campus/BUILD.md) and [deployment record](campus/published-companions.json) · [What changed](campus/companions/RELEASE.md) |
